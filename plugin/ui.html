@@ -1,0 +1,19 @@
+<h2>Paste JSON Data</h2>
+<textarea id="input" rows="10" style="width: 100%"></textarea>
+<button id="create">Create Layers</button>
+
+<script>
+document.getElementById('create').onclick = () => {
+  const jsonStr = document.getElementById('input').value.trim();
+  if (!jsonStr) {
+    alert('Please enter JSON data');
+    return;
+  }
+  try {
+    JSON.parse(jsonStr);
+    parent.postMessage({ pluginMessage: { type: 'draw-json', jsonStr } }, '*');
+  } catch (error) {
+    alert('Invalid JSON format');
+  }
+}
+</script>

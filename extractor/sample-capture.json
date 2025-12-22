@@ -1,0 +1,63 @@
+{
+    "type": "DIV",
+    "x": 40,
+    "y": 171.875,
+    "width": 551,
+    "height": 53,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": 0,
+    "opacity": 1,
+    "children": [
+        {
+            "type": "BUTTON",
+            "x": 40,
+            "y": 171.875,
+            "width": 119.1171875,
+            "height": 53,
+            "backgroundColor": "rgb(0, 122, 255)",
+            "borderRadius": 8,
+            "opacity": 1,
+            "children": [],
+            "text": "Small Primary",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": 14,
+            "fontFamily": "Arial",
+            "fontWeight": "500",
+            "textAlign": "center"
+        },
+        {
+            "type": "BUTTON",
+            "x": 175.1171875,
+            "y": 171.875,
+            "width": 164.4609375,
+            "height": 53,
+            "backgroundColor": "rgb(0, 122, 255)",
+            "borderRadius": 8,
+            "opacity": 1,
+            "children": [],
+            "text": "Medium Primary",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": 16,
+            "fontFamily": "Arial",
+            "fontWeight": "500",
+            "textAlign": "center"
+        },
+        {
+            "type": "BUTTON",
+            "x": 355.578125,
+            "y": 171.875,
+            "width": 177.0390625,
+            "height": 53,
+            "backgroundColor": "rgb(0, 122, 255)",
+            "borderRadius": 8,
+            "opacity": 1,
+            "children": [],
+            "text": "Large Primary",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": 18,
+            "fontFamily": "Arial",
+            "fontWeight": "500",
+            "textAlign": "center"
+        }
+    ]
+}
