@@ -1,6 +1,7 @@
-const DEBUG = false;
+// Debug mode - set to true to use sample data, false to show UI
+const DEBUG = true;
 
-// @DEBUG_DATA_INJECT
+// @DEBUG_DATA_INJECT - This placeholder gets replaced with sample data during build
 const debugData: NodeData = {};
 
 interface BoxModel {
@@ -93,148 +94,182 @@ function parseColor(colorString: string) {
   };
 }
 
-async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode> {
-  let newNode;
+// Map font weights to Figma font styles
+function getFontStyle(fontWeight: string): string {
+  if (fontWeight === "700" || fontWeight === "bold") {
+    return "Bold";
+  } else if (fontWeight === "600") {
+    return "SemiBold";
+  } else if (fontWeight === "500") {
+    return "Medium";
+  } else if (fontWeight === "300") {
+    return "Light";
+  } else {
+    return "Regular";
+  }
+}
 
-  // Create frame for all elements
-  newNode = figma.createFrame();
-  newNode.name = data.type || "Frame";
-  newNode.fills = []; // Clear default white fill
+async function createFrame(data: NodeData): Promise<FrameNode> {
+  const frame = figma.createFrame();
+  frame.name = data.type || "Frame";
+  frame.fills = [];
   
-  // Add Background Color if visible
+  // Background
   if (!isTransparent(data.backgroundColor || '')) {
-     const bgColor = parseColor(data.backgroundColor || '#ffffff');
-     newNode.fills = [{ type: 'SOLID', color: bgColor }];
+    const bgColor = parseColor(data.backgroundColor || '#ffffff');
+    frame.fills = [{ type: 'SOLID', color: bgColor }];
   }
-  newNode.cornerRadius = data.borderRadius || 0;
-  newNode.resize(data.width || 100, data.height || 100);
   
-  // Enable auto layout and apply padding if present
-  newNode.layoutMode = "VERTICAL";
-  if (data.padding) {
-    newNode.paddingTop = data.padding.top;
-    newNode.paddingRight = data.padding.right;
-    newNode.paddingBottom = data.padding.bottom;
-    newNode.paddingLeft = data.padding.left;
-    newNode.itemSpacing = 8; // Space between items
-    // 6. Set alignment (optional, default is CENTER)
-    newNode.primaryAxisAlignItems = "CENTER"; // Center items along primary axis
-    newNode.counterAxisAlignItems = "CENTER"; // Center items along counter axis
+  frame.cornerRadius = data.borderRadius || 0;
+  frame.resize(data.width || 100, data.height || 100);
+  
+  return frame;
+}
 
-    // 7. Make sure the frame resizes to content (hug or fill)
-    newNode.counterAxisSizingMode = "AUTO"; // Or "FIXED"
-    newNode.primaryAxisSizingMode = "AUTO"; // Or "FIXED"
-  }
+function applyAutoLayout(frame: FrameNode, data: NodeData): void {
+  frame.layoutMode = "VERTICAL";
   
-  // Add text if present
-  if (data.text) {
-    const textNode = figma.createText();
+  if (data.padding) {
+    frame.paddingTop = data.padding.top;
+    frame.paddingRight = data.padding.right;
+    frame.paddingBottom = data.padding.bottom;
+    frame.paddingLeft = data.padding.left;
+    frame.itemSpacing = 8;
+    frame.primaryAxisAlignItems = "CENTER";
+    frame.counterAxisAlignItems = "CENTER";
+    frame.counterAxisSizingMode = "AUTO";
+    frame.primaryAxisSizingMode = "AUTO";
+  }
+}
+
+async function createTextNode(data: NodeData): Promise<TextNode> {
+  const textNode = figma.createText();
+  
+  try {
+    const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
+    const fontStyle = getFontStyle(data.fontWeight || "400");
+    
+    await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
+    textNode.fontName = { family: fontFamily, style: fontStyle };
+    textNode.characters = data.text || "";
+  } catch (error) {
+    // Fallback to Inter Regular
     try {
       const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
-      let fontStyle = "Regular";
-      
-      // Map font weights to Figma font styles
-      const fontWeight = data.fontWeight || "400";
-      if (fontWeight === "700" || fontWeight === "bold") {
-        fontStyle = "Bold";
-      } else if (fontWeight === "600") {
-        fontStyle = "SemiBold";
-      } else if (fontWeight === "500") {
-        fontStyle = "Medium";
-      } else if (fontWeight === "300") {
-        fontStyle = "Light";
-      } else {
-        fontStyle = "Regular";
-      }
-      
-      await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
-      textNode.fontName = { family: fontFamily, style: fontStyle };
-      textNode.characters = data.text;
-    } catch (error) {
-      // If the specific font style fails, try with Regular
-      try {
-        const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
-        await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
-        textNode.fontName = { family: fontFamily, style: "Regular" };
-        textNode.characters = data.text;
-      } catch {
-        await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-        textNode.fontName = { family: "Inter", style: "Regular" };
-        textNode.characters = data.text;
-      }
+      await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
+      textNode.fontName = { family: fontFamily, style: "Regular" };
+      textNode.characters = data.text || "";
+    } catch {
+      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+      textNode.fontName = { family: "Inter", style: "Regular" };
+      textNode.characters = data.text || "";
     }
-    textNode.fontSize = data.fontSize || 16;
-    
-    // Basic Text Color
-    const textColor = parseColor(data.color || '#000000');
-    textNode.fills = [{ type: 'SOLID', color: textColor }];
-    
-    // Set text alignment based on data
-    const textAlign = data.textAlign || "center";
-    if (textAlign === "start" || textAlign === "left") {
-      textNode.textAlignHorizontal = "LEFT";
-    } else if (textAlign === "center") {
-      textNode.textAlignHorizontal = "CENTER";
-    } else if (textAlign === "end" || textAlign === "right") {
-      textNode.textAlignHorizontal = "RIGHT";
-    }
-    textNode.textAlignVertical = "CENTER";
-    
-    // Size text to fit content with auto layout
-    textNode.textAutoResize = "WIDTH_AND_HEIGHT";
-    
+  }
+  
+  textNode.fontSize = data.fontSize || 16;
+  
+  // Text color
+  const textColor = parseColor(data.color || '#000000');
+  textNode.fills = [{ type: 'SOLID', color: textColor }];
+  
+  // Text alignment
+  const textAlign = data.textAlign || "center";
+  if (textAlign === "start" || textAlign === "left") {
+    textNode.textAlignHorizontal = "LEFT";
+  } else if (textAlign === "center") {
+    textNode.textAlignHorizontal = "CENTER";
+  } else if (textAlign === "end" || textAlign === "right") {
+    textNode.textAlignHorizontal = "RIGHT";
+  }
+  textNode.textAlignVertical = "CENTER";
+  textNode.textAutoResize = "WIDTH_AND_HEIGHT";
+  
+  return textNode;
+}
+
+/**
+ * Recursively creates Figma nodes from JSON data
+ * @param data - The node data to convert
+ * @param parentNode - The parent Figma node to append to
+ * @returns Promise<FrameNode> - The created Figma frame
+ */
+async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode> {
+  // Create the base frame with styling (background, size, etc.)
+  const newNode = await createFrame(data);
+  
+  // Apply auto layout and padding if specified
+  applyAutoLayout(newNode, data);
+  
+  // Add text content if this node has text
+  if (data.text) {
+    const textNode = await createTextNode(data);
     newNode.appendChild(textNode);
   }
   
+  // Add this node to its parent
   parentNode.appendChild(newNode);
 
-  // Process Children
+  // Recursively process child nodes
   if (data.children) {
     for (const child of data.children) {
-        // Calculate relative position for Figma (Child Global - Parent Global)
-        // Account for parent's padding
+        // Calculate child position relative to parent, accounting for padding
         const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
         const relativeX = (child.x || 0) - (data.x || 0) + padding.left;
         const relativeY = (child.y || 0) - (data.y || 0) + padding.top;
         
+        // Create child node and position it
         const childNode = await drawNode(child, newNode);
         childNode.x = relativeX;
         childNode.y = relativeY;
     }
   }
+  
   return newNode;
 }
 
+/**
+ * Main function to process the root JSON data and create Figma components
+ * @param rootData - The root node data from JSON
+ */
 async function processData(rootData: NodeData) {
-  // Create a main container and add it to the page
+  // Create main container frame on the Figma page
   const mainFrame = figma.createFrame();
   mainFrame.name = "Imported Component";
   mainFrame.resize(rootData.width || 400, rootData.height || 300);
   figma.currentPage.appendChild(mainFrame);
   
-  // Add children to the main frame
+  // Process all top-level children
   if (rootData.children) {
     for (const child of rootData.children) {
-        // Account for root padding when positioning children
+        // Calculate position relative to root, accounting for root padding
         const rootPadding = rootData.padding || { top: 0, right: 0, bottom: 0, left: 0 };
         const relativeX = (child.x || 0) - (rootData.x || 0) + rootPadding.left;
         const relativeY = (child.y || 0) - (rootData.y || 0) + rootPadding.top;
+        
+        // Create and position child node
         const childNode = await drawNode(child, mainFrame);
         childNode.x = relativeX;
         childNode.y = relativeY;
     }
   }
   
+  // Focus on the created component and close plugin
   figma.viewport.scrollAndZoomIntoView([mainFrame]);
   figma.closePlugin();
 }
 
-// MAIN EXECUTION
+// ============================================================================
+// PLUGIN ENTRY POINT
+// ============================================================================
+
 if (DEBUG) {
+  // Debug mode: Use injected sample data
   processData(debugData);
 } else {
+  // Production mode: Show UI for manual JSON input
   figma.showUI(__html__, { width: 400, height: 300 });
 
+  // Handle messages from the UI
   figma.ui.onmessage = async (msg: any) => {
     if (msg.type === 'draw-json') {
       try {

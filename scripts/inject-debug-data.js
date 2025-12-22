@@ -10,7 +10,7 @@ const sampleData = fs.readFileSync(path.join(__dirname, '../extractor/sample-cap
 let tsCode = fs.readFileSync(path.join(__dirname, '../plugin/code.ts'), 'utf8');
 
 // Store original for restoration
-const originalPlaceholder = '// @DEBUG_DATA_INJECT\nconst debugData: NodeData = {};';
+const originalPlaceholder = '// @DEBUG_DATA_INJECT - This placeholder gets replaced with sample data during build\nconst debugData: NodeData = {};';
 
 // Replace placeholder with actual data
 tsCode = tsCode.replace(
