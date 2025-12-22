@@ -9,13 +9,35 @@ const sampleData = fs.readFileSync(path.join(__dirname, '../extractor/sample-cap
 // Read TypeScript source
 let tsCode = fs.readFileSync(path.join(__dirname, '../plugin/code.ts'), 'utf8');
 
+// Store original for restoration
+const originalPlaceholder = '// @DEBUG_DATA_INJECT\nconst debugData: NodeData = {};';
+
 // Replace placeholder with actual data
 tsCode = tsCode.replace(
-  '// @DEBUG_DATA_INJECT\nconst debugData: NodeData = {};',
+  originalPlaceholder,
   `const debugData: NodeData = ${sampleData};`
 );
 
-// Write back to file
+// Write injected version
 fs.writeFileSync(path.join(__dirname, '../plugin/code.ts'), tsCode);
 
 console.log('Sample data injected into code.ts');
+
+// Run TypeScript compilation
+const { execSync } = require('child_process');
+try {
+  execSync('tsc -p plugin/tsconfig.json', { cwd: path.join(__dirname, '..'), stdio: 'inherit' });
+  console.log('TypeScript compilation completed');
+} catch (error) {
+  console.error('TypeScript compilation failed:', error.message);
+  process.exit(1);
+}
+
+// Restore original placeholder
+tsCode = tsCode.replace(
+  /const debugData: NodeData = \{[\s\S]*?\};/,
+  originalPlaceholder
+);
+
+fs.writeFileSync(path.join(__dirname, '../plugin/code.ts'), tsCode);
+console.log('Restored placeholder in code.ts');
