@@ -9,164 +9,528 @@ const debugData: NodeData = {
     "backgroundColor": "rgba(0, 0, 0, 0)",
     "borderRadius": 0,
     "opacity": 1,
+    "borderWidth": 0,
+    "borderColor": "rgb(0, 0, 0)",
+    "borderStyle": "none",
+    "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+    },
+    "margin": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+    },
+    "display": "block",
+    "position": "static",
+    "zIndex": 0,
+    "flexDirection": "row",
+    "justifyContent": "normal",
+    "alignItems": "normal",
+    "flexWrap": "nowrap",
+    "gap": 0,
+    "boxShadow": null,
+    "textShadow": null,
+    "transform": null,
     "children": [
         {
-            "type": "H1",
-            "x": 40,
-            "y": 61.4375,
-            "width": 551,
-            "height": 38.5,
-            "backgroundColor": "rgba(0, 0, 0, 0)",
-            "borderRadius": 0,
-            "opacity": 1,
-            "children": [],
-            "text": "Button Component Demo",
-            "color": "rgb(0, 0, 0)",
-            "fontSize": 32,
-            "fontFamily": "Inter, sans-serif",
-            "fontWeight": "700",
-            "textAlign": "start"
-        },
-        {
-            "type": "P",
-            "x": 40,
-            "y": 121.375,
-            "width": 551,
-            "height": 19.5,
-            "backgroundColor": "rgba(0, 0, 0, 0)",
-            "borderRadius": 0,
-            "opacity": 1,
-            "children": [],
-            "text": "Testing code-to-Figma workflow with various button states",
-            "color": "rgb(0, 0, 0)",
-            "fontSize": 16,
-            "fontFamily": "Inter, sans-serif",
-            "fontWeight": "400",
-            "textAlign": "start"
-        },
-        {
             "type": "DIV",
-            "x": 40,
-            "y": 172.875,
-            "width": 551,
-            "height": 54,
+            "x": 8,
+            "y": 8,
+            "width": 615,
+            "height": 310.375,
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "borderRadius": 0,
             "opacity": 1,
+            "borderWidth": 0,
+            "borderColor": "rgb(0, 0, 0)",
+            "borderStyle": "none",
+            "padding": {
+                "top": 32,
+                "right": 32,
+                "bottom": 32,
+                "left": 32
+            },
+            "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+            },
+            "display": "block",
+            "position": "static",
+            "zIndex": 0,
+            "flexDirection": "row",
+            "justifyContent": "normal",
+            "alignItems": "normal",
+            "flexWrap": "nowrap",
+            "gap": 0,
+            "boxShadow": null,
+            "textShadow": null,
+            "transform": null,
             "children": [
                 {
-                    "type": "BUTTON",
+                    "type": "H1",
+                    "x": 40,
+                    "y": 61.4375,
+                    "width": 551,
+                    "height": 38.5,
+                    "backgroundColor": "rgba(0, 0, 0, 0)",
+                    "borderRadius": 0,
+                    "opacity": 1,
+                    "borderWidth": 0,
+                    "borderColor": "rgb(0, 0, 0)",
+                    "borderStyle": "none",
+                    "padding": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    },
+                    "margin": {
+                        "top": 21.44,
+                        "right": 0,
+                        "bottom": 21.44,
+                        "left": 0
+                    },
+                    "display": "block",
+                    "position": "static",
+                    "zIndex": 0,
+                    "flexDirection": "row",
+                    "justifyContent": "normal",
+                    "alignItems": "normal",
+                    "flexWrap": "nowrap",
+                    "gap": 0,
+                    "boxShadow": null,
+                    "textShadow": null,
+                    "transform": null,
+                    "children": [],
+                    "text": "Button Component Demo",
+                    "color": "rgb(0, 0, 0)",
+                    "fontSize": 32,
+                    "fontFamily": "Inter, sans-serif",
+                    "fontWeight": "700",
+                    "fontStyle": "normal",
+                    "textAlign": "start",
+                    "lineHeight": "normal",
+                    "letterSpacing": 0,
+                    "textDecoration": "none",
+                    "textTransform": "none"
+                },
+                {
+                    "type": "P",
+                    "x": 40,
+                    "y": 121.375,
+                    "width": 551,
+                    "height": 19.5,
+                    "backgroundColor": "rgba(0, 0, 0, 0)",
+                    "borderRadius": 0,
+                    "opacity": 1,
+                    "borderWidth": 0,
+                    "borderColor": "rgb(0, 0, 0)",
+                    "borderStyle": "none",
+                    "padding": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    },
+                    "margin": {
+                        "top": 16,
+                        "right": 0,
+                        "bottom": 16,
+                        "left": 0
+                    },
+                    "display": "block",
+                    "position": "static",
+                    "zIndex": 0,
+                    "flexDirection": "row",
+                    "justifyContent": "normal",
+                    "alignItems": "normal",
+                    "flexWrap": "nowrap",
+                    "gap": 0,
+                    "boxShadow": null,
+                    "textShadow": null,
+                    "transform": null,
+                    "children": [],
+                    "text": "Testing code-to-Figma workflow with various button states",
+                    "color": "rgb(0, 0, 0)",
+                    "fontSize": 16,
+                    "fontFamily": "Inter, sans-serif",
+                    "fontWeight": "400",
+                    "fontStyle": "normal",
+                    "textAlign": "start",
+                    "lineHeight": "normal",
+                    "letterSpacing": 0,
+                    "textDecoration": "none",
+                    "textTransform": "none"
+                },
+                {
+                    "type": "DIV",
                     "x": 40,
                     "y": 172.875,
-                    "width": 124.3203125,
+                    "width": 551,
                     "height": 54,
-                    "backgroundColor": "rgb(0, 122, 255)",
-                    "borderRadius": 8,
+                    "backgroundColor": "rgba(0, 0, 0, 0)",
+                    "borderRadius": 0,
                     "opacity": 1,
-                    "children": [],
-                    "text": "Small Primary",
-                    "color": "rgb(255, 255, 255)",
-                    "fontSize": 14,
-                    "fontFamily": "Inter, sans-serif",
-                    "fontWeight": "500",
-                    "textAlign": "center"
+                    "borderWidth": 0,
+                    "borderColor": "rgb(0, 0, 0)",
+                    "borderStyle": "none",
+                    "padding": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    },
+                    "margin": {
+                        "top": 32,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    },
+                    "display": "flex",
+                    "position": "static",
+                    "zIndex": 0,
+                    "flexDirection": "row",
+                    "justifyContent": "normal",
+                    "alignItems": "normal",
+                    "flexWrap": "wrap",
+                    "gap": 16,
+                    "boxShadow": null,
+                    "textShadow": null,
+                    "transform": null,
+                    "children": [
+                        {
+                            "type": "BUTTON",
+                            "x": 40,
+                            "y": 172.875,
+                            "width": 124.3203125,
+                            "height": 54,
+                            "backgroundColor": "rgb(0, 122, 255)",
+                            "borderRadius": 8,
+                            "opacity": 1,
+                            "borderWidth": 0,
+                            "borderColor": "rgb(255, 255, 255)",
+                            "borderStyle": "none",
+                            "padding": {
+                                "top": 8,
+                                "right": 16,
+                                "bottom": 8,
+                                "left": 16
+                            },
+                            "margin": {
+                                "top": 0,
+                                "right": 0,
+                                "bottom": 0,
+                                "left": 0
+                            },
+                            "display": "block",
+                            "position": "static",
+                            "zIndex": 0,
+                            "flexDirection": "row",
+                            "justifyContent": "normal",
+                            "alignItems": "normal",
+                            "flexWrap": "nowrap",
+                            "gap": 0,
+                            "boxShadow": null,
+                            "textShadow": null,
+                            "transform": null,
+                            "children": [],
+                            "text": "Small Primary",
+                            "color": "rgb(255, 255, 255)",
+                            "fontSize": 14,
+                            "fontFamily": "Inter, sans-serif",
+                            "fontWeight": "500",
+                            "fontStyle": "normal",
+                            "textAlign": "center",
+                            "lineHeight": "normal",
+                            "letterSpacing": 0,
+                            "textDecoration": "none",
+                            "textTransform": "none"
+                        },
+                        {
+                            "type": "BUTTON",
+                            "x": 180.3203125,
+                            "y": 172.875,
+                            "width": 173.578125,
+                            "height": 54,
+                            "backgroundColor": "rgb(0, 122, 255)",
+                            "borderRadius": 8,
+                            "opacity": 1,
+                            "borderWidth": 0,
+                            "borderColor": "rgb(255, 255, 255)",
+                            "borderStyle": "none",
+                            "padding": {
+                                "top": 12,
+                                "right": 24,
+                                "bottom": 12,
+                                "left": 24
+                            },
+                            "margin": {
+                                "top": 0,
+                                "right": 0,
+                                "bottom": 0,
+                                "left": 0
+                            },
+                            "display": "block",
+                            "position": "static",
+                            "zIndex": 0,
+                            "flexDirection": "row",
+                            "justifyContent": "normal",
+                            "alignItems": "normal",
+                            "flexWrap": "nowrap",
+                            "gap": 0,
+                            "boxShadow": null,
+                            "textShadow": null,
+                            "transform": null,
+                            "children": [],
+                            "text": "Medium Primary",
+                            "color": "rgb(255, 255, 255)",
+                            "fontSize": 16,
+                            "fontFamily": "Inter, sans-serif",
+                            "fontWeight": "500",
+                            "fontStyle": "normal",
+                            "textAlign": "center",
+                            "lineHeight": "normal",
+                            "letterSpacing": 0,
+                            "textDecoration": "none",
+                            "textTransform": "none"
+                        },
+                        {
+                            "type": "BUTTON",
+                            "x": 369.8984375,
+                            "y": 172.875,
+                            "width": 184.53125,
+                            "height": 54,
+                            "backgroundColor": "rgb(0, 122, 255)",
+                            "borderRadius": 8,
+                            "opacity": 1,
+                            "borderWidth": 0,
+                            "borderColor": "rgb(255, 255, 255)",
+                            "borderStyle": "none",
+                            "padding": {
+                                "top": 16,
+                                "right": 32,
+                                "bottom": 16,
+                                "left": 32
+                            },
+                            "margin": {
+                                "top": 0,
+                                "right": 0,
+                                "bottom": 0,
+                                "left": 0
+                            },
+                            "display": "block",
+                            "position": "static",
+                            "zIndex": 0,
+                            "flexDirection": "row",
+                            "justifyContent": "normal",
+                            "alignItems": "normal",
+                            "flexWrap": "nowrap",
+                            "gap": 0,
+                            "boxShadow": null,
+                            "textShadow": null,
+                            "transform": null,
+                            "children": [],
+                            "text": "Large Primary",
+                            "color": "rgb(255, 255, 255)",
+                            "fontSize": 18,
+                            "fontFamily": "Inter, sans-serif",
+                            "fontWeight": "500",
+                            "fontStyle": "normal",
+                            "textAlign": "center",
+                            "lineHeight": "normal",
+                            "letterSpacing": 0,
+                            "textDecoration": "none",
+                            "textTransform": "none"
+                        }
+                    ]
                 },
                 {
-                    "type": "BUTTON",
-                    "x": 180.3203125,
-                    "y": 172.875,
-                    "width": 173.578125,
-                    "height": 54,
-                    "backgroundColor": "rgb(0, 122, 255)",
-                    "borderRadius": 8,
-                    "opacity": 1,
-                    "children": [],
-                    "text": "Medium Primary",
-                    "color": "rgb(255, 255, 255)",
-                    "fontSize": 16,
-                    "fontFamily": "Inter, sans-serif",
-                    "fontWeight": "500",
-                    "textAlign": "center"
-                },
-                {
-                    "type": "BUTTON",
-                    "x": 369.8984375,
-                    "y": 172.875,
-                    "width": 184.53125,
-                    "height": 54,
-                    "backgroundColor": "rgb(0, 122, 255)",
-                    "borderRadius": 8,
-                    "opacity": 1,
-                    "children": [],
-                    "text": "Large Primary",
-                    "color": "rgb(255, 255, 255)",
-                    "fontSize": 18,
-                    "fontFamily": "Inter, sans-serif",
-                    "fontWeight": "500",
-                    "textAlign": "center"
-                }
-            ]
-        },
-        {
-            "type": "DIV",
-            "x": 40,
-            "y": 242.875,
-            "width": 551,
-            "height": 43.5,
-            "backgroundColor": "rgba(0, 0, 0, 0)",
-            "borderRadius": 0,
-            "opacity": 1,
-            "children": [
-                {
-                    "type": "BUTTON",
+                    "type": "DIV",
                     "x": 40,
                     "y": 242.875,
-                    "width": 130.875,
+                    "width": 551,
                     "height": 43.5,
-                    "backgroundColor": "rgb(242, 242, 247)",
-                    "borderRadius": 8,
+                    "backgroundColor": "rgba(0, 0, 0, 0)",
+                    "borderRadius": 0,
                     "opacity": 1,
-                    "children": [],
-                    "text": "Secondary",
-                    "color": "rgb(29, 29, 31)",
-                    "fontSize": 16,
-                    "fontFamily": "Inter, sans-serif",
-                    "fontWeight": "500",
-                    "textAlign": "center"
-                },
-                {
-                    "type": "BUTTON",
-                    "x": 186.875,
-                    "y": 242.875,
-                    "width": 103.7578125,
-                    "height": 43.5,
-                    "backgroundColor": "rgb(255, 59, 48)",
-                    "borderRadius": 8,
-                    "opacity": 1,
-                    "children": [],
-                    "text": "Danger",
-                    "color": "rgb(255, 255, 255)",
-                    "fontSize": 16,
-                    "fontFamily": "Inter, sans-serif",
-                    "fontWeight": "500",
-                    "textAlign": "center"
-                },
-                {
-                    "type": "BUTTON",
-                    "x": 306.6328125,
-                    "y": 242.875,
-                    "width": 114.5,
-                    "height": 43.5,
-                    "backgroundColor": "rgb(0, 122, 255)",
-                    "borderRadius": 8,
-                    "opacity": 0.6,
-                    "children": [],
-                    "text": "Disabled",
-                    "color": "rgb(255, 255, 255)",
-                    "fontSize": 16,
-                    "fontFamily": "Inter, sans-serif",
-                    "fontWeight": "500",
-                    "textAlign": "center"
+                    "borderWidth": 0,
+                    "borderColor": "rgb(0, 0, 0)",
+                    "borderStyle": "none",
+                    "padding": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    },
+                    "margin": {
+                        "top": 16,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    },
+                    "display": "flex",
+                    "position": "static",
+                    "zIndex": 0,
+                    "flexDirection": "row",
+                    "justifyContent": "normal",
+                    "alignItems": "normal",
+                    "flexWrap": "wrap",
+                    "gap": 16,
+                    "boxShadow": null,
+                    "textShadow": null,
+                    "transform": null,
+                    "children": [
+                        {
+                            "type": "BUTTON",
+                            "x": 40,
+                            "y": 242.875,
+                            "width": 130.875,
+                            "height": 43.5,
+                            "backgroundColor": "rgb(242, 242, 247)",
+                            "borderRadius": 8,
+                            "opacity": 1,
+                            "borderWidth": 0,
+                            "borderColor": "rgb(29, 29, 31)",
+                            "borderStyle": "none",
+                            "padding": {
+                                "top": 12,
+                                "right": 24,
+                                "bottom": 12,
+                                "left": 24
+                            },
+                            "margin": {
+                                "top": 0,
+                                "right": 0,
+                                "bottom": 0,
+                                "left": 0
+                            },
+                            "display": "block",
+                            "position": "static",
+                            "zIndex": 0,
+                            "flexDirection": "row",
+                            "justifyContent": "normal",
+                            "alignItems": "normal",
+                            "flexWrap": "nowrap",
+                            "gap": 0,
+                            "boxShadow": null,
+                            "textShadow": null,
+                            "transform": null,
+                            "children": [],
+                            "text": "Secondary",
+                            "color": "rgb(29, 29, 31)",
+                            "fontSize": 16,
+                            "fontFamily": "Inter, sans-serif",
+                            "fontWeight": "500",
+                            "fontStyle": "normal",
+                            "textAlign": "center",
+                            "lineHeight": "normal",
+                            "letterSpacing": 0,
+                            "textDecoration": "none",
+                            "textTransform": "none"
+                        },
+                        {
+                            "type": "BUTTON",
+                            "x": 186.875,
+                            "y": 242.875,
+                            "width": 103.7578125,
+                            "height": 43.5,
+                            "backgroundColor": "rgb(255, 59, 48)",
+                            "borderRadius": 8,
+                            "opacity": 1,
+                            "borderWidth": 0,
+                            "borderColor": "rgb(255, 255, 255)",
+                            "borderStyle": "none",
+                            "padding": {
+                                "top": 12,
+                                "right": 24,
+                                "bottom": 12,
+                                "left": 24
+                            },
+                            "margin": {
+                                "top": 0,
+                                "right": 0,
+                                "bottom": 0,
+                                "left": 0
+                            },
+                            "display": "block",
+                            "position": "static",
+                            "zIndex": 0,
+                            "flexDirection": "row",
+                            "justifyContent": "normal",
+                            "alignItems": "normal",
+                            "flexWrap": "nowrap",
+                            "gap": 0,
+                            "boxShadow": null,
+                            "textShadow": null,
+                            "transform": null,
+                            "children": [],
+                            "text": "Danger",
+                            "color": "rgb(255, 255, 255)",
+                            "fontSize": 16,
+                            "fontFamily": "Inter, sans-serif",
+                            "fontWeight": "500",
+                            "fontStyle": "normal",
+                            "textAlign": "center",
+                            "lineHeight": "normal",
+                            "letterSpacing": 0,
+                            "textDecoration": "none",
+                            "textTransform": "none"
+                        },
+                        {
+                            "type": "BUTTON",
+                            "x": 306.6328125,
+                            "y": 242.875,
+                            "width": 114.5,
+                            "height": 43.5,
+                            "backgroundColor": "rgb(0, 122, 255)",
+                            "borderRadius": 8,
+                            "opacity": 0.6,
+                            "borderWidth": 0,
+                            "borderColor": "rgb(255, 255, 255)",
+                            "borderStyle": "none",
+                            "padding": {
+                                "top": 12,
+                                "right": 24,
+                                "bottom": 12,
+                                "left": 24
+                            },
+                            "margin": {
+                                "top": 0,
+                                "right": 0,
+                                "bottom": 0,
+                                "left": 0
+                            },
+                            "display": "block",
+                            "position": "static",
+                            "zIndex": 0,
+                            "flexDirection": "row",
+                            "justifyContent": "normal",
+                            "alignItems": "normal",
+                            "flexWrap": "nowrap",
+                            "gap": 0,
+                            "boxShadow": null,
+                            "textShadow": null,
+                            "transform": null,
+                            "children": [],
+                            "text": "Disabled",
+                            "color": "rgb(255, 255, 255)",
+                            "fontSize": 16,
+                            "fontFamily": "Inter, sans-serif",
+                            "fontWeight": "500",
+                            "fontStyle": "normal",
+                            "textAlign": "center",
+                            "lineHeight": "normal",
+                            "letterSpacing": 0,
+                            "textDecoration": "none",
+                            "textTransform": "none"
+                        }
+                    ]
                 }
             ]
         }
@@ -268,6 +632,7 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
 
   // Create frame for all elements
   newNode = figma.createFrame();
+  newNode.name = data.type || "Frame";
   newNode.fills = []; // Clear default white fill
   
   // Add Background Color if visible
@@ -277,6 +642,23 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   }
   newNode.cornerRadius = data.borderRadius || 0;
   newNode.resize(data.width || 100, data.height || 100);
+  
+  // Enable auto layout and apply padding if present
+  newNode.layoutMode = "VERTICAL";
+  if (data.padding) {
+    newNode.paddingTop = data.padding.top;
+    newNode.paddingRight = data.padding.right;
+    newNode.paddingBottom = data.padding.bottom;
+    newNode.paddingLeft = data.padding.left;
+    newNode.itemSpacing = 8; // Space between items
+    // 6. Set alignment (optional, default is CENTER)
+    newNode.primaryAxisAlignItems = "CENTER"; // Center items along primary axis
+    newNode.counterAxisAlignItems = "CENTER"; // Center items along counter axis
+
+    // 7. Make sure the frame resizes to content (hug or fill)
+    newNode.counterAxisSizingMode = "AUTO"; // Or "FIXED"
+    newNode.primaryAxisSizingMode = "AUTO"; // Or "FIXED"
+  }
   
   // Add text if present
   if (data.text) {
@@ -331,9 +713,9 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
       textNode.textAlignHorizontal = "RIGHT";
     }
     textNode.textAlignVertical = "CENTER";
-    textNode.resize(data.width || 100, data.height || 100);
-    textNode.x = 0;
-    textNode.y = 0;
+    
+    // Size text to fit content with auto layout
+    textNode.textAutoResize = "WIDTH_AND_HEIGHT";
     
     newNode.appendChild(textNode);
   }
@@ -344,8 +726,10 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   if (data.children) {
     for (const child of data.children) {
         // Calculate relative position for Figma (Child Global - Parent Global)
-        const relativeX = (child.x || 0) - (data.x || 0);
-        const relativeY = (child.y || 0) - (data.y || 0);
+        // Account for parent's padding
+        const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
+        const relativeX = (child.x || 0) - (data.x || 0) + padding.left;
+        const relativeY = (child.y || 0) - (data.y || 0) + padding.top;
         
         const childNode = await drawNode(child, newNode);
         childNode.x = relativeX;
@@ -365,8 +749,10 @@ async function processData(rootData: NodeData) {
   // Add children to the main frame
   if (rootData.children) {
     for (const child of rootData.children) {
-        const relativeX = (child.x || 0) - (rootData.x || 0);
-        const relativeY = (child.y || 0) - (rootData.y || 0);
+        // Account for root padding when positioning children
+        const rootPadding = rootData.padding || { top: 0, right: 0, bottom: 0, left: 0 };
+        const relativeX = (child.x || 0) - (rootData.x || 0) + rootPadding.left;
+        const relativeY = (child.y || 0) - (rootData.y || 0) + rootPadding.top;
         const childNode = await drawNode(child, mainFrame);
         childNode.x = relativeX;
         childNode.y = relativeY;
