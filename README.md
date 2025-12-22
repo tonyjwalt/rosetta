@@ -47,3 +47,7 @@ json-to-layers/
 - `npm run build` - Compile TypeScript
 - `npm run watch` - Watch for changes and auto-compile
 - `npm run lint` - Run ESLint
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for planned features and improvements.

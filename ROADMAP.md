@@ -1,0 +1,89 @@
+# JSON to Layers Plugin Roadmap
+
+## Phase 1: Node Type Handling
+- [ ] **Differentiate node types**: Create specific handling for different HTML elements
+  - [ ] P: Text nodes with paragraph styling
+  - [ ] H1: Text nodes with heading styling  
+  - [ ] BUTTON: Frames with background + centered text
+  - [ ] DIV: Container frames (may or may not have text)
+- [ ] Create node type factory pattern
+- [ ] Add node-specific styling logic
+
+## Phase 2: Enhanced Styling
+- [ ] **Opacity support**: Apply opacity values from JSON data
+- [ ] **Border support**: Add border width, style, and color properties
+- [ ] **Shadow/effects**: Box-shadow and text-shadow support
+- [ ] **Padding/margin**: Internal spacing for better text positioning
+- [ ] **Background images**: Support for background-image property
+
+## Phase 3: Font System Improvements
+- [ ] **Font weight validation**: Check available font styles before loading
+- [ ] **Font fallback chain**: Better handling of unavailable fonts
+- [ ] **Custom font loading**: Support for non-system fonts
+- [ ] **Font size units**: Handle rem, em, px conversions
+- [ ] **Line height**: Support for line-height property
+
+## Phase 4: Layout & Positioning
+- [ ] **Auto-layout**: Use Figma's auto-layout for flex containers
+- [ ] **Responsive sizing**: Better width/height calculations
+- [ ] **Z-index handling**: Layer ordering support
+- [ ] **Flexbox support**: Handle flex properties (justify-content, align-items)
+- [ ] **Absolute positioning**: Better handling of positioned elements
+
+## Phase 5: Developer Experience
+- [ ] **Error reporting**: Better error messages and validation
+- [ ] **Debug mode enhancements**: Visual indicators for different node types
+- [ ] **Performance**: Optimize for large JSON structures
+- [ ] **Progress indicators**: Show import progress for large files
+- [ ] **Undo/redo support**: Better integration with Figma history
+- [ ] **Testing framework**: Implement testing strategy
+  - [ ] Unit tests for utility functions (parseColor, font mapping, etc.)
+  - [ ] Integration tests for node creation logic
+  - [ ] Visual regression testing via MCP screenshots
+  - [ ] Test data management (multiple JSON fixtures)
+  - [ ] Automated comparison of expected vs actual Figma output
+
+## Phase 7: Testing Framework
+- [ ] **Unit testing setup**: Traditional testing for utility functions
+  - [ ] Test utility functions (parseColor, isTransparent, font mapping)
+  - [ ] Test JSON parsing and validation logic
+  - [ ] Set up Jest/Vitest in the project
+- [ ] **Visual regression testing**: MCP-based screenshot comparison
+  - [ ] Create test JSON fixtures for different scenarios
+  - [ ] Implement screenshot capture workflow via MCP
+  - [ ] Store and compare against "golden" reference images
+  - [ ] Automated visual regression detection
+- [ ] **Integration testing**: End-to-end workflow validation
+  - [ ] Test complete JSON-to-Figma workflows
+  - [ ] Verify node hierarchy, positioning, styling via MCP
+  - [ ] Test error handling and edge cases
+- [ ] **Test infrastructure**
+  - [ ] Create `test/fixtures/` directory for test JSON data
+  - [ ] Set up test data management system
+  - [ ] Implement manual approval process for visual changes
+  - [ ] Add CI/CD integration for automated testing
+
+## Phase 8: Advanced Features
+- [ ] **CSS Grid support**: Handle grid layouts
+- [ ] **Animations**: Basic transition/animation data
+- [ ] **Component variants**: Multiple states (hover, active, disabled)
+- [ ] **Nested components**: Create Figma components from repeated patterns
+- [ ] **Design tokens**: Extract colors, fonts, spacing into design tokens
+
+## Completed Features
+- [x] Basic JSON parsing and node creation
+- [x] Text alignment support (left, center, right)
+- [x] Font weight mapping (400, 500, 700)
+- [x] Color parsing (RGB, hex)
+- [x] Border radius support
+- [x] Nested element hierarchy
+- [x] Debug mode with embedded test data
+- [x] Error handling for invalid JSON
+- [x] Font family parsing (CSS font-family strings)
+
+## Technical Debt
+- [ ] Add proper TypeScript interfaces for all node types
+- [ ] Improve error handling and user feedback
+- [ ] Add unit tests for utility functions
+- [ ] Optimize font loading performance
+- [ ] Clean up debug data management

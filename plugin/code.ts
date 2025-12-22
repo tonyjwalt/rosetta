@@ -5,7 +5,7 @@ const debugData: NodeData = {
     "x": 8,
     "y": 8,
     "width": 615,
-    "height": 307.375,
+    "height": 310.375,
     "backgroundColor": "rgba(0, 0, 0, 0)",
     "borderRadius": 0,
     "opacity": 1,
@@ -15,7 +15,7 @@ const debugData: NodeData = {
             "x": 40,
             "y": 61.4375,
             "width": 551,
-            "height": 38,
+            "height": 38.5,
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "borderRadius": 0,
             "opacity": 1,
@@ -23,16 +23,16 @@ const debugData: NodeData = {
             "text": "Button Component Demo",
             "color": "rgb(0, 0, 0)",
             "fontSize": 32,
-            "fontFamily": "system-ui",
+            "fontFamily": "Inter, sans-serif",
             "fontWeight": "700",
             "textAlign": "start"
         },
         {
             "type": "P",
             "x": 40,
-            "y": 120.875,
+            "y": 121.375,
             "width": 551,
-            "height": 19,
+            "height": 19.5,
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "borderRadius": 0,
             "opacity": 1,
@@ -40,16 +40,16 @@ const debugData: NodeData = {
             "text": "Testing code-to-Figma workflow with various button states",
             "color": "rgb(0, 0, 0)",
             "fontSize": 16,
-            "fontFamily": "system-ui",
+            "fontFamily": "Inter, sans-serif",
             "fontWeight": "400",
             "textAlign": "start"
         },
         {
             "type": "DIV",
             "x": 40,
-            "y": 171.875,
+            "y": 172.875,
             "width": 551,
-            "height": 53,
+            "height": 54,
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "borderRadius": 0,
             "opacity": 1,
@@ -57,9 +57,9 @@ const debugData: NodeData = {
                 {
                     "type": "BUTTON",
                     "x": 40,
-                    "y": 171.875,
-                    "width": 119.1171875,
-                    "height": 53,
+                    "y": 172.875,
+                    "width": 124.3203125,
+                    "height": 54,
                     "backgroundColor": "rgb(0, 122, 255)",
                     "borderRadius": 8,
                     "opacity": 1,
@@ -67,16 +67,16 @@ const debugData: NodeData = {
                     "text": "Small Primary",
                     "color": "rgb(255, 255, 255)",
                     "fontSize": 14,
-                    "fontFamily": "Arial",
+                    "fontFamily": "Inter, sans-serif",
                     "fontWeight": "500",
                     "textAlign": "center"
                 },
                 {
                     "type": "BUTTON",
-                    "x": 175.1171875,
-                    "y": 171.875,
-                    "width": 164.4609375,
-                    "height": 53,
+                    "x": 180.3203125,
+                    "y": 172.875,
+                    "width": 173.578125,
+                    "height": 54,
                     "backgroundColor": "rgb(0, 122, 255)",
                     "borderRadius": 8,
                     "opacity": 1,
@@ -84,16 +84,16 @@ const debugData: NodeData = {
                     "text": "Medium Primary",
                     "color": "rgb(255, 255, 255)",
                     "fontSize": 16,
-                    "fontFamily": "Arial",
+                    "fontFamily": "Inter, sans-serif",
                     "fontWeight": "500",
                     "textAlign": "center"
                 },
                 {
                     "type": "BUTTON",
-                    "x": 355.578125,
-                    "y": 171.875,
-                    "width": 177.0390625,
-                    "height": 53,
+                    "x": 369.8984375,
+                    "y": 172.875,
+                    "width": 184.53125,
+                    "height": 54,
                     "backgroundColor": "rgb(0, 122, 255)",
                     "borderRadius": 8,
                     "opacity": 1,
@@ -101,7 +101,7 @@ const debugData: NodeData = {
                     "text": "Large Primary",
                     "color": "rgb(255, 255, 255)",
                     "fontSize": 18,
-                    "fontFamily": "Arial",
+                    "fontFamily": "Inter, sans-serif",
                     "fontWeight": "500",
                     "textAlign": "center"
                 }
@@ -110,9 +110,9 @@ const debugData: NodeData = {
         {
             "type": "DIV",
             "x": 40,
-            "y": 240.875,
+            "y": 242.875,
             "width": 551,
-            "height": 42.5,
+            "height": 43.5,
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "borderRadius": 0,
             "opacity": 1,
@@ -120,9 +120,9 @@ const debugData: NodeData = {
                 {
                     "type": "BUTTON",
                     "x": 40,
-                    "y": 240.875,
-                    "width": 124.4921875,
-                    "height": 42.5,
+                    "y": 242.875,
+                    "width": 130.875,
+                    "height": 43.5,
                     "backgroundColor": "rgb(242, 242, 247)",
                     "borderRadius": 8,
                     "opacity": 1,
@@ -130,16 +130,16 @@ const debugData: NodeData = {
                     "text": "Secondary",
                     "color": "rgb(29, 29, 31)",
                     "fontSize": 16,
-                    "fontFamily": "Arial",
+                    "fontFamily": "Inter, sans-serif",
                     "fontWeight": "500",
                     "textAlign": "center"
                 },
                 {
                     "type": "BUTTON",
-                    "x": 180.4921875,
-                    "y": 240.875,
-                    "width": 100.4765625,
-                    "height": 42.5,
+                    "x": 186.875,
+                    "y": 242.875,
+                    "width": 103.7578125,
+                    "height": 43.5,
                     "backgroundColor": "rgb(255, 59, 48)",
                     "borderRadius": 8,
                     "opacity": 1,
@@ -147,16 +147,16 @@ const debugData: NodeData = {
                     "text": "Danger",
                     "color": "rgb(255, 255, 255)",
                     "fontSize": 16,
-                    "fontFamily": "Arial",
+                    "fontFamily": "Inter, sans-serif",
                     "fontWeight": "500",
                     "textAlign": "center"
                 },
                 {
                     "type": "BUTTON",
-                    "x": 296.96875,
-                    "y": 240.875,
-                    "width": 110.2578125,
-                    "height": 42.5,
+                    "x": 306.6328125,
+                    "y": 242.875,
+                    "width": 114.5,
+                    "height": 43.5,
                     "backgroundColor": "rgb(0, 122, 255)",
                     "borderRadius": 8,
                     "opacity": 0.6,
@@ -164,7 +164,7 @@ const debugData: NodeData = {
                     "text": "Disabled",
                     "color": "rgb(255, 255, 255)",
                     "fontSize": 16,
-                    "fontFamily": "Arial",
+                    "fontFamily": "Inter, sans-serif",
                     "fontWeight": "500",
                     "textAlign": "center"
                 }
@@ -240,13 +240,38 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   if (data.text) {
     const textNode = figma.createText();
     try {
-      const fontFamily = data.fontFamily || "Inter";
-      const fontStyle = data.fontStyle || "Regular";
+      const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
+      let fontStyle = "Regular";
+      
+      // Map font weights to Figma font styles
+      const fontWeight = data.fontWeight || "400";
+      if (fontWeight === "700" || fontWeight === "bold") {
+        fontStyle = "Bold";
+      } else if (fontWeight === "600") {
+        fontStyle = "SemiBold";
+      } else if (fontWeight === "500") {
+        fontStyle = "Medium";
+      } else if (fontWeight === "300") {
+        fontStyle = "Light";
+      } else {
+        fontStyle = "Regular";
+      }
+      
       await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
+      textNode.fontName = { family: fontFamily, style: fontStyle };
       textNode.characters = data.text;
-    } catch {
-      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-      textNode.characters = data.text;
+    } catch (error) {
+      // If the specific font style fails, try with Regular
+      try {
+        const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
+        await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
+        textNode.fontName = { family: fontFamily, style: "Regular" };
+        textNode.characters = data.text;
+      } catch {
+        await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+        textNode.fontName = { family: "Inter", style: "Regular" };
+        textNode.characters = data.text;
+      }
     }
     textNode.fontSize = data.fontSize || 16;
     
