@@ -1,10 +1,16 @@
 # JSON to Layers Plugin Roadmap
 
 ## Phase 1: Node Type Handling
+- [ ] **Update plugin to use enhanced extractor data**: Utilize new properties from comprehensive style extraction
+  - [ ] Apply padding and margin values to frames
+  - [ ] Use flexbox properties (display, gap, flexDirection, etc.) for auto-layout
+  - [ ] Apply border properties (width, color, style)
+  - [ ] Use enhanced typography (lineHeight, letterSpacing, textDecoration)
+  - [ ] Apply visual effects (boxShadow, textShadow, transform)
 - [ ] **Differentiate node types**: Create specific handling for different HTML elements
   - [ ] P: Text nodes with paragraph styling
   - [ ] H1: Text nodes with heading styling  
-  - [ ] BUTTON: Frames with background + centered text
+  - [ ] BUTTON: Frames with background + centered text + padding
   - [ ] DIV: Container frames (may or may not have text)
 - [ ] Create node type factory pattern
 - [ ] Add node-specific styling logic
@@ -80,6 +86,13 @@
 - [x] Debug mode with embedded test data
 - [x] Error handling for invalid JSON
 - [x] Font family parsing (CSS font-family strings)
+- [x] Enhanced extractor with comprehensive style data
+  - [x] Border properties (width, color, style)
+  - [x] Box model (padding, margin)
+  - [x] Layout properties (display, position, zIndex)
+  - [x] Flexbox properties (flexDirection, justifyContent, alignItems, gap)
+  - [x] Visual effects (boxShadow, textShadow, transform)
+  - [x] Enhanced typography (lineHeight, letterSpacing, textDecoration)
 
 ## Technical Debt
 - [ ] Add proper TypeScript interfaces for all node types
