@@ -12,6 +12,45 @@ function extractStyles(element) {
     backgroundColor: style.backgroundColor,
     borderRadius: parseFloat(style.borderRadius) || 0,
     opacity: parseFloat(style.opacity) || 1,
+    
+    // Border properties
+    borderWidth: parseFloat(style.borderWidth) || 0,
+    borderColor: style.borderColor,
+    borderStyle: style.borderStyle,
+    
+    // Box model
+    padding: {
+      top: parseFloat(style.paddingTop) || 0,
+      right: parseFloat(style.paddingRight) || 0,
+      bottom: parseFloat(style.paddingBottom) || 0,
+      left: parseFloat(style.paddingLeft) || 0
+    },
+    margin: {
+      top: parseFloat(style.marginTop) || 0,
+      right: parseFloat(style.marginRight) || 0,
+      bottom: parseFloat(style.marginBottom) || 0,
+      left: parseFloat(style.marginLeft) || 0
+    },
+    
+    // Layout properties
+    display: style.display,
+    position: style.position,
+    zIndex: style.zIndex !== 'auto' ? parseInt(style.zIndex) : 0,
+    
+    // Flexbox properties
+    flexDirection: style.flexDirection,
+    justifyContent: style.justifyContent,
+    alignItems: style.alignItems,
+    flexWrap: style.flexWrap,
+    gap: parseFloat(style.gap) || 0,
+    
+    // Shadow effects
+    boxShadow: style.boxShadow !== 'none' ? style.boxShadow : null,
+    textShadow: style.textShadow !== 'none' ? style.textShadow : null,
+    
+    // Transform
+    transform: style.transform !== 'none' ? style.transform : null,
+    
     children: []
   };
 
@@ -22,7 +61,12 @@ function extractStyles(element) {
     nodeData.fontSize = parseFloat(style.fontSize);
     nodeData.fontFamily = style.fontFamily;
     nodeData.fontWeight = style.fontWeight;
+    nodeData.fontStyle = style.fontStyle;
     nodeData.textAlign = style.textAlign;
+    nodeData.lineHeight = style.lineHeight;
+    nodeData.letterSpacing = parseFloat(style.letterSpacing) || 0;
+    nodeData.textDecoration = style.textDecoration;
+    nodeData.textTransform = style.textTransform;
   }
 
   // Recursively get children
