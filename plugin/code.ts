@@ -1,67 +1,176 @@
 const DEBUG = true;
 
 const debugData: NodeData = {
-  "type": "DIV",
-  "x": 40,
-  "y": 171.875,
-  "width": 551,
-  "height": 53,
-  "backgroundColor": "rgba(0, 0, 0, 0)",
-  "borderRadius": 0,
-  "opacity": 1,
-  "children": [
-      {
-          "type": "BUTTON",
-          "x": 40,
-          "y": 171.875,
-          "width": 119.1171875,
-          "height": 53,
-          "backgroundColor": "rgb(0, 122, 255)",
-          "borderRadius": 8,
-          "opacity": 1,
-          "children": [],
-          "text": "Small Primary",
-          "color": "rgb(255, 255, 255)",
-          "fontSize": 14,
-          "fontFamily": "Arial",
-          "fontWeight": "500",
-          "textAlign": "center"
-      },
-      {
-          "type": "BUTTON",
-          "x": 175.1171875,
-          "y": 171.875,
-          "width": 164.4609375,
-          "height": 53,
-          "backgroundColor": "rgb(0, 122, 255)",
-          "borderRadius": 8,
-          "opacity": 1,
-          "children": [],
-          "text": "Medium Primary",
-          "color": "rgb(255, 255, 255)",
-          "fontSize": 16,
-          "fontFamily": "Arial",
-          "fontWeight": "500",
-          "textAlign": "center"
-      },
-      {
-          "type": "BUTTON",
-          "x": 355.578125,
-          "y": 171.875,
-          "width": 177.0390625,
-          "height": 53,
-          "backgroundColor": "rgb(0, 122, 255)",
-          "borderRadius": 8,
-          "opacity": 1,
-          "children": [],
-          "text": "Large Primary",
-          "color": "rgb(255, 255, 255)",
-          "fontSize": 18,
-          "fontFamily": "Arial",
-          "fontWeight": "500",
-          "textAlign": "center"
-      }
-  ]
+    "type": "DIV",
+    "x": 8,
+    "y": 8,
+    "width": 615,
+    "height": 307.375,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": 0,
+    "opacity": 1,
+    "children": [
+        {
+            "type": "H1",
+            "x": 40,
+            "y": 61.4375,
+            "width": 551,
+            "height": 38,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": 0,
+            "opacity": 1,
+            "children": [],
+            "text": "Button Component Demo",
+            "color": "rgb(0, 0, 0)",
+            "fontSize": 32,
+            "fontFamily": "system-ui",
+            "fontWeight": "700",
+            "textAlign": "start"
+        },
+        {
+            "type": "P",
+            "x": 40,
+            "y": 120.875,
+            "width": 551,
+            "height": 19,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": 0,
+            "opacity": 1,
+            "children": [],
+            "text": "Testing code-to-Figma workflow with various button states",
+            "color": "rgb(0, 0, 0)",
+            "fontSize": 16,
+            "fontFamily": "system-ui",
+            "fontWeight": "400",
+            "textAlign": "start"
+        },
+        {
+            "type": "DIV",
+            "x": 40,
+            "y": 171.875,
+            "width": 551,
+            "height": 53,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": 0,
+            "opacity": 1,
+            "children": [
+                {
+                    "type": "BUTTON",
+                    "x": 40,
+                    "y": 171.875,
+                    "width": 119.1171875,
+                    "height": 53,
+                    "backgroundColor": "rgb(0, 122, 255)",
+                    "borderRadius": 8,
+                    "opacity": 1,
+                    "children": [],
+                    "text": "Small Primary",
+                    "color": "rgb(255, 255, 255)",
+                    "fontSize": 14,
+                    "fontFamily": "Arial",
+                    "fontWeight": "500",
+                    "textAlign": "center"
+                },
+                {
+                    "type": "BUTTON",
+                    "x": 175.1171875,
+                    "y": 171.875,
+                    "width": 164.4609375,
+                    "height": 53,
+                    "backgroundColor": "rgb(0, 122, 255)",
+                    "borderRadius": 8,
+                    "opacity": 1,
+                    "children": [],
+                    "text": "Medium Primary",
+                    "color": "rgb(255, 255, 255)",
+                    "fontSize": 16,
+                    "fontFamily": "Arial",
+                    "fontWeight": "500",
+                    "textAlign": "center"
+                },
+                {
+                    "type": "BUTTON",
+                    "x": 355.578125,
+                    "y": 171.875,
+                    "width": 177.0390625,
+                    "height": 53,
+                    "backgroundColor": "rgb(0, 122, 255)",
+                    "borderRadius": 8,
+                    "opacity": 1,
+                    "children": [],
+                    "text": "Large Primary",
+                    "color": "rgb(255, 255, 255)",
+                    "fontSize": 18,
+                    "fontFamily": "Arial",
+                    "fontWeight": "500",
+                    "textAlign": "center"
+                }
+            ]
+        },
+        {
+            "type": "DIV",
+            "x": 40,
+            "y": 240.875,
+            "width": 551,
+            "height": 42.5,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": 0,
+            "opacity": 1,
+            "children": [
+                {
+                    "type": "BUTTON",
+                    "x": 40,
+                    "y": 240.875,
+                    "width": 124.4921875,
+                    "height": 42.5,
+                    "backgroundColor": "rgb(242, 242, 247)",
+                    "borderRadius": 8,
+                    "opacity": 1,
+                    "children": [],
+                    "text": "Secondary",
+                    "color": "rgb(29, 29, 31)",
+                    "fontSize": 16,
+                    "fontFamily": "Arial",
+                    "fontWeight": "500",
+                    "textAlign": "center"
+                },
+                {
+                    "type": "BUTTON",
+                    "x": 180.4921875,
+                    "y": 240.875,
+                    "width": 100.4765625,
+                    "height": 42.5,
+                    "backgroundColor": "rgb(255, 59, 48)",
+                    "borderRadius": 8,
+                    "opacity": 1,
+                    "children": [],
+                    "text": "Danger",
+                    "color": "rgb(255, 255, 255)",
+                    "fontSize": 16,
+                    "fontFamily": "Arial",
+                    "fontWeight": "500",
+                    "textAlign": "center"
+                },
+                {
+                    "type": "BUTTON",
+                    "x": 296.96875,
+                    "y": 240.875,
+                    "width": 110.2578125,
+                    "height": 42.5,
+                    "backgroundColor": "rgb(0, 122, 255)",
+                    "borderRadius": 8,
+                    "opacity": 0.6,
+                    "children": [],
+                    "text": "Disabled",
+                    "color": "rgb(255, 255, 255)",
+                    "fontSize": 16,
+                    "fontFamily": "Arial",
+                    "fontWeight": "500",
+                    "textAlign": "center"
+                }
+            ]
+        }
+    ]
 };
 
 interface NodeData {
@@ -145,10 +254,19 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
     const textColor = parseColor(data.color || '#000000');
     textNode.fills = [{ type: 'SOLID', color: textColor }];
     
-    // Center text in frame
-    textNode.resize(data.width || 100, data.fontSize || 16);
+    // Set text alignment based on data
+    const textAlign = data.textAlign || "center";
+    if (textAlign === "start" || textAlign === "left") {
+      textNode.textAlignHorizontal = "LEFT";
+    } else if (textAlign === "center") {
+      textNode.textAlignHorizontal = "CENTER";
+    } else if (textAlign === "end" || textAlign === "right") {
+      textNode.textAlignHorizontal = "RIGHT";
+    }
+    textNode.textAlignVertical = "CENTER";
+    textNode.resize(data.width || 100, data.height || 100);
     textNode.x = 0;
-    textNode.y = ((data.height || 100) - (data.fontSize || 16)) / 2;
+    textNode.y = 0;
     
     newNode.appendChild(textNode);
   }
