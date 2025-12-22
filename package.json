@@ -4,7 +4,7 @@
   "description": "Your Figma Plugin",
   "main": "plugin/code.js",
   "scripts": {
-    "build": "node scripts/inject-debug-data.js",
+    "build": "node scripts/build-bundle.js",
     "inject-debug": "node scripts/inject-debug-data.js",
     "lint": "eslint --ext .ts,.tsx --ignore-pattern node_modules .",
     "lint:fix": "eslint --ext .ts,.tsx --ignore-pattern node_modules --fix .",
