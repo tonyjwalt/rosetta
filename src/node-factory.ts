@@ -20,19 +20,41 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
   return frame;
 }
 
-export function applyAutoLayout(frame: FrameNode, data: NodeData): FrameNode {
-  frame.layoutMode = "VERTICAL";
+export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
+  const display = data.display || 'block';
+
+  if (display === 'block') {
+    frame.layoutMode = "VERTICAL";
+    frame.itemSpacing = 0;
+  } else if (display === 'flex') {
+    const flexDirection = data.flexDirection || 'row';
+    frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
+    frame.itemSpacing = data.gap || 0;
+  }
+
+  // Set sizing mode after layout mode is established
+  frame.primaryAxisAlignItems = "MIN";
+  frame.counterAxisAlignItems = "MIN";
+  frame.counterAxisSizingMode = "AUTO";
+  frame.primaryAxisSizingMode = "AUTO";
+
+  // if (data.type === "BUTTON") {
+  //   frame.layoutAlign = "STRETCH";
+  //   frame.layoutSizingVertical = 'FIXED';
+  // }
+
   
-  if (data.padding) {
-    frame.paddingTop = data.padding.top;
-    frame.paddingRight = data.padding.right;
-    frame.paddingBottom = data.padding.bottom;
-    frame.paddingLeft = data.padding.left;
-    frame.itemSpacing = 8;
-    frame.primaryAxisAlignItems = "CENTER";
-    frame.counterAxisAlignItems = "CENTER";
-    frame.counterAxisSizingMode = "AUTO";
-    frame.primaryAxisSizingMode = "AUTO";
+  // Combine padding and margin values
+  const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
+  const margin = data.margin || { top: 0, right: 0, bottom: 0, left: 0 };
+  
+  if (padding.top || padding.right || padding.bottom || padding.left || 
+      margin.top || margin.right || margin.bottom || margin.left) {
+    frame.paddingTop = padding.top + margin.top;
+    frame.paddingRight = padding.right + margin.right;
+    frame.paddingBottom = padding.bottom + margin.bottom;
+    frame.paddingLeft = padding.left + margin.left;
+
   }
   
   return frame;

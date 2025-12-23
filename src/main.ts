@@ -1,7 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { NodeData } from './types';
-import { createFrame, applyAutoLayout, addTextNode } from './node-factory';
+import { createFrame, applyLayout, addTextNode } from './node-factory';
 
 // ============================================================================
 // Debug
@@ -68,7 +68,7 @@ async function processData(rootData: NodeData) {
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode> {
   // Create and configure the frame through a functional pipeline
   let newNode = await createFrame(data);
-  newNode = applyAutoLayout(newNode, data);
+  newNode = applyLayout(newNode, data);
   newNode = await addTextNode(newNode, data);
   
   // Add this node to its parent
