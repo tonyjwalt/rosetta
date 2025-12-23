@@ -152,10 +152,14 @@ function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.counterAxisSizingMode = "AUTO";
   frame.primaryAxisSizingMode = "AUTO";
 
-  // if (data.type === "BUTTON") {
-  //   frame.layoutAlign = "STRETCH";
-  //   frame.layoutSizingVertical = 'FIXED';
-  // }
+  // Buttons should stretch to fill their container and center their content
+  if (data.type === "BUTTON") {
+    frame.layoutAlign = "STRETCH";
+    frame.primaryAxisAlignItems = "CENTER";
+    frame.counterAxisAlignItems = "CENTER";
+    // frame.counterAxisSizingMode = "FIXED";
+    frame.primaryAxisSizingMode = "FIXED";
+  }
 
   // Combine padding and margin values
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
