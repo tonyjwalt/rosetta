@@ -9,6 +9,9 @@ function extractStyles(element) {
     y: rect.top,
     width: rect.width,
     height: rect.height,
+    // Original CSS width/height values
+    widthCSS: style.width,
+    heightCSS: style.height,
     backgroundColor: style.backgroundColor,
     borderRadius: parseFloat(style.borderRadius) || 0,
     opacity: parseFloat(style.opacity) || 1,
@@ -32,6 +35,10 @@ function extractStyles(element) {
       left: parseFloat(style.marginLeft) || 0
     },
     
+    // Width constraints
+    minWidth: parseFloat(style.minWidth) || null,
+    maxWidth: parseFloat(style.maxWidth) || null,
+    
     // Layout properties
     display: style.display,
     position: style.position,
@@ -42,7 +49,15 @@ function extractStyles(element) {
     justifyContent: style.justifyContent,
     alignItems: style.alignItems,
     flexWrap: style.flexWrap,
+    flexGrow: parseFloat(style.flexGrow) || 0,
+    flexShrink: parseFloat(style.flexShrink) || 1,
     gap: parseFloat(style.gap) || 0,
+    
+    // Box sizing
+    boxSizing: style.boxSizing,
+    
+    // Overflow
+    overflow: style.overflow,
     
     // Shadow effects
     boxShadow: style.boxShadow !== 'none' ? style.boxShadow : null,
