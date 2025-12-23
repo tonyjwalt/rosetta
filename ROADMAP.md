@@ -1,5 +1,31 @@
 # JSON to Layers Plugin Roadmap
 
+## Phase 0: Data Preprocessing
+- [x] **Invisible node pruning**: Remove nodes with zero dimensions, no background, no borders, and no children
+- [x] **Margin collapse**: Implement CSS margin collapse between adjacent elements
+- [x] **Margin-to-wrapper conversion**: Wrap nodes with margins in transparent containers
+- [ ] **Layout optimization**: Flatten unnecessary nesting and remove wrapper divs with single children
+- [ ] **CSS property normalization**:
+  - [ ] Unit conversion (%, em, rem, vw, vh to pixels)
+  - [ ] Default value cleanup (remove properties set to defaults)
+  - [ ] Font fallback resolution (handle font-family lists)
+- [ ] **Layout system fixes**:
+  - [ ] Resolve conflicting layouts (flex vs float)
+  - [ ] Normalize positioning (relative with no offsets → static)
+  - [ ] Handle overflow (convert overflow: hidden to clipping)
+- [ ] **Content optimization**:
+  - [ ] Merge adjacent text nodes with identical styling
+  - [ ] Handle pseudo-elements (::before, ::after)
+  - [ ] Optimize image handling
+- [ ] **Figma-specific optimizations**:
+  - [ ] Auto layout preparation (pre-calculate layout modes)
+  - [ ] Component detection (identify repeated patterns)
+  - [ ] Layer naming (generate meaningful names)
+- [ ] **Data validation**:
+  - [ ] Bounds checking (reasonable limits for dimensions/positions)
+  - [ ] Property validation (invalid CSS values → fallbacks)
+  - [ ] Circular reference detection
+
 ## Phase 1: Node Type Handling
 - [ ] **Update plugin to use enhanced extractor data**: Utilize new properties from comprehensive style extraction
   - [ ] Apply padding and margin values to frames

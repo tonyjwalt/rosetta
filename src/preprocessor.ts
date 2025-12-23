@@ -1,4 +1,5 @@
 import { NodeData } from './types';
+import { isTransparent } from './utils';
 
 /**
  * Normalizes the root data before processing
@@ -6,9 +7,42 @@ import { NodeData } from './types';
  * @returns Normalized root data ready for processing
  */
 export function normalizeData(rootData: NodeData): NodeData {
-  // First collapse margins, then wrap nodes
-  const collapsed = collapseMargins(rootData);
+  // First prune invisible nodes, then collapse margins, then wrap nodes
+  const pruned = pruneInvisibleNodes(rootData);
+  const collapsed = collapseMargins(pruned);
   return normalizeNode(collapsed);
+}
+
+/**
+ * Removes invisible nodes that don't contribute to the layout
+ * @param node - The node to process
+ * @returns Node with invisible children removed
+ */
+function pruneInvisibleNodes(node: NodeData): NodeData {
+  // Check if this node is invisible
+  const isInvisible = (
+    (node.width === 0 || node.height === 0) &&
+    isTransparent(node.backgroundColor || '') &&
+    (!node.borderWidth || node.borderWidth === 0) &&
+    (!node.children || node.children.length === 0) &&
+    !node.text
+  );
+  
+  // If this node is invisible, return null (will be filtered out)
+  if (isInvisible) {
+    return null as any;
+  }
+  
+  // Recursively process children and filter out null results
+  if (node.children) {
+    const processedChildren = node.children
+      .map(child => pruneInvisibleNodes(child))
+      .filter(child => child !== null);
+    
+    return { ...node, children: processedChildren };
+  }
+  
+  return node;
 }
 
 /**
