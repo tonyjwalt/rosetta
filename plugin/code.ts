@@ -16,6 +16,10 @@ interface NodeData {
   width?: number;
   height?: number;
 
+  // Original CSS width/height values
+  widthCSS?: string;
+  heightCSS?: string;
+
   // Background & Visual
   backgroundColor?: string;
   borderRadius?: number;
@@ -30,6 +34,10 @@ interface NodeData {
   padding?: BoxModel;
   margin?: BoxModel;
 
+  // Width constraints
+  minWidth?: number | null;
+  maxWidth?: number | null;
+
   // Layout properties
   display?: string;
   position?: string;
@@ -40,7 +48,13 @@ interface NodeData {
   justifyContent?: string;
   alignItems?: string;
   flexWrap?: string;
+  flexGrow?: number;
+  flexShrink?: number;
   gap?: number;
+
+  // Box sizing and overflow
+  boxSizing?: string;
+  overflow?: string;
 
   // Effects
   boxShadow?: string | null;
@@ -154,11 +168,8 @@ function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
 
   // Buttons should stretch to fill their container and center their content
   if (data.type === "BUTTON") {
-    frame.layoutAlign = "STRETCH";
     frame.primaryAxisAlignItems = "CENTER";
     frame.counterAxisAlignItems = "CENTER";
-    // frame.counterAxisSizingMode = "FIXED";
-    frame.primaryAxisSizingMode = "FIXED";
   }
 
   // Combine padding and margin values
@@ -270,6 +281,23 @@ async function createTextNode(data: NodeData): Promise<TextNode> {
   return textNode;
 }
 
+function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
+  // Handle external layout properties that should be set after children are processed
+
+  // Buttons should stretch to fill their container
+  if (data.type === "BUTTON") {
+    frame.layoutAlign = "STRETCH";
+    frame.primaryAxisSizingMode = "FIXED";
+  }
+
+  // Handle absolute positioning if needed
+  if (data.position === 'absolute') {
+    // Position handling would go here
+  }
+
+  return frame;
+}
+
 // ============================================================================
 // MAIN
 // ============================================================================
@@ -288,6 +316,8 @@ const debugData: NodeData = {
     "y": 8,
     "width": 908,
     "height": 1001,
+    "widthCSS": "auto",
+    "heightCSS": "auto",
     "backgroundColor": "rgba(0, 0, 0, 0)",
     "borderRadius": 0,
     "opacity": 1,
@@ -306,6 +336,8 @@ const debugData: NodeData = {
         "bottom": 0,
         "left": 0
     },
+    "minWidth": null,
+    "maxWidth": null,
     "display": "block",
     "position": "static",
     "zIndex": 0,
@@ -313,7 +345,11 @@ const debugData: NodeData = {
     "justifyContent": "normal",
     "alignItems": "normal",
     "flexWrap": "nowrap",
+    "flexGrow": 0,
+    "flexShrink": 1,
     "gap": 0,
+    "boxSizing": "content-box",
+    "overflow": "visible",
     "boxShadow": null,
     "textShadow": null,
     "transform": null,
@@ -324,6 +360,8 @@ const debugData: NodeData = {
             "y": 8,
             "width": 908,
             "height": 1001,
+            "widthCSS": "auto",
+            "heightCSS": "auto",
             "backgroundColor": "rgb(245, 245, 245)",
             "borderRadius": 0,
             "opacity": 1,
@@ -342,6 +380,8 @@ const debugData: NodeData = {
                 "bottom": 0,
                 "left": 0
             },
+            "minWidth": null,
+            "maxWidth": null,
             "display": "block",
             "position": "static",
             "zIndex": 0,
@@ -349,7 +389,11 @@ const debugData: NodeData = {
             "justifyContent": "normal",
             "alignItems": "normal",
             "flexWrap": "nowrap",
+            "flexGrow": 0,
+            "flexShrink": 1,
             "gap": 0,
+            "boxSizing": "content-box",
+            "overflow": "visible",
             "boxShadow": null,
             "textShadow": null,
             "transform": null,
@@ -360,6 +404,8 @@ const debugData: NodeData = {
                     "y": 61.4375,
                     "width": 844,
                     "height": 38.5,
+                    "widthCSS": "auto",
+                    "heightCSS": "auto",
                     "backgroundColor": "rgba(0, 0, 0, 0)",
                     "borderRadius": 0,
                     "opacity": 1,
@@ -378,6 +424,8 @@ const debugData: NodeData = {
                         "bottom": 21.44,
                         "left": 0
                     },
+                    "minWidth": null,
+                    "maxWidth": null,
                     "display": "block",
                     "position": "static",
                     "zIndex": 0,
@@ -385,7 +433,11 @@ const debugData: NodeData = {
                     "justifyContent": "normal",
                     "alignItems": "normal",
                     "flexWrap": "nowrap",
+                    "flexGrow": 0,
+                    "flexShrink": 1,
                     "gap": 0,
+                    "boxSizing": "content-box",
+                    "overflow": "visible",
                     "boxShadow": null,
                     "textShadow": null,
                     "transform": null,
@@ -408,6 +460,8 @@ const debugData: NodeData = {
                     "y": 121.375,
                     "width": 844,
                     "height": 19.5,
+                    "widthCSS": "auto",
+                    "heightCSS": "auto",
                     "backgroundColor": "rgba(0, 0, 0, 0)",
                     "borderRadius": 0,
                     "opacity": 1,
@@ -426,6 +480,8 @@ const debugData: NodeData = {
                         "bottom": 16,
                         "left": 0
                     },
+                    "minWidth": null,
+                    "maxWidth": null,
                     "display": "block",
                     "position": "static",
                     "zIndex": 0,
@@ -433,7 +489,11 @@ const debugData: NodeData = {
                     "justifyContent": "normal",
                     "alignItems": "normal",
                     "flexWrap": "nowrap",
+                    "flexGrow": 0,
+                    "flexShrink": 1,
                     "gap": 0,
+                    "boxSizing": "content-box",
+                    "overflow": "visible",
                     "boxShadow": null,
                     "textShadow": null,
                     "transform": null,
@@ -456,6 +516,8 @@ const debugData: NodeData = {
                     "y": 156.875,
                     "width": 844,
                     "height": 220,
+                    "widthCSS": "auto",
+                    "heightCSS": "auto",
                     "backgroundColor": "rgb(255, 255, 255)",
                     "borderRadius": 12,
                     "opacity": 1,
@@ -474,6 +536,8 @@ const debugData: NodeData = {
                         "bottom": 0,
                         "left": 0
                     },
+                    "minWidth": null,
+                    "maxWidth": null,
                     "display": "block",
                     "position": "static",
                     "zIndex": 0,
@@ -481,7 +545,11 @@ const debugData: NodeData = {
                     "justifyContent": "normal",
                     "alignItems": "normal",
                     "flexWrap": "nowrap",
+                    "flexGrow": 0,
+                    "flexShrink": 1,
                     "gap": 0,
+                    "boxSizing": "content-box",
+                    "overflow": "visible",
                     "boxShadow": "rgba(0, 0, 0, 0.1) 0px 4px 16px 0px",
                     "textShadow": null,
                     "transform": null,
@@ -492,6 +560,8 @@ const debugData: NodeData = {
                             "y": 180.875,
                             "width": 796,
                             "height": 22.5,
+                            "widthCSS": "auto",
+                            "heightCSS": "auto",
                             "backgroundColor": "rgba(0, 0, 0, 0)",
                             "borderRadius": 0,
                             "opacity": 1,
@@ -510,6 +580,8 @@ const debugData: NodeData = {
                                 "bottom": 18.72,
                                 "left": 0
                             },
+                            "minWidth": null,
+                            "maxWidth": null,
                             "display": "block",
                             "position": "static",
                             "zIndex": 0,
@@ -517,7 +589,11 @@ const debugData: NodeData = {
                             "justifyContent": "normal",
                             "alignItems": "normal",
                             "flexWrap": "nowrap",
+                            "flexGrow": 0,
+                            "flexShrink": 1,
                             "gap": 0,
+                            "boxSizing": "content-box",
+                            "overflow": "visible",
                             "boxShadow": null,
                             "textShadow": null,
                             "transform": null,
@@ -540,6 +616,8 @@ const debugData: NodeData = {
                             "y": 235.375,
                             "width": 796,
                             "height": 54,
+                            "widthCSS": "auto",
+                            "heightCSS": "auto",
                             "backgroundColor": "rgba(0, 0, 0, 0)",
                             "borderRadius": 0,
                             "opacity": 1,
@@ -558,6 +636,8 @@ const debugData: NodeData = {
                                 "bottom": 0,
                                 "left": 0
                             },
+                            "minWidth": null,
+                            "maxWidth": null,
                             "display": "flex",
                             "position": "static",
                             "zIndex": 0,
@@ -565,7 +645,11 @@ const debugData: NodeData = {
                             "justifyContent": "normal",
                             "alignItems": "normal",
                             "flexWrap": "wrap",
+                            "flexGrow": 0,
+                            "flexShrink": 1,
                             "gap": 16,
+                            "boxSizing": "content-box",
+                            "overflow": "visible",
                             "boxShadow": null,
                             "textShadow": null,
                             "transform": null,
@@ -576,6 +660,8 @@ const debugData: NodeData = {
                                     "y": 235.375,
                                     "width": 124.3203125,
                                     "height": 54,
+                                    "widthCSS": "auto",
+                                    "heightCSS": "auto",
                                     "backgroundColor": "rgb(0, 122, 255)",
                                     "borderRadius": 8,
                                     "opacity": 1,
@@ -594,6 +680,8 @@ const debugData: NodeData = {
                                         "bottom": 0,
                                         "left": 0
                                     },
+                                    "minWidth": null,
+                                    "maxWidth": null,
                                     "display": "block",
                                     "position": "static",
                                     "zIndex": 0,
@@ -601,7 +689,11 @@ const debugData: NodeData = {
                                     "justifyContent": "normal",
                                     "alignItems": "normal",
                                     "flexWrap": "nowrap",
+                                    "flexGrow": 0,
+                                    "flexShrink": 1,
                                     "gap": 0,
+                                    "boxSizing": "border-box",
+                                    "overflow": "visible",
                                     "boxShadow": null,
                                     "textShadow": null,
                                     "transform": null,
@@ -624,6 +716,8 @@ const debugData: NodeData = {
                                     "y": 235.375,
                                     "width": 173.578125,
                                     "height": 54,
+                                    "widthCSS": "auto",
+                                    "heightCSS": "auto",
                                     "backgroundColor": "rgb(0, 122, 255)",
                                     "borderRadius": 8,
                                     "opacity": 1,
@@ -642,6 +736,8 @@ const debugData: NodeData = {
                                         "bottom": 0,
                                         "left": 0
                                     },
+                                    "minWidth": null,
+                                    "maxWidth": null,
                                     "display": "block",
                                     "position": "static",
                                     "zIndex": 0,
@@ -649,7 +745,11 @@ const debugData: NodeData = {
                                     "justifyContent": "normal",
                                     "alignItems": "normal",
                                     "flexWrap": "nowrap",
+                                    "flexGrow": 0,
+                                    "flexShrink": 1,
                                     "gap": 0,
+                                    "boxSizing": "border-box",
+                                    "overflow": "visible",
                                     "boxShadow": null,
                                     "textShadow": null,
                                     "transform": null,
@@ -672,6 +772,8 @@ const debugData: NodeData = {
                                     "y": 235.375,
                                     "width": 184.53125,
                                     "height": 54,
+                                    "widthCSS": "auto",
+                                    "heightCSS": "auto",
                                     "backgroundColor": "rgb(0, 122, 255)",
                                     "borderRadius": 8,
                                     "opacity": 1,
@@ -690,6 +792,8 @@ const debugData: NodeData = {
                                         "bottom": 0,
                                         "left": 0
                                     },
+                                    "minWidth": null,
+                                    "maxWidth": null,
                                     "display": "block",
                                     "position": "static",
                                     "zIndex": 0,
@@ -697,7 +801,11 @@ const debugData: NodeData = {
                                     "justifyContent": "normal",
                                     "alignItems": "normal",
                                     "flexWrap": "nowrap",
+                                    "flexGrow": 0,
+                                    "flexShrink": 1,
                                     "gap": 0,
+                                    "boxSizing": "border-box",
+                                    "overflow": "visible",
                                     "boxShadow": null,
                                     "textShadow": null,
                                     "transform": null,
@@ -722,6 +830,8 @@ const debugData: NodeData = {
                             "y": 305.375,
                             "width": 796,
                             "height": 47.5,
+                            "widthCSS": "auto",
+                            "heightCSS": "auto",
                             "backgroundColor": "rgba(0, 0, 0, 0)",
                             "borderRadius": 0,
                             "opacity": 1,
@@ -740,6 +850,8 @@ const debugData: NodeData = {
                                 "bottom": 0,
                                 "left": 0
                             },
+                            "minWidth": null,
+                            "maxWidth": null,
                             "display": "flex",
                             "position": "static",
                             "zIndex": 0,
@@ -747,7 +859,11 @@ const debugData: NodeData = {
                             "justifyContent": "normal",
                             "alignItems": "normal",
                             "flexWrap": "wrap",
+                            "flexGrow": 0,
+                            "flexShrink": 1,
                             "gap": 16,
+                            "boxSizing": "content-box",
+                            "overflow": "visible",
                             "boxShadow": null,
                             "textShadow": null,
                             "transform": null,
@@ -758,6 +874,8 @@ const debugData: NodeData = {
                                     "y": 305.375,
                                     "width": 130.875,
                                     "height": 47.5,
+                                    "widthCSS": "auto",
+                                    "heightCSS": "auto",
                                     "backgroundColor": "rgb(242, 242, 247)",
                                     "borderRadius": 8,
                                     "opacity": 1,
@@ -776,6 +894,8 @@ const debugData: NodeData = {
                                         "bottom": 0,
                                         "left": 0
                                     },
+                                    "minWidth": null,
+                                    "maxWidth": null,
                                     "display": "block",
                                     "position": "static",
                                     "zIndex": 0,
@@ -783,7 +903,11 @@ const debugData: NodeData = {
                                     "justifyContent": "normal",
                                     "alignItems": "normal",
                                     "flexWrap": "nowrap",
+                                    "flexGrow": 0,
+                                    "flexShrink": 1,
                                     "gap": 0,
+                                    "boxSizing": "border-box",
+                                    "overflow": "visible",
                                     "boxShadow": null,
                                     "textShadow": null,
                                     "transform": null,
@@ -806,6 +930,8 @@ const debugData: NodeData = {
                                     "y": 305.375,
                                     "width": 103.7578125,
                                     "height": 47.5,
+                                    "widthCSS": "auto",
+                                    "heightCSS": "auto",
                                     "backgroundColor": "rgb(255, 59, 48)",
                                     "borderRadius": 8,
                                     "opacity": 1,
@@ -824,6 +950,8 @@ const debugData: NodeData = {
                                         "bottom": 0,
                                         "left": 0
                                     },
+                                    "minWidth": null,
+                                    "maxWidth": null,
                                     "display": "block",
                                     "position": "static",
                                     "zIndex": 0,
@@ -831,7 +959,11 @@ const debugData: NodeData = {
                                     "justifyContent": "normal",
                                     "alignItems": "normal",
                                     "flexWrap": "nowrap",
+                                    "flexGrow": 0,
+                                    "flexShrink": 1,
                                     "gap": 0,
+                                    "boxSizing": "border-box",
+                                    "overflow": "visible",
                                     "boxShadow": null,
                                     "textShadow": null,
                                     "transform": null,
@@ -854,6 +986,8 @@ const debugData: NodeData = {
                                     "y": 305.375,
                                     "width": 106.4296875,
                                     "height": 47.5,
+                                    "widthCSS": "auto",
+                                    "heightCSS": "auto",
                                     "backgroundColor": "rgba(0, 0, 0, 0)",
                                     "borderRadius": 8,
                                     "opacity": 1,
@@ -872,6 +1006,8 @@ const debugData: NodeData = {
                                         "bottom": 0,
                                         "left": 0
                                     },
+                                    "minWidth": null,
+                                    "maxWidth": null,
                                     "display": "block",
                                     "position": "static",
                                     "zIndex": 0,
@@ -879,7 +1015,11 @@ const debugData: NodeData = {
                                     "justifyContent": "normal",
                                     "alignItems": "normal",
                                     "flexWrap": "nowrap",
+                                    "flexGrow": 0,
+                                    "flexShrink": 1,
                                     "gap": 0,
+                                    "boxSizing": "border-box",
+                                    "overflow": "visible",
                                     "boxShadow": null,
                                     "textShadow": null,
                                     "transform": null,
@@ -902,6 +1042,8 @@ const debugData: NodeData = {
                                     "y": 305.375,
                                     "width": 114.5,
                                     "height": 47.5,
+                                    "widthCSS": "auto",
+                                    "heightCSS": "auto",
                                     "backgroundColor": "rgb(0, 122, 255)",
                                     "borderRadius": 8,
                                     "opacity": 0.6,
@@ -920,6 +1062,8 @@ const debugData: NodeData = {
                                         "bottom": 0,
                                         "left": 0
                                     },
+                                    "minWidth": null,
+                                    "maxWidth": null,
                                     "display": "block",
                                     "position": "static",
                                     "zIndex": 0,
@@ -927,7 +1071,11 @@ const debugData: NodeData = {
                                     "justifyContent": "normal",
                                     "alignItems": "normal",
                                     "flexWrap": "nowrap",
+                                    "flexGrow": 0,
+                                    "flexShrink": 1,
                                     "gap": 0,
+                                    "boxSizing": "border-box",
+                                    "overflow": "visible",
                                     "boxShadow": null,
                                     "textShadow": null,
                                     "transform": null,
@@ -1009,16 +1157,23 @@ async function processData(rootData: NodeData) {
  * @returns Promise<FrameNode> - The created Figma frame
  */
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode> {
-  // Create and configure the frame through a functional pipeline
+  // 1. Create the node
   let newNode = await createFrame(data);
+  
+  // 2. Set internal styles (color, border, radius, effects) - already done in createFrame
+  
+  // 3. Configure container rules (auto layout direction, padding, spacing)
   newNode = applyLayout(newNode, data);
   newNode = await addTextNode(newNode, data);
   
-  // Add this node to its parent
+  // Add to parent before processing children
   parentNode.appendChild(newNode);
-
-  // Recursively process child nodes
+  
+  // 4. Process children
   await processChildren(newNode, data);
+  
+  // 5. Set external layout (fill, fixed, hug) and handle absolute positioning
+  newNode = applyExternalLayout(newNode, data);
   
   return newNode;
 }

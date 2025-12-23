@@ -12,6 +12,10 @@ export interface NodeData {
   width?: number;
   height?: number;
   
+  // Original CSS width/height values
+  widthCSS?: string;
+  heightCSS?: string;
+  
   // Background & Visual
   backgroundColor?: string;
   borderRadius?: number;
@@ -26,6 +30,10 @@ export interface NodeData {
   padding?: BoxModel;
   margin?: BoxModel;
   
+  // Width constraints
+  minWidth?: number | null;
+  maxWidth?: number | null;
+  
   // Layout properties
   display?: string;
   position?: string;
@@ -36,7 +44,13 @@ export interface NodeData {
   justifyContent?: string;
   alignItems?: string;
   flexWrap?: string;
+  flexGrow?: number;
+  flexShrink?: number;
   gap?: number;
+  
+  // Box sizing and overflow
+  boxSizing?: string;
+  overflow?: string;
   
   // Effects
   boxShadow?: string | null;

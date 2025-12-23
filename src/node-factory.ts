@@ -40,10 +40,8 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
 
   // Buttons should stretch to fill their container and center their content
   if (data.type === "BUTTON") {
-    frame.layoutAlign = "STRETCH";
     frame.primaryAxisAlignItems = "CENTER";
     frame.counterAxisAlignItems = "CENTER";
-    frame.primaryAxisSizingMode = "FIXED";
   }
 
   
@@ -154,4 +152,21 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   textNode.textAutoResize = "WIDTH_AND_HEIGHT";
   
   return textNode;
+}
+
+export function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
+  // Handle external layout properties that should be set after children are processed
+  
+  // Buttons should stretch to fill their container
+  if (data.type === "BUTTON") {
+    frame.layoutAlign = "STRETCH";
+    frame.primaryAxisSizingMode = "FIXED";
+  }
+  
+  // Handle absolute positioning if needed
+  if (data.position === 'absolute') {
+    // Position handling would go here
+  }
+  
+  return frame;
 }

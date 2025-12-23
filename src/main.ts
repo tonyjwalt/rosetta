@@ -1,7 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { NodeData } from './types';
-import { createFrame, applyLayout, addTextNode } from './node-factory';
+import { createFrame, applyLayout, addTextNode, applyExternalLayout } from './node-factory';
 
 // ============================================================================
 // Debug
@@ -66,16 +66,23 @@ async function processData(rootData: NodeData) {
  * @returns Promise<FrameNode> - The created Figma frame
  */
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode> {
-  // Create and configure the frame through a functional pipeline
+  // 1. Create the node
   let newNode = await createFrame(data);
+  
+  // 2. Set internal styles (color, border, radius, effects) - already done in createFrame
+  
+  // 3. Configure container rules (auto layout direction, padding, spacing)
   newNode = applyLayout(newNode, data);
   newNode = await addTextNode(newNode, data);
   
-  // Add this node to its parent
+  // Add to parent before processing children
   parentNode.appendChild(newNode);
-
-  // Recursively process child nodes
+  
+  // 4. Process children
   await processChildren(newNode, data);
+  
+  // 5. Set external layout (fill, fixed, hug) and handle absolute positioning
+  newNode = applyExternalLayout(newNode, data);
   
   return newNode;
 }
