@@ -45,17 +45,14 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   }
 
   
-  // Combine padding and margin values
+  // Apply padding - for wrapped nodes, don't add margins since wrapper handles them
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
-  const margin = data.margin || { top: 0, right: 0, bottom: 0, left: 0 };
   
-  if (padding.top || padding.right || padding.bottom || padding.left || 
-      margin.top || margin.right || margin.bottom || margin.left) {
-    frame.paddingTop = padding.top + margin.top;
-    frame.paddingRight = padding.right + margin.right;
-    frame.paddingBottom = padding.bottom + margin.bottom;
-    frame.paddingLeft = padding.left + margin.left;
-
+  if (padding.top || padding.right || padding.bottom || padding.left) {
+    frame.paddingTop = padding.top;
+    frame.paddingRight = padding.right;
+    frame.paddingBottom = padding.bottom;
+    frame.paddingLeft = padding.left;
   }
   
   return frame;

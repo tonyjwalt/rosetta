@@ -2,6 +2,7 @@
 
 import { NodeData } from './types';
 import { createFrame, applyLayout, addTextNode, applyExternalLayout } from './node-factory';
+import { normalizeData } from './preprocessor';
 
 // ============================================================================
 // Debug
@@ -45,14 +46,16 @@ function requestData() {
  * @param rootData - The root node data from JSON
  */
 async function processData(rootData: NodeData) {
+  // Normalize the data before processing
+  const normalizedData = normalizeData(rootData);
   // Create main container frame on the Figma page
   const mainFrame = figma.createFrame();
   mainFrame.name = "Imported Component";
-  mainFrame.resize(rootData.width || 400, rootData.height || 300);
+  mainFrame.resize(normalizedData.width || 400, normalizedData.height || 300);
   figma.currentPage.appendChild(mainFrame);
   
   // Process all top-level children
-  await processChildren(mainFrame, rootData);
+  await processChildren(mainFrame, normalizedData);
   
   // Focus on the created component and close plugin
   figma.viewport.scrollAndZoomIntoView([mainFrame]);

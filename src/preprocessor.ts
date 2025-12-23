@@ -1,0 +1,109 @@
+import { NodeData } from './types';
+
+/**
+ * Normalizes the root data before processing
+ * @param rootData - The raw root node data from JSON
+ * @returns Normalized root data ready for processing
+ */
+export function normalizeData(rootData: NodeData): NodeData {
+  // First collapse margins, then wrap nodes
+  const collapsed = collapseMargins(rootData);
+  return normalizeNode(collapsed);
+}
+
+/**
+ * Handles margin collapse between adjacent elements
+ * @param node - The node to process for margin collapse
+ * @returns Node with collapsed margins
+ */
+function collapseMargins(node: NodeData): NodeData {
+  if (!node.children || node.children.length < 2) {
+    // Recursively process children
+    if (node.children) {
+      node.children = node.children.map(child => collapseMargins(child));
+    }
+    return node;
+  }
+  
+  const processedChildren = [...node.children];
+  
+  // Process adjacent pairs for vertical margin collapse
+  for (let i = 0; i < processedChildren.length - 1; i++) {
+    const current = processedChildren[i];
+    const next = processedChildren[i + 1];
+    
+    if (current.margin && next.margin) {
+      const currentBottom = current.margin.bottom || 0;
+      const nextTop = next.margin.top || 0;
+      
+      if (currentBottom > 0 && nextTop > 0) {
+        // Collapse margins - use larger value
+        const collapsedMargin = Math.max(currentBottom, nextTop);
+        
+        // Set the larger margin and zero out the smaller one
+        if (currentBottom >= nextTop) {
+          current.margin.bottom = collapsedMargin;
+          next.margin.top = 0;
+        } else {
+          current.margin.bottom = 0;
+          next.margin.top = collapsedMargin;
+        }
+      }
+    }
+  }
+  
+  // Recursively process children
+  processedChildren.forEach(child => collapseMargins(child));
+  
+  return { ...node, children: processedChildren };
+}
+
+/**
+ * Recursively normalizes a node and its children
+ * @param node - The node to normalize
+ * @returns Normalized node
+ */
+function normalizeNode(node: NodeData): NodeData {
+  let normalizedNode = { ...node };
+  
+  // Check if node has margins that need to be wrapped
+  const margin = node.margin;
+  const hasMargin = margin && (margin.top || margin.right || margin.bottom || margin.left);
+  
+  if (hasMargin) {
+    // Create wrapper node for margins
+    const wrapper: NodeData = {
+      type: `${node.type || 'DIV'}_WRAPPER`,
+      x: node.x,
+      y: node.y,
+      width: node.width,
+      height: node.height,
+      backgroundColor: 'rgba(0, 0, 0, 0)', // Transparent
+      display: 'block',
+      padding: margin, // Convert margin to wrapper padding
+      children: [normalizedNode]
+    };
+    
+    // Remove margin from original node and adjust positioning
+    normalizedNode = {
+      ...normalizedNode,
+      margin: { top: 0, right: 0, bottom: 0, left: 0 }, // Set to 0 so they aren't counted
+      x: 0, // Reset position since it's now relative to wrapper
+      y: 0
+    };
+    
+    // Recursively normalize children
+    if (normalizedNode.children) {
+      normalizedNode.children = normalizedNode.children.map(child => normalizeNode(child));
+    }
+    
+    return wrapper;
+  }
+  
+  // Recursively normalize children if no wrapper needed
+  if (normalizedNode.children) {
+    normalizedNode.children = normalizedNode.children.map(child => normalizeNode(child));
+  }
+  
+  return normalizedNode;
+}
