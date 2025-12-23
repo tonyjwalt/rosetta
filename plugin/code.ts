@@ -134,7 +134,7 @@ async function createFrame(data: NodeData): Promise<FrameNode> {
   return frame;
 }
 
-function applyAutoLayout(frame: FrameNode, data: NodeData): void {
+function applyAutoLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.layoutMode = "VERTICAL";
 
   if (data.padding) {
@@ -148,6 +148,56 @@ function applyAutoLayout(frame: FrameNode, data: NodeData): void {
     frame.counterAxisSizingMode = "AUTO";
     frame.primaryAxisSizingMode = "AUTO";
   }
+
+  return frame;
+}
+
+async function addTextNode(frame: FrameNode, data: NodeData): Promise<FrameNode> {
+  if (!data.text) return frame;
+
+  const textNode = figma.createText();
+
+  try {
+    const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
+    const fontStyle = getFontStyle(data.fontWeight || "400");
+
+    await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
+    textNode.fontName = { family: fontFamily, style: fontStyle };
+    textNode.characters = data.text;
+  } catch (error) {
+    // Fallback to Inter Regular
+    try {
+      const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
+      await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
+      textNode.fontName = { family: fontFamily, style: "Regular" };
+      textNode.characters = data.text;
+    } catch {
+      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+      textNode.fontName = { family: "Inter", style: "Regular" };
+      textNode.characters = data.text;
+    }
+  }
+
+  textNode.fontSize = data.fontSize || 16;
+
+  // Text color
+  const textColor = parseColor(data.color || '#000000');
+  textNode.fills = [{ type: 'SOLID', color: textColor }];
+
+  // Text alignment
+  const textAlign = data.textAlign || "center";
+  if (textAlign === "start" || textAlign === "left") {
+    textNode.textAlignHorizontal = "LEFT";
+  } else if (textAlign === "center") {
+    textNode.textAlignHorizontal = "CENTER";
+  } else if (textAlign === "end" || textAlign === "right") {
+    textNode.textAlignHorizontal = "RIGHT";
+  }
+  textNode.textAlignVertical = "CENTER";
+  textNode.textAutoResize = "WIDTH_AND_HEIGHT";
+
+  frame.appendChild(textNode);
+  return frame;
 }
 
 async function createTextNode(data: NodeData): Promise<TextNode> {
@@ -203,9 +253,11 @@ async function createTextNode(data: NodeData): Promise<TextNode> {
 
 
 
+// ============================================================================
+// Debug
+// ============================================================================
 // Debug mode - set to true to use sample data, false to show UI
 const DEBUG = true;
-
 const debugData: NodeData = {
     "type": "DIV",
     "x": 8,
@@ -744,40 +796,37 @@ const debugData: NodeData = {
 };
 
 /**
+ * Processes child nodes and positions them relative to parent
+ */
+async function processChildren(children: NodeData[], parentNode: FrameNode, parentData: NodeData) {
+  const padding = parentData.padding || { top: 0, right: 0, bottom: 0, left: 0 };
+  
+  for (const child of children) {    
+    // Create child node and position it
+    const childNode = await drawNode(child, parentNode);
+    childNode.x = (child.x || 0) - (parentData.x || 0) + padding.left;
+    childNode.y = (child.y || 0) - (parentData.y || 0) + padding.top;
+  }
+}
+
+/**
  * Recursively creates Figma nodes from JSON data
  * @param data - The node data to convert
  * @param parentNode - The parent Figma node to append to
  * @returns Promise<FrameNode> - The created Figma frame
  */
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode> {
-  // Create the base frame with styling (background, size, etc.)
-  const newNode = await createFrame(data);
-  
-  // Apply auto layout and padding if specified
-  applyAutoLayout(newNode, data);
-  
-  // Add text content if this node has text
-  if (data.text) {
-    const textNode = await createTextNode(data);
-    newNode.appendChild(textNode);
-  }
+  // Create and configure the frame through a functional pipeline
+  let newNode = await createFrame(data);
+  newNode = applyAutoLayout(newNode, data);
+  newNode = await addTextNode(newNode, data);
   
   // Add this node to its parent
   parentNode.appendChild(newNode);
 
   // Recursively process child nodes
   if (data.children) {
-    for (const child of data.children) {
-        // Calculate child position relative to parent, accounting for padding
-        const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
-        const relativeX = (child.x || 0) - (data.x || 0) + padding.left;
-        const relativeY = (child.y || 0) - (data.y || 0) + padding.top;
-        
-        // Create child node and position it
-        const childNode = await drawNode(child, newNode);
-        childNode.x = relativeX;
-        childNode.y = relativeY;
-    }
+    await processChildren(data.children, newNode, data);
   }
   
   return newNode;
@@ -796,17 +845,7 @@ async function processData(rootData: NodeData) {
   
   // Process all top-level children
   if (rootData.children) {
-    for (const child of rootData.children) {
-        // Calculate position relative to root, accounting for root padding
-        const rootPadding = rootData.padding || { top: 0, right: 0, bottom: 0, left: 0 };
-        const relativeX = (child.x || 0) - (rootData.x || 0) + rootPadding.left;
-        const relativeY = (child.y || 0) - (rootData.y || 0) + rootPadding.top;
-        
-        // Create and position child node
-        const childNode = await drawNode(child, mainFrame);
-        childNode.x = relativeX;
-        childNode.y = relativeY;
-    }
+    await processChildren(rootData.children, mainFrame, rootData);
   }
   
   // Focus on the created component and close plugin
