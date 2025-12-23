@@ -2,6 +2,37 @@ function extractStyles(element) {
   const rect = element.getBoundingClientRect();
   const style = window.getComputedStyle(element);
   
+  // Get original CSS values from inline styles or stylesheets
+  function getOriginalCSSValue(property) {
+    // Check inline styles first
+    if (element.style[property]) {
+      return element.style[property];
+    }
+    
+    // Check applied stylesheets
+    for (let sheet of document.styleSheets) {
+      try {
+        for (let rule of sheet.cssRules || sheet.rules) {
+          if (rule.selectorText && element.matches(rule.selectorText)) {
+            if (rule.style[property]) {
+              return rule.style[property];
+            }
+          }
+        }
+      } catch (e) {
+        // Cross-origin stylesheets may throw errors
+      }
+    }
+    
+    // Default to 'auto' for width and height if no explicit value found
+    if (property === 'width' || property === 'height') {
+      return 'auto';
+    }
+    
+    // Fallback to computed value for other properties
+    return style[property];
+  }
+  
   // Basic data structure
   const nodeData = {
     type: element.tagName,
@@ -10,8 +41,8 @@ function extractStyles(element) {
     width: rect.width,
     height: rect.height,
     // Original CSS width/height values
-    widthCSS: style.width,
-    heightCSS: style.height,
+    widthCSS: getOriginalCSSValue('width'),
+    heightCSS: getOriginalCSSValue('height'),
     backgroundColor: style.backgroundColor,
     borderRadius: parseFloat(style.borderRadius) || 0,
     opacity: parseFloat(style.opacity) || 1,
