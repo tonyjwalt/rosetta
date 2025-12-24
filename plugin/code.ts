@@ -360,6 +360,15 @@ async function addTextNode(frame: FrameNode, data: NodeData): Promise<FrameNode>
   textNode.textAlignVertical = "CENTER";
   textNode.textAutoResize = "WIDTH_AND_HEIGHT";
 
+  // Text decoration
+  if (data.textDecoration) {
+    if (data.textDecoration.includes("underline")) {
+      textNode.textDecoration = "UNDERLINE";
+    } else if (data.textDecoration.includes("line-through")) {
+      textNode.textDecoration = "STRIKETHROUGH";
+    }
+  }
+
   frame.appendChild(textNode);
   return frame;
 }
@@ -420,6 +429,15 @@ async function createTextNode(data: NodeData): Promise<TextNode> {
   }
   textNode.textAlignVertical = "CENTER";
   textNode.textAutoResize = "WIDTH_AND_HEIGHT";
+
+  // Text decoration
+  if (data.textDecoration) {
+    if (data.textDecoration.includes("underline")) {
+      textNode.textDecoration = "UNDERLINE";
+    } else if (data.textDecoration.includes("line-through")) {
+      textNode.textDecoration = "STRIKETHROUGH";
+    }
+  }
 
   return textNode;
 }
