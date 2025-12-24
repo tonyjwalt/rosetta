@@ -472,4 +472,44 @@ describe('preprocessData', () => {
     expect(result.children![0].children![0].name).toBe('Nested text');
     expect(result.children![0].children![0].clipsContent).toBe(true);
   });
+
+  test('handles nodes without children in collapseMargins', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 100,
+      height: 50,
+      margin: { top: 10, right: 0, bottom: 10, left: 0 }
+    };
+
+    const result = preprocessData(input);
+    // Should still process the node even without children
+    expect(result.type).toBe('DIV_WRAPPER');
+    expect(result.padding).toEqual({ top: 10, right: 0, bottom: 10, left: 0 });
+  });
+
+  test('cleans up default flex values outside flex context', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 100,
+      height: 50,
+      flexGrow: 0,
+      flexShrink: 1
+    };
+
+    const result = preprocessData(input);
+    expect(result.flexGrow).toBeUndefined();
+    expect(result.flexShrink).toBeUndefined();
+  });
+
+  test('handles empty text content in name generation', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      text: '   ', // Only whitespace
+      width: 100,
+      height: 50
+    };
+
+    const result = preprocessData(input);
+    expect(result.name).toBe('Text'); // Falls back to 'Text' for empty trimmed content
+  });
 });
