@@ -65,10 +65,10 @@
 - [ ] **Absolute positioning**: Better handling of positioned elements
 
 ## Phase 5: Testing & Developer Experience
-- [ ] **Unit testing setup**: Traditional testing for utility functions
-  - [ ] Test utility functions (parseColor, isTransparent, font mapping)
-  - [ ] Test JSON parsing and validation logic
-  - [ ] Set up Jest/Vitest in the project
+- [x] **Unit testing setup**: Traditional testing for utility functions
+  - [x] Test utility functions (parseColor, isTransparent, font mapping)
+  - [x] Test JSON parsing and validation logic
+  - [x] Set up Jest/Vitest in the project
 - [ ] **Visual regression testing**: MCP-based screenshot comparison
   - [ ] Create test JSON fixtures for different scenarios
   - [ ] Implement screenshot capture workflow via MCP
@@ -78,9 +78,9 @@
   - [ ] Test complete JSON-to-Figma workflows
   - [ ] Verify node hierarchy, positioning, styling via MCP
   - [ ] Test error handling and edge cases
-- [ ] **Test infrastructure**
-  - [ ] Create `test/fixtures/` directory for test JSON data
-  - [ ] Set up test data management system
+- [x] **Test infrastructure**
+  - [x] Create `test/fixtures/` directory for test JSON data
+  - [x] Set up test data management system
   - [ ] Implement manual approval process for visual changes
   - [ ] Add CI/CD integration for automated testing
 - [ ] **Error reporting**: Better error messages and validation

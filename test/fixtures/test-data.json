@@ -1,0 +1,78 @@
+{
+  "simpleText": {
+    "type": "P",
+    "text": "Simple paragraph text",
+    "x": 0,
+    "y": 0,
+    "width": 200,
+    "height": 24,
+    "fontSize": 16,
+    "color": "#333333"
+  },
+  "flexContainer": {
+    "type": "DIV",
+    "display": "flex",
+    "flexDirection": "row",
+    "justifyContent": "space-between",
+    "alignItems": "center",
+    "x": 0,
+    "y": 0,
+    "width": 400,
+    "height": 60,
+    "gap": 16,
+    "children": [
+      {
+        "type": "DIV",
+        "text": "Item 1",
+        "width": 80,
+        "height": 40,
+        "backgroundColor": "#f0f0f0"
+      },
+      {
+        "type": "DIV", 
+        "text": "Item 2",
+        "width": 80,
+        "height": 40,
+        "backgroundColor": "#e0e0e0"
+      }
+    ]
+  },
+  "buttonElement": {
+    "type": "BUTTON",
+    "text": "Click Me",
+    "x": 0,
+    "y": 0,
+    "width": 120,
+    "height": 40,
+    "backgroundColor": "#007bff",
+    "color": "#ffffff",
+    "borderRadius": 4,
+    "padding": {
+      "top": 8,
+      "right": 16,
+      "bottom": 8,
+      "left": 16
+    }
+  },
+  "marginWrapper": {
+    "type": "DIV",
+    "x": 0,
+    "y": 0,
+    "width": 200,
+    "height": 100,
+    "margin": {
+      "top": 20,
+      "right": 10,
+      "bottom": 20,
+      "left": 10
+    },
+    "children": [
+      {
+        "type": "P",
+        "text": "Content with margin",
+        "width": 180,
+        "height": 60
+      }
+    ]
+  }
+}

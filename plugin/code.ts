@@ -120,19 +120,48 @@ function parseColor(colorString: string) {
   };
 }
 
-// Map font weights to Figma font styles
+// Map font weights to Figma font styles with proper fallback logic
 function getFontStyle(fontWeight: string): string {
-  if (fontWeight === "700" || fontWeight === "bold") {
-    return "Bold";
-  } else if (fontWeight === "600") {
-    return "Semi Bold";
-  } else if (fontWeight === "500") {
-    return "Medium";
-  } else if (fontWeight === "300") {
-    return "Light";
-  } else {
-    return "Regular";
+  const weight = parseInt(fontWeight) || 400;
+  const availableWeights = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+  const weightMap: { [key: number]: string } = {
+    100: 'Thin',
+    200: 'Extra Light', 
+    300: 'Light',
+    400: 'Regular',
+    500: 'Medium',
+    600: 'Semi Bold',
+    700: 'Bold',
+    800: 'Extra Bold',
+    900: 'Black'
+  };
+
+  // If exact match exists, return it
+  if (weightMap[weight]) {
+    return weightMap[weight];
   }
+
+  let fallbackWeight: number;
+
+  if (weight < 400) {
+    // Look for lighter weights first (descending)
+    const lighterWeights = availableWeights.filter(w => w < weight).sort((a, b) => b - a);
+    const heavierWeights = availableWeights.filter(w => w > weight).sort((a, b) => a - b);
+    fallbackWeight = lighterWeights[0] || heavierWeights[0] || 400;
+  } else if (weight <= 500) {
+    // Look between target and 500 (ascending), then lighter (descending), then heavier
+    const rangeWeights = availableWeights.filter(w => w >= weight && w <= 500).sort((a, b) => a - b);
+    const lighterWeights = availableWeights.filter(w => w < weight).sort((a, b) => b - a);
+    const heavierWeights = availableWeights.filter(w => w > 500).sort((a, b) => a - b);
+    fallbackWeight = rangeWeights[0] || lighterWeights[0] || heavierWeights[0] || 400;
+  } else {
+    // Look for heavier weights first (ascending), then lighter (descending)
+    const heavierWeights = availableWeights.filter(w => w > weight).sort((a, b) => a - b);
+    const lighterWeights = availableWeights.filter(w => w < weight).sort((a, b) => b - a);
+    fallbackWeight = heavierWeights[0] || lighterWeights[0] || 400;
+  }
+
+  return weightMap[fallbackWeight] || 'Regular';
 }
 
 // Parse CSS box-shadow to Figma effects
