@@ -43,7 +43,7 @@
 
 ## Phase 2: Enhanced Styling
 - [ ] **Opacity support**: Apply opacity values from JSON data
-- [ ] **Border support**: Add border width, style, and color properties
+- [x] **Border support**: Add border width, style, and color properties
 - [ ] **Shadow/effects**: Box-shadow and text-shadow support
 - [ ] **Padding/margin**: Internal spacing for better text positioning
 - [ ] **Background images**: Support for background-image property

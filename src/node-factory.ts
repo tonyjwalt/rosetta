@@ -14,6 +14,18 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     frame.fills = [{ type: 'SOLID', color: bgColor }];
   }
   
+  // Border/Stroke
+  if (data.borderWidth && data.borderWidth > 0) {
+    const borderColor = parseColor(data.borderColor || '#000000');
+    frame.strokes = [{ type: 'SOLID', color: borderColor }];
+    frame.strokeWeight = data.borderWidth;
+    
+    // Handle border style if needed (Figma has limited support)
+    if (data.borderStyle === 'dashed') {
+      frame.dashPattern = [5, 5]; // Simple dashed pattern
+    }
+  }
+  
   frame.cornerRadius = data.borderRadius || 0;
   frame.resize(data.width || 100, data.height || 100);
   
@@ -33,7 +45,7 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.primaryAxisAlignItems = "MIN";
   frame.counterAxisAlignItems = "MIN";
   
-  // Apply padding - for wrapped nodes, don't add margins since wrapper handles them
+  // Apply padding
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
   
   if (padding.top || padding.right || padding.bottom || padding.left) {
