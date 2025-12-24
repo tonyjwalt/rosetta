@@ -7,10 +7,32 @@ import { isTransparent } from './utils';
  * @returns Normalized root data ready for processing
  */
 export function normalizeData(rootData: NodeData): NodeData {
-  // First prune invisible nodes, then collapse margins, then wrap nodes
-  const pruned = pruneInvisibleNodes(rootData);
-  const collapsed = collapseMargins(pruned);
-  return normalizeNode(collapsed);
+  const withParentDisplay = addParentDisplayStyle(rootData);
+  const collapsed = collapseMargins(withParentDisplay);
+  const normalized = normalizeNode(collapsed);
+  return pruneInvisibleNodes(normalized);
+}
+
+// ============================================================================
+// SUPPORT FUNCTIONS
+// ============================================================================
+
+/**
+ * Adds parent display style to each node
+ * @param node - The node to process
+ * @param parentDisplay - The parent's display style
+ * @returns Node with parentDisplay field added
+ */
+function addParentDisplayStyle(node: NodeData, parentDisplay?: string): NodeData {
+  const nodeWithParent = { ...node, parentDisplay };
+  
+  if (node.children) {
+    nodeWithParent.children = node.children.map(child => 
+      addParentDisplayStyle(child, node.display || 'block')
+    );
+  }
+  
+  return nodeWithParent;
 }
 
 /**
@@ -115,6 +137,7 @@ function normalizeNode(node: NodeData): NodeData {
       backgroundColor: 'rgba(0, 0, 0, 0)', // Transparent
       display: 'block',
       padding: margin, // Convert margin to wrapper padding
+      parentDisplay: node.parentDisplay,
       children: [normalizedNode]
     };
     

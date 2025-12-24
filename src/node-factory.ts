@@ -39,10 +39,10 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.primaryAxisSizingMode = "AUTO";
 
   // Buttons should stretch to fill their container and center their content
-  if (data.type === "BUTTON") {
-    frame.primaryAxisAlignItems = "CENTER";
-    frame.counterAxisAlignItems = "CENTER";
-  }
+  // if (data.type === "BUTTON" || data.parentDisplay === "flex") {
+  //   frame.primaryAxisAlignItems = "CENTER";
+  //   frame.counterAxisAlignItems = "CENTER";
+  // }
 
   
   // Apply padding - for wrapped nodes, don't add margins since wrapper handles them
@@ -155,7 +155,7 @@ export function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode
   // Handle external layout properties that should be set after children are processed
   
   // Buttons should stretch to fill their container
-  if (data.type === "BUTTON") {
+  if (data.type === "BUTTON" || data.parentDisplay === "flex") {
     frame.layoutAlign = "STRETCH";
     frame.primaryAxisSizingMode = "FIXED";
   }

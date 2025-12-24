@@ -38,6 +38,7 @@ export interface NodeData {
   display?: string;
   position?: string;
   zIndex?: number;
+  parentDisplay?: string;
   
   // Flexbox properties
   flexDirection?: string;
