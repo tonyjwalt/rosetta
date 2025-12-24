@@ -7,6 +7,7 @@ export interface BoxModel {
 
 export interface NodeData {
   type?: string;
+  name?: string;
   x?: number;
   y?: number;
   width?: number;
@@ -39,6 +40,13 @@ export interface NodeData {
   position?: string;
   zIndex?: number;
   parentDisplay?: string;
+  float?: string;
+  
+  // Position offsets
+  top?: number | string;
+  right?: number | string;
+  bottom?: number | string;
+  left?: number | string;
   
   // Flexbox properties
   flexDirection?: string;
@@ -52,6 +60,7 @@ export interface NodeData {
   // Box sizing and overflow
   boxSizing?: string;
   overflow?: string;
+  clipsContent?: boolean;
   
   // Effects
   boxShadow?: string | null;

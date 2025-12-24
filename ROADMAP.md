@@ -11,9 +11,9 @@
 - [x] **Preprocessor module**: Separate preprocessing logic into dedicated module
 - [ ] **Layout system fixes**:
   - [ ] **Flex margin behavior**: Fix margin handling for flex items (wrapper conflicts with flex layout)
-  - [ ] Resolve conflicting layouts (flex vs float)
-  - [ ] Normalize positioning (relative with no offsets → static)
-  - [ ] Handle overflow (convert overflow: hidden to clipping)
+  - [x] Resolve conflicting layouts (flex vs float)
+  - [x] Normalize positioning (relative with no offsets → static)
+  - [x] Handle overflow (convert overflow: hidden to clipping)
 - [ ] **Content optimization**:
   - [ ] Merge adjacent text nodes with identical styling
   - [ ] Handle pseudo-elements (::before, ::after)
@@ -21,7 +21,7 @@
 - [ ] **Figma-specific optimizations**:
   - [ ] Auto layout preparation (pre-calculate layout modes)
   - [ ] Component detection (identify repeated patterns)
-  - [ ] Layer naming (generate meaningful names)
+  - [x] Layer naming (generate meaningful names)
 - [ ] **Data validation**:
   - [ ] Bounds checking (reasonable limits for dimensions/positions)
   - [ ] Property validation (invalid CSS values → fallbacks)

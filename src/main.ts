@@ -2,7 +2,7 @@
 
 import { NodeData } from './types';
 import { createFrame, applyLayout, addTextNode, applyExternalLayout } from './node-factory';
-import { normalizeData } from './preprocessor';
+import { preprocessData } from './preprocessor';
 
 // ============================================================================
 // Debug
@@ -47,7 +47,7 @@ function requestData() {
  */
 async function processData(rootData: NodeData) {
   // Normalize the data before processing
-  const normalizedData = normalizeData(rootData);
+  const normalizedData = preprocessData(rootData);
   // Create main container frame on the Figma page
   const mainFrame = figma.createFrame();
   mainFrame.name = "Imported Component";

@@ -7,19 +7,191 @@ import type { BoxModel } from './types';
  * @param rootData - The raw root node data from JSON
  * @returns Normalized root data ready for processing
  */
-export function normalizeData(rootData: NodeData): NodeData {
-  const withParentDisplay = addParentDisplayStyle(rootData);
-  const collapsed = collapseMargins(withParentDisplay);
-  const converted = convertUnits(collapsed);
-  const cleaned = cleanupDefaults(converted);
-  const normalized = normalizeNode(cleaned);
-  const optimized = optimizeLayout(normalized, true);
-  return pruneInvisibleNodes(optimized);
+export function preprocessData(data: NodeData): NodeData {
+  console.log('Starting preprocessing...');
+  
+  // Step 1: Add parent display context
+  let processed = addParentDisplayStyle(data);
+  
+  // Step 2: Resolve conflicting layouts
+  processed = resolveLayoutConflicts(processed);
+  
+  // Step 3: Normalize positioning
+  processed = normalizePositioning(processed);
+  
+  // Step 4: Handle overflow
+  processed = handleOverflow(processed);
+  
+  // Step 5: Normalize margins to wrappers
+  processed = normalizeNode(processed);
+  
+  // Step 6: Collapse adjacent margins
+  processed = collapseMargins(processed);
+  
+  // Step 7: Generate meaningful layer names
+  processed = generateLayerNames(processed);
+  
+  // Step 8: Optimize layout (flatten unnecessary nesting)
+  processed = optimizeLayout(processed, true);
+  
+  // Step 9: Remove invisible nodes
+  processed = pruneInvisibleNodes(processed);
+  
+  // Step 10: Clean up redundant defaults
+  processed = cleanupDefaults(processed);
+  
+  console.log('Preprocessing complete');
+  return processed;
 }
 
-// ============================================================================
-// SUPPORT FUNCTIONS
-// ============================================================================
+/**
+ * Resolves conflicting layout systems to ensure Figma compatibility
+ * @param node - The node to process
+ * @returns Node with resolved layout conflicts
+ */
+function resolveLayoutConflicts(node: NodeData): NodeData {
+  const resolved = { ...node };
+  
+  // Resolve flex vs float conflicts - flex wins
+  if (resolved.display === 'flex' && resolved.float) {
+    delete resolved.float;
+  }
+  
+  // Normalize positioning - relative with no offsets becomes static
+  if (resolved.position === 'relative' && !hasPositionOffsets(resolved)) {
+    resolved.position = 'static';
+  }
+  
+  // Convert inline-block to block for Figma compatibility
+  if (resolved.display === 'inline-block') {
+    resolved.display = 'block';
+  }
+  
+  // Recursively process children
+  if (resolved.children) {
+    resolved.children = resolved.children.map(child => resolveLayoutConflicts(child));
+  }
+  
+  return resolved;
+}
+
+/**
+ * Checks if a node has position offsets (top, right, bottom, left)
+ * @param node - The node to check
+ * @returns True if node has any position offsets
+ */
+function hasPositionOffsets(node: NodeData): boolean {
+  return !!(node.top || node.right || node.bottom || node.left);
+}
+
+/**
+ * Normalizes positioning by converting relative with no offsets to static
+ * @param node - The node to process
+ * @returns Node with normalized positioning
+ */
+function normalizePositioning(node: NodeData): NodeData {
+  const normalized = { ...node };
+  
+  // Convert relative positioning with no offsets to static
+  if (normalized.position === 'relative' && !hasPositionOffsets(normalized)) {
+    normalized.position = 'static';
+  }
+  
+  // Recursively process children
+  if (normalized.children) {
+    normalized.children = normalized.children.map(child => normalizePositioning(child));
+  }
+  
+  return normalized;
+}
+
+/**
+ * Handles overflow by converting overflow: hidden to clipping
+ * @param node - The node to process
+ * @returns Node with overflow handling applied
+ */
+function handleOverflow(node: NodeData): NodeData {
+  const processed = { ...node };
+  
+  // Convert overflow: hidden to clipping for Figma
+  if (processed.overflow === 'hidden') {
+    processed.clipsContent = true;
+    delete processed.overflow; // Remove CSS property
+  }
+  
+  // Recursively process children
+  if (processed.children) {
+    processed.children = processed.children.map(child => handleOverflow(child));
+  }
+  
+  return processed;
+}
+
+/**
+ * Generates meaningful layer names based on node properties and content
+ * @param node - The node to process
+ * @returns Node with generated layer name
+ */
+function generateLayerNames(node: NodeData): NodeData {
+  const named = { ...node };
+  
+  // Generate name based on content and properties
+  if (!named.name) {
+    named.name = generateNodeName(named);
+  }
+  
+  // Recursively process children
+  if (named.children) {
+    named.children = named.children.map(child => generateLayerNames(child));
+  }
+  
+  return named;
+}
+
+/**
+ * Generates a meaningful name for a node based on its properties
+ * @param node - The node to name
+ * @returns Generated name string
+ */
+function generateNodeName(node: NodeData): string {
+  // Text nodes - use truncated text content
+  if (node.text) {
+    const text = node.text.trim();
+    if (text.length > 20) {
+      return text.substring(0, 20) + '...';
+    }
+    return text || 'Text';
+  }
+  
+  // Flex containers first (before button check)
+  if (node.display === 'flex') {
+    const direction = node.flexDirection === 'column' ? 'Column' : 'Row';
+    return `${direction} Container`;
+  }
+  
+  // Button-like elements (actual BUTTON type or has button characteristics)
+  if (node.type === 'BUTTON') {
+    return 'Button';
+  }
+  
+  // Wrapper nodes
+  if (node.type?.includes('_WRAPPER')) {
+    return 'Wrapper';
+  }
+  
+  // Nodes with background
+  if (node.backgroundColor && !isTransparent(node.backgroundColor)) {
+    return 'Background';
+  }
+  
+  // Nodes with borders
+  if (node.borderWidth && node.borderWidth > 0) {
+    return 'Border Box';
+  }
+  
+  // Default based on HTML type or generic
+  return node.type || 'Container';
+}
 
 /**
  * Converts CSS units to pixels for consistent Figma rendering

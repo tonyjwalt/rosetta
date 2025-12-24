@@ -5,7 +5,7 @@ import { isTransparent, parseColor, getFontStyle, parseBoxShadow } from './utils
 
 export async function createFrame(data: NodeData): Promise<FrameNode> {
   const frame = figma.createFrame();
-  frame.name = data.type || "Frame";
+  frame.name = data.name || data.type || "Frame";
   frame.fills = [];
   
   // Background
