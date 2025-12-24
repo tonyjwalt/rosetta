@@ -22,11 +22,11 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 4: Handle overflow
   processed = handleOverflow(processed);
   
-  // Step 5: Normalize margins to wrappers
-  processed = normalizeNode(processed);
-  
-  // Step 6: Collapse adjacent margins
+  // Step 5: Collapse adjacent margins
   processed = collapseMargins(processed);
+  
+  // Step 6: Normalize margins to wrappers
+  processed = normalizeNode(processed);
   
   // Step 7: Generate meaningful layer names
   processed = generateLayerNames(processed);
@@ -439,11 +439,12 @@ function hasVisualProperties(node: NodeData): boolean {
 function pruneInvisibleNodes(node: NodeData): NodeData {
   // Check if this node is invisible
   const isInvisible = (
-    (node.width === 0 || node.height === 0) &&
+    (node.width === 0 && node.height === 0) &&
     isTransparent(node.backgroundColor || '') &&
     (!node.borderWidth || node.borderWidth === 0) &&
     (!node.children || node.children.length === 0) &&
-    !node.text
+    !node.text &&
+    !hasLayoutImpact(node)
   );
   
   // If this node is invisible, return null (will be filtered out)
@@ -461,6 +462,22 @@ function pruneInvisibleNodes(node: NodeData): NodeData {
   }
   
   return node;
+}
+
+/**
+ * Checks if a node has properties that impact layout
+ * @param node - The node to check
+ * @returns True if node affects layout
+ */
+function hasLayoutImpact(node: NodeData): boolean {
+  return !!(node.display === 'flex') ||
+         !!(node.position === 'absolute' || node.position === 'relative' || node.position === 'fixed') ||
+         !!(node.margin && (node.margin.top || node.margin.right || node.margin.bottom || node.margin.left)) ||
+         !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left)) ||
+         !!(node.gap && node.gap > 0) ||
+         !!(node.flexGrow && node.flexGrow > 0) ||
+         !!(node.flexShrink && node.flexShrink !== 1) ||
+         !!(node.zIndex && node.zIndex !== 0);
 }
 
 /**

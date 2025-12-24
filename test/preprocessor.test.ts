@@ -79,4 +79,397 @@ describe('preprocessData', () => {
     expect(result.display).toBe('flex');
     expect(result.float).toBeUndefined();
   });
+
+  test('converts inline-block to block', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      display: 'inline-block',
+      width: 100,
+      height: 50
+    };
+
+    const result = preprocessData(input);
+    expect(result.display).toBe('block');
+  });
+
+  test('wraps nodes with margins in wrapper', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      x: 10,
+      y: 20,
+      width: 100,
+      height: 50,
+      margin: { top: 10, right: 5, bottom: 10, left: 5 }
+    };
+
+    const result = preprocessData(input);
+    expect(result.type).toBe('DIV_WRAPPER');
+    expect(result.padding).toEqual({ top: 10, right: 5, bottom: 10, left: 5 });
+    expect(result.children).toHaveLength(1);
+    // The child retains original position since wrapper handles the margin offset
+    expect(result.children![0].x).toBe(10);
+    expect(result.children![0].y).toBe(20);
+  });
+
+  test('processes margin collapse logic', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 200,
+      height: 100,
+      children: [
+        {
+          type: 'DIV',
+          width: 100,
+          height: 40,
+          margin: { top: 0, right: 0, bottom: 20, left: 0 }
+        },
+        {
+          type: 'DIV',
+          width: 100,
+          height: 40,
+          margin: { top: 15, right: 0, bottom: 0, left: 0 }
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // First child gets wrapped (has 20px bottom margin after collapse)
+    // Second child doesn't get wrapped (margin collapsed to 0)
+    expect(result.children).toHaveLength(2);
+    expect(result.children![0].type).toBe('DIV_WRAPPER');
+    expect(result.children![1].type).toBe('DIV'); // No wrapper needed - margin collapsed to 0
+    
+    // After margin collapse: first keeps 20px bottom, second gets 0px top
+    expect(result.children![0].padding!.bottom).toBe(20); // Larger margin preserved as wrapper padding
+    expect(result.children![1].margin!.top).toBe(0); // Smaller margin collapsed to 0
+  });
+
+  test('removes invisible nodes safely', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 200,
+      height: 100,
+      children: [
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent'
+        },
+        {
+          type: 'DIV',
+          width: 100,
+          height: 50,
+          backgroundColor: '#ff0000'
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    expect(result.children).toHaveLength(1);
+    expect(result.children![0].backgroundColor).toBe('#ff0000');
+  });
+
+  test('preserves important nodes that might appear invisible', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 200,
+      height: 100,
+      children: [
+        // Zero dimensions but has children - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          children: [
+            {
+              type: 'P',
+              text: 'Important content',
+              width: 100,
+              height: 20
+            }
+          ]
+        },
+        // Zero dimensions but has text - should be preserved
+        {
+          type: 'SPAN',
+          width: 0,
+          height: 0,
+          text: 'Important text',
+          backgroundColor: 'transparent'
+        },
+        // Zero dimensions but has border - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          borderWidth: 1,
+          borderColor: '#000000'
+        },
+        // Has dimensions but transparent - should be preserved
+        {
+          type: 'DIV',
+          width: 50,
+          height: 30,
+          backgroundColor: 'transparent'
+        },
+        // Zero width but has height - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 20,
+          backgroundColor: 'transparent'
+        },
+        // Truly invisible - should be removed
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent'
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // Should preserve 5 nodes, remove 1 truly invisible node
+    expect(result.children).toHaveLength(5);
+    
+    // Verify specific preserved nodes
+    expect(result.children![0].text).toBe('Important content'); // Flattened child with text
+    expect(result.children![1].text).toBe('Important text'); // Has text
+    expect(result.children![2].borderWidth).toBe(1); // Has border
+    expect(result.children![3].width).toBe(50); // Has dimensions
+    expect(result.children![4].height).toBe(20); // Has height
+  });
+
+  test('preserves layout-impacting nodes even if invisible', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 200,
+      height: 100,
+      children: [
+        // Flex container - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          display: 'flex'
+        },
+        // Absolutely positioned - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          position: 'absolute',
+          top: 10,
+          left: 20
+        },
+        // Has margins - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          margin: { top: 10, right: 0, bottom: 0, left: 0 }
+        },
+        // Has padding - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          padding: { top: 5, right: 0, bottom: 0, left: 0 }
+        },
+        // Has flex properties - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          flexGrow: 1
+        },
+        // Has z-index - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          zIndex: 5
+        },
+        // Has gap - should be preserved
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent',
+          display: 'flex',
+          gap: 10
+        },
+        // Truly invisible with no layout impact - should be removed
+        {
+          type: 'DIV',
+          width: 0,
+          height: 0,
+          backgroundColor: 'transparent'
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // Should preserve 7 layout-impacting nodes, remove 1 truly invisible node
+    expect(result.children).toHaveLength(7);
+    
+    // Verify specific layout properties are preserved
+    expect(result.children!.some(child => child.display === 'flex')).toBe(true);
+    expect(result.children!.some(child => child.position === 'absolute')).toBe(true);
+    expect(result.children!.some(child => child.flexGrow === 1)).toBe(true);
+    expect(result.children!.some(child => child.zIndex === 5)).toBe(true);
+  });
+
+  test('flattens unnecessary nesting', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 200,
+      height: 100,
+      children: [
+        {
+          type: 'DIV',
+          x: 10,
+          y: 20,
+          width: 100,
+          height: 50,
+          children: [
+            {
+              type: 'P',
+              text: 'Content',
+              x: 5,
+              y: 10,
+              width: 90,
+              height: 30
+            }
+          ]
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // The wrapper DIV should be flattened, combining positions
+    expect(result.children![0].type).toBe('P');
+    expect(result.children![0].x).toBe(15); // 10 + 5
+    expect(result.children![0].y).toBe(30); // 20 + 10
+  });
+
+  test('cleans up default values', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 100,
+      height: 50,
+      opacity: 1,
+      borderWidth: 0,
+      letterSpacing: 0,
+      textDecoration: 'none',
+      zIndex: 0,
+      position: 'static'
+    };
+
+    const result = preprocessData(input);
+    expect(result.opacity).toBeUndefined();
+    expect(result.borderWidth).toBeUndefined();
+    expect(result.letterSpacing).toBeUndefined();
+    expect(result.textDecoration).toBeUndefined();
+    expect(result.zIndex).toBeUndefined();
+  });
+
+  test('preserves non-default values when cleaning', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 100,
+      height: 50,
+      opacity: 0.5,
+      borderWidth: 2,
+      letterSpacing: 1.5,
+      textDecoration: 'underline',
+      zIndex: 10,
+      position: 'relative',
+      top: 5 // Add offset so relative position is preserved
+    };
+
+    const result = preprocessData(input);
+    expect(result.opacity).toBe(0.5);
+    expect(result.borderWidth).toBe(2);
+    expect(result.letterSpacing).toBe(1.5);
+    expect(result.textDecoration).toBe('underline');
+    expect(result.zIndex).toBe(10);
+    expect(result.position).toBe('relative');
+    expect(result.top).toBe(5);
+  });
+
+  test('generates names for different node types', () => {
+    const buttonInput: NodeData = {
+      type: 'BUTTON',
+      width: 100,
+      height: 40
+    };
+
+    const wrapperInput: NodeData = {
+      type: 'DIV_WRAPPER',
+      width: 100,
+      height: 50
+    };
+
+    const backgroundInput: NodeData = {
+      type: 'DIV',
+      width: 100,
+      height: 50,
+      backgroundColor: '#ff0000'
+    };
+
+    const borderInput: NodeData = {
+      type: 'DIV',
+      width: 100,
+      height: 50,
+      borderWidth: 2
+    };
+
+    expect(preprocessData(buttonInput).name).toBe('Button');
+    expect(preprocessData(wrapperInput).name).toBe('Wrapper');
+    expect(preprocessData(backgroundInput).name).toBe('Background');
+    expect(preprocessData(borderInput).name).toBe('Border Box');
+  });
+
+  test('processes nested children recursively', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      display: 'flex',
+      width: 300,
+      height: 200,
+      children: [
+        {
+          type: 'DIV',
+          position: 'relative',
+          width: 150,
+          height: 100,
+          children: [
+            {
+              type: 'P',
+              text: 'Nested text',
+              overflow: 'hidden',
+              width: 100,
+              height: 50
+            }
+          ]
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    expect(result.name).toBe('Row Container');
+    expect(result.children![0].position).toBe('static');
+    expect(result.children![0].children![0].name).toBe('Nested text');
+    expect(result.children![0].children![0].clipsContent).toBe(true);
+  });
 });

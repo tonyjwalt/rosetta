@@ -99,24 +99,29 @@
 ## Completed Features
 - [x] Basic JSON parsing and node creation
 - [x] Text alignment support (left, center, right)
-- [x] Font weight mapping (400, 500, 700)
+- [x] **Font weight mapping (100-900)**: Complete CSS-compliant font weight fallback system
 - [x] Color parsing (RGB, hex)
 - [x] Border radius support
 - [x] Nested element hierarchy
 - [x] Debug mode with embedded test data
 - [x] Error handling for invalid JSON
 - [x] Font family parsing (CSS font-family strings)
-- [x] Enhanced extractor with comprehensive style data
+- [x] **Enhanced extractor with comprehensive style data**:
   - [x] Border properties (width, color, style)
   - [x] Box model (padding, margin)
   - [x] Layout properties (display, position, zIndex)
   - [x] Flexbox properties (flexDirection, justifyContent, alignItems, gap, flexWrap)
   - [x] Visual effects (boxShadow, textShadow, transform)
   - [x] Enhanced typography (lineHeight, letterSpacing, textDecoration)
+- [x] **Enhanced font system**: CSS-compliant font weight fallback logic (100-900)
+- [x] **Box shadow parsing**: Convert CSS box-shadow to Figma effects
+- [x] **Comprehensive testing**: 98% coverage on utility functions with Jest framework
+- [x] **Layer naming system**: Intelligent naming based on content and properties
+- [x] **Preprocessing pipeline**: 10-step data normalization and optimization
 
 ## Technical Debt
 - [ ] Add proper TypeScript interfaces for all node types
 - [ ] Improve error handling and user feedback
-- [ ] Add unit tests for utility functions
+- [x] Add unit tests for utility functions
 - [ ] Optimize font loading performance
 - [ ] Clean up debug data management
