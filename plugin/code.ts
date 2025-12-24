@@ -178,7 +178,6 @@ function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
 function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.layoutMode = "VERTICAL";
   frame.itemSpacing = 0;
-  console.log(data.type ,data.heightCSS);
   frame.primaryAxisSizingMode = (data.heightCSS === 'auto') ? "AUTO" : "FIXED";
   frame.counterAxisSizingMode = "AUTO";
   return frame;
@@ -319,7 +318,8 @@ function normalizeData(rootData: NodeData): NodeData {
   const withParentDisplay = addParentDisplayStyle(rootData);
   const collapsed = collapseMargins(withParentDisplay);
   const normalized = normalizeNode(collapsed);
-  return pruneInvisibleNodes(normalized);
+  const optimized = optimizeLayout(normalized, true);
+  return pruneInvisibleNodes(optimized);
 }
 
 // ============================================================================
@@ -342,6 +342,88 @@ function addParentDisplayStyle(node: NodeData, parentDisplay?: string): NodeData
   }
 
   return nodeWithParent;
+}
+
+/**
+ * Optimizes layout by flattening unnecessary nesting
+ * @param node - The node to optimize
+ * @returns Optimized node with flattened structure
+ */
+function optimizeLayout(node: NodeData, isRoot: boolean = false): NodeData {
+  // Don't flatten the root node
+  if (isRoot) {
+    // Only recursively optimize children for root
+    if (node.children) {
+      node.children = node.children.map(child => optimizeLayout(child, false));
+    }
+    return node;
+  }
+
+  // First, recursively optimize children
+  if (node.children) {
+    node.children = node.children.map(child => optimizeLayout(child, false));
+  }
+
+  // Check if this node can be flattened
+  if (canFlattenNode(node)) {
+    const child = node.children![0];
+    // Merge parent properties into child where appropriate
+    return {
+      ...child,
+      x: (child.x || 0) + (node.x || 0),
+      y: (child.y || 0) + (node.y || 0),
+      parentDisplay: node.parentDisplay // Preserve parent context
+    };
+  }
+
+  return node;
+}
+
+/**
+ * Determines if a node can be safely flattened
+ * @param node - The node to check
+ * @returns True if node can be flattened
+ */
+function canFlattenNode(node: NodeData): boolean {
+
+  // Must have exactly one child
+  if (!node.children || node.children.length !== 1) {
+    return false;
+  }
+
+  // Don't flatten if parent is flex (this node is a flex item)
+  if (node.parentDisplay === 'flex') return false;
+
+  // Don't flatten if node creates layout context
+  if (node.display === 'flex') return false;
+
+  // Don't flatten if has positioning
+  if (node.position === 'absolute' || node.position === 'relative') return false;
+
+  // Don't flatten if has visual properties
+  if (hasVisualProperties(node)) return false;
+
+  // Don't flatten wrapper nodes (they handle margins)
+  if (node.type?.includes('_WRAPPER')) return false;
+
+  // Don't flatten if node has text content
+  if (node.text) return false;
+
+  return true;
+}
+
+/**
+ * Checks if a node has visual properties that make it meaningful
+ * @param node - The node to check
+ * @returns True if node has visual properties
+ */
+function hasVisualProperties(node: NodeData): boolean {
+  return !!(node.backgroundColor && !isTransparent(node.backgroundColor)) ||
+         !!(node.borderWidth && node.borderWidth > 0) ||
+         !!(node.boxShadow) ||
+         !!(node.opacity && node.opacity < 1) ||
+         !!(node.borderRadius && node.borderRadius > 0) ||
+         !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left));
 }
 
 /**
