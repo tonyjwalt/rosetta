@@ -10,10 +10,10 @@ import type { BoxModel } from './types';
 export function normalizeData(rootData: NodeData): NodeData {
   const withParentDisplay = addParentDisplayStyle(rootData);
   const collapsed = collapseMargins(withParentDisplay);
-  const normalized = normalizeNode(collapsed);
-  const converted = convertUnits(normalized);
+  const converted = convertUnits(collapsed);
   const cleaned = cleanupDefaults(converted);
-  const optimized = optimizeLayout(cleaned, true);
+  const normalized = normalizeNode(cleaned);
+  const optimized = optimizeLayout(normalized, true);
   return pruneInvisibleNodes(optimized);
 }
 
@@ -400,9 +400,10 @@ function cleanupDefaults(node: NodeData): NodeData {
   const cleaned = { ...node };
   
   // Remove zero margins
-  if (cleaned.margin && isZeroBoxModel(cleaned.margin)) {
-    delete cleaned.margin;
-  }
+  // Temporarily disabled to debug margin wrapper issue
+  // if (cleaned.margin && isZeroBoxModel(cleaned.margin)) {
+  //   delete cleaned.margin;
+  // }
   
   // Remove zero padding
   if (cleaned.padding && isZeroBoxModel(cleaned.padding)) {

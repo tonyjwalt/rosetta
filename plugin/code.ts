@@ -245,7 +245,10 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   const flexDirection = data.flexDirection || 'row';
   frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
   frame.itemSpacing = data.gap || 0;
-  frame.primaryAxisSizingMode = "AUTO";
+
+  // Flex containers: stretch width, hug height by default
+  frame.primaryAxisSizingMode = "AUTO"; // Hug contents along main axis
+  frame.counterAxisSizingMode = "AUTO"; // Will be overridden by external layout
 
   // Apply flex wrap
   if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
@@ -293,11 +296,6 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
     }
   }
 
-  if (flexDirection === 'column') {
-    frame.counterAxisSizingMode = (data.widthCSS !== 'auto') ? "FIXED" : "AUTO";
-  } else {
-    frame.counterAxisSizingMode = (data.heightCSS !== 'auto') ? "FIXED" : "AUTO";
-  }
   return frame;
 }
 
@@ -449,10 +447,20 @@ function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame.layoutAlign = "STRETCH";
   }
 
+  // Flex containers should stretch width to fill parent by default
+  if (data.display === "flex") {
+    frame.layoutAlign = "STRETCH";
+  }
+
   // direct flex children should stretch to fill their container
   if (data.parentDisplay === "flex" && data.heightCSS === "auto") {
     frame.layoutAlign = "STRETCH";
     frame.primaryAxisSizingMode = "FIXED";
+  }
+
+  // Flex items with flex-grow should fill available space
+  if (data.parentDisplay === "flex" && data.flexGrow && data.flexGrow > 0) {
+    frame.layoutGrow = data.flexGrow;
   }
 
   // Handle absolute positioning if needed
@@ -475,10 +483,10 @@ function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
 function normalizeData(rootData: NodeData): NodeData {
   const withParentDisplay = addParentDisplayStyle(rootData);
   const collapsed = collapseMargins(withParentDisplay);
-  const normalized = normalizeNode(collapsed);
-  const converted = convertUnits(normalized);
+  const converted = convertUnits(collapsed);
   const cleaned = cleanupDefaults(converted);
-  const optimized = optimizeLayout(cleaned, true);
+  const normalized = normalizeNode(cleaned);
+  const optimized = optimizeLayout(normalized, true);
   return pruneInvisibleNodes(optimized);
 }
 
@@ -865,9 +873,10 @@ function cleanupDefaults(node: NodeData): NodeData {
   const cleaned = { ...node };
 
   // Remove zero margins
-  if (cleaned.margin && isZeroBoxModel(cleaned.margin)) {
-    delete cleaned.margin;
-  }
+  // Temporarily disabled to debug margin wrapper issue
+  // if (cleaned.margin && isZeroBoxModel(cleaned.margin)) {
+  //   delete cleaned.margin;
+  // }
 
   // Remove zero padding
   if (cleaned.padding && isZeroBoxModel(cleaned.padding)) {
@@ -3993,14 +4002,14 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   newNode = applyLayout(newNode, data);
   newNode = await addTextNode(newNode, data);
   
-  // Add to parent before processing children
+  // 4. Set external layout (fill, fixed, hug) BEFORE adding to parent
+  newNode = applyExternalLayout(newNode, data);
+  
+  // Add to parent after setting layout properties
   parentNode.appendChild(newNode);
   
-  // 4. Process children
+  // 5. Process children
   await processChildren(newNode, data);
-  
-  // 5. Set external layout (fill, fixed, hug) and handle absolute positioning
-  newNode = applyExternalLayout(newNode, data);
   
   return newNode;
 }

@@ -8,7 +8,9 @@
 - [x] **CSS property normalization**:
   - [x] Unit conversion (%, em, rem, vw, vh to pixels)
   - [x] Default value cleanup (remove properties set to defaults)
+- [x] **Preprocessor module**: Separate preprocessing logic into dedicated module
 - [ ] **Layout system fixes**:
+  - [ ] **Flex margin behavior**: Fix margin handling for flex items (wrapper conflicts with flex layout)
   - [ ] Resolve conflicting layouts (flex vs float)
   - [ ] Normalize positioning (relative with no offsets → static)
   - [ ] Handle overflow (convert overflow: hidden to clipping)
