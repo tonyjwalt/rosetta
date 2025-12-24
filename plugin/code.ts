@@ -459,7 +459,8 @@ function normalizeData(rootData: NodeData): NodeData {
   const collapsed = collapseMargins(withParentDisplay);
   const normalized = normalizeNode(collapsed);
   const converted = convertUnits(normalized);
-  const optimized = optimizeLayout(converted, true);
+  const cleaned = cleanupDefaults(converted);
+  const optimized = optimizeLayout(cleaned, true);
   return pruneInvisibleNodes(optimized);
 }
 
@@ -835,6 +836,80 @@ function normalizeNode(node: NodeData): NodeData {
   }
 
   return normalizedNode;
+}
+
+/**
+ * Removes redundant default values that don't affect layout or rendering
+ * @param node - The node to clean up
+ * @returns Node with redundant defaults removed
+ */
+function cleanupDefaults(node: NodeData): NodeData {
+  const cleaned = { ...node };
+
+  // Remove zero margins
+  if (cleaned.margin && isZeroBoxModel(cleaned.margin)) {
+    delete cleaned.margin;
+  }
+
+  // Remove zero padding
+  if (cleaned.padding && isZeroBoxModel(cleaned.padding)) {
+    delete cleaned.padding;
+  }
+
+  // Remove zero border width
+  if (cleaned.borderWidth === 0) {
+    delete cleaned.borderWidth;
+    delete cleaned.borderColor;
+    delete cleaned.borderStyle;
+  }
+
+  // Remove full opacity
+  if (cleaned.opacity === 1) {
+    delete cleaned.opacity;
+  }
+
+  // Remove zero letter spacing
+  if (cleaned.letterSpacing === 0) {
+    delete cleaned.letterSpacing;
+  }
+
+  // Remove default text decoration
+  if (cleaned.textDecoration === 'none') {
+    delete cleaned.textDecoration;
+  }
+
+  // Remove default text transform
+  if (cleaned.textTransform === 'none') {
+    delete cleaned.textTransform;
+  }
+
+  // Remove zero z-index for static positioning
+  if (cleaned.zIndex === 0 && (!cleaned.position || cleaned.position === 'static')) {
+    delete cleaned.zIndex;
+  }
+
+  // Remove default flex values when not in flex context
+  if (cleaned.display !== 'flex' && cleaned.parentDisplay !== 'flex') {
+    if (cleaned.flexGrow === 0) delete cleaned.flexGrow;
+    if (cleaned.flexShrink === 1) delete cleaned.flexShrink;
+  }
+
+  // Recursively clean children
+  if (cleaned.children) {
+    cleaned.children = cleaned.children.map(child => cleanupDefaults(child));
+  }
+
+  return cleaned;
+}
+
+/**
+ * Checks if a BoxModel has all zero values
+ */
+function isZeroBoxModel(boxModel: BoxModel): boolean {
+  return boxModel.top === 0 && 
+         boxModel.right === 0 && 
+         boxModel.bottom === 0 && 
+         boxModel.left === 0;
 }
 
 // ============================================================================
