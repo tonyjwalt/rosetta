@@ -237,6 +237,11 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
 
 export function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
   
+  // Block elements should stretch to fill their container if width isn't explicitly set
+  if (data.display === "block" && data.widthCSS === "auto") {
+    frame.layoutAlign = "STRETCH";
+  }
+  
   // direct flex children should stretch to fill their container
   if (data.parentDisplay === "flex" && data.heightCSS === "auto") {
     frame.layoutAlign = "STRETCH";

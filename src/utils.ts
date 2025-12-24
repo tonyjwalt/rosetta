@@ -32,7 +32,7 @@ export function getFontStyle(fontWeight: string): string {
   if (fontWeight === "700" || fontWeight === "bold") {
     return "Bold";
   } else if (fontWeight === "600") {
-    return "SemiBold";
+    return "Semi Bold";
   } else if (fontWeight === "500") {
     return "Medium";
   } else if (fontWeight === "300") {
