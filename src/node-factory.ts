@@ -87,6 +87,13 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
   frame.itemSpacing = data.gap || 0;
   frame.primaryAxisSizingMode = "AUTO";
+  
+  // Apply flex wrap
+  if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
+    frame.layoutWrap = "WRAP";
+    frame.counterAxisSpacing = data.gap || 0; // Set vertical gap for wrapping
+  }
+  
   if (flexDirection === 'column') {
     frame.counterAxisSizingMode = (data.widthCSS !== 'auto') ? "FIXED" : "AUTO";
   } else {
