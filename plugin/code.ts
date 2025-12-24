@@ -314,34 +314,35 @@ async function addTextNode(frame: FrameNode, data: NodeData): Promise<FrameNode>
     textNode.fontName = { family: fontFamily, style: fontStyle };
     textNode.characters = data.text;
   } catch (error) {
-    // Fallback for SemiBold if not available
+    // Fallback to Inter Regular
     try {
       const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
-      const fontWeight = data.fontWeight || "400";
-      // if (fontWeight === "600") {
-      //   // Try DemiBold as fallback for SemiBold
-      //   await figma.loadFontAsync({ family: fontFamily, style: "DemiBold" });
-      //   textNode.fontName = { family: fontFamily, style: "DemiBold" };
-      //   textNode.characters = data.text;
-      //   return frame;
-      // }
-      throw error; // Re-throw if not weight 600
+      await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
+      textNode.fontName = { family: fontFamily, style: "Regular" };
+      textNode.characters = data.text;
     } catch {
-      // Final fallback to Inter Regular
-      try {
-        const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
-        await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
-        textNode.fontName = { family: fontFamily, style: "Regular" };
-        textNode.characters = data.text;
-      } catch {
-        await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-        textNode.fontName = { family: "Inter", style: "Regular" };
-        textNode.characters = data.text;
-      }
+      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+      textNode.fontName = { family: "Inter", style: "Regular" };
+      textNode.characters = data.text;
     }
   }
 
   textNode.fontSize = data.fontSize || 16;
+
+  // Letter spacing
+  if (data.letterSpacing !== undefined) {
+    textNode.letterSpacing = { value: data.letterSpacing, unit: "PIXELS" };
+  }
+
+  // Line height
+  if (data.lineHeight && data.lineHeight !== "normal") {
+    if (typeof data.lineHeight === "string" && data.lineHeight.includes("px")) {
+      const pixels = parseFloat(data.lineHeight);
+      textNode.lineHeight = { value: pixels, unit: "PIXELS" };
+    } else if (typeof data.lineHeight === "number") {
+      textNode.lineHeight = { value: data.lineHeight * 100, unit: "PERCENT" };
+    }
+  }
 
   // Text color
   const textColor = parseColor(data.color || '#000000');
@@ -374,34 +375,35 @@ async function createTextNode(data: NodeData): Promise<TextNode> {
     textNode.fontName = { family: fontFamily, style: fontStyle };
     textNode.characters = data.text || "";
   } catch (error) {
-    // Fallback for SemiBold if not available
+    // Fallback to Inter Regular
     try {
       const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
-      const fontWeight = data.fontWeight || "400";
-      if (fontWeight === "600") {
-        // Try DemiBold as fallback for SemiBold
-        await figma.loadFontAsync({ family: fontFamily, style: "DemiBold" });
-        textNode.fontName = { family: fontFamily, style: "DemiBold" };
-        textNode.characters = data.text || "";
-        return textNode;
-      }
-      throw error; // Re-throw if not weight 600
+      await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
+      textNode.fontName = { family: fontFamily, style: "Regular" };
+      textNode.characters = data.text || "";
     } catch {
-      // Final fallback to Inter Regular
-      try {
-        const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
-        await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
-        textNode.fontName = { family: fontFamily, style: "Regular" };
-        textNode.characters = data.text || "";
-      } catch {
-        await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-        textNode.fontName = { family: "Inter", style: "Regular" };
-        textNode.characters = data.text || "";
-      }
+      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+      textNode.fontName = { family: "Inter", style: "Regular" };
+      textNode.characters = data.text || "";
     }
   }
 
   textNode.fontSize = data.fontSize || 16;
+
+  // Letter spacing
+  if (data.letterSpacing !== undefined) {
+    textNode.letterSpacing = { value: data.letterSpacing, unit: "PIXELS" };
+  }
+
+  // Line height
+  if (data.lineHeight && data.lineHeight !== "normal") {
+    if (typeof data.lineHeight === "string" && data.lineHeight.includes("px")) {
+      const pixels = parseFloat(data.lineHeight);
+      textNode.lineHeight = { value: pixels, unit: "PIXELS" };
+    } else if (typeof data.lineHeight === "number") {
+      textNode.lineHeight = { value: data.lineHeight * 100, unit: "PERCENT" };
+    }
+  }
 
   // Text color
   const textColor = parseColor(data.color || '#000000');

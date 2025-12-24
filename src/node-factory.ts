@@ -170,6 +170,21 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   
   textNode.fontSize = data.fontSize || 16;
   
+  // Letter spacing
+  if (data.letterSpacing !== undefined) {
+    textNode.letterSpacing = { value: data.letterSpacing, unit: "PIXELS" };
+  }
+  
+  // Line height
+  if (data.lineHeight && data.lineHeight !== "normal") {
+    if (typeof data.lineHeight === "string" && data.lineHeight.includes("px")) {
+      const pixels = parseFloat(data.lineHeight);
+      textNode.lineHeight = { value: pixels, unit: "PIXELS" };
+    } else if (typeof data.lineHeight === "number") {
+      textNode.lineHeight = { value: data.lineHeight * 100, unit: "PERCENT" };
+    }
+  }
+  
   // Text color
   const textColor = parseColor(data.color || '#000000');
   textNode.fills = [{ type: 'SOLID', color: textColor }];
@@ -215,6 +230,21 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   }
   
   textNode.fontSize = data.fontSize || 16;
+  
+  // Letter spacing
+  if (data.letterSpacing !== undefined) {
+    textNode.letterSpacing = { value: data.letterSpacing, unit: "PIXELS" };
+  }
+  
+  // Line height
+  if (data.lineHeight && data.lineHeight !== "normal") {
+    if (typeof data.lineHeight === "string" && data.lineHeight.includes("px")) {
+      const pixels = parseFloat(data.lineHeight);
+      textNode.lineHeight = { value: pixels, unit: "PIXELS" };
+    } else if (typeof data.lineHeight === "number") {
+      textNode.lineHeight = { value: data.lineHeight * 100, unit: "PERCENT" };
+    }
+  }
   
   // Text color
   const textColor = parseColor(data.color || '#000000');

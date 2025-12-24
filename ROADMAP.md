@@ -53,7 +53,7 @@
 - [ ] **Font fallback chain**: Better handling of unavailable fonts
 - [ ] **Custom font loading**: Support for non-system fonts
 - [ ] **Font size units**: Handle rem, em, px conversions
-- [ ] **Line height**: Support for line-height property
+- [x] **Line height**: Support for line-height property
 
 ## Phase 4: Layout & Positioning
 - [x] **Auto-layout**: Use Figma's auto-layout for flex containers
