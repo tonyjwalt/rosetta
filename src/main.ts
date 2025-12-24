@@ -3,6 +3,7 @@
 import { NodeData } from './types';
 import { createFrame, applyLayout, addTextNode, applyExternalLayout } from './node-factory';
 import { preprocessData } from './preprocessor';
+import { toNumber } from './utils';
 
 // ============================================================================
 // Debug
@@ -51,7 +52,7 @@ async function processData(rootData: NodeData) {
   // Create main container frame on the Figma page
   const mainFrame = figma.createFrame();
   mainFrame.name = "Imported Component";
-  mainFrame.resize(normalizedData.width || 400, normalizedData.height || 300);
+  mainFrame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
   figma.currentPage.appendChild(mainFrame);
   
   // Process all top-level children
@@ -101,7 +102,7 @@ async function processChildren(parentNode: FrameNode, parentData: NodeData) {
   for (const child of parentData.children) {    
     // Create child node and position it
     const childNode = await drawNode(child, parentNode);
-    childNode.x = (child.x || 0) - (parentData.x || 0) + padding.left;
-    childNode.y = (child.y || 0) - (parentData.y || 0) + padding.top;
+    childNode.x = toNumber(child.x) - toNumber(parentData.x) + toNumber(padding.left);
+    childNode.y = toNumber(child.y) - toNumber(parentData.y) + toNumber(padding.top);
   }
 }

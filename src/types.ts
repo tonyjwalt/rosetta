@@ -1,17 +1,17 @@
 export interface BoxModel {
-  top: number;
-  right: number;
-  bottom: number;
-  left: number;
+  top: number | string;
+  right: number | string;
+  bottom: number | string;
+  left: number | string;
 }
 
 export interface NodeData {
   type?: string;
   name?: string;
-  x?: number;
-  y?: number;
-  width?: number;
-  height?: number;
+  x?: number | string;
+  y?: number | string;
+  width?: number | string;
+  height?: number | string;
   
   // Original CSS width/height values
   widthCSS?: string;
@@ -19,11 +19,11 @@ export interface NodeData {
   
   // Background & Visual
   backgroundColor?: string;
-  borderRadius?: number;
+  borderRadius?: number | string;
   opacity?: number;
   
   // Border properties
-  borderWidth?: number;
+  borderWidth?: number | string;
   borderColor?: string;
   borderStyle?: string;
   
@@ -32,8 +32,8 @@ export interface NodeData {
   margin?: BoxModel;
   
   // Width constraints
-  minWidth?: number | null;
-  maxWidth?: number | null;
+  minWidth?: number | string | null;
+  maxWidth?: number | string | null;
   
   // Layout properties
   display?: string;
@@ -55,7 +55,7 @@ export interface NodeData {
   flexWrap?: string;
   flexGrow?: number;
   flexShrink?: number;
-  gap?: number;
+  gap?: number | string;
   
   // Box sizing and overflow
   boxSizing?: string;
@@ -70,13 +70,13 @@ export interface NodeData {
   // Text properties
   text?: string;
   color?: string;
-  fontSize?: number;
+  fontSize?: number | string;
   fontFamily?: string;
   fontStyle?: string;
   fontWeight?: string;
   textAlign?: string;
   lineHeight?: string;
-  letterSpacing?: number;
+  letterSpacing?: number | string;
   textDecoration?: string;
   textTransform?: string;
   

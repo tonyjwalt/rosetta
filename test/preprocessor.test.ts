@@ -512,4 +512,100 @@ describe('preprocessData', () => {
     const result = preprocessData(input);
     expect(result.name).toBe('Text'); // Falls back to 'Text' for empty trimmed content
   });
+
+  test('converts CSS units to pixels', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: '10rem',
+      height: '50vh',
+      fontSize: '1.5rem', // Use rem instead of em to avoid circular reference
+      margin: { top: '2rem', right: 0, bottom: 0, left: 0 }
+    };
+
+    const result = preprocessData(input);
+    expect(result.width).toBe(160); // 10rem * 16px base font size
+    expect(result.height).toBe(540); // 50vh * 1080px viewport height
+    // Margin gets wrapped, so check the wrapper's padding and child
+    expect(result.type).toBe('DIV_WRAPPER');
+    expect(result.padding!.top).toBe(32); // 2rem * 16px base font size
+    expect(result.children![0].fontSize).toBe(24); // 1.5rem * 16px base font size
+  });
+
+  test('converts percentage values relative to parent context', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: 400,
+      height: 200,
+      children: [
+        {
+          type: 'DIV',
+          width: '50%', // 50% of parent width (400px) = 200px
+          height: '25%', // 25% of parent height (200px) = 50px
+          fontSize: 16
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    expect(result.width).toBe(400);
+    expect(result.height).toBe(200);
+    expect(result.children![0].width).toBe(200); // 50% * 400px parent width
+    expect(result.children![0].height).toBe(50); // 25% * 200px parent height
+  });
+
+  test('converts root percentage values relative to viewport', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: '50%', // 50% of viewport width (1920px) = 960px
+      height: '25%', // 25% of viewport width (fallback) = 480px
+      fontSize: 16
+    };
+
+    const result = preprocessData(input);
+    expect(result.width).toBe(960); // 50% * 1920px viewport width
+    expect(result.height).toBe(480); // 25% * 1920px viewport width (fallback)
+  });
+
+  test('converts various CSS units', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      width: '2em',
+      height: '10pt',
+      borderRadius: '1pc',
+      borderWidth: '0.5in',
+      letterSpacing: '2mm',
+      fontSize: 20
+    };
+
+    const result = preprocessData(input);
+    expect(result.width).toBe(40); // 2em * 20px fontSize
+    expect(result.height).toBeCloseTo(13.33, 1); // 10pt * (96/72)
+    expect(result.borderRadius).toBe(16); // 1pc = 16px
+    expect(result.borderWidth).toBe(48); // 0.5in * 96 = 48
+    expect(result.letterSpacing).toBeCloseTo(7.56, 1); // 2mm * (96/25.4)
+  });
+
+  test('handles text truncation in name generation', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      text: 'This is a very long text that should be truncated because it exceeds twenty characters',
+      width: 100,
+      height: 50
+    };
+
+    const result = preprocessData(input);
+    expect(result.name).toBe('This is a very long ...');
+  });
+
+  test('handles nodes with existing names', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      name: 'Custom Name',
+      width: 100,
+      height: 50
+    };
+
+    const result = preprocessData(input);
+    expect(result.name).toBe('Custom Name'); // Should preserve existing name
+  });
 });

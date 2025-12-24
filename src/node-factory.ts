@@ -1,7 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { NodeData } from './types';
-import { isTransparent, parseColor, getFontStyle, parseBoxShadow } from './utils';
+import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber } from './utils';
 
 export async function createFrame(data: NodeData): Promise<FrameNode> {
   const frame = figma.createFrame();
@@ -15,10 +15,10 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
   }
   
   // Border/Stroke
-  if (data.borderWidth && data.borderWidth > 0) {
+  if (isPositiveNumber(data.borderWidth)) {
     const borderColor = parseColor(data.borderColor || '#000000');
     frame.strokes = [{ type: 'SOLID', color: borderColor }];
-    frame.strokeWeight = data.borderWidth;
+    frame.strokeWeight = toNumber(data.borderWidth);
     
     // Handle border style if needed (Figma has limited support)
     if (data.borderStyle === 'dashed') {
@@ -26,8 +26,8 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     }
   }
   
-  frame.cornerRadius = data.borderRadius || 0;
-  frame.resize(data.width || 100, data.height || 100);
+  frame.cornerRadius = toNumber(data.borderRadius);
+  frame.resize(toNumber(data.width) || 100, toNumber(data.height) || 100);
   
   // Opacity
   if (data.opacity !== undefined && data.opacity < 1) {
@@ -65,10 +65,10 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
   
   if (padding.top || padding.right || padding.bottom || padding.left) {
-    frame.paddingTop = padding.top;
-    frame.paddingRight = padding.right;
-    frame.paddingBottom = padding.bottom;
-    frame.paddingLeft = padding.left;
+    frame.paddingTop = toNumber(padding.top);
+    frame.paddingRight = toNumber(padding.right);
+    frame.paddingBottom = toNumber(padding.bottom);
+    frame.paddingLeft = toNumber(padding.left);
   }
   
   return frame;
@@ -85,7 +85,7 @@ function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
 function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   const flexDirection = data.flexDirection || 'row';
   frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
-  frame.itemSpacing = data.gap || 0;
+  frame.itemSpacing = toNumber(data.gap);
   
   // Flex containers: stretch width, hug height by default
   frame.primaryAxisSizingMode = "AUTO"; // Hug contents along main axis
@@ -94,7 +94,7 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Apply flex wrap
   if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
     frame.layoutWrap = "WRAP";
-    frame.counterAxisSpacing = data.gap || 0; // Set vertical gap for wrapping
+    frame.counterAxisSpacing = toNumber(data.gap); // Set vertical gap for wrapping
   }
   
   // Apply justify-content (primary axis alignment)
@@ -166,11 +166,11 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     }
   }
   
-  textNode.fontSize = data.fontSize || 16;
+  textNode.fontSize = toNumber(data.fontSize) || 16;
   
   // Letter spacing
   if (data.letterSpacing !== undefined) {
-    textNode.letterSpacing = { value: data.letterSpacing, unit: "PIXELS" };
+    textNode.letterSpacing = { value: toNumber(data.letterSpacing), unit: "PIXELS" };
   }
   
   // Line height
@@ -236,11 +236,11 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
     }
   }
   
-  textNode.fontSize = data.fontSize || 16;
+  textNode.fontSize = toNumber(data.fontSize) || 16;
   
   // Letter spacing
   if (data.letterSpacing !== undefined) {
-    textNode.letterSpacing = { value: data.letterSpacing, unit: "PIXELS" };
+    textNode.letterSpacing = { value: toNumber(data.letterSpacing), unit: "PIXELS" };
   }
   
   // Line height

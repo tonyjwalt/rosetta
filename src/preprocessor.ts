@@ -1,5 +1,5 @@
 import { NodeData } from './types';
-import { isTransparent } from './utils';
+import { isTransparent, isPositiveNumber, toNumber } from './utils';
 import type { BoxModel } from './types';
 
 /**
@@ -13,31 +13,34 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 1: Add parent display context
   let processed = addParentDisplayStyle(data);
   
-  // Step 2: Resolve conflicting layouts
+  // Step 2: Convert CSS units to pixels
+  processed = convertUnits(processed);
+  
+  // Step 3: Resolve conflicting layouts
   processed = resolveLayoutConflicts(processed);
   
-  // Step 3: Normalize positioning
+  // Step 4: Normalize positioning
   processed = normalizePositioning(processed);
   
-  // Step 4: Handle overflow
+  // Step 5: Handle overflow
   processed = handleOverflow(processed);
   
-  // Step 5: Collapse adjacent margins
+  // Step 6: Collapse adjacent margins
   processed = collapseMargins(processed);
   
-  // Step 6: Normalize margins to wrappers
+  // Step 7: Normalize margins to wrappers
   processed = normalizeNode(processed);
   
-  // Step 7: Generate meaningful layer names
+  // Step 8: Generate meaningful layer names
   processed = generateLayerNames(processed);
   
-  // Step 8: Optimize layout (flatten unnecessary nesting)
+  // Step 9: Optimize layout (flatten unnecessary nesting)
   processed = optimizeLayout(processed, true);
   
-  // Step 9: Remove invisible nodes
+  // Step 10: Remove invisible nodes
   processed = pruneInvisibleNodes(processed);
   
-  // Step 10: Clean up redundant defaults
+  // Step 11: Clean up redundant defaults
   processed = cleanupDefaults(processed);
   
   console.log('Preprocessing complete');
@@ -185,7 +188,7 @@ function generateNodeName(node: NodeData): string {
   }
   
   // Nodes with borders
-  if (node.borderWidth && node.borderWidth > 0) {
+  if (isPositiveNumber(node.borderWidth)) {
     return 'Border Box';
   }
   
@@ -201,14 +204,14 @@ function generateNodeName(node: NodeData): string {
  * @param baseFontSize - Base font size for rem calculations (default: 16)
  * @returns Node with units converted to pixels
  */
-function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeight: number = 1080, baseFontSize: number = 16): NodeData {
+function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeight: number = 1080, baseFontSize: number = 16, parentWidth?: number, parentHeight?: number): NodeData {
   const converted = { ...node };
   
   // Convert dimensional properties
-  converted.width = convertToPixels(node.width, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
-  converted.height = convertToPixels(node.height, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
-  converted.x = convertToPixels(node.x, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
-  converted.y = convertToPixels(node.y, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  converted.width = convertToPixels(node.width, viewportWidth, viewportHeight, baseFontSize, node.fontSize, 'width', parentWidth, parentHeight);
+  converted.height = convertToPixels(node.height, viewportWidth, viewportHeight, baseFontSize, node.fontSize, 'height', parentWidth, parentHeight);
+  converted.x = convertToPixels(node.x, viewportWidth, viewportHeight, baseFontSize, node.fontSize, 'width', parentWidth, parentHeight);
+  converted.y = convertToPixels(node.y, viewportWidth, viewportHeight, baseFontSize, node.fontSize, 'height', parentWidth, parentHeight);
   
   // Convert font size
   if (node.fontSize) {
@@ -262,7 +265,7 @@ function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeig
   // Recursively convert children
   if (node.children) {
     converted.children = node.children.map(child => 
-      convertUnits(child, viewportWidth, viewportHeight, baseFontSize)
+      convertUnits(child, viewportWidth, viewportHeight, baseFontSize, toNumber(converted.width), toNumber(converted.height))
     );
   }
   
@@ -283,7 +286,10 @@ function convertToPixels(
   viewportWidth: number,
   viewportHeight: number,
   baseFontSize: number,
-  elementFontSize?: number
+  elementFontSize?: number | string,
+  property?: 'width' | 'height',
+  parentWidth?: number,
+  parentHeight?: number
 ): number {
   if (value === undefined || value === null) return 0;
   if (typeof value === 'number') return value;
@@ -302,10 +308,20 @@ function convertToPixels(
   
   switch (unit) {
     case '%':
-      // For percentage, we need context - assume it's relative to viewport width for now
-      return (numValue / 100) * viewportWidth;
+      // Use parent context for percentages, fallback to viewport
+      if (property === 'width' && parentWidth !== undefined) {
+        return (numValue / 100) * parentWidth;
+      } else if (property === 'height' && parentHeight !== undefined) {
+        return (numValue / 100) * parentHeight;
+      } else {
+        // Fallback to viewport width for root elements or when parent context unavailable
+        return (numValue / 100) * viewportWidth;
+      }
     case 'em':
-      return numValue * (elementFontSize || baseFontSize);
+      const elementSize = typeof elementFontSize === 'string' 
+        ? convertToPixels(elementFontSize, viewportWidth, viewportHeight, baseFontSize)
+        : (elementFontSize || baseFontSize);
+      return numValue * elementSize;
     case 'rem':
       return numValue * baseFontSize;
     case 'vw':
@@ -375,8 +391,8 @@ function optimizeLayout(node: NodeData, isRoot: boolean = false): NodeData {
     // Merge parent properties into child where appropriate
     return {
       ...child,
-      x: (child.x || 0) + (node.x || 0),
-      y: (child.y || 0) + (node.y || 0),
+      x: toNumber(child.x) + toNumber(node.x),
+      y: toNumber(child.y) + toNumber(node.y),
       parentDisplay: node.parentDisplay // Preserve parent context
     };
   }
@@ -424,10 +440,10 @@ function canFlattenNode(node: NodeData): boolean {
  */
 function hasVisualProperties(node: NodeData): boolean {
   return !!(node.backgroundColor && !isTransparent(node.backgroundColor)) ||
-         !!(node.borderWidth && node.borderWidth > 0) ||
+         isPositiveNumber(node.borderWidth) ||
          !!(node.boxShadow) ||
          !!(node.opacity && node.opacity < 1) ||
-         !!(node.borderRadius && node.borderRadius > 0) ||
+         isPositiveNumber(node.borderRadius) ||
          !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left));
 }
 
@@ -474,7 +490,7 @@ function hasLayoutImpact(node: NodeData): boolean {
          !!(node.position === 'absolute' || node.position === 'relative' || node.position === 'fixed') ||
          !!(node.margin && (node.margin.top || node.margin.right || node.margin.bottom || node.margin.left)) ||
          !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left)) ||
-         !!(node.gap && node.gap > 0) ||
+         isPositiveNumber(node.gap) ||
          !!(node.flexGrow && node.flexGrow > 0) ||
          !!(node.flexShrink && node.flexShrink !== 1) ||
          !!(node.zIndex && node.zIndex !== 0);
@@ -502,8 +518,8 @@ function collapseMargins(node: NodeData): NodeData {
     const next = processedChildren[i + 1];
     
     if (current.margin && next.margin) {
-      const currentBottom = current.margin.bottom || 0;
-      const nextTop = next.margin.top || 0;
+      const currentBottom = toNumber(current.margin.bottom);
+      const nextTop = toNumber(next.margin.top);
       
       if (currentBottom > 0 && nextTop > 0) {
         // Collapse margins - use larger value

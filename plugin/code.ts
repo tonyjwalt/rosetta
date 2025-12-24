@@ -3,19 +3,19 @@
 // ============================================================================
 
 interface BoxModel {
-  top: number;
-  right: number;
-  bottom: number;
-  left: number;
+  top: number | string;
+  right: number | string;
+  bottom: number | string;
+  left: number | string;
 }
 
 interface NodeData {
   type?: string;
   name?: string;
-  x?: number;
-  y?: number;
-  width?: number;
-  height?: number;
+  x?: number | string;
+  y?: number | string;
+  width?: number | string;
+  height?: number | string;
 
   // Original CSS width/height values
   widthCSS?: string;
@@ -23,11 +23,11 @@ interface NodeData {
 
   // Background & Visual
   backgroundColor?: string;
-  borderRadius?: number;
+  borderRadius?: number | string;
   opacity?: number;
 
   // Border properties
-  borderWidth?: number;
+  borderWidth?: number | string;
   borderColor?: string;
   borderStyle?: string;
 
@@ -36,8 +36,8 @@ interface NodeData {
   margin?: BoxModel;
 
   // Width constraints
-  minWidth?: number | null;
-  maxWidth?: number | null;
+  minWidth?: number | string | null;
+  maxWidth?: number | string | null;
 
   // Layout properties
   display?: string;
@@ -59,7 +59,7 @@ interface NodeData {
   flexWrap?: string;
   flexGrow?: number;
   flexShrink?: number;
-  gap?: number;
+  gap?: number | string;
 
   // Box sizing and overflow
   boxSizing?: string;
@@ -74,13 +74,13 @@ interface NodeData {
   // Text properties
   text?: string;
   color?: string;
-  fontSize?: number;
+  fontSize?: number | string;
   fontFamily?: string;
   fontStyle?: string;
   fontWeight?: string;
   textAlign?: string;
   lineHeight?: string;
-  letterSpacing?: number;
+  letterSpacing?: number | string;
   textDecoration?: string;
   textTransform?: string;
 
@@ -194,6 +194,32 @@ function parseBoxShadow(boxShadow: string): Effect[] {
   }];
 }
 
+/**
+ * Checks if a value is a positive number (after conversion if it's a string)
+ */
+function isPositiveNumber(value: number | string | undefined): boolean {
+  if (value === undefined || value === null) return false;
+  if (typeof value === 'number') return value > 0;
+  if (typeof value === 'string') {
+    const num = parseFloat(value);
+    return !isNaN(num) && num > 0;
+  }
+  return false;
+}
+
+/**
+ * Converts a value to number (handling string conversion)
+ */
+function toNumber(value: number | string | undefined): number {
+  if (value === undefined || value === null) return 0;
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') {
+    const num = parseFloat(value);
+    return isNaN(num) ? 0 : num;
+  }
+  return 0;
+}
+
 // ============================================================================
 // NODE-FACTORY
 // ============================================================================
@@ -212,10 +238,10 @@ async function createFrame(data: NodeData): Promise<FrameNode> {
   }
 
   // Border/Stroke
-  if (data.borderWidth && data.borderWidth > 0) {
+  if (isPositiveNumber(data.borderWidth)) {
     const borderColor = parseColor(data.borderColor || '#000000');
     frame.strokes = [{ type: 'SOLID', color: borderColor }];
-    frame.strokeWeight = data.borderWidth;
+    frame.strokeWeight = toNumber(data.borderWidth);
 
     // Handle border style if needed (Figma has limited support)
     if (data.borderStyle === 'dashed') {
@@ -223,8 +249,8 @@ async function createFrame(data: NodeData): Promise<FrameNode> {
     }
   }
 
-  frame.cornerRadius = data.borderRadius || 0;
-  frame.resize(data.width || 100, data.height || 100);
+  frame.cornerRadius = toNumber(data.borderRadius);
+  frame.resize(toNumber(data.width) || 100, toNumber(data.height) || 100);
 
   // Opacity
   if (data.opacity !== undefined && data.opacity < 1) {
@@ -262,10 +288,10 @@ function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
 
   if (padding.top || padding.right || padding.bottom || padding.left) {
-    frame.paddingTop = padding.top;
-    frame.paddingRight = padding.right;
-    frame.paddingBottom = padding.bottom;
-    frame.paddingLeft = padding.left;
+    frame.paddingTop = toNumber(padding.top);
+    frame.paddingRight = toNumber(padding.right);
+    frame.paddingBottom = toNumber(padding.bottom);
+    frame.paddingLeft = toNumber(padding.left);
   }
 
   return frame;
@@ -282,7 +308,7 @@ function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
 function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   const flexDirection = data.flexDirection || 'row';
   frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
-  frame.itemSpacing = data.gap || 0;
+  frame.itemSpacing = toNumber(data.gap);
 
   // Flex containers: stretch width, hug height by default
   frame.primaryAxisSizingMode = "AUTO"; // Hug contents along main axis
@@ -291,7 +317,7 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Apply flex wrap
   if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
     frame.layoutWrap = "WRAP";
-    frame.counterAxisSpacing = data.gap || 0; // Set vertical gap for wrapping
+    frame.counterAxisSpacing = toNumber(data.gap); // Set vertical gap for wrapping
   }
 
   // Apply justify-content (primary axis alignment)
@@ -363,11 +389,11 @@ async function addTextNode(frame: FrameNode, data: NodeData): Promise<FrameNode>
     }
   }
 
-  textNode.fontSize = data.fontSize || 16;
+  textNode.fontSize = toNumber(data.fontSize) || 16;
 
   // Letter spacing
   if (data.letterSpacing !== undefined) {
-    textNode.letterSpacing = { value: data.letterSpacing, unit: "PIXELS" };
+    textNode.letterSpacing = { value: toNumber(data.letterSpacing), unit: "PIXELS" };
   }
 
   // Line height
@@ -433,11 +459,11 @@ async function createTextNode(data: NodeData): Promise<TextNode> {
     }
   }
 
-  textNode.fontSize = data.fontSize || 16;
+  textNode.fontSize = toNumber(data.fontSize) || 16;
 
   // Letter spacing
   if (data.letterSpacing !== undefined) {
-    textNode.letterSpacing = { value: data.letterSpacing, unit: "PIXELS" };
+    textNode.letterSpacing = { value: toNumber(data.letterSpacing), unit: "PIXELS" };
   }
 
   // Line height
@@ -524,31 +550,34 @@ function preprocessData(data: NodeData): NodeData {
   // Step 1: Add parent display context
   let processed = addParentDisplayStyle(data);
 
-  // Step 2: Resolve conflicting layouts
+  // Step 2: Convert CSS units to pixels
+  processed = convertUnits(processed);
+
+  // Step 3: Resolve conflicting layouts
   processed = resolveLayoutConflicts(processed);
 
-  // Step 3: Normalize positioning
+  // Step 4: Normalize positioning
   processed = normalizePositioning(processed);
 
-  // Step 4: Handle overflow
+  // Step 5: Handle overflow
   processed = handleOverflow(processed);
 
-  // Step 5: Collapse adjacent margins
+  // Step 6: Collapse adjacent margins
   processed = collapseMargins(processed);
 
-  // Step 6: Normalize margins to wrappers
+  // Step 7: Normalize margins to wrappers
   processed = normalizeNode(processed);
 
-  // Step 7: Generate meaningful layer names
+  // Step 8: Generate meaningful layer names
   processed = generateLayerNames(processed);
 
-  // Step 8: Optimize layout (flatten unnecessary nesting)
+  // Step 9: Optimize layout (flatten unnecessary nesting)
   processed = optimizeLayout(processed, true);
 
-  // Step 9: Remove invisible nodes
+  // Step 10: Remove invisible nodes
   processed = pruneInvisibleNodes(processed);
 
-  // Step 10: Clean up redundant defaults
+  // Step 11: Clean up redundant defaults
   processed = cleanupDefaults(processed);
 
   console.log('Preprocessing complete');
@@ -696,7 +725,7 @@ function generateNodeName(node: NodeData): string {
   }
 
   // Nodes with borders
-  if (node.borderWidth && node.borderWidth > 0) {
+  if (isPositiveNumber(node.borderWidth)) {
     return 'Border Box';
   }
 
@@ -712,14 +741,14 @@ function generateNodeName(node: NodeData): string {
  * @param baseFontSize - Base font size for rem calculations (default: 16)
  * @returns Node with units converted to pixels
  */
-function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeight: number = 1080, baseFontSize: number = 16): NodeData {
+function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeight: number = 1080, baseFontSize: number = 16, parentWidth?: number, parentHeight?: number): NodeData {
   const converted = { ...node };
 
   // Convert dimensional properties
-  converted.width = convertToPixels(node.width, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
-  converted.height = convertToPixels(node.height, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
-  converted.x = convertToPixels(node.x, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
-  converted.y = convertToPixels(node.y, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  converted.width = convertToPixels(node.width, viewportWidth, viewportHeight, baseFontSize, node.fontSize, 'width', parentWidth, parentHeight);
+  converted.height = convertToPixels(node.height, viewportWidth, viewportHeight, baseFontSize, node.fontSize, 'height', parentWidth, parentHeight);
+  converted.x = convertToPixels(node.x, viewportWidth, viewportHeight, baseFontSize, node.fontSize, 'width', parentWidth, parentHeight);
+  converted.y = convertToPixels(node.y, viewportWidth, viewportHeight, baseFontSize, node.fontSize, 'height', parentWidth, parentHeight);
 
   // Convert font size
   if (node.fontSize) {
@@ -773,7 +802,7 @@ function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeig
   // Recursively convert children
   if (node.children) {
     converted.children = node.children.map(child => 
-      convertUnits(child, viewportWidth, viewportHeight, baseFontSize)
+      convertUnits(child, viewportWidth, viewportHeight, baseFontSize, toNumber(converted.width), toNumber(converted.height))
     );
   }
 
@@ -794,7 +823,10 @@ function convertToPixels(
   viewportWidth: number,
   viewportHeight: number,
   baseFontSize: number,
-  elementFontSize?: number
+  elementFontSize?: number | string,
+  property?: 'width' | 'height',
+  parentWidth?: number,
+  parentHeight?: number
 ): number {
   if (value === undefined || value === null) return 0;
   if (typeof value === 'number') return value;
@@ -813,10 +845,20 @@ function convertToPixels(
 
   switch (unit) {
     case '%':
-      // For percentage, we need context - assume it's relative to viewport width for now
-      return (numValue / 100) * viewportWidth;
+      // Use parent context for percentages, fallback to viewport
+      if (property === 'width' && parentWidth !== undefined) {
+        return (numValue / 100) * parentWidth;
+      } else if (property === 'height' && parentHeight !== undefined) {
+        return (numValue / 100) * parentHeight;
+      } else {
+        // Fallback to viewport width for root elements or when parent context unavailable
+        return (numValue / 100) * viewportWidth;
+      }
     case 'em':
-      return numValue * (elementFontSize || baseFontSize);
+      const elementSize = typeof elementFontSize === 'string' 
+        ? convertToPixels(elementFontSize, viewportWidth, viewportHeight, baseFontSize)
+        : (elementFontSize || baseFontSize);
+      return numValue * elementSize;
     case 'rem':
       return numValue * baseFontSize;
     case 'vw':
@@ -886,8 +928,8 @@ function optimizeLayout(node: NodeData, isRoot: boolean = false): NodeData {
     // Merge parent properties into child where appropriate
     return {
       ...child,
-      x: (child.x || 0) + (node.x || 0),
-      y: (child.y || 0) + (node.y || 0),
+      x: toNumber(child.x) + toNumber(node.x),
+      y: toNumber(child.y) + toNumber(node.y),
       parentDisplay: node.parentDisplay // Preserve parent context
     };
   }
@@ -935,10 +977,10 @@ function canFlattenNode(node: NodeData): boolean {
  */
 function hasVisualProperties(node: NodeData): boolean {
   return !!(node.backgroundColor && !isTransparent(node.backgroundColor)) ||
-         !!(node.borderWidth && node.borderWidth > 0) ||
+         isPositiveNumber(node.borderWidth) ||
          !!(node.boxShadow) ||
          !!(node.opacity && node.opacity < 1) ||
-         !!(node.borderRadius && node.borderRadius > 0) ||
+         isPositiveNumber(node.borderRadius) ||
          !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left));
 }
 
@@ -985,7 +1027,7 @@ function hasLayoutImpact(node: NodeData): boolean {
          !!(node.position === 'absolute' || node.position === 'relative' || node.position === 'fixed') ||
          !!(node.margin && (node.margin.top || node.margin.right || node.margin.bottom || node.margin.left)) ||
          !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left)) ||
-         !!(node.gap && node.gap > 0) ||
+         isPositiveNumber(node.gap) ||
          !!(node.flexGrow && node.flexGrow > 0) ||
          !!(node.flexShrink && node.flexShrink !== 1) ||
          !!(node.zIndex && node.zIndex !== 0);
@@ -1013,8 +1055,8 @@ function collapseMargins(node: NodeData): NodeData {
     const next = processedChildren[i + 1];
 
     if (current.margin && next.margin) {
-      const currentBottom = current.margin.bottom || 0;
-      const nextTop = next.margin.top || 0;
+      const currentBottom = toNumber(current.margin.bottom);
+      const nextTop = toNumber(next.margin.top);
 
       if (currentBottom > 0 && nextTop > 0) {
         // Collapse margins - use larger value
@@ -1171,6 +1213,7 @@ function isZeroBoxModel(boxModel: BoxModel): boolean {
 // ============================================================================
 
 /// <reference types="@figma/plugin-typings" />
+
 
 
 
@@ -4202,7 +4245,7 @@ async function processData(rootData: NodeData) {
   // Create main container frame on the Figma page
   const mainFrame = figma.createFrame();
   mainFrame.name = "Imported Component";
-  mainFrame.resize(normalizedData.width || 400, normalizedData.height || 300);
+  mainFrame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
   figma.currentPage.appendChild(mainFrame);
   
   // Process all top-level children
@@ -4252,8 +4295,8 @@ async function processChildren(parentNode: FrameNode, parentData: NodeData) {
   for (const child of parentData.children) {    
     // Create child node and position it
     const childNode = await drawNode(child, parentNode);
-    childNode.x = (child.x || 0) - (parentData.x || 0) + padding.left;
-    childNode.y = (child.y || 0) - (parentData.y || 0) + padding.top;
+    childNode.x = toNumber(child.x) - toNumber(parentData.x) + toNumber(padding.left);
+    childNode.y = toNumber(child.y) - toNumber(parentData.y) + toNumber(padding.top);
   }
 }
 
