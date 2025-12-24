@@ -108,7 +108,7 @@
   - [x] Border properties (width, color, style)
   - [x] Box model (padding, margin)
   - [x] Layout properties (display, position, zIndex)
-  - [x] Flexbox properties (flexDirection, justifyContent, alignItems, gap)
+  - [x] Flexbox properties (flexDirection, justifyContent, alignItems, gap, flexWrap)
   - [x] Visual effects (boxShadow, textShadow, transform)
   - [x] Enhanced typography (lineHeight, letterSpacing, textDecoration)
 

@@ -94,6 +94,46 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame.counterAxisSpacing = data.gap || 0; // Set vertical gap for wrapping
   }
   
+  // Apply justify-content (primary axis alignment)
+  if (data.justifyContent) {
+    switch (data.justifyContent) {
+      case 'flex-start':
+      case 'start':
+        frame.primaryAxisAlignItems = "MIN";
+        break;
+      case 'center':
+        frame.primaryAxisAlignItems = "CENTER";
+        break;
+      case 'flex-end':
+      case 'end':
+        frame.primaryAxisAlignItems = "MAX";
+        break;
+      case 'space-between':
+        frame.primaryAxisAlignItems = "SPACE_BETWEEN";
+        break;
+    }
+  }
+  
+  // Apply align-items (counter axis alignment)
+  if (data.alignItems) {
+    switch (data.alignItems) {
+      case 'flex-start':
+      case 'start':
+        frame.counterAxisAlignItems = "MIN";
+        break;
+      case 'center':
+        frame.counterAxisAlignItems = "CENTER";
+        break;
+      case 'flex-end':
+      case 'end':
+        frame.counterAxisAlignItems = "MAX";
+        break;
+      case 'stretch':
+        frame.counterAxisAlignItems = "MIN"; // Figma handles stretch differently
+        break;
+    }
+  }
+  
   if (flexDirection === 'column') {
     frame.counterAxisSizingMode = (data.widthCSS !== 'auto') ? "FIXED" : "AUTO";
   } else {
