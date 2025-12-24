@@ -10,13 +10,152 @@ export function normalizeData(rootData: NodeData): NodeData {
   const withParentDisplay = addParentDisplayStyle(rootData);
   const collapsed = collapseMargins(withParentDisplay);
   const normalized = normalizeNode(collapsed);
-  const optimized = optimizeLayout(normalized, true);
+  const converted = convertUnits(normalized);
+  const optimized = optimizeLayout(converted, true);
   return pruneInvisibleNodes(optimized);
 }
 
 // ============================================================================
 // SUPPORT FUNCTIONS
 // ============================================================================
+
+/**
+ * Converts CSS units to pixels for consistent Figma rendering
+ * @param node - The node to process
+ * @param viewportWidth - Viewport width for vw calculations (default: 1920)
+ * @param viewportHeight - Viewport height for vh calculations (default: 1080)
+ * @param baseFontSize - Base font size for rem calculations (default: 16)
+ * @returns Node with units converted to pixels
+ */
+function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeight: number = 1080, baseFontSize: number = 16): NodeData {
+  const converted = { ...node };
+  
+  // Convert dimensional properties
+  converted.width = convertToPixels(node.width, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  converted.height = convertToPixels(node.height, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  converted.x = convertToPixels(node.x, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  converted.y = convertToPixels(node.y, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  
+  // Convert font size
+  if (node.fontSize) {
+    converted.fontSize = convertToPixels(node.fontSize, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  }
+  
+  // Convert letter spacing
+  if (node.letterSpacing) {
+    converted.letterSpacing = convertToPixels(node.letterSpacing, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  }
+  
+  // Convert line height (if it's a string with units)
+  if (node.lineHeight && typeof node.lineHeight === 'string') {
+    const convertedValue = convertToPixels(node.lineHeight, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+    converted.lineHeight = convertedValue.toString();
+  }
+  
+  // Convert border properties
+  if (node.borderWidth) {
+    converted.borderWidth = convertToPixels(node.borderWidth, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  }
+  if (node.borderRadius) {
+    converted.borderRadius = convertToPixels(node.borderRadius, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  }
+  
+  // Convert padding
+  if (node.padding) {
+    converted.padding = {
+      top: convertToPixels(node.padding.top, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
+      right: convertToPixels(node.padding.right, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
+      bottom: convertToPixels(node.padding.bottom, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
+      left: convertToPixels(node.padding.left, viewportWidth, viewportHeight, baseFontSize, node.fontSize)
+    };
+  }
+  
+  // Convert margin
+  if (node.margin) {
+    converted.margin = {
+      top: convertToPixels(node.margin.top, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
+      right: convertToPixels(node.margin.right, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
+      bottom: convertToPixels(node.margin.bottom, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
+      left: convertToPixels(node.margin.left, viewportWidth, viewportHeight, baseFontSize, node.fontSize)
+    };
+  }
+  
+  // Convert gap
+  if (node.gap) {
+    converted.gap = convertToPixels(node.gap, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+  }
+  
+  // Recursively convert children
+  if (node.children) {
+    converted.children = node.children.map(child => 
+      convertUnits(child, viewportWidth, viewportHeight, baseFontSize)
+    );
+  }
+  
+  return converted;
+}
+
+/**
+ * Converts a CSS value to pixels
+ * @param value - The value to convert (number or string with units)
+ * @param viewportWidth - Viewport width for vw calculations
+ * @param viewportHeight - Viewport height for vh calculations
+ * @param baseFontSize - Base font size for rem calculations
+ * @param elementFontSize - Element font size for em calculations
+ * @returns Value in pixels
+ */
+function convertToPixels(
+  value: number | string | undefined,
+  viewportWidth: number,
+  viewportHeight: number,
+  baseFontSize: number,
+  elementFontSize?: number
+): number {
+  if (value === undefined || value === null) return 0;
+  if (typeof value === 'number') return value;
+  
+  const stringValue = String(value).trim();
+  if (!stringValue) return 0;
+  
+  // Extract number and unit
+  const match = stringValue.match(/^([+-]?\d*\.?\d+)(.*)$/);
+  if (!match) return 0;
+  
+  const numValue = parseFloat(match[1]);
+  const unit = match[2].trim().toLowerCase();
+  
+  if (!unit || unit === 'px') return numValue;
+  
+  switch (unit) {
+    case '%':
+      // For percentage, we need context - assume it's relative to viewport width for now
+      return (numValue / 100) * viewportWidth;
+    case 'em':
+      return numValue * (elementFontSize || baseFontSize);
+    case 'rem':
+      return numValue * baseFontSize;
+    case 'vw':
+      return (numValue / 100) * viewportWidth;
+    case 'vh':
+      return (numValue / 100) * viewportHeight;
+    case 'vmin':
+      return (numValue / 100) * Math.min(viewportWidth, viewportHeight);
+    case 'vmax':
+      return (numValue / 100) * Math.max(viewportWidth, viewportHeight);
+    case 'pt':
+      return numValue * (96 / 72); // 1pt = 1/72 inch, 96 DPI
+    case 'pc':
+      return numValue * 16; // 1pc = 12pt = 16px
+    case 'in':
+      return numValue * 96; // 1in = 96px at 96 DPI
+    case 'cm':
+      return numValue * (96 / 2.54); // 1cm = 1/2.54 inch
+    case 'mm':
+      return numValue * (96 / 25.4); // 1mm = 1/25.4 inch
+    default:
+      return numValue; // Fallback to numeric value
+  }
+}
 
 /**
  * Adds parent display style to each node

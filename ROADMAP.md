@@ -5,8 +5,8 @@
 - [x] **Margin collapse**: Implement CSS margin collapse between adjacent elements
 - [x] **Margin-to-wrapper conversion**: Wrap nodes with margins in transparent containers
 - [x] **Layout optimization**: Flatten unnecessary nesting and remove wrapper divs with single children
-- [ ] **CSS property normalization**:
-  - [ ] Unit conversion (%, em, rem, vw, vh to pixels)
+- [x] **CSS property normalization**:
+  - [x] Unit conversion (%, em, rem, vw, vh to pixels)
   - [ ] Default value cleanup (remove properties set to defaults)
   - [ ] Font fallback resolution (handle font-family lists)
 - [ ] **Layout system fixes**:
