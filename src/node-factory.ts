@@ -1,7 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { NodeData } from './types';
-import { isTransparent, parseColor, getFontStyle } from './utils';
+import { isTransparent, parseColor, getFontStyle, parseBoxShadow } from './utils';
 
 export async function createFrame(data: NodeData): Promise<FrameNode> {
   const frame = figma.createFrame();
@@ -34,6 +34,11 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     frame.opacity = data.opacity;
   }
   
+  // Box Shadow
+  if (data.boxShadow) {
+    frame.effects = parseBoxShadow(data.boxShadow);
+  }
+  
   return frame;
 }
 
@@ -49,6 +54,12 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Set sizing mode after layout mode is established
   frame.primaryAxisAlignItems = "MIN";
   frame.counterAxisAlignItems = "MIN";
+  
+  // Center align button content regardless of layout type
+  if (data.type === "BUTTON") {
+    frame.primaryAxisAlignItems = "CENTER";
+    frame.counterAxisAlignItems = "CENTER";
+  }
   
   // Apply padding
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };

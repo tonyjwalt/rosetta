@@ -126,6 +126,36 @@ function getFontStyle(fontWeight: string): string {
   }
 }
 
+// Parse CSS box-shadow to Figma effects
+function parseBoxShadow(boxShadow: string): Effect[] {
+  if (!boxShadow || boxShadow === 'none') return [];
+
+  // Simple parser for basic box-shadow: "rgba(0, 0, 0, 0.1) 0px 4px 16px 0px"
+  const match = boxShadow.match(/(rgba?\([^)]+\))\s+([\d.-]+)px\s+([\d.-]+)px\s+([\d.-]+)px(?:\s+([\d.-]+)px)?/);
+
+  if (!match) return [];
+
+  const [, colorStr, offsetX, offsetY, blur, spread] = match;
+  const color = parseColor(colorStr);
+
+  // Extract alpha from rgba if present
+  let alpha = 1;
+  const alphaMatch = colorStr.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/);
+  if (alphaMatch) {
+    alpha = parseFloat(alphaMatch[1]);
+  }
+
+  return [{
+    type: 'DROP_SHADOW',
+    color: { ...color, a: alpha },
+    offset: { x: parseFloat(offsetX), y: parseFloat(offsetY) },
+    radius: parseFloat(blur),
+    spread: spread ? parseFloat(spread) : 0,
+    visible: true,
+    blendMode: 'NORMAL'
+  }];
+}
+
 // ============================================================================
 // NODE-FACTORY
 // ============================================================================
@@ -163,6 +193,11 @@ async function createFrame(data: NodeData): Promise<FrameNode> {
     frame.opacity = data.opacity;
   }
 
+  // Box Shadow
+  if (data.boxShadow) {
+    frame.effects = parseBoxShadow(data.boxShadow);
+  }
+
   return frame;
 }
 
@@ -178,6 +213,12 @@ function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Set sizing mode after layout mode is established
   frame.primaryAxisAlignItems = "MIN";
   frame.counterAxisAlignItems = "MIN";
+
+  // Center align button content regardless of layout type
+  if (data.type === "BUTTON") {
+    frame.primaryAxisAlignItems = "CENTER";
+    frame.counterAxisAlignItems = "CENTER";
+  }
 
   // Apply padding
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };

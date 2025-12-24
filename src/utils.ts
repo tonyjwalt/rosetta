@@ -41,3 +41,33 @@ export function getFontStyle(fontWeight: string): string {
     return "Regular";
   }
 }
+
+// Parse CSS box-shadow to Figma effects
+export function parseBoxShadow(boxShadow: string): Effect[] {
+  if (!boxShadow || boxShadow === 'none') return [];
+  
+  // Simple parser for basic box-shadow: "rgba(0, 0, 0, 0.1) 0px 4px 16px 0px"
+  const match = boxShadow.match(/(rgba?\([^)]+\))\s+([\d.-]+)px\s+([\d.-]+)px\s+([\d.-]+)px(?:\s+([\d.-]+)px)?/);
+  
+  if (!match) return [];
+  
+  const [, colorStr, offsetX, offsetY, blur, spread] = match;
+  const color = parseColor(colorStr);
+  
+  // Extract alpha from rgba if present
+  let alpha = 1;
+  const alphaMatch = colorStr.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/);
+  if (alphaMatch) {
+    alpha = parseFloat(alphaMatch[1]);
+  }
+  
+  return [{
+    type: 'DROP_SHADOW',
+    color: { ...color, a: alpha },
+    offset: { x: parseFloat(offsetX), y: parseFloat(offsetY) },
+    radius: parseFloat(blur),
+    spread: spread ? parseFloat(spread) : 0,
+    visible: true,
+    blendMode: 'NORMAL'
+  }];
+}

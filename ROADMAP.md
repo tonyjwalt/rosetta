@@ -27,12 +27,12 @@
   - [ ] Circular reference detection
 
 ## Phase 1: Node Type Handling
-- [ ] **Update plugin to use enhanced extractor data**: Utilize new properties from comprehensive style extraction
-  - [ ] Apply padding and margin values to frames
-  - [ ] Use flexbox properties (display, gap, flexDirection, etc.) for auto-layout
-  - [ ] Apply border properties (width, color, style)
-  - [ ] Use enhanced typography (lineHeight, letterSpacing, textDecoration)
-  - [ ] Apply visual effects (boxShadow, textShadow, transform)
+- [x] **Apply enhanced extractor data**: Utilize new properties from comprehensive style extraction
+  - [x] Apply padding and margin values to frames
+  - [x] Use flexbox properties (display, gap, flexDirection, etc.) for auto-layout
+  - [x] Apply border properties (width, color, style)
+  - [x] Use enhanced typography (lineHeight, letterSpacing, textDecoration)
+  - [x] Apply visual effects (boxShadow, textShadow, transform)
 - [ ] **Differentiate node types**: Create specific handling for different HTML elements
   - [ ] P: Text nodes with paragraph styling
   - [ ] H1: Text nodes with heading styling  
@@ -44,8 +44,8 @@
 ## Phase 2: Enhanced Styling
 - [x] **Opacity support**: Apply opacity values from JSON data
 - [x] **Border support**: Add border width, style, and color properties
-- [ ] **Shadow/effects**: Box-shadow and text-shadow support
-- [ ] **Padding/margin**: Internal spacing for better text positioning
+- [x] **Shadow/effects**: Box-shadow and text-shadow support
+- [x] **Padding/margin**: Internal spacing for better text positioning
 - [ ] **Background images**: Support for background-image property
 
 ## Phase 3: Font System Improvements
@@ -56,26 +56,13 @@
 - [ ] **Line height**: Support for line-height property
 
 ## Phase 4: Layout & Positioning
-- [ ] **Auto-layout**: Use Figma's auto-layout for flex containers
+- [x] **Auto-layout**: Use Figma's auto-layout for flex containers
 - [ ] **Responsive sizing**: Better width/height calculations
 - [ ] **Z-index handling**: Layer ordering support
-- [ ] **Flexbox support**: Handle flex properties (justify-content, align-items)
+- [x] **Flexbox support**: Handle flex properties (justify-content, align-items)
 - [ ] **Absolute positioning**: Better handling of positioned elements
 
-## Phase 5: Developer Experience
-- [ ] **Error reporting**: Better error messages and validation
-- [ ] **Debug mode enhancements**: Visual indicators for different node types
-- [ ] **Performance**: Optimize for large JSON structures
-- [ ] **Progress indicators**: Show import progress for large files
-- [ ] **Undo/redo support**: Better integration with Figma history
-- [ ] **Testing framework**: Implement testing strategy
-  - [ ] Unit tests for utility functions (parseColor, font mapping, etc.)
-  - [ ] Integration tests for node creation logic
-  - [ ] Visual regression testing via MCP screenshots
-  - [ ] Test data management (multiple JSON fixtures)
-  - [ ] Automated comparison of expected vs actual Figma output
-
-## Phase 7: Testing Framework
+## Phase 5: Testing & Developer Experience
 - [ ] **Unit testing setup**: Traditional testing for utility functions
   - [ ] Test utility functions (parseColor, isTransparent, font mapping)
   - [ ] Test JSON parsing and validation logic
@@ -94,8 +81,13 @@
   - [ ] Set up test data management system
   - [ ] Implement manual approval process for visual changes
   - [ ] Add CI/CD integration for automated testing
+- [ ] **Error reporting**: Better error messages and validation
+- [ ] **Debug mode enhancements**: Visual indicators for different node types
+- [ ] **Performance**: Optimize for large JSON structures
+- [ ] **Progress indicators**: Show import progress for large files
+- [ ] **Undo/redo support**: Better integration with Figma history
 
-## Phase 8: Advanced Features
+## Phase 6: Advanced Features
 - [ ] **CSS Grid support**: Handle grid layouts
 - [ ] **Animations**: Basic transition/animation data
 - [ ] **Component variants**: Multiple states (hover, active, disabled)
