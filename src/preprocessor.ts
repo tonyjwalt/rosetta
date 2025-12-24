@@ -138,6 +138,8 @@ function normalizeNode(node: NodeData): NodeData {
       display: 'block',
       padding: margin, // Convert margin to wrapper padding
       parentDisplay: node.parentDisplay,
+      heightCSS: 'auto',
+      widthCSS: 'auto',
       children: [normalizedNode]
     };
     

@@ -153,25 +153,14 @@ function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   const display = data.display || 'block';
 
   if (display === 'block') {
-    frame.layoutMode = "VERTICAL";
-    frame.itemSpacing = 0;
+    frame = applyBlockLayout(frame, data);
   } else if (display === 'flex') {
-    const flexDirection = data.flexDirection || 'row';
-    frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
-    frame.itemSpacing = data.gap || 0;
+    frame = applyFlexLayout(frame, data);
   }
 
   // Set sizing mode after layout mode is established
   frame.primaryAxisAlignItems = "MIN";
   frame.counterAxisAlignItems = "MIN";
-  frame.counterAxisSizingMode = "AUTO";
-  frame.primaryAxisSizingMode = "AUTO";
-
-  // Buttons should stretch to fill their container and center their content
-  // if (data.type === "BUTTON" || data.parentDisplay === "flex") {
-  //   frame.primaryAxisAlignItems = "CENTER";
-  //   frame.counterAxisAlignItems = "CENTER";
-  // }
 
   // Apply padding - for wrapped nodes, don't add margins since wrapper handles them
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
@@ -183,6 +172,28 @@ function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame.paddingLeft = padding.left;
   }
 
+  return frame;
+}
+
+function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
+  frame.layoutMode = "VERTICAL";
+  frame.itemSpacing = 0;
+  console.log(data.type ,data.heightCSS);
+  frame.primaryAxisSizingMode = (data.heightCSS === 'auto') ? "AUTO" : "FIXED";
+  frame.counterAxisSizingMode = "AUTO";
+  return frame;
+}
+
+function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
+  const flexDirection = data.flexDirection || 'row';
+  frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
+  frame.itemSpacing = data.gap || 0;
+  frame.primaryAxisSizingMode = "AUTO";
+  if (flexDirection === 'column') {
+    frame.counterAxisSizingMode = (data.widthCSS !== 'auto') ? "FIXED" : "AUTO";
+  } else {
+    frame.counterAxisSizingMode = (data.heightCSS !== 'auto') ? "FIXED" : "AUTO";
+  }
   return frame;
 }
 
@@ -280,7 +291,6 @@ async function createTextNode(data: NodeData): Promise<TextNode> {
 }
 
 function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
-  // Handle external layout properties that should be set after children are processed
 
   // direct flex children should stretch to fill their container
   if (data.parentDisplay === "flex" && data.heightCSS === "auto") {
@@ -437,6 +447,8 @@ function normalizeNode(node: NodeData): NodeData {
       display: 'block',
       padding: margin, // Convert margin to wrapper padding
       parentDisplay: node.parentDisplay,
+      heightCSS: 'auto',
+      widthCSS: 'auto',
       children: [normalizedNode]
     };
 
