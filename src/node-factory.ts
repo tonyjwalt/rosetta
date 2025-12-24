@@ -154,8 +154,8 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
 export function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Handle external layout properties that should be set after children are processed
   
-  // Buttons should stretch to fill their container
-  if (data.type === "BUTTON" || data.parentDisplay === "flex") {
+  // direct flex children should stretch to fill their container
+  if (data.parentDisplay === "flex" && data.heightCSS === "auto") {
     frame.layoutAlign = "STRETCH";
     frame.primaryAxisSizingMode = "FIXED";
   }
