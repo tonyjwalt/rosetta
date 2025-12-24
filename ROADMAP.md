@@ -8,7 +8,6 @@
 - [x] **CSS property normalization**:
   - [x] Unit conversion (%, em, rem, vw, vh to pixels)
   - [x] Default value cleanup (remove properties set to defaults)
-  - [ ] Font fallback resolution (handle font-family lists)
 - [ ] **Layout system fixes**:
   - [ ] Resolve conflicting layouts (flex vs float)
   - [ ] Normalize positioning (relative with no offsets → static)
@@ -50,7 +49,8 @@
 
 ## Phase 3: Font System Improvements
 - [ ] **Font weight validation**: Check available font styles before loading
-- [ ] **Font fallback chain**: Better handling of unavailable fonts
+- [ ] **Font fallback chain**: Better handling of unavailable fonts (moved from preprocessing)
+- [ ] **Font fallback resolution**: Parse font-family lists and test availability with figma.loadFontAsync
 - [ ] **Custom font loading**: Support for non-system fonts
 - [ ] **Font size units**: Handle rem, em, px conversions
 - [x] **Line height**: Support for line-height property
