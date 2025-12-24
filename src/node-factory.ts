@@ -29,6 +29,11 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
   frame.cornerRadius = data.borderRadius || 0;
   frame.resize(data.width || 100, data.height || 100);
   
+  // Opacity
+  if (data.opacity !== undefined && data.opacity < 1) {
+    frame.opacity = data.opacity;
+  }
+  
   return frame;
 }
 

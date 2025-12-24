@@ -42,7 +42,7 @@
 - [ ] Add node-specific styling logic
 
 ## Phase 2: Enhanced Styling
-- [ ] **Opacity support**: Apply opacity values from JSON data
+- [x] **Opacity support**: Apply opacity values from JSON data
 - [x] **Border support**: Add border width, style, and color properties
 - [ ] **Shadow/effects**: Box-shadow and text-shadow support
 - [ ] **Padding/margin**: Internal spacing for better text positioning
