@@ -604,12 +604,6 @@ function normalizeNode(node: NodeData): NodeData {
 function cleanupDefaults(node: NodeData): NodeData {
   const cleaned = { ...node };
   
-  // Remove zero margins
-  // Temporarily disabled to debug margin wrapper issue
-  // if (cleaned.margin && isZeroBoxModel(cleaned.margin)) {
-  //   delete cleaned.margin;
-  // }
-  
   // Remove zero padding
   if (cleaned.padding && isZeroBoxModel(cleaned.padding)) {
     delete cleaned.padding;

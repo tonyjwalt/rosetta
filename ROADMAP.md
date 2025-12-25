@@ -134,8 +134,8 @@
   - [ ] Split preprocessing pipeline into smaller, focused functions
   - [ ] Add proper TypeScript interfaces for all node types
 - [ ] **Code quality fixes**:
-  - [ ] Remove commented-out code in cleanupDefaults()
-  - [ ] Fix build system creating duplicate functions
+  - [x] Remove commented-out code in cleanupDefaults()
+  - [x] Fix build system creating duplicate functions
   - [ ] Improve error handling and user feedback
 - [x] Add unit tests for utility functions
 - [ ] **Performance optimizations**:
