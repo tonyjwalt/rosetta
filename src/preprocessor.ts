@@ -556,6 +556,22 @@ function normalizeNode(node: NodeData): NodeData {
   const hasMargin = margin && (margin.top || margin.right || margin.bottom || margin.left);
   
   if (hasMargin) {
+    // Remove margin from original node and adjust positioning first
+    const nodeWithoutMargin = {
+      ...normalizedNode,
+      x: 0, // Reset position since it's now relative to wrapper
+      y: 0
+      // Keep original sizing behavior - don't force fill
+    };
+    
+    // Remove margin from the node
+    delete nodeWithoutMargin.margin;
+    
+    // Recursively normalize children
+    if (nodeWithoutMargin.children) {
+      nodeWithoutMargin.children = nodeWithoutMargin.children.map(child => normalizeNode(child));
+    }
+    
     // Create wrapper node for margins
     const wrapper: NodeData = {
       type: `${node.type || 'DIV'}_WRAPPER`,
@@ -567,23 +583,14 @@ function normalizeNode(node: NodeData): NodeData {
       display: 'block',
       padding: margin, // Convert margin to wrapper padding
       parentDisplay: node.parentDisplay,
-      heightCSS: 'auto',
-      widthCSS: 'auto',
-      children: [normalizedNode]
+      // Inherit sizing behavior from the original node
+      widthCSS: node.widthCSS,
+      heightCSS: node.heightCSS,
+      // Inherit flex properties if the node was a flex item
+      flexGrow: node.flexGrow,
+      flexShrink: node.flexShrink,
+      children: [nodeWithoutMargin]
     };
-    
-    // Remove margin from original node and adjust positioning
-    normalizedNode = {
-      ...normalizedNode,
-      margin: { top: 0, right: 0, bottom: 0, left: 0 }, // Set to 0 so they aren't counted
-      x: 0, // Reset position since it's now relative to wrapper
-      y: 0
-    };
-    
-    // Recursively normalize children
-    if (normalizedNode.children) {
-      normalizedNode.children = normalizedNode.children.map(child => normalizeNode(child));
-    }
     
     return wrapper;
   }

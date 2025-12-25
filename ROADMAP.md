@@ -10,7 +10,7 @@
   - [x] Default value cleanup (remove properties set to defaults)
 - [x] **Preprocessor module**: Separate preprocessing logic into dedicated module
 - [ ] **Layout system fixes**:
-  - [ ] **Flex margin behavior**: Fix margin handling for flex items (wrapper conflicts with flex layout)
+  - [x] **Flex margin behavior**: Fix margin handling for flex items (wrapper conflicts with flex layout)
   - [x] Resolve conflicting layouts (flex vs float)
   - [x] Normalize positioning (relative with no offsets → static)
   - [x] Handle overflow (convert overflow: hidden to clipping)

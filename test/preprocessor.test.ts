@@ -106,9 +106,9 @@ describe('preprocessData', () => {
     expect(result.type).toBe('DIV_WRAPPER');
     expect(result.padding).toEqual({ top: 10, right: 5, bottom: 10, left: 5 });
     expect(result.children).toHaveLength(1);
-    // The child retains original position since wrapper handles the margin offset
-    expect(result.children![0].x).toBe(10);
-    expect(result.children![0].y).toBe(20);
+    // The child should be positioned at (0,0) relative to wrapper since wrapper handles positioning
+    expect(result.children![0].x).toBe(0);
+    expect(result.children![0].y).toBe(0);
   });
 
   test('processes margin collapse logic', () => {
