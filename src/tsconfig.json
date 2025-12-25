@@ -1,0 +1,11 @@
+{
+  "extends": "../plugin/tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../plugin",
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": [
+    "**/*.ts"
+  ]
+}

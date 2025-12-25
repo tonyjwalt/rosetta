@@ -26,6 +26,10 @@
   - [ ] Bounds checking (reasonable limits for dimensions/positions)
   - [ ] Property validation (invalid CSS values → fallbacks)
   - [ ] Circular reference detection
+- [ ] **Pipeline refactoring**:
+  - [ ] Break down complex preprocessing functions (convertUnits, preprocessData)
+  - [ ] Reduce cognitive complexity of 11-step pipeline
+  - [ ] Optimize performance for large JSON structures (>1000 nodes)
 
 ## Phase 1: Node Type Handling
 - [x] **Apply enhanced extractor data**: Utilize new properties from comprehensive style extraction
@@ -78,6 +82,7 @@
   - [ ] Test complete JSON-to-Figma workflows
   - [ ] Verify node hierarchy, positioning, styling via MCP
   - [ ] Test error handling and edge cases
+  - [ ] Add integration tests with real-world JSON data
 - [x] **Test infrastructure**
   - [x] Create `test/fixtures/` directory for test JSON data
   - [x] Set up test data management system
@@ -88,6 +93,10 @@
 - [ ] **Performance**: Optimize for large JSON structures
 - [ ] **Progress indicators**: Show import progress for large files
 - [ ] **Undo/redo support**: Better integration with Figma history
+- [ ] **Build system improvements**:
+  - [x] Fix bundled code.ts generation (add to .gitignore)
+  - [x] Eliminate function duplication in build process
+  - [x] Consider replacing custom bundler with Webpack/Rollup
 
 ## Phase 6: Advanced Features
 - [ ] **CSS Grid support**: Handle grid layouts
@@ -120,8 +129,19 @@
 - [x] **Preprocessing pipeline**: 10-step data normalization and optimization
 
 ## Technical Debt
-- [ ] Add proper TypeScript interfaces for all node types
-- [ ] Improve error handling and user feedback
+- [ ] **Architecture improvements**:
+  - [ ] Separate UI logic from core processing in main.ts
+  - [ ] Split preprocessing pipeline into smaller, focused functions
+  - [ ] Add proper TypeScript interfaces for all node types
+- [ ] **Code quality fixes**:
+  - [ ] Remove commented-out code in cleanupDefaults()
+  - [ ] Fix build system creating duplicate functions
+  - [ ] Improve error handling and user feedback
 - [x] Add unit tests for utility functions
-- [ ] Optimize font loading performance
-- [ ] Clean up debug data management
+- [ ] **Performance optimizations**:
+  - [ ] Optimize font loading performance
+  - [ ] Optimize preprocessing for large JSON structures
+- [ ] **Build system**:
+  - [x] Fix bundled plugin/code.ts (should be generated, not committed)
+  - [ ] Clean up debug data management
+  - [x] Evaluate standard bundler alternatives
