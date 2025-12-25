@@ -1,0 +1,82 @@
+# Development Standards & Pragmatic Principles
+
+This document defines the coding standards and workflow for this project. Use these rules as a guide for generating, refactoring, and explaining code.
+
+## ⚖️ The Core Philosophy: Pragmatism over Dogma
+* **Critical Thinking:** Rules are defaults, not laws. If a "best practice" (like DRY) creates excessive complexity or hinders readability, prioritize **simplicity and clarity**.
+* **Context is King:** Evaluate the "Cost of Change." If a design is technically "correct" but makes future changes 10x harder, it is a bad design.
+* **Ask, Don't Assume:** If following these rules creates a conflict or "Gold Plating," stop and ask for clarification.
+
+---
+
+## 🏗 Workflow: SDD & TDD
+
+### 1. Spec-Driven Development (SDD)
+* **Verify the "What":** Before implementation, ensure the requirements are clear. 
+* **The Execution Plan:** For complex tasks, provide a high-level plan or "Contract" (Pre-conditions, Post-conditions, and Invariants) for approval before writing code.
+
+### 2. Test-Driven Development (TDD)
+* **The Red-Green-Refactor Cycle:** 1.  **Red:** Write a test that accurately captures the requirement.
+    2.  **Verification:** Explicitly confirm/explain why the test fails before writing the implementation. Never trust a test you haven't seen fail.
+    3.  **Green:** Write the minimum code necessary to pass the test.
+    4.  **Refactor:** Clean up the code while keeping the tests passing.
+* **Pragmatic Paranoia:** Focus on meaningful tests. Don't test trivial code; test complex logic, boundary conditions, and "impossible" edge cases.
+
+---
+
+## 📖 Code Literacy & Structure
+
+### 1. The Narrative Flow (The Stepdown Rule)
+* **Top-Down Storytelling:** Organize files so they read like a newspaper article.
+    * **Public/Entry Functions:** Place high-level "intent" functions at the top.
+    * **Support Functions:** Place low-level "implementation" details and helper functions toward the bottom.
+* **Read Like a Sentence:** Function names should be clear and descriptive. The main logic should read like a sequence of high-level steps.
+
+### 2. Flat Scoping & Indentation
+* **Minimize Scopes:** Avoid deeply nested `if/else` or `try/catch` blocks. Aim for a maximum of 2–3 levels of indentation.
+* **Guard Clauses:** Use early returns to handle edge cases and errors. This keeps the "happy path" flat and easy to follow.
+* **Extract for Clarity:** If a function body becomes long or contains multiple levels of abstraction, extract the logic into a named support function.
+
+### 3. Naming & Intent
+* **Domain Language:** Use terminology from the business domain rather than technical implementation details.
+* **Intent-Based Naming:** Name variables and functions based on *why* they exist, not *what* they are (e.g., `isSubscriptionActive` vs `userStatusFlag`).
+
+---
+
+## 🛠 Implementation Examples
+
+### Guard Clauses (Preferred)
+```javascript
+// GOOD: Flat and readable
+function calculateDiscount(user, price) {
+  if (!user.isPremium) return 0;
+  if (price < 100) return 0;
+
+  return price * 0.1;
+}
+
+// BAD: Deeply nested
+function calculateDiscount(user, price) {
+  if (user.isPremium) {
+    if (price >= 100) {
+      return price * 0.1;
+    }
+  }
+  return 0;
+}
+```
+
+### Step Down Rule
+```javascript
+// 1. High-level intent at the top
+export function processOrder(order) {
+  validateOrder(order);
+  applyDiscounts(order);
+  saveToDatabase(order);
+}
+
+// 2. Implementation details follow below
+function validateOrder(order) { /* ... */ }
+function applyDiscounts(order) { /* ... */ }
+function saveToDatabase(order) { /* ... */ }
+```
