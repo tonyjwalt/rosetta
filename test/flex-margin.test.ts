@@ -68,16 +68,16 @@ describe('Flex Margin Integration Tests', () => {
     });
 
     it('should preserve original sizing behavior when wrapping', () => {
-      // Test 1: Node with widthCSS: 'hug' should continue hugging
-      const huggingInput: NodeData = {
+      // Test 1: Node with widthCSS: 'auto' should continue auto-sizing
+      const autoInput: NodeData = {
         type: 'SECTION',
         x: 0,
         y: 0,
         width: 200,
         height: 100,
         display: 'flex',
-        widthCSS: 'hug',
-        heightCSS: 'hug',
+        widthCSS: 'auto',
+        heightCSS: 'auto',
         margin: { top: 0, right: 0, bottom: 24, left: 0 },
         children: [
           {
@@ -91,25 +91,25 @@ describe('Flex Margin Integration Tests', () => {
         ]
       };
 
-      const huggingResult = preprocessData(huggingInput);
-      const huggingWrapper = huggingResult;
-      const huggingFlex = huggingWrapper.children?.[0];
+      const autoResult = preprocessData(autoInput);
+      const autoWrapper = autoResult;
+      const autoFlex = autoWrapper.children?.[0];
       
-      expect(huggingWrapper.widthCSS).toBe('hug'); // Wrapper inherits hug
-      expect(huggingWrapper.heightCSS).toBe('hug');
-      expect(huggingFlex?.widthCSS).toBe('hug'); // Flex container keeps hug
-      expect(huggingFlex?.heightCSS).toBe('hug');
+      expect(autoWrapper.widthCSS).toBe('auto'); // Wrapper inherits auto
+      expect(autoWrapper.heightCSS).toBe('auto');
+      expect(autoFlex?.widthCSS).toBe('auto'); // Flex container keeps auto
+      expect(autoFlex?.heightCSS).toBe('auto');
 
-      // Test 2: Node with widthCSS: 'fill' should continue filling
-      const fillingInput: NodeData = {
+      // Test 2: Node with widthCSS: '100%' should continue filling
+      const fillInput: NodeData = {
         type: 'SECTION',
         x: 0,
         y: 0,
         width: 1000,
         height: 100,
         display: 'flex',
-        widthCSS: 'fill',
-        heightCSS: 'fill',
+        widthCSS: '100%',
+        heightCSS: '100%',
         margin: { top: 0, right: 0, bottom: 24, left: 0 },
         children: [
           {
@@ -124,14 +124,14 @@ describe('Flex Margin Integration Tests', () => {
         ]
       };
 
-      const fillingResult = preprocessData(fillingInput);
-      const fillingWrapper = fillingResult;
-      const fillingFlex = fillingWrapper.children?.[0];
+      const fillResult = preprocessData(fillInput);
+      const fillWrapper = fillResult;
+      const fillFlex = fillWrapper.children?.[0];
       
-      expect(fillingWrapper.widthCSS).toBe('fill'); // Wrapper inherits fill
-      expect(fillingWrapper.heightCSS).toBe('fill');
-      expect(fillingFlex?.widthCSS).toBe('fill'); // Flex container keeps fill
-      expect(fillingFlex?.heightCSS).toBe('fill');
+      expect(fillWrapper.widthCSS).toBe('100%'); // Wrapper inherits 100%
+      expect(fillWrapper.heightCSS).toBe('100%');
+      expect(fillFlex?.widthCSS).toBe('100%'); // Flex container keeps 100%
+      expect(fillFlex?.heightCSS).toBe('100%');
     });
 
     it('should handle nested flex containers with margins', () => {
