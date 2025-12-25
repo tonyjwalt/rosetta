@@ -99,9 +99,19 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
   frame.itemSpacing = toNumber(data.gap);
   
-  // Flex containers: stretch width, hug height by default
-  frame.primaryAxisSizingMode = "AUTO"; // Hug contents along main axis
-  frame.counterAxisSizingMode = "AUTO"; // Will be overridden by external layout
+  // Flex containers: hug contents along main axis by default
+  frame.primaryAxisSizingMode = "AUTO";
+  
+  // Set counter axis sizing based on widthCSS for horizontal flex (or heightCSS for vertical)
+  if (flexDirection === 'row') {
+    // For horizontal flex, counter axis is width - use FIXED to allow stretching
+    frame.counterAxisSizingMode = (data.widthCSS === "auto" || !data.widthCSS) ? "FIXED" : "AUTO";
+    console.log('Flex row container', data.type, 'widthCSS:', data.widthCSS, 'counterAxisSizingMode:', frame.counterAxisSizingMode);
+  } else {
+    // For vertical flex, counter axis is height - use FIXED to allow stretching
+    frame.counterAxisSizingMode = (data.heightCSS === "auto" || !data.heightCSS) ? "FIXED" : "AUTO";
+    console.log('Flex column container', data.type, 'heightCSS:', data.heightCSS, 'counterAxisSizingMode:', frame.counterAxisSizingMode);
+  }
   
   // Apply flex wrap
   if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
@@ -295,18 +305,20 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
 
 export function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
   
+  // Flex containers with auto width should stretch to fill parent
+  if (data.display === "flex" && (data.widthCSS === "auto" || !data.widthCSS)) {
+    console.log('Setting flex container to STRETCH:', data.type, data.widthCSS);
+    frame.layoutAlign = "STRETCH";
+  }
+  
   // Block elements should stretch to fill their container if width isn't explicitly set
   if (data.display === "block" && data.widthCSS === "auto") {
     frame.layoutAlign = "STRETCH";
   }
   
-  // Flex containers should stretch width to fill parent by default
-  if (data.display === "flex") {
-    frame.layoutAlign = "STRETCH";
-  }
-  
   // direct flex children should stretch to fill their container
   if (data.parentDisplay === "flex" && data.heightCSS === "auto") {
+    console.log('Overriding layoutAlign for flex child:', data.type);
     frame.layoutAlign = "STRETCH";
     frame.primaryAxisSizingMode = "FIXED";
   }
@@ -315,6 +327,8 @@ export function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode
   if (data.parentDisplay === "flex" && data.flexGrow && data.flexGrow > 0) {
     frame.layoutGrow = data.flexGrow;
   }
+  
+  console.log('Final layoutAlign for', data.type, ':', frame.layoutAlign);
   
   // Handle absolute positioning if needed
   if (data.position === 'absolute') {
