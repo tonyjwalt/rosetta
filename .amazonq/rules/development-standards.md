@@ -24,6 +24,15 @@ This document defines the coding standards and workflow for this project. Use th
 
 ---
 
+## 🤝 Collaboration Protocol
+* **Always discuss before implementing** - Explain your approach and get approval before making any code changes
+* **No surprise changes** - Never modify files without explaining the plan first
+* **Ask for clarification** - When requirements are unclear, stop and ask
+* **Provide execution plans** - For complex tasks, outline what files will be changed and why
+* **Follow SDD workflow** - Verify requirements, propose approach, get approval, then implement
+
+---
+
 ## 📖 Code Literacy & Structure
 
 ### 1. The Narrative Flow (The Stepdown Rule)
