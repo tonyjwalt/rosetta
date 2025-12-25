@@ -1,14 +1,14 @@
 {
-  "name": "JSON-to-Layers",
+  "name": "json-to-layers",
   "version": "1.0.0",
   "description": "Your Figma Plugin",
   "main": "plugin/code.js",
   "scripts": {
-    "build": "rollup -c",
-    "inject-debug": "node scripts/inject-debug-data.js",
+    "build": "NODE_ENV=production rollup -c",
+    "build:dev": "NODE_ENV=development rollup -c",
     "lint": "eslint --ext .ts,.tsx --ignore-pattern node_modules .",
     "lint:fix": "eslint --ext .ts,.tsx --ignore-pattern node_modules --fix .",
-    "watch": "rollup -c --watch",
+    "watch": "NODE_ENV=development rollup -c --watch",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"

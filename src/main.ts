@@ -8,8 +8,8 @@ import { toNumber } from './utils';
 // ============================================================================
 // Debug
 // ============================================================================
-const DEBUG = true;
-// @DEBUG_DATA_INJECT - This placeholder gets replaced with sample data during build
+// @ts-ignore - process.env is replaced by Rollup at build time
+const DEBUG = process.env.NODE_ENV === 'development';
 const debugData: NodeData = {};
 
 // ============================================================================

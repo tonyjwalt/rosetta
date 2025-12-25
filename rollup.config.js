@@ -4,11 +4,12 @@ const { readFileSync } = require('fs');
 
 // Read sample data for debug injection
 const sampleData = readFileSync('./extractor/sample-capture.json', 'utf8');
+const isDevelopment = process.env.NODE_ENV === 'development';
 
 module.exports = {
   input: 'src/main.ts',
   output: {
-    file: 'plugin/code.ts',
+    file: 'plugin/code.js',
     format: 'iife',
     name: 'plugin'
   },
@@ -17,8 +18,10 @@ module.exports = {
       tsconfig: './src/tsconfig.json'
     }),
     replace({
-      // Inject debug data (matches compiled output)
-      'const debugData = {};': `const debugData = ${sampleData};`,
+      // Environment-based replacements
+      'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'production'),
+      // Inject debug data only in development
+      'const debugData = {};': isDevelopment ? `const debugData = ${sampleData};` : 'const debugData = {};',
       preventAssignment: true
     })
   ],

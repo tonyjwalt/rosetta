@@ -141,7 +141,7 @@
 - [ ] **Performance optimizations**:
   - [ ] Optimize font loading performance
   - [ ] Optimize preprocessing for large JSON structures
-- [ ] **Build system**:
+- [x] **Build system**:
   - [x] Fix bundled plugin/code.ts (should be generated, not committed)
-  - [ ] Clean up debug data management
+  - [x] Clean up debug data management
   - [x] Evaluate standard bundler alternatives
