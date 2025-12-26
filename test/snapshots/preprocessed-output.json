@@ -124,6 +124,12 @@
               "parentDisplay": "block",
               "primaryAxisAlignItems": "MIN",
               "counterAxisAlignItems": "MIN",
+              "figmaLayoutMode": "VERTICAL",
+              "figmaPrimaryAxisSizingMode": "AUTO",
+              "figmaCounterAxisSizingMode": "AUTO",
+              "figmaLayoutWrap": "NO_WRAP",
+              "figmaItemSpacing": 0,
+              "figmaCounterAxisSpacing": 0,
               "fontFallbackChain": [
                 "Inter",
                 "Inter"
@@ -132,6 +138,12 @@
               "name": "Design System Test V..."
             }
           ],
+          "figmaLayoutMode": "VERTICAL",
+          "figmaPrimaryAxisSizingMode": "AUTO",
+          "figmaCounterAxisSizingMode": "AUTO",
+          "figmaLayoutWrap": "NO_WRAP",
+          "figmaItemSpacing": 0,
+          "figmaCounterAxisSpacing": 0,
           "name": "Wrapper"
         },
         {
@@ -188,6 +200,12 @@
               "parentDisplay": "block",
               "primaryAxisAlignItems": "MIN",
               "counterAxisAlignItems": "MIN",
+              "figmaLayoutMode": "VERTICAL",
+              "figmaPrimaryAxisSizingMode": "AUTO",
+              "figmaCounterAxisSizingMode": "AUTO",
+              "figmaLayoutWrap": "NO_WRAP",
+              "figmaItemSpacing": 0,
+              "figmaCounterAxisSpacing": 0,
               "fontFallbackChain": [
                 "Inter",
                 "Inter"
@@ -196,6 +214,12 @@
               "name": "Testing code-to-Figm..."
             }
           ],
+          "figmaLayoutMode": "VERTICAL",
+          "figmaPrimaryAxisSizingMode": "AUTO",
+          "figmaCounterAxisSizingMode": "AUTO",
+          "figmaLayoutWrap": "NO_WRAP",
+          "figmaItemSpacing": 0,
+          "figmaCounterAxisSpacing": 0,
           "name": "Wrapper"
         },
         {
@@ -282,6 +306,12 @@
               "parentDisplay": "block",
               "primaryAxisAlignItems": "MIN",
               "counterAxisAlignItems": "MIN",
+              "figmaLayoutMode": "VERTICAL",
+              "figmaPrimaryAxisSizingMode": "AUTO",
+              "figmaCounterAxisSizingMode": "AUTO",
+              "figmaLayoutWrap": "NO_WRAP",
+              "figmaItemSpacing": 0,
+              "figmaCounterAxisSpacing": 0,
               "fontFallbackChain": [
                 "Inter",
                 "Inter"
@@ -386,6 +416,12 @@
                       "parentDisplay": "flex",
                       "primaryAxisAlignItems": "CENTER",
                       "counterAxisAlignItems": "CENTER",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -443,6 +479,12 @@
                       "parentDisplay": "flex",
                       "primaryAxisAlignItems": "CENTER",
                       "counterAxisAlignItems": "CENTER",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -500,6 +542,12 @@
                       "parentDisplay": "flex",
                       "primaryAxisAlignItems": "CENTER",
                       "counterAxisAlignItems": "CENTER",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -515,6 +563,12 @@
                   "color": "#000000",
                   "primaryAxisAlignItems": "MIN",
                   "counterAxisAlignItems": "MIN",
+                  "figmaLayoutMode": "HORIZONTAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "WRAP",
+                  "figmaItemSpacing": 16,
+                  "figmaCounterAxisSpacing": 16,
                   "flexContainerWithMargin": true,
                   "fontFallbackChain": [
                     "Inter"
@@ -523,6 +577,12 @@
                   "name": "Row Container"
                 }
               ],
+              "figmaLayoutMode": "VERTICAL",
+              "figmaPrimaryAxisSizingMode": "AUTO",
+              "figmaCounterAxisSizingMode": "AUTO",
+              "figmaLayoutWrap": "NO_WRAP",
+              "figmaItemSpacing": 0,
+              "figmaCounterAxisSpacing": 0,
               "name": "Wrapper"
             },
             {
@@ -622,6 +682,12 @@
                       "parentDisplay": "flex",
                       "primaryAxisAlignItems": "CENTER",
                       "counterAxisAlignItems": "CENTER",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -679,6 +745,12 @@
                       "parentDisplay": "flex",
                       "primaryAxisAlignItems": "CENTER",
                       "counterAxisAlignItems": "CENTER",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -739,6 +811,12 @@
                       "parentDisplay": "flex",
                       "primaryAxisAlignItems": "CENTER",
                       "counterAxisAlignItems": "CENTER",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -797,6 +875,12 @@
                       "parentDisplay": "flex",
                       "primaryAxisAlignItems": "CENTER",
                       "counterAxisAlignItems": "CENTER",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -812,6 +896,12 @@
                   "color": "#000000",
                   "primaryAxisAlignItems": "MIN",
                   "counterAxisAlignItems": "MIN",
+                  "figmaLayoutMode": "HORIZONTAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "WRAP",
+                  "figmaItemSpacing": 16,
+                  "figmaCounterAxisSpacing": 16,
                   "flexContainerWithMargin": true,
                   "fontFallbackChain": [
                     "Inter"
@@ -820,6 +910,12 @@
                   "name": "Row Container"
                 }
               ],
+              "figmaLayoutMode": "VERTICAL",
+              "figmaPrimaryAxisSizingMode": "AUTO",
+              "figmaCounterAxisSizingMode": "AUTO",
+              "figmaLayoutWrap": "NO_WRAP",
+              "figmaItemSpacing": 0,
+              "figmaCounterAxisSpacing": 0,
               "name": "Wrapper"
             }
           ],
@@ -830,6 +926,12 @@
           "color": "#000000",
           "primaryAxisAlignItems": "MIN",
           "counterAxisAlignItems": "MIN",
+          "figmaLayoutMode": "VERTICAL",
+          "figmaPrimaryAxisSizingMode": "AUTO",
+          "figmaCounterAxisSizingMode": "AUTO",
+          "figmaLayoutWrap": "NO_WRAP",
+          "figmaItemSpacing": 0,
+          "figmaCounterAxisSpacing": 0,
           "fontFallbackChain": [
             "Inter"
           ],
@@ -994,6 +1096,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -1006,6 +1114,12 @@
                               "name": "Heading 1 - Font Wei..."
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -1063,6 +1177,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -1075,6 +1195,12 @@
                               "name": "Heading 2 - Font Wei..."
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -1133,6 +1259,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -1145,6 +1277,12 @@
                               "name": "Paragraph text with ..."
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -1204,6 +1342,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -1217,6 +1361,12 @@
                               "name": "Text with underline ..."
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         }
                       ],
@@ -1227,6 +1377,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter"
                       ],
@@ -1234,6 +1390,12 @@
                       "name": "SECTION"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 },
                 {
@@ -1383,6 +1545,12 @@
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
                                   "counterAxisAlignItems": "CENTER",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1439,6 +1607,12 @@
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
                                   "counterAxisAlignItems": "CENTER",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1495,6 +1669,12 @@
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
                                   "counterAxisAlignItems": "CENTER",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1510,6 +1690,12 @@
                               "color": "#000000",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "CENTER",
+                              "figmaLayoutMode": "HORIZONTAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 16,
+                              "figmaCounterAxisSpacing": 0,
                               "flexContainerWithMargin": true,
                               "fontFallbackChain": [
                                 "Inter"
@@ -1518,6 +1704,12 @@
                               "name": "Row Container"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -1622,6 +1814,12 @@
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
                                   "counterAxisAlignItems": "CENTER",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1678,6 +1876,12 @@
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
                                   "counterAxisAlignItems": "CENTER",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1693,6 +1897,12 @@
                               "color": "#000000",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 16,
+                              "figmaCounterAxisSpacing": 0,
                               "flexContainerWithMargin": true,
                               "fontFallbackChain": [
                                 "Inter"
@@ -1701,6 +1911,12 @@
                               "name": "Column Container"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         }
                       ],
@@ -1711,6 +1927,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter"
                       ],
@@ -1718,6 +1940,12 @@
                       "name": "SECTION"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 },
                 {
@@ -1820,6 +2048,12 @@
                           "parentDisplay": "flex",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -1884,6 +2118,12 @@
                           ],
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -1941,6 +2181,12 @@
                           "parentDisplay": "flex",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -1998,6 +2244,12 @@
                           "parentDisplay": "flex",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2013,6 +2265,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "HORIZONTAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "WRAP",
+                      "figmaItemSpacing": 16,
+                      "figmaCounterAxisSpacing": 16,
                       "flexContainerWithMargin": true,
                       "fontFallbackChain": [
                         "Inter"
@@ -2021,6 +2279,12 @@
                       "name": "Row Container"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 },
                 {
@@ -2129,6 +2393,12 @@
                           "parentDisplay": "block",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2184,6 +2454,12 @@
                           "parentDisplay": "block",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2199,6 +2475,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "FIXED",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter"
                       ],
@@ -2206,6 +2488,12 @@
                       "name": "Background"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 },
                 {
@@ -2313,6 +2601,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -2321,6 +2615,12 @@
                               "name": "Margin Test"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -2383,6 +2683,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -2391,6 +2697,12 @@
                               "name": "Padding Test"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -2492,6 +2804,12 @@
                                   "parentDisplay": "block",
                                   "primaryAxisAlignItems": "MIN",
                                   "counterAxisAlignItems": "MIN",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -2500,6 +2818,12 @@
                                   "name": "Nested Spacing"
                                 }
                               ],
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "name": "Wrapper"
                             }
                           ],
@@ -2510,6 +2834,12 @@
                           "color": "#000000",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter"
                           ],
@@ -2524,6 +2854,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter"
                       ],
@@ -2531,6 +2867,12 @@
                       "name": "SECTION"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 },
                 {
@@ -2630,6 +2972,12 @@
                           "parentDisplay": "flex",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2688,6 +3036,12 @@
                           "parentDisplay": "flex",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2703,6 +3057,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "HORIZONTAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 16,
+                      "figmaCounterAxisSpacing": 0,
                       "flexContainerWithMargin": true,
                       "fontFallbackChain": [
                         "Inter"
@@ -2711,6 +3071,12 @@
                       "name": "Row Container"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 },
                 {
@@ -2860,6 +3226,12 @@
                                   "parentDisplay": "block",
                                   "primaryAxisAlignItems": "MIN",
                                   "counterAxisAlignItems": "MIN",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -2868,6 +3240,12 @@
                                   "name": "Card Title"
                                 }
                               ],
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "name": "Wrapper"
                             },
                             {
@@ -2925,6 +3303,12 @@
                                   "parentDisplay": "block",
                                   "primaryAxisAlignItems": "MIN",
                                   "counterAxisAlignItems": "MIN",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -2937,6 +3321,12 @@
                                   "name": "Card content with pa..."
                                 }
                               ],
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "name": "Wrapper"
                             },
                             {
@@ -2987,6 +3377,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "CENTER",
                               "counterAxisAlignItems": "CENTER",
+                              "figmaLayoutMode": "NONE",
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3002,6 +3398,12 @@
                           "color": "#000000",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter"
                           ],
@@ -3104,6 +3506,12 @@
                                   "parentDisplay": "block",
                                   "primaryAxisAlignItems": "MIN",
                                   "counterAxisAlignItems": "MIN",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -3112,6 +3520,12 @@
                                   "name": "Another Card"
                                 }
                               ],
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "name": "Wrapper"
                             },
                             {
@@ -3169,6 +3583,12 @@
                                   "parentDisplay": "block",
                                   "primaryAxisAlignItems": "MIN",
                                   "counterAxisAlignItems": "MIN",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -3181,6 +3601,12 @@
                                   "name": "More content to test..."
                                 }
                               ],
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "name": "Wrapper"
                             },
                             {
@@ -3231,6 +3657,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "CENTER",
                               "counterAxisAlignItems": "CENTER",
+                              "figmaLayoutMode": "NONE",
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3246,6 +3678,12 @@
                           "color": "#000000",
                           "primaryAxisAlignItems": "MIN",
                           "counterAxisAlignItems": "MIN",
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "fontFallbackChain": [
                             "Inter"
                           ],
@@ -3260,6 +3698,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "NONE",
+                      "figmaPrimaryAxisSizingMode": "FIXED",
+                      "figmaCounterAxisSizingMode": "FIXED",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter"
                       ],
@@ -3267,6 +3711,12 @@
                       "name": "DIV"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 }
               ],
@@ -3277,6 +3727,12 @@
               "color": "#000000",
               "primaryAxisAlignItems": "MIN",
               "counterAxisAlignItems": "MIN",
+              "figmaLayoutMode": "VERTICAL",
+              "figmaPrimaryAxisSizingMode": "AUTO",
+              "figmaCounterAxisSizingMode": "AUTO",
+              "figmaLayoutWrap": "NO_WRAP",
+              "figmaItemSpacing": 0,
+              "figmaCounterAxisSpacing": 0,
               "fontFallbackChain": [
                 "Inter"
               ],
@@ -3284,6 +3740,12 @@
               "name": "Background"
             }
           ],
+          "figmaLayoutMode": "VERTICAL",
+          "figmaPrimaryAxisSizingMode": "AUTO",
+          "figmaCounterAxisSizingMode": "AUTO",
+          "figmaLayoutWrap": "NO_WRAP",
+          "figmaItemSpacing": 0,
+          "figmaCounterAxisSpacing": 0,
           "name": "Wrapper"
         },
         {
@@ -3448,6 +3910,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3456,6 +3924,12 @@
                               "name": "Pseudo Elements Test"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -3551,6 +4025,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3559,6 +4039,12 @@
                               "name": "This is a quote with..."
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -3638,6 +4124,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "NONE",
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3646,6 +4138,12 @@
                               "name": "Notifications"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -3701,6 +4199,12 @@
                               "fontStyle": "normal",
                               "parentDisplay": "block",
                               "counterAxisAlignItems": "CENTER",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3709,6 +4213,12 @@
                               "name": "Decorated Heading"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -3788,6 +4298,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "NONE",
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3796,6 +4312,12 @@
                               "name": "Hover me"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -3878,6 +4400,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "NONE",
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3886,6 +4414,12 @@
                               "name": "Click me"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         }
                       ],
@@ -3896,6 +4430,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter"
                       ],
@@ -3903,6 +4443,12 @@
                       "name": "Background"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 },
                 {
@@ -4010,6 +4556,12 @@
                               "parentDisplay": "block",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -4018,6 +4570,12 @@
                               "name": "Images & Graphics Te..."
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -4078,6 +4636,12 @@
                               "color": "#000000",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "NONE",
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter"
                               ],
@@ -4088,6 +4652,12 @@
                               "name": "Test image (https://picsum.photos/300/200)"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -4195,6 +4765,12 @@
                                       "parentDisplay": "block",
                                       "primaryAxisAlignItems": "MIN",
                                       "counterAxisAlignItems": "MIN",
+                                      "figmaLayoutMode": "VERTICAL",
+                                      "figmaPrimaryAxisSizingMode": "AUTO",
+                                      "figmaCounterAxisSizingMode": "AUTO",
+                                      "figmaLayoutWrap": "NO_WRAP",
+                                      "figmaItemSpacing": 0,
+                                      "figmaCounterAxisSpacing": 0,
                                       "fontFallbackChain": [
                                         "Inter",
                                         "Inter"
@@ -4203,6 +4779,12 @@
                                       "name": "Background Image Box"
                                     }
                                   ],
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "name": "Wrapper"
                                 },
                                 {
@@ -4259,6 +4841,12 @@
                                       "parentDisplay": "block",
                                       "primaryAxisAlignItems": "MIN",
                                       "counterAxisAlignItems": "MIN",
+                                      "figmaLayoutMode": "VERTICAL",
+                                      "figmaPrimaryAxisSizingMode": "AUTO",
+                                      "figmaCounterAxisSizingMode": "AUTO",
+                                      "figmaLayoutWrap": "NO_WRAP",
+                                      "figmaItemSpacing": 0,
+                                      "figmaCounterAxisSpacing": 0,
                                       "fontFallbackChain": [
                                         "Inter",
                                         "Inter"
@@ -4267,6 +4855,12 @@
                                       "name": "Content over backgro..."
                                     }
                                   ],
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "AUTO",
+                                  "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "NO_WRAP",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
                                   "name": "Wrapper"
                                 }
                               ],
@@ -4277,6 +4871,12 @@
                               "color": "#000000",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter"
                               ],
@@ -4286,6 +4886,12 @@
                               "name": "BACKGROUND_IMAGE"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         },
                         {
@@ -4345,6 +4951,12 @@
                               "color": "#000000",
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
+                              "figmaLayoutMode": "NONE",
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaLayoutWrap": "NO_WRAP",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
                               "fontFallbackChain": [
                                 "Inter"
                               ],
@@ -4354,6 +4966,12 @@
                               "name": "SVG Element"
                             }
                           ],
+                          "figmaLayoutMode": "VERTICAL",
+                          "figmaPrimaryAxisSizingMode": "AUTO",
+                          "figmaCounterAxisSizingMode": "AUTO",
+                          "figmaLayoutWrap": "NO_WRAP",
+                          "figmaItemSpacing": 0,
+                          "figmaCounterAxisSpacing": 0,
                           "name": "Wrapper"
                         }
                       ],
@@ -4364,6 +4982,12 @@
                       "color": "#000000",
                       "primaryAxisAlignItems": "MIN",
                       "counterAxisAlignItems": "MIN",
+                      "figmaLayoutMode": "VERTICAL",
+                      "figmaPrimaryAxisSizingMode": "AUTO",
+                      "figmaCounterAxisSizingMode": "AUTO",
+                      "figmaLayoutWrap": "NO_WRAP",
+                      "figmaItemSpacing": 0,
+                      "figmaCounterAxisSpacing": 0,
                       "fontFallbackChain": [
                         "Inter"
                       ],
@@ -4371,6 +4995,12 @@
                       "name": "Background"
                     }
                   ],
+                  "figmaLayoutMode": "VERTICAL",
+                  "figmaPrimaryAxisSizingMode": "AUTO",
+                  "figmaCounterAxisSizingMode": "AUTO",
+                  "figmaLayoutWrap": "NO_WRAP",
+                  "figmaItemSpacing": 0,
+                  "figmaCounterAxisSpacing": 0,
                   "name": "Wrapper"
                 }
               ],
@@ -4381,6 +5011,12 @@
               "color": "#000000",
               "primaryAxisAlignItems": "MIN",
               "counterAxisAlignItems": "MIN",
+              "figmaLayoutMode": "VERTICAL",
+              "figmaPrimaryAxisSizingMode": "AUTO",
+              "figmaCounterAxisSizingMode": "AUTO",
+              "figmaLayoutWrap": "NO_WRAP",
+              "figmaItemSpacing": 0,
+              "figmaCounterAxisSpacing": 0,
               "fontFallbackChain": [
                 "Inter"
               ],
@@ -4388,6 +5024,12 @@
               "name": "Background"
             }
           ],
+          "figmaLayoutMode": "VERTICAL",
+          "figmaPrimaryAxisSizingMode": "AUTO",
+          "figmaCounterAxisSizingMode": "AUTO",
+          "figmaLayoutWrap": "NO_WRAP",
+          "figmaItemSpacing": 0,
+          "figmaCounterAxisSpacing": 0,
           "name": "Wrapper"
         }
       ],
@@ -4398,6 +5040,12 @@
       "color": "#000000",
       "primaryAxisAlignItems": "MIN",
       "counterAxisAlignItems": "MIN",
+      "figmaLayoutMode": "VERTICAL",
+      "figmaPrimaryAxisSizingMode": "AUTO",
+      "figmaCounterAxisSizingMode": "AUTO",
+      "figmaLayoutWrap": "NO_WRAP",
+      "figmaItemSpacing": 0,
+      "figmaCounterAxisSpacing": 0,
       "fontFallbackChain": [
         "Inter"
       ],
@@ -4411,6 +5059,12 @@
   "color": "#000000",
   "primaryAxisAlignItems": "MIN",
   "counterAxisAlignItems": "MIN",
+  "figmaLayoutMode": "VERTICAL",
+  "figmaPrimaryAxisSizingMode": "AUTO",
+  "figmaCounterAxisSizingMode": "AUTO",
+  "figmaLayoutWrap": "NO_WRAP",
+  "figmaItemSpacing": 0,
+  "figmaCounterAxisSpacing": 0,
   "fontFallbackChain": [
     "Inter"
   ],

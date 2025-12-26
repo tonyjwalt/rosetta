@@ -20,7 +20,7 @@
   - [x] Handle pseudo-elements (::before, ::after)
   - [x] Optimize image handling
 - [ ] **Figma-specific optimizations**:
-  - [ ] Auto layout preparation (pre-calculate layout modes)
+  - [x] Auto layout preparation (pre-calculate layout modes)
   - [ ] Component detection (identify repeated patterns)
   - [x] Layer naming (generate meaningful names)
 - [ ] **Data validation**:

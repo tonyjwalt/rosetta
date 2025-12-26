@@ -45,7 +45,14 @@ describe('Gap Application', () => {
       display: 'flex',
       flexDirection: 'row',
       gap: 16,
-      padding: { top: 0, right: 0, bottom: 0, left: 0 }
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
+      // Add preprocessed Figma layout fields
+      figmaLayoutMode: 'HORIZONTAL',
+      figmaPrimaryAxisSizingMode: 'AUTO',
+      figmaCounterAxisSizingMode: 'AUTO',
+      figmaLayoutWrap: 'NO_WRAP',
+      figmaItemSpacing: 16,
+      figmaCounterAxisSpacing: 0
     };
 
     const result = applyLayout(mockFrame as any, flexData);
@@ -60,7 +67,14 @@ describe('Gap Application', () => {
       flexDirection: 'row',
       flexWrap: 'wrap',
       gap: 16,
-      padding: { top: 0, right: 0, bottom: 0, left: 0 }
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
+      // Add preprocessed Figma layout fields
+      figmaLayoutMode: 'HORIZONTAL',
+      figmaPrimaryAxisSizingMode: 'AUTO',
+      figmaCounterAxisSizingMode: 'AUTO',
+      figmaLayoutWrap: 'WRAP',
+      figmaItemSpacing: 16,
+      figmaCounterAxisSpacing: 16
     };
 
     const result = applyLayout(mockFrame as any, flexData);
@@ -75,7 +89,14 @@ describe('Gap Application', () => {
     const blockData: NodeData = {
       display: 'block',
       gap: 16, // This should be ignored for block layout
-      padding: { top: 0, right: 0, bottom: 0, left: 0 }
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
+      // Add preprocessed Figma layout fields
+      figmaLayoutMode: 'VERTICAL',
+      figmaPrimaryAxisSizingMode: 'AUTO',
+      figmaCounterAxisSizingMode: 'AUTO',
+      figmaLayoutWrap: 'NO_WRAP',
+      figmaItemSpacing: 0,
+      figmaCounterAxisSpacing: 0
     };
 
     const result = applyLayout(mockFrame as any, blockData);
@@ -89,7 +110,14 @@ describe('Gap Application', () => {
       display: 'flex',
       flexDirection: 'column',
       // gap is undefined
-      padding: { top: 0, right: 0, bottom: 0, left: 0 }
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
+      // Add preprocessed Figma layout fields
+      figmaLayoutMode: 'VERTICAL',
+      figmaPrimaryAxisSizingMode: 'AUTO',
+      figmaCounterAxisSizingMode: 'AUTO',
+      figmaLayoutWrap: 'NO_WRAP',
+      figmaItemSpacing: 0,
+      figmaCounterAxisSpacing: 0
     };
 
     const result = applyLayout(mockFrame as any, flexData);

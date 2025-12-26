@@ -203,6 +203,15 @@ function resolveDefaults(node: NodeData): NodeData {
     }
   }
   
+  // Auto layout preparation - pre-calculate Figma layout configuration
+  const layoutConfig = calculateFigmaLayoutConfig(resolved);
+  resolved.figmaLayoutMode = layoutConfig.layoutMode;
+  resolved.figmaPrimaryAxisSizingMode = layoutConfig.primaryAxisSizingMode;
+  resolved.figmaCounterAxisSizingMode = layoutConfig.counterAxisSizingMode;
+  resolved.figmaLayoutWrap = layoutConfig.layoutWrap;
+  resolved.figmaItemSpacing = layoutConfig.itemSpacing;
+  resolved.figmaCounterAxisSpacing = layoutConfig.counterAxisSpacing;
+  
   // Flex container margin handling - flag for special processing
   if (resolved.display === 'flex' && resolved.margin) {
     resolved.flexContainerWithMargin = true;
@@ -1094,6 +1103,15 @@ function normalizeNode(node: NodeData): NodeData {
       children: [nodeWithoutMargin]
     };
     
+    // Apply auto layout configuration to wrapper
+    const layoutConfig = calculateFigmaLayoutConfig(wrapper);
+    wrapper.figmaLayoutMode = layoutConfig.layoutMode;
+    wrapper.figmaPrimaryAxisSizingMode = layoutConfig.primaryAxisSizingMode;
+    wrapper.figmaCounterAxisSizingMode = layoutConfig.counterAxisSizingMode;
+    wrapper.figmaLayoutWrap = layoutConfig.layoutWrap;
+    wrapper.figmaItemSpacing = layoutConfig.itemSpacing;
+    wrapper.figmaCounterAxisSpacing = layoutConfig.counterAxisSpacing;
+    
     return wrapper;
   }
   
@@ -1407,6 +1425,71 @@ function getDefaultAlignmentForDisplayType(
   
   // Default for all other display types
   return defaults;
+}
+
+/**
+ * Calculates Figma auto-layout configuration based on CSS properties
+ * @param node - The node to calculate layout config for
+ * @returns Figma layout configuration object
+ */
+function calculateFigmaLayoutConfig(node: NodeData): {
+  layoutMode: 'VERTICAL' | 'HORIZONTAL' | 'NONE';
+  primaryAxisSizingMode: 'AUTO' | 'FIXED';
+  counterAxisSizingMode: 'AUTO' | 'FIXED';
+  layoutWrap: 'NO_WRAP' | 'WRAP';
+  itemSpacing: number;
+  counterAxisSpacing: number;
+} {
+  const display = node.display || 'block';
+  
+  if (display === 'flex') {
+    const flexDirection = node.flexDirection || 'row';
+    const layoutMode = flexDirection === 'column' ? 'VERTICAL' : 'HORIZONTAL';
+    
+    // Flex containers: hug contents along main axis by default
+    const primaryAxisSizingMode = 'AUTO';
+    const counterAxisSizingMode = 'AUTO';
+    
+    // Handle flex wrap
+    const layoutWrap = (node.flexWrap === 'wrap' || node.flexWrap === 'wrap-reverse') ? 'WRAP' : 'NO_WRAP';
+    
+    // Set spacing from gap
+    const itemSpacing = (typeof node.gap === 'number') ? node.gap : 0;
+    const counterAxisSpacing = layoutWrap === 'WRAP' ? itemSpacing : 0;
+    
+    return {
+      layoutMode,
+      primaryAxisSizingMode,
+      counterAxisSizingMode,
+      layoutWrap,
+      itemSpacing,
+      counterAxisSpacing
+    };
+  } else if (display === 'block') {
+    // Block layout uses vertical stacking
+    const layoutMode = 'VERTICAL';
+    const primaryAxisSizingMode = (node.heightCSS === 'auto') ? 'AUTO' : 'FIXED';
+    const counterAxisSizingMode = 'AUTO';
+    
+    return {
+      layoutMode,
+      primaryAxisSizingMode,
+      counterAxisSizingMode,
+      layoutWrap: 'NO_WRAP',
+      itemSpacing: 0,
+      counterAxisSpacing: 0
+    };
+  } else {
+    // No auto-layout for other display types
+    return {
+      layoutMode: 'NONE',
+      primaryAxisSizingMode: 'FIXED',
+      counterAxisSizingMode: 'FIXED',
+      layoutWrap: 'NO_WRAP',
+      itemSpacing: 0,
+      counterAxisSpacing: 0
+    };
+  }
 }
 
 function writeDebugOutput(data: NodeData): void {

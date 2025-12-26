@@ -127,12 +127,30 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
 }
 
 export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
-  const display = data.display!; // Guaranteed by preprocessor
-
-  if (display === 'block') {
-    frame = applyBlockLayout(frame, data);
-  } else if (display === 'flex') {
-    frame = applyFlexLayout(frame, data);
+  // Apply preprocessed Figma layout configuration
+  if (data.figmaLayoutMode && data.figmaLayoutMode !== 'NONE') {
+    frame.layoutMode = data.figmaLayoutMode;
+    
+    // Apply sizing modes
+    if (data.figmaPrimaryAxisSizingMode) {
+      frame.primaryAxisSizingMode = data.figmaPrimaryAxisSizingMode;
+    }
+    if (data.figmaCounterAxisSizingMode) {
+      frame.counterAxisSizingMode = data.figmaCounterAxisSizingMode;
+    }
+    
+    // Apply spacing
+    if (typeof data.figmaItemSpacing === 'number') {
+      frame.itemSpacing = data.figmaItemSpacing;
+    }
+    
+    // Apply wrap and counter axis spacing
+    if (data.figmaLayoutWrap === 'WRAP') {
+      frame.layoutWrap = 'WRAP';
+      if (typeof data.figmaCounterAxisSpacing === 'number') {
+        frame.counterAxisSpacing = data.figmaCounterAxisSpacing;
+      }
+    }
   }
 
   // Apply pre-converted alignment from preprocessor
@@ -151,42 +169,6 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame.paddingRight = padding.right as number;
     frame.paddingBottom = padding.bottom as number;
     frame.paddingLeft = padding.left as number;
-  }
-  
-  return frame;
-}
-
-function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
-  frame.layoutMode = "VERTICAL";
-  frame.itemSpacing = 0;
-  frame.primaryAxisSizingMode = (data.heightCSS === 'auto') ? "AUTO" : "FIXED";
-  frame.counterAxisSizingMode = "AUTO";
-  
-  return frame;
-}
-
-function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
-  const flexDirection = data.flexDirection!; // Guaranteed by preprocessor
-  frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
-  
-  // Set item spacing - guaranteed by preprocessor for flex containers
-  if (typeof data.gap === 'number') {
-    frame.itemSpacing = data.gap;
-  }
-  
-  // Flex containers: hug contents along main axis by default
-  frame.primaryAxisSizingMode = "AUTO";
-  
-  // Set counter axis sizing - use AUTO for auto width/height to allow stretching
-  frame.counterAxisSizingMode = "AUTO";
-  
-  // Apply flex wrap
-  if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
-    frame.layoutWrap = "WRAP";
-    // Set vertical gap for wrapping - guaranteed by preprocessor for flex containers
-    if (typeof data.gap === 'number') {
-      frame.counterAxisSpacing = data.gap;
-    }
   }
   
   return frame;

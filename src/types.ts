@@ -99,6 +99,14 @@ export interface NodeData {
   primaryAxisAlignItems?: "MIN" | "CENTER" | "MAX" | "SPACE_BETWEEN";
   counterAxisAlignItems?: "MIN" | "CENTER" | "MAX";
   
+  // Figma auto-layout configuration (set by preprocessor)
+  figmaLayoutMode?: 'VERTICAL' | 'HORIZONTAL' | 'NONE';
+  figmaPrimaryAxisSizingMode?: 'AUTO' | 'FIXED';
+  figmaCounterAxisSizingMode?: 'AUTO' | 'FIXED';
+  figmaLayoutWrap?: 'NO_WRAP' | 'WRAP';
+  figmaItemSpacing?: number;
+  figmaCounterAxisSpacing?: number;
+  
   // Font processing (set by preprocessor)
   fontFallbackChain?: string[];
   
