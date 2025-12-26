@@ -59,14 +59,14 @@
     - [x] Hardcoded values (dash patterns, placeholder colors)
     - [x] Unit conversions (line height percentage calculation)
     - [x] Gap conversion with `toNumber(data.gap)`
-  - [ ] **Business rules**: Move layout logic to preprocessor
+  - [x] **Business rules**: Move layout logic to preprocessor
     - [x] Special button centering behavior
     - [x] Block layout text-align handling
-    - [ ] All flex layout property mappings (justify-content, align-items)
-    - [ ] Layout alignment logic based on display types
+    - [x] All flex layout property mappings (justify-content, align-items)
+    - [x] Layout alignment logic based on display types
   - [ ] **CSS-to-Figma mappings**: Pre-convert all CSS values
-    - [ ] Justify-content values to Figma alignment
-    - [ ] Align-items values to Figma alignment
+    - [x] Justify-content values to Figma alignment
+    - [x] Align-items values to Figma alignment
     - [ ] Text-align values to Figma alignment
     - [ ] Border-style to dash patterns
     - [ ] Text-decoration to Figma decoration

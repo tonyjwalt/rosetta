@@ -174,6 +174,35 @@ function resolveDefaults(node: NodeData): NodeData {
     resolved.counterAxisAlignItems = "CENTER";
   }
   
+  // Flex layout property mappings - convert CSS alignment to Figma alignment
+  if (resolved.display === 'flex') {
+    // Convert justify-content to Figma primary axis alignment
+    if (resolved.justifyContent) {
+      // If gap is present and justify-content is space-between, prioritize gap
+      if (resolved.gap && typeof resolved.gap === 'number' && resolved.gap > 0 && resolved.justifyContent === 'space-between') {
+        resolved.primaryAxisAlignItems = 'MIN'; // Use flex-start instead of space-between
+      } else {
+        resolved.primaryAxisAlignItems = convertJustifyContentToFigma(resolved.justifyContent);
+      }
+    }
+    
+    // Convert align-items to Figma counter axis alignment
+    if (resolved.alignItems) {
+      resolved.counterAxisAlignItems = convertAlignItemsToFigma(resolved.alignItems);
+    }
+  }
+  
+  // Layout alignment logic based on display types - determine default alignments
+  if (!resolved.primaryAxisAlignItems && !resolved.counterAxisAlignItems) {
+    const alignments = getDefaultAlignmentForDisplayType(resolved.display, resolved.parentDisplay);
+    if (alignments.primaryAxisAlignItems) {
+      resolved.primaryAxisAlignItems = alignments.primaryAxisAlignItems;
+    }
+    if (alignments.counterAxisAlignItems) {
+      resolved.counterAxisAlignItems = alignments.counterAxisAlignItems;
+    }
+  }
+  
   // Flex container margin handling - flag for special processing
   if (resolved.display === 'flex' && resolved.margin) {
     resolved.flexContainerWithMargin = true;
@@ -1298,6 +1327,86 @@ function convertTextDecorationToFigma(textDecoration: string): 'UNDERLINE' | 'ST
   
   // Return undefined for 'none' or unsupported values
   return undefined;
+}
+
+/**
+ * Converts CSS justify-content to Figma primary axis alignment
+ * @param justifyContent - CSS justify-content value
+ * @returns Figma primary axis alignment value
+ */
+function convertJustifyContentToFigma(justifyContent: string): 'MIN' | 'CENTER' | 'MAX' | 'SPACE_BETWEEN' {
+  switch (justifyContent) {
+    case 'flex-start':
+    case 'start':
+      return 'MIN';
+    case 'center':
+      return 'CENTER';
+    case 'flex-end':
+    case 'end':
+      return 'MAX';
+    case 'space-between':
+      return 'SPACE_BETWEEN';
+    default:
+      return 'MIN'; // Default fallback
+  }
+}
+
+/**
+ * Converts CSS align-items to Figma counter axis alignment
+ * @param alignItems - CSS align-items value
+ * @returns Figma counter axis alignment value
+ */
+function convertAlignItemsToFigma(alignItems: string): 'MIN' | 'CENTER' | 'MAX' {
+  switch (alignItems) {
+    case 'flex-start':
+    case 'start':
+      return 'MIN';
+    case 'center':
+      return 'CENTER';
+    case 'flex-end':
+    case 'end':
+      return 'MAX';
+    case 'stretch':
+      return 'MIN'; // Figma handles stretch differently
+    default:
+      return 'MIN'; // Default fallback
+  }
+}
+
+/**
+ * Gets default alignment values based on display type and context
+ * @param display - The node's display type
+ * @param parentDisplay - The parent's display type
+ * @returns Object with default alignment values
+ */
+function getDefaultAlignmentForDisplayType(
+  display: string, 
+  parentDisplay?: string
+): { primaryAxisAlignItems?: 'MIN' | 'CENTER' | 'MAX' | 'SPACE_BETWEEN'; counterAxisAlignItems?: 'MIN' | 'CENTER' | 'MAX' } {
+  // All display types start with MIN alignment by default
+  const defaults = {
+    primaryAxisAlignItems: 'MIN' as const,
+    counterAxisAlignItems: 'MIN' as const
+  };
+  
+  // Block elements in flex containers may need different alignment
+  if (display === 'block' && parentDisplay === 'flex') {
+    // Block elements in flex containers keep MIN alignment
+    return defaults;
+  }
+  
+  // Flex containers keep MIN alignment (specific flex alignment is handled separately)
+  if (display === 'flex') {
+    return defaults;
+  }
+  
+  // Inline and inline-block elements
+  if (display === 'inline' || display === 'inline-block') {
+    return defaults;
+  }
+  
+  // Default for all other display types
+  return defaults;
 }
 
 function writeDebugOutput(data: NodeData): void {

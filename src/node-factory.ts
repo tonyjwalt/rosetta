@@ -129,17 +129,13 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
 export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   const display = data.display!; // Guaranteed by preprocessor
 
-  // Set default alignment before applying layout-specific rules
-  frame.primaryAxisAlignItems = "MIN";
-  frame.counterAxisAlignItems = "MIN";
-
   if (display === 'block') {
     frame = applyBlockLayout(frame, data);
   } else if (display === 'flex') {
     frame = applyFlexLayout(frame, data);
   }
 
-  // Apply pre-determined alignment from preprocessor
+  // Apply pre-converted alignment from preprocessor
   if (data.primaryAxisAlignItems) {
     frame.primaryAxisAlignItems = data.primaryAxisAlignItems;
   }
@@ -190,46 +186,6 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
     // Set vertical gap for wrapping - guaranteed by preprocessor for flex containers
     if (typeof data.gap === 'number') {
       frame.counterAxisSpacing = data.gap;
-    }
-  }
-  
-  // Apply justify-content (primary axis alignment)
-  if (data.justifyContent) {
-    switch (data.justifyContent) {
-      case 'flex-start':
-      case 'start':
-        frame.primaryAxisAlignItems = "MIN";
-        break;
-      case 'center':
-        frame.primaryAxisAlignItems = "CENTER";
-        break;
-      case 'flex-end':
-      case 'end':
-        frame.primaryAxisAlignItems = "MAX";
-        break;
-      case 'space-between':
-        frame.primaryAxisAlignItems = "SPACE_BETWEEN";
-        break;
-    }
-  }
-  
-  // Apply align-items (counter axis alignment)
-  if (data.alignItems) {
-    switch (data.alignItems) {
-      case 'flex-start':
-      case 'start':
-        frame.counterAxisAlignItems = "MIN";
-        break;
-      case 'center':
-        frame.counterAxisAlignItems = "CENTER";
-        break;
-      case 'flex-end':
-      case 'end':
-        frame.counterAxisAlignItems = "MAX";
-        break;
-      case 'stretch':
-        frame.counterAxisAlignItems = "MIN"; // Figma handles stretch differently
-        break;
     }
   }
   
