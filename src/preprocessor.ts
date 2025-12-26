@@ -1,3 +1,21 @@
+/**
+ * Preprocessor - Data Transformation Pipeline
+ * 
+ * DESIGN PRINCIPLE: This module handles ALL business logic, data transformations,
+ * and default value resolution. The node-factory should receive clean, normalized
+ * data that requires no further processing - just direct Figma API calls.
+ * 
+ * This module is responsible for:
+ * - Converting CSS units to pixels
+ * - Resolving layout conflicts
+ * - Normalizing margins to wrappers
+ * - Optimizing images and SVGs
+ * - Generating meaningful layer names
+ * - Cleaning up redundant properties
+ * 
+ * The goal is to make node-factory as simple and reliable as possible.
+ */
+
 import { NodeData } from './types';
 import { isTransparent, isPositiveNumber, toNumber } from './utils';
 import type { BoxModel } from './types';
@@ -754,6 +772,14 @@ function optimizeImages(node: NodeData): NodeData {
       if (!processed.type || processed.type === 'DIV') {
         processed.type = 'BACKGROUND_IMAGE';
       }
+    }
+  }
+  
+  // Handle SVG elements - ensure visible background for Figma
+  if (processed.type === 'SVG') {
+    if (isTransparent(processed.backgroundColor || '')) {
+      processed.backgroundColor = 'rgb(243, 243, 255)'; // Light blue placeholder
+      processed.figmaPlaceholder = true; // Mark as placeholder for reference
     }
   }
   

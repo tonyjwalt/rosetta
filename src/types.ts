@@ -83,6 +83,9 @@ export interface NodeData {
   backgroundImageSrc?: string;
   svgContent?: string;
   
+  // Figma-specific metadata
+  figmaPlaceholder?: boolean;
+  
   // Text properties
   text?: string;
   color?: string;

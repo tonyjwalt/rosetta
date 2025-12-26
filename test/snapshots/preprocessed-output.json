@@ -3817,7 +3817,7 @@
                               "height": 100,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
-                              "backgroundColor": "rgba(0, 0, 0, 0)",
+                              "backgroundColor": "rgb(243, 243, 255)",
                               "borderRadius": 0,
                               "margin": {
                                 "top": 0,
@@ -3843,7 +3843,8 @@
                               "children": [],
                               "parentDisplay": "block",
                               "clipsContent": true,
-                              "name": "SVG"
+                              "figmaPlaceholder": true,
+                              "name": "Background"
                             }
                           ],
                           "name": "Wrapper"

@@ -71,11 +71,21 @@ The plugin follows a clean 4-stage pipeline:
 
 This architecture ensures reliable flex container sizing and clean separation of concerns.
 
+#### Design Principle: Smart Preprocessing, Simple Node Creation
+
+The `preprocessor.ts` handles all business logic, data transformations, and defaults, while `node-factory.ts` remains focused purely on Figma API calls. This separation ensures:
+
+- **Testability**: Complex logic is isolated in the preprocessor where it can be easily unit tested
+- **Maintainability**: Node factory stays simple and focused on Figma-specific operations
+- **Reliability**: All data normalization happens before node creation, reducing edge cases
+- **Debuggability**: Preprocessed data can be inspected and validated before Figma operations
+
 ### Debug Mode
 
 - **Development builds** (`npm run build:dev` or `npm run watch`) include sample debug data and skip the UI
 - **Production builds** (`npm run build`) show the normal UI for JSON input
 - Debug mode is controlled by `NODE_ENV` environment variable
+- **Debug Output**: Preprocessor logs transformed data to console for inspection and testing
 
 ## Roadmap
 

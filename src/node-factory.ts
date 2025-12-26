@@ -1,5 +1,19 @@
 /// <reference types="@figma/plugin-typings" />
 
+/**
+ * Node Factory - Figma Node Creation
+ * 
+ * DESIGN PRINCIPLE: Keep this module simple and focused on Figma API calls.
+ * All business logic, data transformations, and defaults should be handled
+ * in the preprocessor. This module should trust that incoming data is
+ * already normalized and ready for direct Figma node creation.
+ * 
+ * This separation ensures:
+ * - Easy testing of complex logic in preprocessor
+ * - Simple, reliable Figma operations here
+ * - Clear separation of concerns
+ */
+
 import { NodeData } from './types';
 import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber } from './utils';
 
@@ -42,18 +56,9 @@ export async function createSVGNode(data: NodeData): Promise<FrameNode> {
   // Set dimensions
   frame.resize(toNumber(data.width) || 100, toNumber(data.height) || 100);
   
-  // Apply background color if present, otherwise use visible placeholder
-  if (!isTransparent(data.backgroundColor || '')) {
-    const bgColor = parseColor(data.backgroundColor || '#ffffff');
-    frame.fills = [{ type: 'SOLID', color: bgColor }];
-  } else {
-    // Always use visible placeholder for SVG content
-    const placeholderFill: SolidPaint = {
-      type: 'SOLID',
-      color: { r: 0.95, g: 0.95, b: 1.0 } // Light blue placeholder
-    };
-    frame.fills = [placeholderFill];
-  }
+  // Background color is already processed by preprocessor
+  const bgColor = parseColor(data.backgroundColor || '#ffffff');
+  frame.fills = [{ type: 'SOLID', color: bgColor }];
   
   // Apply border radius
   frame.cornerRadius = toNumber(data.borderRadius);
