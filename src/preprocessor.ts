@@ -31,44 +31,64 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 1: Add parent display context
   let processed = addParentDisplayStyle(data);
   
-  // Step 2: Resolve default values
+  // Step 2: Remove invisible nodes BEFORE applying defaults
+  const prunedResult = pruneInvisibleNodes(processed);
+  if (prunedResult === null) {
+    // If the root node itself is invisible, return a minimal placeholder
+    processed = {
+      type: 'DIV',
+      width: 100,
+      height: 100,
+      display: 'block',
+      fontFamily: 'Inter',
+      fontWeight: '400',
+      fontSize: 16,
+      textAlign: 'center',
+      color: '#000000',
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      x: 0,
+      y: 0,
+      name: 'Empty Container'
+    };
+  } else {
+    processed = prunedResult;
+  }
+  
+  // Step 3: Resolve default values
   processed = resolveDefaults(processed);
   
-  // Step 3: Convert CSS units to pixels
+  // Step 4: Convert CSS units to pixels
   processed = convertUnits(processed);
   
-  // Step 4: Resolve conflicting layouts
+  // Step 5: Resolve conflicting layouts
   processed = resolveLayoutConflicts(processed);
   
-  // Step 5: Normalize positioning
+  // Step 6: Normalize positioning
   processed = normalizePositioning(processed);
   
-  // Step 6: Handle overflow
+  // Step 7: Handle overflow
   processed = handleOverflow(processed);
   
-  // Step 7: Collapse adjacent margins
+  // Step 8: Collapse adjacent margins
   processed = collapseMargins(processed);
   
-  // Step 8: Merge adjacent text nodes with identical styling
+  // Step 9: Merge adjacent text nodes with identical styling
   processed = mergeAdjacentTextNodes(processed);
   
-  // Step 9: Process pseudo-elements
+  // Step 10: Process pseudo-elements
   processed = processPseudoElements(processed);
   
-  // Step 10: Optimize image handling
+  // Step 11: Optimize image handling
   processed = optimizeImages(processed);
   
-  // Step 11: Normalize margins to wrappers
+  // Step 12: Normalize margins to wrappers
   processed = normalizeNode(processed);
   
-  // Step 12: Generate meaningful layer names
+  // Step 13: Generate meaningful layer names
   processed = generateLayerNames(processed);
   
-  // Step 13: Optimize layout (flatten unnecessary nesting)
+  // Step 14: Optimize layout (flatten unnecessary nesting)
   processed = optimizeLayout(processed, true);
-  
-  // Step 14: Remove invisible nodes
-  processed = pruneInvisibleNodes(processed);
   
   // Step 15: Clean up redundant defaults
   processed = cleanupDefaults(processed);
@@ -140,9 +160,10 @@ function resolveDefaults(node: NodeData): NodeData {
     if (!resolved.height) resolved.height = 100;
   }
   
-  // Ensure all frames have dimensions
-  if (!resolved.width) resolved.width = 100;
-  if (!resolved.height) resolved.height = 100;
+  // Only apply dimension defaults if width/height are not explicitly 0
+  // This preserves intentionally invisible nodes for pruning
+  if (resolved.width === undefined) resolved.width = 100;
+  if (resolved.height === undefined) resolved.height = 100;
   
   // Note: Name generation is handled by generateLayerNames step
   
@@ -571,10 +592,19 @@ function hasVisualProperties(node: NodeData): boolean {
 /**
  * Removes invisible nodes that don't contribute to the layout
  * @param node - The node to process
- * @returns Node with invisible children removed
+ * @returns Node with invisible children removed, or null if node should be removed
  */
-function pruneInvisibleNodes(node: NodeData): NodeData {
-  // Check if this node is invisible
+function pruneInvisibleNodes(node: NodeData): NodeData | null {
+  // First, recursively process children and filter out invisible ones
+  if (node.children) {
+    const processedChildren = node.children
+      .map(child => pruneInvisibleNodes(child))
+      .filter((child): child is NodeData => child !== null);
+    
+    node = { ...node, children: processedChildren };
+  }
+  
+  // Check if this node is invisible after processing children
   const isInvisible = (
     (node.width === 0 && node.height === 0) &&
     isTransparent(node.backgroundColor || '') &&
@@ -586,16 +616,7 @@ function pruneInvisibleNodes(node: NodeData): NodeData {
   
   // If this node is invisible, return null (will be filtered out)
   if (isInvisible) {
-    return null as any;
-  }
-  
-  // Recursively process children and filter out null results
-  if (node.children) {
-    const processedChildren = node.children
-      .map(child => pruneInvisibleNodes(child))
-      .filter(child => child !== null);
-    
-    return { ...node, children: processedChildren };
+    return null;
   }
   
   return node;
