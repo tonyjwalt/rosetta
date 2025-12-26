@@ -28,19 +28,22 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 6: Collapse adjacent margins
   processed = collapseMargins(processed);
   
-  // Step 7: Normalize margins to wrappers
+  // Step 7: Merge adjacent text nodes with identical styling
+  processed = mergeAdjacentTextNodes(processed);
+  
+  // Step 8: Normalize margins to wrappers
   processed = normalizeNode(processed);
   
-  // Step 8: Generate meaningful layer names
+  // Step 9: Generate meaningful layer names
   processed = generateLayerNames(processed);
   
-  // Step 9: Optimize layout (flatten unnecessary nesting)
+  // Step 10: Optimize layout (flatten unnecessary nesting)
   processed = optimizeLayout(processed, true);
   
-  // Step 10: Remove invisible nodes
+  // Step 11: Remove invisible nodes
   processed = pruneInvisibleNodes(processed);
   
-  // Step 11: Clean up redundant defaults
+  // Step 12: Clean up redundant defaults
   processed = cleanupDefaults(processed);
   
   console.log('Preprocessing complete');
@@ -494,6 +497,159 @@ function hasLayoutImpact(node: NodeData): boolean {
          !!(node.flexGrow && node.flexGrow > 0) ||
          !!(node.flexShrink && node.flexShrink !== 1) ||
          !!(node.zIndex && node.zIndex !== 0);
+}
+
+/**
+ * Merges adjacent text nodes with identical styling to reduce layer count
+ * @param node - The node to process
+ * @returns Node with adjacent text nodes merged
+ */
+function mergeAdjacentTextNodes(node: NodeData): NodeData {
+  if (!node.children || node.children.length < 2) {
+    // Recursively process children
+    if (node.children) {
+      node.children = node.children.map(child => mergeAdjacentTextNodes(child));
+    }
+    return node;
+  }
+  
+  const mergedChildren: NodeData[] = [];
+  let i = 0;
+  
+  while (i < node.children.length) {
+    const current = node.children[i];
+    
+    // Check if current node is a text node that can be merged
+    if (isTextNode(current)) {
+      const mergeGroup = [current];
+      let j = i + 1;
+      
+      // Find consecutive text nodes with identical styling
+      while (j < node.children.length && canMergeTextNodes(current, node.children[j])) {
+        mergeGroup.push(node.children[j]);
+        j++;
+      }
+      
+      // If we found nodes to merge, create merged node
+      if (mergeGroup.length > 1) {
+        const mergedNode = createMergedTextNode(mergeGroup);
+        mergedChildren.push(mergeAdjacentTextNodes(mergedNode));
+      } else {
+        mergedChildren.push(mergeAdjacentTextNodes(current));
+      }
+      
+      i = j;
+    } else {
+      mergedChildren.push(mergeAdjacentTextNodes(current));
+      i++;
+    }
+  }
+  
+  return { ...node, children: mergedChildren };
+}
+
+/**
+ * Checks if a node is a text node (has text content)
+ * @param node - The node to check
+ * @returns True if node is a text node
+ */
+function isTextNode(node: NodeData): boolean {
+  return !!(node.text && node.text.trim());
+}
+
+/**
+ * Checks if two text nodes can be safely merged
+ * @param node1 - First text node
+ * @param node2 - Second text node
+ * @returns True if nodes can be merged
+ */
+function canMergeTextNodes(node1: NodeData, node2: NodeData): boolean {
+  // Both must be text nodes
+  if (!isTextNode(node1) || !isTextNode(node2)) {
+    return false;
+  }
+  
+  // Must have no children
+  if (node1.children?.length || node2.children?.length) {
+    return false;
+  }
+  
+  // Compare all text styling properties
+  const textProperties = [
+    'color', 'fontSize', 'fontFamily', 'fontStyle', 'fontWeight',
+    'textAlign', 'lineHeight', 'letterSpacing', 'textDecoration', 'textTransform'
+  ] as const;
+  
+  for (const prop of textProperties) {
+    if (node1[prop] !== node2[prop]) {
+      return false;
+    }
+  }
+  
+  // Compare visual properties that affect text rendering
+  const visualProperties = [
+    'backgroundColor', 'borderWidth', 'borderColor', 'borderStyle',
+    'borderRadius', 'opacity', 'boxShadow', 'textShadow'
+  ] as const;
+  
+  for (const prop of visualProperties) {
+    if (node1[prop] !== node2[prop]) {
+      return false;
+    }
+  }
+  
+  // Compare layout properties
+  if (node1.display !== node2.display ||
+      node1.position !== node2.position ||
+      node1.zIndex !== node2.zIndex) {
+    return false;
+  }
+  
+  // Compare positioning - nodes with different positions shouldn't merge
+  if (node1.x !== node2.x || node1.y !== node2.y ||
+      node1.width !== node2.width || node1.height !== node2.height) {
+    return false;
+  }
+  
+  // Compare box model (padding/margin)
+  if (!areBoxModelsEqual(node1.padding, node2.padding) ||
+      !areBoxModelsEqual(node1.margin, node2.margin)) {
+    return false;
+  }
+  
+  return true;
+}
+
+/**
+ * Compares two box models for equality
+ * @param box1 - First box model
+ * @param box2 - Second box model
+ * @returns True if box models are equal
+ */
+function areBoxModelsEqual(box1?: BoxModel, box2?: BoxModel): boolean {
+  if (!box1 && !box2) return true;
+  if (!box1 || !box2) return false;
+  
+  return box1.top === box2.top &&
+         box1.right === box2.right &&
+         box1.bottom === box2.bottom &&
+         box1.left === box2.left;
+}
+
+/**
+ * Creates a merged text node from multiple text nodes
+ * @param nodes - Array of text nodes to merge
+ * @returns Single merged text node
+ */
+function createMergedTextNode(nodes: NodeData[]): NodeData {
+  const first = nodes[0];
+  const mergedText = nodes.map(node => node.text || '').join('');
+  
+  return {
+    ...first,
+    text: mergedText,
+    name: generateNodeName({ ...first, text: mergedText })
+  };
 }
 
 /**

@@ -15,8 +15,8 @@
   - [x] Resolve conflicting layouts (flex vs float)
   - [x] Normalize positioning (relative with no offsets → static)
   - [x] Handle overflow (convert overflow: hidden to clipping)
-- [ ] **Content optimization**:
-  - [ ] Merge adjacent text nodes with identical styling
+- [x] **Content optimization**:
+  - [x] Merge adjacent text nodes with identical styling
   - [ ] Handle pseudo-elements (::before, ::after)
   - [ ] Optimize image handling
 - [ ] **Figma-specific optimizations**:
