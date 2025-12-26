@@ -34,19 +34,22 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 8: Process pseudo-elements
   processed = processPseudoElements(processed);
   
-  // Step 9: Normalize margins to wrappers
+  // Step 9: Optimize image handling
+  processed = optimizeImages(processed);
+  
+  // Step 10: Normalize margins to wrappers
   processed = normalizeNode(processed);
   
-  // Step 10: Generate meaningful layer names
+  // Step 11: Generate meaningful layer names
   processed = generateLayerNames(processed);
   
-  // Step 11: Optimize layout (flatten unnecessary nesting)
+  // Step 12: Optimize layout (flatten unnecessary nesting)
   processed = optimizeLayout(processed, true);
   
-  // Step 12: Remove invisible nodes
+  // Step 13: Remove invisible nodes
   processed = pruneInvisibleNodes(processed);
   
-  // Step 13: Clean up redundant defaults
+  // Step 14: Clean up redundant defaults
   processed = cleanupDefaults(processed);
   
   console.log('Preprocessing complete');
@@ -450,7 +453,10 @@ function hasVisualProperties(node: NodeData): boolean {
          !!(node.boxShadow) ||
          !!(node.opacity && node.opacity < 1) ||
          isPositiveNumber(node.borderRadius) ||
-         !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left));
+         !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left)) ||
+         !!(node.imageSrc) ||
+         !!(node.backgroundImageSrc) ||
+         !!(node.svgContent);
 }
 
 /**
@@ -716,6 +722,51 @@ function createPseudoNode(pseudo: any): NodeData {
     x: 0,
     y: 0
   };
+}
+
+/**
+ * Optimizes image handling by converting images to Figma-compatible formats
+ * @param node - The node to process
+ * @returns Node with optimized image handling
+ */
+function optimizeImages(node: NodeData): NodeData {
+  const processed = { ...node };
+  
+  // Handle IMG elements - convert to rectangle with image fill
+  if (processed.imageData) {
+    processed.type = 'IMAGE_RECTANGLE';
+    // Keep image metadata for Figma processing
+    processed.imageSrc = processed.imageData.src;
+    processed.imageAlt = processed.imageData.alt;
+    // Remove original imageData after extraction
+    delete processed.imageData;
+  }
+  
+  // Handle background images - mark for special processing
+  if (processed.backgroundImage && processed.backgroundImage.includes('url(')) {
+    const urlMatch = processed.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
+    if (urlMatch) {
+      processed.backgroundImageSrc = urlMatch[1];
+      // Only change type if it's not already set to something specific
+      if (!processed.type || processed.type === 'DIV') {
+        processed.type = 'BACKGROUND_IMAGE';
+      }
+    }
+  }
+  
+  // Handle SVG elements - preserve as vector content
+  if (processed.svgData) {
+    processed.type = 'SVG_ELEMENT';
+    processed.svgContent = processed.svgData.content;
+    delete processed.svgData;
+  }
+  
+  // Recursively process children
+  if (processed.children) {
+    processed.children = processed.children.map(child => optimizeImages(child));
+  }
+  
+  return processed;
 }
 
 /**

@@ -67,6 +67,19 @@ export interface NodeData {
   textShadow?: string | null;
   transform?: string | null;
   
+  // Background image
+  backgroundImage?: string | null;
+  
+  // Image data
+  imageData?: ImageData;
+  svgData?: SVGData;
+  
+  // Processed image fields
+  imageSrc?: string;
+  imageAlt?: string;
+  backgroundImageSrc?: string;
+  svgContent?: string;
+  
   // Text properties
   text?: string;
   color?: string;
@@ -98,4 +111,19 @@ export interface PseudoElement {
   height?: number;
   position?: string;
   display?: string;
+}
+
+export interface ImageData {
+  src: string;
+  alt: string;
+  naturalWidth: number;
+  naturalHeight: number;
+  loading: 'loaded' | 'loading' | 'error';
+}
+
+export interface SVGData {
+  content: string;
+  viewBox: string;
+  width: number | string;
+  height: number | string;
 }

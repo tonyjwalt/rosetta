@@ -97,8 +97,32 @@ function extractStyles(element) {
     // Transform
     transform: style.transform !== 'none' ? style.transform : null,
     
+    // Background image
+    backgroundImage: style.backgroundImage !== 'none' ? style.backgroundImage : null,
+    
     children: []
   };
+
+  // Handle IMG elements
+  if (element.tagName === 'IMG') {
+    nodeData.imageData = {
+      src: element.src,
+      alt: element.alt || '',
+      naturalWidth: element.naturalWidth,
+      naturalHeight: element.naturalHeight,
+      loading: element.complete ? 'loaded' : 'loading'
+    };
+  }
+  
+  // Handle SVG elements
+  if (element.tagName === 'SVG') {
+    nodeData.svgData = {
+      content: element.outerHTML,
+      viewBox: element.getAttribute('viewBox') || '',
+      width: element.getAttribute('width') || rect.width,
+      height: element.getAttribute('height') || rect.height
+    };
+  }
 
   // Handle Text
   if (element.childNodes.length === 1 && element.childNodes[0].nodeType === Node.TEXT_NODE) {

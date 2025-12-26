@@ -18,7 +18,7 @@
 - [x] **Content optimization**:
   - [x] Merge adjacent text nodes with identical styling
   - [x] Handle pseudo-elements (::before, ::after)
-  - [ ] Optimize image handling
+  - [x] Optimize image handling
 - [ ] **Figma-specific optimizations**:
   - [ ] Auto layout preparation (pre-calculate layout modes)
   - [ ] Component detection (identify repeated patterns)
