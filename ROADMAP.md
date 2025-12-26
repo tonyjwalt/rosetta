@@ -22,13 +22,13 @@
 - [x] **Figma-specific optimizations**:
   - [x] Auto layout preparation (pre-calculate layout modes)
   - [x] Layer naming (generate meaningful names)
-- [ ] **Data validation**:
-  - [ ] Bounds checking (reasonable limits for dimensions/positions)
-  - [ ] Property validation (invalid CSS values → fallbacks)
-  - [ ] Circular reference detection
+- [x] **Data validation**:
+  - [x] Bounds checking (reasonable limits for dimensions/positions)
+  - [x] Property validation (invalid CSS values → fallbacks)
+  - [x] Circular reference detection
 - [ ] **Pipeline refactoring**:
   - [ ] Break down complex preprocessing functions (convertUnits, preprocessData)
-  - [ ] Reduce cognitive complexity of 11-step pipeline
+  - [ ] Reduce cognitive complexity of the multi-step pipeline
   - [ ] Optimize performance for large JSON structures (>1000 nodes)
 - [x] **Node Factory Simplification** (Move business logic from node-factory to preprocessor):
   - [x] **Default value handling**: Move all `|| "fallback"` logic to preprocessor
@@ -43,7 +43,7 @@
     - [x] Font size (`toNumber(data.fontSize) || 16`)
     - [x] Text align (`data.textAlign || "center"`)
     - [x] Text color (`parseColor(data.color || '#000000')`)
-  - [ ] **Complex conditional logic**: Move business rules to preprocessor
+  - [x] **Complex conditional logic**: Move business rules to preprocessor
     - [x] Image source name concatenation
     - [x] Background image placeholder logic with hardcoded colors
     - [x] Border style handling (dashed pattern conversion)

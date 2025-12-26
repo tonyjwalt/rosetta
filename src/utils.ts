@@ -126,3 +126,112 @@ export function toNumber(value: number | string | undefined): number {
   }
   return 0;
 }
+
+/**
+ * Validates a color string and returns a fallback if invalid
+ */
+export function validateColor(color: string | undefined, fallback: string = '#000000'): string {
+  if (!color) return fallback;
+  
+  // Valid color formats: hex, rgb, rgba, hsl, hsla, named colors, transparent
+  const colorRegex = /^(#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)|hsla?\([^)]+\)|transparent|[a-zA-Z]+)$/;
+  
+  if (colorRegex.test(color.trim())) {
+    return color;
+  }
+  
+  console.warn(`Invalid color "${color}", using fallback "${fallback}"`);
+  return fallback;
+}
+
+/**
+ * Validates opacity value and clamps to valid range
+ */
+export function validateOpacity(opacity: number | string | undefined): number {
+  if (opacity === undefined || opacity === null) return 1;
+  
+  const num = typeof opacity === 'string' ? parseFloat(opacity) : opacity;
+  
+  if (isNaN(num)) {
+    console.warn(`Invalid opacity "${opacity}", using 1`);
+    return 1;
+  }
+  
+  // Clamp to 0-1 range
+  return Math.max(0, Math.min(1, num));
+}
+
+/**
+ * Validates display value against allowed CSS display values
+ */
+export function validateDisplay(display: string | undefined): string {
+  if (!display) return 'block';
+  
+  const validDisplays = ['block', 'flex', 'inline', 'inline-block', 'grid', 'none'];
+  
+  if (validDisplays.indexOf(display) !== -1) {
+    return display;
+  }
+  
+  console.warn(`Invalid display "${display}", using "block"`);
+  return 'block';
+}
+
+/**
+ * Validates border style against allowed CSS border-style values
+ */
+export function validateBorderStyle(borderStyle: string | undefined): string {
+  if (!borderStyle) return 'solid';
+  
+  const validStyles = ['solid', 'dashed', 'dotted', 'double', 'none', 'hidden'];
+  
+  if (validStyles.indexOf(borderStyle) !== -1) {
+    return borderStyle;
+  }
+  
+  console.warn(`Invalid border-style "${borderStyle}", using "solid"`);
+  return 'solid';
+}
+
+/**
+ * Validates text-align value against allowed CSS text-align values
+ */
+export function validateTextAlign(textAlign: string | undefined): string {
+  if (!textAlign) return 'left';
+  
+  const validAligns = ['left', 'center', 'right', 'justify', 'start', 'end'];
+  
+  if (validAligns.indexOf(textAlign) !== -1) {
+    return textAlign;
+  }
+  
+  console.warn(`Invalid text-align "${textAlign}", using "left"`);
+  return 'left';
+}
+
+/**
+ * Validates font-weight value
+ */
+export function validateFontWeight(fontWeight: string | number | undefined): string {
+  if (!fontWeight) return '400';
+  
+  const weight = String(fontWeight);
+  const validWeights = ['100', '200', '300', '400', '500', '600', '700', '800', '900', 'normal', 'bold'];
+  
+  if (validWeights.indexOf(weight) !== -1) {
+    return weight === 'normal' ? '400' : weight === 'bold' ? '700' : weight;
+  }
+  
+  // Try to parse as number and find closest valid weight
+  const num = parseInt(weight);
+  if (!isNaN(num)) {
+    const weights = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+    const closest = weights.reduce((prev, curr) => 
+      Math.abs(curr - num) < Math.abs(prev - num) ? curr : prev
+    );
+    return String(closest);
+  }
+  
+  console.warn(`Invalid font-weight "${fontWeight}", using "400"`);
+  return '400';
+}

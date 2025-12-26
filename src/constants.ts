@@ -56,3 +56,31 @@ export const DIMENSIONS = {
   DEFAULT_BORDER_RADIUS: 0,
   DEFAULT_GAP: 0
 } as const;
+
+// Bounds validation limits
+export const BOUNDS = {
+  MIN_DIMENSION: 1,        // Minimum width/height (1px)
+  MAX_DIMENSION: 10000,    // Maximum width/height (10,000px)
+  MIN_POSITION: -50000,    // Minimum x/y coordinate
+  MAX_POSITION: 50000,     // Maximum x/y coordinate
+  MIN_FONT_SIZE: 1,        // Minimum font size (1px)
+  MAX_FONT_SIZE: 500       // Maximum font size (500px)
+} as const;
+
+// Property validation fallbacks
+export const VALIDATION = {
+  COLORS: {
+    DEFAULT: '#000000',      // Default text color
+    BACKGROUND: 'rgba(0, 0, 0, 0)', // Default transparent background
+    BORDER: '#000000'        // Default border color
+  },
+  OPACITY: {
+    MIN: 0,
+    MAX: 1,
+    DEFAULT: 1
+  },
+  DISPLAY_VALUES: ['block', 'flex', 'inline', 'inline-block', 'grid', 'none'],
+  BORDER_STYLES: ['solid', 'dashed', 'dotted', 'double', 'none', 'hidden'],
+  TEXT_ALIGN_VALUES: ['left', 'center', 'right', 'justify', 'start', 'end'],
+  FONT_WEIGHTS: ['100', '200', '300', '400', '500', '600', '700', '800', '900', 'normal', 'bold']
+} as const;

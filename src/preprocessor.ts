@@ -17,9 +17,50 @@
  */
 
 import { NodeData } from './types';
-import { isTransparent, isPositiveNumber, toNumber } from './utils';
+import { isTransparent, isPositiveNumber, toNumber, validateColor, validateOpacity, validateDisplay, validateBorderStyle, validateTextAlign, validateFontWeight } from './utils';
 import type { BoxModel } from './types';
-import { PLACEHOLDER_COLORS, DASH_PATTERNS, TEXT, UNIT_CONVERSION, DIMENSIONS } from './constants';
+import { PLACEHOLDER_COLORS, DASH_PATTERNS, TEXT, UNIT_CONVERSION, DIMENSIONS, BOUNDS, VALIDATION } from './constants';
+
+/**
+ * Detects circular references in the node tree
+ * @param node - The root node to check
+ * @param visited - Set of visited node references (for internal use)
+ * @param path - Current path for error reporting (for internal use)
+ * @throws Error if circular reference is detected
+ */
+function detectCircularReferences(node: NodeData, visited = new Set<NodeData>(), path: string[] = []): void {
+  // Check if we've already visited this exact node object
+  if (visited.has(node)) {
+    const cyclePath = [...path, getNodeIdentifier(node)].join(' -> ');
+    throw new Error(`Circular reference detected: ${cyclePath}`);
+  }
+  
+  // Add current node to visited set
+  visited.add(node);
+  const currentPath = [...path, getNodeIdentifier(node)];
+  
+  // Recursively check children
+  if (node.children) {
+    for (const child of node.children) {
+      detectCircularReferences(child, visited, currentPath);
+    }
+  }
+  
+  // Remove current node from visited set (backtrack)
+  visited.delete(node);
+}
+
+/**
+ * Gets a human-readable identifier for a node for error reporting
+ * @param node - The node to identify
+ * @returns String identifier for the node
+ */
+function getNodeIdentifier(node: NodeData): string {
+  if (node.name) return `"${node.name}"`;
+  if (node.text) return `Text("${node.text.substring(0, 20)}...")`;
+  if (node.type) return node.type;
+  return 'Unknown';
+}
 
 /**
  * Normalizes the root data before processing
@@ -28,6 +69,9 @@ import { PLACEHOLDER_COLORS, DASH_PATTERNS, TEXT, UNIT_CONVERSION, DIMENSIONS } 
  */
 export function preprocessData(data: NodeData): NodeData {
   console.log('Starting preprocessing...');
+  
+  // Step 0: Detect circular references
+  detectCircularReferences(data);
   
   // Step 1: Add parent display context
   let processed = addParentDisplayStyle(data);
@@ -58,40 +102,46 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 3: Resolve default values
   processed = resolveDefaults(processed);
   
-  // Step 4: Convert CSS units to pixels
+  // Step 4: Validate CSS properties
+  processed = validateProperties(processed);
+  
+  // Step 5: Validate bounds
+  processed = validateBounds(processed);
+  
+  // Step 6: Convert CSS units to pixels
   processed = convertUnits(processed);
   
-  // Step 5: Resolve conflicting layouts
+  // Step 6: Resolve conflicting layouts
   processed = resolveLayoutConflicts(processed);
   
-  // Step 6: Normalize positioning
+  // Step 7: Normalize positioning
   processed = normalizePositioning(processed);
   
-  // Step 7: Handle overflow
+  // Step 8: Handle overflow
   processed = handleOverflow(processed);
   
-  // Step 8: Collapse adjacent margins
+  // Step 9: Collapse adjacent margins
   processed = collapseMargins(processed);
   
-  // Step 9: Merge adjacent text nodes with identical styling
+  // Step 10: Merge adjacent text nodes with identical styling
   processed = mergeAdjacentTextNodes(processed);
   
-  // Step 10: Process pseudo-elements
+  // Step 11: Process pseudo-elements
   processed = processPseudoElements(processed);
   
-  // Step 11: Optimize image handling
+  // Step 12: Optimize image handling
   processed = optimizeImages(processed);
   
-  // Step 12: Normalize margins to wrappers
+  // Step 13: Normalize margins to wrappers
   processed = normalizeNode(processed);
   
-  // Step 13: Generate meaningful layer names
+  // Step 14: Generate meaningful layer names
   processed = generateLayerNames(processed);
   
-  // Step 14: Optimize layout (flatten unnecessary nesting)
+  // Step 15: Optimize layout (flatten unnecessary nesting)
   processed = optimizeLayout(processed, true);
   
-  // Step 15: Clean up redundant defaults
+  // Step 16: Clean up redundant defaults
   processed = cleanupDefaults(processed);
   
   // Debug: Write preprocessed data to file for review
@@ -269,6 +319,134 @@ function resolveDefaults(node: NodeData): NodeData {
   }
   
   return resolved;
+}
+
+/**
+ * Validates CSS property values and applies fallbacks for invalid values
+ * @param node - The node to validate
+ * @returns Node with validated CSS properties
+ */
+function validateProperties(node: NodeData): NodeData {
+  const validated = { ...node };
+  
+  // Validate colors
+  if (validated.color) {
+    validated.color = validateColor(validated.color, VALIDATION.COLORS.DEFAULT);
+  }
+  if (validated.backgroundColor) {
+    validated.backgroundColor = validateColor(validated.backgroundColor, VALIDATION.COLORS.BACKGROUND);
+  }
+  if (validated.borderColor) {
+    validated.borderColor = validateColor(validated.borderColor, VALIDATION.COLORS.BORDER);
+  }
+  
+  // Validate opacity
+  if (validated.opacity !== undefined) {
+    validated.opacity = validateOpacity(validated.opacity);
+  }
+  
+  // Validate display
+  if (validated.display) {
+    validated.display = validateDisplay(validated.display);
+  }
+  
+  // Validate border style
+  if (validated.borderStyle) {
+    validated.borderStyle = validateBorderStyle(validated.borderStyle);
+  }
+  
+  // Validate text alignment
+  if (validated.textAlign) {
+    validated.textAlign = validateTextAlign(validated.textAlign);
+  }
+  
+  // Validate font weight
+  if (validated.fontWeight) {
+    validated.fontWeight = validateFontWeight(validated.fontWeight);
+  }
+  
+  // Validate dimensions - ensure non-negative and use proper fallbacks
+  if (typeof validated.width === 'number' && validated.width < 0) {
+    console.warn(`Negative width ${validated.width}, using ${DIMENSIONS.DEFAULT_WIDTH}`);
+    validated.width = DIMENSIONS.DEFAULT_WIDTH;
+  }
+  if (typeof validated.height === 'number' && validated.height < 0) {
+    console.warn(`Negative height ${validated.height}, using ${DIMENSIONS.DEFAULT_HEIGHT}`);
+    validated.height = DIMENSIONS.DEFAULT_HEIGHT;
+  }
+  
+  // Validate border width - ensure non-negative
+  if (typeof validated.borderWidth === 'number' && validated.borderWidth < 0) {
+    console.warn(`Negative border width ${validated.borderWidth}, using 0`);
+    validated.borderWidth = 0;
+  }
+  
+  // Validate border radius - ensure non-negative
+  if (typeof validated.borderRadius === 'number' && validated.borderRadius < 0) {
+    console.warn(`Negative border radius ${validated.borderRadius}, using 0`);
+    validated.borderRadius = 0;
+  }
+  
+  // Recursively validate children
+  if (validated.children) {
+    validated.children = validated.children.map(child => validateProperties(child));
+  }
+  
+  return validated;
+}
+
+/**
+ * Validates and corrects bounds for dimensions and positions
+ * @param node - The node to validate
+ * @returns Node with bounds-corrected values
+ */
+function validateBounds(node: NodeData): NodeData {
+  const validated = { ...node };
+  
+  // Validate dimensions - allow zero but catch negative or extremely large values
+  if (typeof validated.width === 'number') {
+    if (validated.width < 0 || validated.width > BOUNDS.MAX_DIMENSION) {
+      console.warn(`Width ${validated.width} out of bounds, using ${DIMENSIONS.DEFAULT_WIDTH}`);
+      validated.width = DIMENSIONS.DEFAULT_WIDTH;
+    }
+  }
+  
+  if (typeof validated.height === 'number') {
+    if (validated.height < 0 || validated.height > BOUNDS.MAX_DIMENSION) {
+      console.warn(`Height ${validated.height} out of bounds, using ${DIMENSIONS.DEFAULT_HEIGHT}`);
+      validated.height = DIMENSIONS.DEFAULT_HEIGHT;
+    }
+  }
+  
+  // Validate positions
+  if (typeof validated.x === 'number') {
+    if (validated.x < BOUNDS.MIN_POSITION || validated.x > BOUNDS.MAX_POSITION) {
+      console.warn(`X position ${validated.x} out of bounds, using ${DIMENSIONS.DEFAULT_POSITION}`);
+      validated.x = DIMENSIONS.DEFAULT_POSITION;
+    }
+  }
+  
+  if (typeof validated.y === 'number') {
+    if (validated.y < BOUNDS.MIN_POSITION || validated.y > BOUNDS.MAX_POSITION) {
+      console.warn(`Y position ${validated.y} out of bounds, using ${DIMENSIONS.DEFAULT_POSITION}`);
+      validated.y = DIMENSIONS.DEFAULT_POSITION;
+    }
+  }
+  
+  // Validate font size
+  if (typeof validated.fontSize === 'number') {
+    if (validated.fontSize < BOUNDS.MIN_FONT_SIZE || validated.fontSize > BOUNDS.MAX_FONT_SIZE) {
+      console.warn(`Font size ${validated.fontSize} out of bounds, using 16`);
+      validated.fontSize = 16;
+    }
+  }
+  
+  // Recursively validate children
+  if (validated.children) {
+    validated.children = validated.children.map(child => validateBounds(child));
+  }
+  
+  return validated;
 }
 
 /**
