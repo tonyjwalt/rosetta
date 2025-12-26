@@ -385,10 +385,10 @@ function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeig
     converted.letterSpacing = convertToPixels(node.letterSpacing, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
   }
   
-  // Convert line height (if it's a string with units)
-  if (node.lineHeight && typeof node.lineHeight === 'string') {
-    const convertedValue = convertToPixels(node.lineHeight, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
-    converted.lineHeight = convertedValue.toString();
+  // Convert line height - handle all unit types and convert to Figma format
+  if (node.lineHeight && node.lineHeight !== 'normal') {
+    const fontSize = typeof node.fontSize === 'number' ? node.fontSize : (typeof node.fontSize === 'string' ? parseFloat(node.fontSize) : 16);
+    converted.lineHeightFigma = convertLineHeightToFigma(node.lineHeight, fontSize);
   }
   
   // Convert border properties
@@ -1064,6 +1064,11 @@ function cleanupDefaults(node: NodeData): NodeData {
     delete cleaned.letterSpacing;
   }
   
+  // Remove default line height
+  if (cleaned.lineHeight === 'normal') {
+    delete cleaned.lineHeight;
+  }
+  
   // Remove default text decoration
   if (cleaned.textDecoration === 'none') {
     delete cleaned.textDecoration;
@@ -1164,6 +1169,49 @@ function parseFontFallbackChain(fontFamily: string): string[] {
   
   return fallbackChain;
 }
+/**
+ * Converts CSS line-height to Figma line height format
+ * @param lineHeight - CSS line-height value (number, string with units, or 'normal')
+ * @param fontSize - Font size in pixels for relative calculations
+ * @returns Figma line height object with value and unit
+ */
+function convertLineHeightToFigma(lineHeight: string | number, fontSize: number): { value: number; unit: 'PIXELS' | 'PERCENT' } {
+  if (typeof lineHeight === 'number') {
+    // Unitless number - multiply by 100 for percentage
+    return { value: lineHeight * 100, unit: 'PERCENT' };
+  }
+  
+  const stringValue = String(lineHeight).trim();
+  
+  // Handle pixel values
+  if (stringValue.includes('px')) {
+    const pixels = parseFloat(stringValue);
+    return { value: pixels, unit: 'PIXELS' };
+  }
+  
+  // Handle percentage values
+  if (stringValue.includes('%')) {
+    const percent = parseFloat(stringValue);
+    return { value: percent, unit: 'PERCENT' };
+  }
+  
+  // Handle em/rem values - convert to pixels based on font size
+  if (stringValue.includes('em')) {
+    const emValue = parseFloat(stringValue);
+    const pixels = emValue * fontSize;
+    return { value: pixels, unit: 'PIXELS' };
+  }
+  
+  // Handle unitless string numbers
+  const numValue = parseFloat(stringValue);
+  if (!isNaN(numValue)) {
+    return { value: numValue * 100, unit: 'PERCENT' };
+  }
+  
+  // Fallback to normal line height (120% of font size)
+  return { value: 120, unit: 'PERCENT' };
+}
+
 function writeDebugOutput(data: NodeData): void {
   try {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');

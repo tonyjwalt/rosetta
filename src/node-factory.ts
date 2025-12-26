@@ -257,14 +257,9 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     textNode.letterSpacing = { value: toNumber(data.letterSpacing), unit: "PIXELS" };
   }
   
-  // Line height
-  if (data.lineHeight && data.lineHeight !== "normal") {
-    if (typeof data.lineHeight === "string" && data.lineHeight.includes("px")) {
-      const pixels = parseFloat(data.lineHeight);
-      textNode.lineHeight = { value: pixels, unit: "PIXELS" };
-    } else if (typeof data.lineHeight === "number") {
-      textNode.lineHeight = { value: data.lineHeight * 100, unit: "PERCENT" };
-    }
+  // Line height - use preprocessed Figma format
+  if (data.lineHeightFigma) {
+    textNode.lineHeight = data.lineHeightFigma;
   }
   
   // Text color - guaranteed by preprocessor
@@ -327,14 +322,9 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
     textNode.letterSpacing = { value: toNumber(data.letterSpacing), unit: "PIXELS" };
   }
   
-  // Line height
-  if (data.lineHeight && data.lineHeight !== "normal") {
-    if (typeof data.lineHeight === "string" && data.lineHeight.includes("px")) {
-      const pixels = parseFloat(data.lineHeight);
-      textNode.lineHeight = { value: pixels, unit: "PIXELS" };
-    } else if (typeof data.lineHeight === "number") {
-      textNode.lineHeight = { value: data.lineHeight * 100, unit: "PERCENT" };
-    }
+  // Line height - use preprocessed Figma format
+  if (data.lineHeightFigma) {
+    textNode.lineHeight = data.lineHeightFigma;
   }
   
   // Text color - guaranteed by preprocessor

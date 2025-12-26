@@ -105,7 +105,8 @@ export interface NodeData {
   fontFamily?: string;
   fontStyle?: string;
   fontWeight?: string;
-  lineHeight?: string;
+  lineHeight?: string | number;
+  lineHeightFigma?: { value: number; unit: 'PIXELS' | 'PERCENT' }; // Processed line height for Figma
   letterSpacing?: number | string;
   textDecoration?: string;
   textTransform?: string;

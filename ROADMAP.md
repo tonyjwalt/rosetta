@@ -51,7 +51,7 @@
     - [x] Button-specific alignment override logic
     - [x] Margin handling for flex containers
     - [x] Font fallback chain logic
-    - [ ] Line height unit conversion
+    - [x] Line height unit conversion
     - [ ] Text alignment CSS-to-Figma mapping
     - [ ] Text decoration parsing
   - [ ] **Data transformations**: Pre-calculate all conversions
