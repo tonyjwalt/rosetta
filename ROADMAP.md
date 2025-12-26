@@ -52,7 +52,7 @@
     - [x] Margin handling for flex containers
     - [x] Font fallback chain logic
     - [x] Line height unit conversion
-    - [ ] Text alignment CSS-to-Figma mapping
+    - [x] Text alignment CSS-to-Figma mapping
     - [ ] Text decoration parsing
   - [ ] **Data transformations**: Pre-calculate all conversions
     - [ ] Dimension fallbacks (`|| 100`)

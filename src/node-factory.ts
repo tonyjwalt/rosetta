@@ -266,14 +266,9 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   const textColor = parseColor(data.color!);
   textNode.fills = [{ type: 'SOLID', color: textColor }];
   
-  // Text alignment - guaranteed by preprocessor
-  const textAlign = data.textAlign!;
-  if (textAlign === "start" || textAlign === "left") {
-    textNode.textAlignHorizontal = "LEFT";
-  } else if (textAlign === "center") {
-    textNode.textAlignHorizontal = "CENTER";
-  } else if (textAlign === "end" || textAlign === "right") {
-    textNode.textAlignHorizontal = "RIGHT";
+  // Text alignment - use preprocessed Figma format
+  if (data.textAlignFigma) {
+    textNode.textAlignHorizontal = data.textAlignFigma;
   }
   textNode.textAlignVertical = "CENTER";
   textNode.textAutoResize = "WIDTH_AND_HEIGHT";
@@ -331,14 +326,9 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   const textColor = parseColor(data.color!);
   textNode.fills = [{ type: 'SOLID', color: textColor }];
   
-  // Text alignment - guaranteed by preprocessor
-  const textAlign = data.textAlign!;
-  if (textAlign === "start" || textAlign === "left") {
-    textNode.textAlignHorizontal = "LEFT";
-  } else if (textAlign === "center") {
-    textNode.textAlignHorizontal = "CENTER";
-  } else if (textAlign === "end" || textAlign === "right") {
-    textNode.textAlignHorizontal = "RIGHT";
+  // Text alignment - use preprocessed Figma format
+  if (data.textAlignFigma) {
+    textNode.textAlignHorizontal = data.textAlignFigma;
   }
   textNode.textAlignVertical = "CENTER";
   textNode.textAutoResize = "WIDTH_AND_HEIGHT";

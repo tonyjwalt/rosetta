@@ -177,6 +177,11 @@ function resolveDefaults(node: NodeData): NodeData {
     resolved.fontFallbackChain = parseFontFallbackChain(resolved.fontFamily);
   }
   
+  // Text alignment CSS-to-Figma conversion
+  if (resolved.textAlign) {
+    resolved.textAlignFigma = convertTextAlignToFigma(resolved.textAlign);
+  }
+  
   // Dimension defaults for images and SVGs
   if ((resolved.type === 'IMAGE_RECTANGLE' || resolved.type === 'SVG') && (!resolved.width || !resolved.height)) {
     if (!resolved.width) resolved.width = 100;
@@ -1210,6 +1215,27 @@ function convertLineHeightToFigma(lineHeight: string | number, fontSize: number)
   
   // Fallback to normal line height (120% of font size)
   return { value: 120, unit: 'PERCENT' };
+}
+
+/**
+ * Converts CSS text-align to Figma text alignment
+ * @param textAlign - CSS text-align value
+ * @returns Figma text alignment value
+ */
+function convertTextAlignToFigma(textAlign: string): 'LEFT' | 'CENTER' | 'RIGHT' {
+  switch (textAlign.toLowerCase()) {
+    case 'left':
+    case 'start':
+      return 'LEFT';
+    case 'center':
+      return 'CENTER';
+    case 'right':
+    case 'end':
+      return 'RIGHT';
+    case 'justify':
+    default:
+      return 'LEFT'; // Fallback for unsupported values
+  }
 }
 
 function writeDebugOutput(data: NodeData): void {

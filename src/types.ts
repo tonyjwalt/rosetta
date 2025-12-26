@@ -107,6 +107,7 @@ export interface NodeData {
   fontWeight?: string;
   lineHeight?: string | number;
   lineHeightFigma?: { value: number; unit: 'PIXELS' | 'PERCENT' }; // Processed line height for Figma
+  textAlignFigma?: 'LEFT' | 'CENTER' | 'RIGHT'; // Processed text alignment for Figma
   letterSpacing?: number | string;
   textDecoration?: string;
   textTransform?: string;
