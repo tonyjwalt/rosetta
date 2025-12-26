@@ -19,6 +19,7 @@
 import { NodeData } from './types';
 import { isTransparent, isPositiveNumber, toNumber } from './utils';
 import type { BoxModel } from './types';
+import { PLACEHOLDER_COLORS, DASH_PATTERNS, TEXT, UNIT_CONVERSION, DIMENSIONS } from './constants';
 
 /**
  * Normalizes the root data before processing
@@ -190,16 +191,31 @@ function resolveDefaults(node: NodeData): NodeData {
     }
   }
   
-  // Dimension defaults for images and SVGs
-  if ((resolved.type === 'IMAGE_RECTANGLE' || resolved.type === 'SVG') && (!resolved.width || !resolved.height)) {
-    if (!resolved.width) resolved.width = 100;
-    if (!resolved.height) resolved.height = 100;
+  // Dimension fallbacks - ensure all nodes have valid dimensions
+  if (resolved.width === undefined || resolved.width === null) {
+    resolved.width = DIMENSIONS.DEFAULT_WIDTH;
+  }
+  if (resolved.height === undefined || resolved.height === null) {
+    resolved.height = DIMENSIONS.DEFAULT_HEIGHT;
   }
   
-  // Only apply dimension defaults if width/height are not explicitly 0
-  // This preserves intentionally invisible nodes for pruning
-  if (resolved.width === undefined) resolved.width = 100;
-  if (resolved.height === undefined) resolved.height = 100;
+  // Position fallbacks
+  if (resolved.x === undefined || resolved.x === null) {
+    resolved.x = DIMENSIONS.DEFAULT_POSITION;
+  }
+  if (resolved.y === undefined || resolved.y === null) {
+    resolved.y = DIMENSIONS.DEFAULT_POSITION;
+  }
+  
+  // Border radius fallback
+  if (resolved.borderRadius === undefined || resolved.borderRadius === null) {
+    resolved.borderRadius = DIMENSIONS.DEFAULT_BORDER_RADIUS;
+  }
+  
+  // Gap fallback for flex containers
+  if (resolved.display === 'flex' && (resolved.gap === undefined || resolved.gap === null)) {
+    resolved.gap = DIMENSIONS.DEFAULT_GAP;
+  }
   
   // Note: Name generation is handled by generateLayerNames step
   
@@ -324,8 +340,8 @@ function generateNodeName(node: NodeData): string {
   // Text nodes - use truncated text content
   if (node.text) {
     const text = node.text.trim();
-    if (text.length > 20) {
-      return text.substring(0, 20) + '...';
+    if (text.length > TEXT.TRUNCATION_LENGTH) {
+      return text.substring(0, TEXT.TRUNCATION_LENGTH) + '...';
     }
     return text || 'Text';
   }
@@ -508,15 +524,15 @@ function convertToPixels(
     case 'vmax':
       return (numValue / 100) * Math.max(viewportWidth, viewportHeight);
     case 'pt':
-      return numValue * (96 / 72); // 1pt = 1/72 inch, 96 DPI
+      return numValue * UNIT_CONVERSION.PT_TO_PX;
     case 'pc':
-      return numValue * 16; // 1pc = 12pt = 16px
+      return numValue * UNIT_CONVERSION.PC_TO_PX;
     case 'in':
-      return numValue * 96; // 1in = 96px at 96 DPI
+      return numValue * UNIT_CONVERSION.IN_TO_PX;
     case 'cm':
-      return numValue * (96 / 2.54); // 1cm = 1/2.54 inch
+      return numValue * UNIT_CONVERSION.CM_TO_PX;
     case 'mm':
-      return numValue * (96 / 25.4); // 1mm = 1/25.4 inch
+      return numValue * UNIT_CONVERSION.MM_TO_PX;
     default:
       return numValue; // Fallback to numeric value
   }
@@ -905,7 +921,7 @@ function optimizeImages(node: NodeData): NodeData {
     processed.imageSrc = processed.imageData.src;
     processed.imageAlt = processed.imageData.alt;
     // Set placeholder background color for images
-    processed.imagePlaceholderColor = 'rgb(204, 204, 204)'; // Gray placeholder
+    processed.imagePlaceholderColor = PLACEHOLDER_COLORS.IMAGE;
     // Remove original imageData after extraction
     delete processed.imageData;
   }
@@ -916,7 +932,7 @@ function optimizeImages(node: NodeData): NodeData {
     if (urlMatch) {
       processed.backgroundImageSrc = urlMatch[1];
       // Set placeholder background color for background images
-      processed.backgroundImagePlaceholderColor = 'rgb(230, 230, 230)'; // Light gray placeholder
+      processed.backgroundImagePlaceholderColor = PLACEHOLDER_COLORS.BACKGROUND_IMAGE;
       // Only change type if it's not already set to something specific
       if (!processed.type || processed.type === 'DIV') {
         processed.type = 'BACKGROUND_IMAGE';
@@ -927,7 +943,7 @@ function optimizeImages(node: NodeData): NodeData {
   // Handle SVG elements - just ensure visible background for Figma
   if (processed.type === 'SVG') {
     if (isTransparent(processed.backgroundColor || '')) {
-      processed.backgroundColor = 'rgb(243, 243, 255)'; // Light blue placeholder
+      processed.backgroundColor = PLACEHOLDER_COLORS.SVG;
       processed.figmaPlaceholder = true; // Mark as placeholder for reference
     }
   }
@@ -1130,22 +1146,29 @@ function isZeroBoxModel(boxModel: BoxModel): boolean {
 function convertBorderStyleToDashPattern(borderStyle: string, borderWidth: number): number[] | undefined {
   switch (borderStyle.toLowerCase()) {
     case 'dashed':
-      // Dashed pattern: dash length = 3x border width, gap = 2x border width
-      return [Math.max(3 * borderWidth, 3), Math.max(2 * borderWidth, 2)];
+      return [
+        Math.max(DASH_PATTERNS.DASHED.DASH_MULTIPLIER * borderWidth, DASH_PATTERNS.DASHED.MIN_DASH),
+        Math.max(DASH_PATTERNS.DASHED.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DASHED.MIN_GAP)
+      ];
     
     case 'dotted':
-      // Dotted pattern: dot = border width, gap = border width
-      return [Math.max(borderWidth, 1), Math.max(borderWidth, 1)];
+      return [
+        Math.max(DASH_PATTERNS.DOTTED.DOT_MULTIPLIER * borderWidth, DASH_PATTERNS.DOTTED.MIN_SIZE),
+        Math.max(DASH_PATTERNS.DOTTED.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DOTTED.MIN_SIZE)
+      ];
     
     case 'double':
-      // Double border effect using alternating pattern
-      return [Math.max(borderWidth, 1), Math.max(borderWidth, 1), Math.max(borderWidth, 1), Math.max(2 * borderWidth, 2)];
+      return [
+        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
+        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
+        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
+        Math.max(DASH_PATTERNS.DOUBLE.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_GAP)
+      ];
     
     case 'solid':
     case 'none':
     case 'hidden':
     default:
-      // Solid or unsupported styles don't need dash patterns
       return undefined;
   }
 }
@@ -1222,7 +1245,7 @@ function convertLineHeightToFigma(lineHeight: string | number, fontSize: number)
   }
   
   // Fallback to normal line height (120% of font size)
-  return { value: 120, unit: 'PERCENT' };
+  return { value: TEXT.DEFAULT_LINE_HEIGHT, unit: 'PERCENT' };
 }
 
 /**
