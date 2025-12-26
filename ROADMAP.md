@@ -26,9 +26,9 @@
   - [x] Bounds checking (reasonable limits for dimensions/positions)
   - [x] Property validation (invalid CSS values → fallbacks)
   - [x] Circular reference detection
-- [ ] **Pipeline refactoring**:
-  - [ ] Break down complex preprocessing functions (convertUnits, preprocessData)
-  - [ ] Reduce cognitive complexity of the multi-step pipeline
+- [x] **Pipeline refactoring**:
+  - [x] Break down complex preprocessing functions (convertUnits, preprocessData)
+  - [x] Reduce cognitive complexity of the multi-step pipeline
   - [ ] Optimize performance for large JSON structures (>1000 nodes)
 - [x] **Node Factory Simplification** (Move business logic from node-factory to preprocessor):
   - [x] **Default value handling**: Move all `|| "fallback"` logic to preprocessor
