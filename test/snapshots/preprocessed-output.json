@@ -123,6 +123,10 @@
               "fontStyle": "normal",
               "lineHeight": "0",
               "parentDisplay": "block",
+              "fontFallbackChain": [
+                "Inter",
+                "Inter"
+              ],
               "name": "Design System Test V..."
             }
           ],
@@ -181,6 +185,10 @@
               "fontStyle": "normal",
               "lineHeight": "0",
               "parentDisplay": "block",
+              "fontFallbackChain": [
+                "Inter",
+                "Inter"
+              ],
               "name": "Testing code-to-Figm..."
             }
           ],
@@ -269,6 +277,10 @@
               "fontStyle": "normal",
               "lineHeight": "0",
               "parentDisplay": "block",
+              "fontFallbackChain": [
+                "Inter",
+                "Inter"
+              ],
               "name": "Button Variants"
             },
             {
@@ -368,6 +380,10 @@
                       "lineHeight": "0",
                       "parentDisplay": "flex",
                       "buttonCenterAlign": true,
+                      "fontFallbackChain": [
+                        "Inter",
+                        "Inter"
+                      ],
                       "name": "Small Primary"
                     },
                     {
@@ -420,6 +436,10 @@
                       "lineHeight": "0",
                       "parentDisplay": "flex",
                       "buttonCenterAlign": true,
+                      "fontFallbackChain": [
+                        "Inter",
+                        "Inter"
+                      ],
                       "name": "Medium Primary"
                     },
                     {
@@ -472,6 +492,10 @@
                       "lineHeight": "0",
                       "parentDisplay": "flex",
                       "buttonCenterAlign": true,
+                      "fontFallbackChain": [
+                        "Inter",
+                        "Inter"
+                      ],
                       "name": "Large Primary"
                     }
                   ],
@@ -481,6 +505,9 @@
                   "fontSize": 16,
                   "color": "#000000",
                   "flexContainerWithMargin": true,
+                  "fontFallbackChain": [
+                    "Inter"
+                  ],
                   "name": "Row Container"
                 }
               ],
@@ -583,6 +610,10 @@
                       "lineHeight": "0",
                       "parentDisplay": "flex",
                       "buttonCenterAlign": true,
+                      "fontFallbackChain": [
+                        "Inter",
+                        "Inter"
+                      ],
                       "name": "Secondary"
                     },
                     {
@@ -635,6 +666,10 @@
                       "lineHeight": "0",
                       "parentDisplay": "flex",
                       "buttonCenterAlign": true,
+                      "fontFallbackChain": [
+                        "Inter",
+                        "Inter"
+                      ],
                       "name": "Danger"
                     },
                     {
@@ -690,6 +725,10 @@
                       "lineHeight": "0",
                       "parentDisplay": "flex",
                       "buttonCenterAlign": true,
+                      "fontFallbackChain": [
+                        "Inter",
+                        "Inter"
+                      ],
                       "name": "Outline"
                     },
                     {
@@ -743,6 +782,10 @@
                       "lineHeight": "0",
                       "parentDisplay": "flex",
                       "buttonCenterAlign": true,
+                      "fontFallbackChain": [
+                        "Inter",
+                        "Inter"
+                      ],
                       "name": "Disabled"
                     }
                   ],
@@ -752,6 +795,9 @@
                   "fontSize": 16,
                   "color": "#000000",
                   "flexContainerWithMargin": true,
+                  "fontFallbackChain": [
+                    "Inter"
+                  ],
                   "name": "Row Container"
                 }
               ],
@@ -763,6 +809,9 @@
           "fontWeight": "400",
           "fontSize": 16,
           "color": "#000000",
+          "fontFallbackChain": [
+            "Inter"
+          ],
           "name": "Background"
         },
         {
@@ -921,6 +970,10 @@
                               "lineHeight": "48",
                               "letterSpacing": -0.5,
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Heading 1 - Font Wei..."
                             }
                           ],
@@ -979,6 +1032,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "41.6",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Heading 2 - Font Wei..."
                             }
                           ],
@@ -1038,6 +1095,10 @@
                               "lineHeight": "24",
                               "letterSpacing": 0.5,
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Paragraph text with ..."
                             }
                           ],
@@ -1098,6 +1159,10 @@
                               "letterSpacing": 0.5,
                               "textDecoration": "underline rgb(0, 122, 255)",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Text with underline ..."
                             }
                           ],
@@ -1109,6 +1174,9 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "SECTION"
                     }
                   ],
@@ -1261,6 +1329,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "0",
                                   "parentDisplay": "flex",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Flex Item 1"
                                 },
                                 {
@@ -1312,6 +1384,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "0",
                                   "parentDisplay": "flex",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Flex Item 2"
                                 },
                                 {
@@ -1363,6 +1439,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "0",
                                   "parentDisplay": "flex",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Flex Item 3"
                                 }
                               ],
@@ -1372,6 +1452,9 @@
                               "fontSize": 16,
                               "color": "#000000",
                               "flexContainerWithMargin": true,
+                              "fontFallbackChain": [
+                                "Inter"
+                              ],
                               "name": "Row Container"
                             }
                           ],
@@ -1479,6 +1562,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "0",
                                   "parentDisplay": "flex",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Vertical Item 1"
                                 },
                                 {
@@ -1530,6 +1617,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "0",
                                   "parentDisplay": "flex",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Vertical Item 2"
                                 }
                               ],
@@ -1539,6 +1630,9 @@
                               "fontSize": 16,
                               "color": "#000000",
                               "flexContainerWithMargin": true,
+                              "fontFallbackChain": [
+                                "Inter"
+                              ],
                               "name": "Column Container"
                             }
                           ],
@@ -1550,6 +1644,9 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "SECTION"
                     }
                   ],
@@ -1654,6 +1751,10 @@
                           "fontStyle": "normal",
                           "lineHeight": "0",
                           "parentDisplay": "flex",
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
                           "name": "Solid Border"
                         },
                         {
@@ -1712,6 +1813,10 @@
                             6,
                             4
                           ],
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
                           "name": "Dashed Border"
                         },
                         {
@@ -1763,6 +1868,10 @@
                           "fontStyle": "normal",
                           "lineHeight": "0",
                           "parentDisplay": "flex",
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
                           "name": "Box Shadow"
                         },
                         {
@@ -1814,6 +1923,10 @@
                           "fontStyle": "normal",
                           "lineHeight": "0",
                           "parentDisplay": "flex",
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
                           "name": "Multiple Shadows"
                         }
                       ],
@@ -1823,6 +1936,9 @@
                       "fontSize": 16,
                       "color": "#000000",
                       "flexContainerWithMargin": true,
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "Row Container"
                     }
                   ],
@@ -1933,6 +2049,10 @@
                           "fontStyle": "normal",
                           "lineHeight": "0",
                           "parentDisplay": "block",
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
                           "name": "Absolute Position"
                         },
                         {
@@ -1982,6 +2102,10 @@
                           "fontStyle": "normal",
                           "lineHeight": "0",
                           "parentDisplay": "block",
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
                           "name": "Relative Position"
                         }
                       ],
@@ -1990,6 +2114,9 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "Background"
                     }
                   ],
@@ -2099,6 +2226,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Margin Test"
                             }
                           ],
@@ -2163,6 +2294,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Padding Test"
                             }
                           ],
@@ -2266,6 +2401,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "0",
                                   "parentDisplay": "block",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Nested Spacing"
                                 }
                               ],
@@ -2277,6 +2416,9 @@
                           "fontWeight": "400",
                           "fontSize": 16,
                           "color": "#000000",
+                          "fontFallbackChain": [
+                            "Inter"
+                          ],
                           "name": "Background"
                         }
                       ],
@@ -2285,6 +2427,9 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "SECTION"
                     }
                   ],
@@ -2386,6 +2531,10 @@
                           "fontStyle": "normal",
                           "lineHeight": "0",
                           "parentDisplay": "flex",
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
                           "name": "Gradient Background"
                         },
                         {
@@ -2438,6 +2587,10 @@
                           "fontStyle": "normal",
                           "lineHeight": "0",
                           "parentDisplay": "flex",
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
                           "name": "Opacity 0.7"
                         }
                       ],
@@ -2447,6 +2600,9 @@
                       "fontSize": 16,
                       "color": "#000000",
                       "flexContainerWithMargin": true,
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "Row Container"
                     }
                   ],
@@ -2598,6 +2754,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "0",
                                   "parentDisplay": "block",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Card Title"
                                 }
                               ],
@@ -2656,6 +2816,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "24",
                                   "parentDisplay": "block",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Card content with pa..."
                                 }
                               ],
@@ -2709,6 +2873,10 @@
                               "lineHeight": "0",
                               "parentDisplay": "block",
                               "buttonCenterAlign": true,
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Action"
                             }
                           ],
@@ -2717,6 +2885,9 @@
                           "fontWeight": "400",
                           "fontSize": 16,
                           "color": "#000000",
+                          "fontFallbackChain": [
+                            "Inter"
+                          ],
                           "name": "Background"
                         },
                         {
@@ -2814,6 +2985,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "0",
                                   "parentDisplay": "block",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "Another Card"
                                 }
                               ],
@@ -2872,6 +3047,10 @@
                                   "fontStyle": "normal",
                                   "lineHeight": "24",
                                   "parentDisplay": "block",
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
                                   "name": "More content to test..."
                                 }
                               ],
@@ -2925,6 +3104,10 @@
                               "lineHeight": "0",
                               "parentDisplay": "block",
                               "buttonCenterAlign": true,
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Action"
                             }
                           ],
@@ -2933,6 +3116,9 @@
                           "fontWeight": "400",
                           "fontSize": 16,
                           "color": "#000000",
+                          "fontFallbackChain": [
+                            "Inter"
+                          ],
                           "name": "Background"
                         }
                       ],
@@ -2941,6 +3127,9 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "DIV"
                     }
                   ],
@@ -2952,6 +3141,9 @@
               "fontWeight": "400",
               "fontSize": 16,
               "color": "#000000",
+              "fontFallbackChain": [
+                "Inter"
+              ],
               "name": "Background"
             }
           ],
@@ -3118,6 +3310,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Pseudo Elements Test"
                             }
                           ],
@@ -3215,6 +3411,10 @@
                               "fontStyle": "italic",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "This is a quote with..."
                             }
                           ],
@@ -3296,6 +3496,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Notifications"
                             }
                           ],
@@ -3354,6 +3558,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Decorated Heading"
                             }
                           ],
@@ -3435,6 +3643,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Hover me"
                             }
                           ],
@@ -3519,6 +3731,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Click me"
                             }
                           ],
@@ -3530,6 +3746,9 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "Background"
                     }
                   ],
@@ -3639,6 +3858,10 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
                               "name": "Images & Graphics Te..."
                             }
                           ],
@@ -3700,6 +3923,9 @@
                               "fontWeight": "400",
                               "fontSize": 16,
                               "color": "#000000",
+                              "fontFallbackChain": [
+                                "Inter"
+                              ],
                               "imageSrc": "https://picsum.photos/300/200",
                               "imageAlt": "Test image",
                               "imagePlaceholderColor": "rgb(204, 204, 204)",
@@ -3812,6 +4038,10 @@
                                       "fontStyle": "normal",
                                       "lineHeight": "0",
                                       "parentDisplay": "block",
+                                      "fontFallbackChain": [
+                                        "Inter",
+                                        "Inter"
+                                      ],
                                       "name": "Background Image Box"
                                     }
                                   ],
@@ -3870,6 +4100,10 @@
                                       "fontStyle": "normal",
                                       "lineHeight": "0",
                                       "parentDisplay": "block",
+                                      "fontFallbackChain": [
+                                        "Inter",
+                                        "Inter"
+                                      ],
                                       "name": "Content over backgro..."
                                     }
                                   ],
@@ -3881,6 +4115,9 @@
                               "fontWeight": "400",
                               "fontSize": 16,
                               "color": "#000000",
+                              "fontFallbackChain": [
+                                "Inter"
+                              ],
                               "backgroundImageSrc": "https://picsum.photos/600/400",
                               "backgroundImagePlaceholderColor": "rgb(230, 230, 230)",
                               "name": "BACKGROUND_IMAGE"
@@ -3943,6 +4180,9 @@
                               "fontWeight": "400",
                               "fontSize": 16,
                               "color": "#000000",
+                              "fontFallbackChain": [
+                                "Inter"
+                              ],
                               "clipsContent": true,
                               "figmaPlaceholder": true,
                               "name": "SVG Element"
@@ -3956,6 +4196,9 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "fontFallbackChain": [
+                        "Inter"
+                      ],
                       "name": "Background"
                     }
                   ],
@@ -3967,6 +4210,9 @@
               "fontWeight": "400",
               "fontSize": 16,
               "color": "#000000",
+              "fontFallbackChain": [
+                "Inter"
+              ],
               "name": "Background"
             }
           ],
@@ -3978,6 +4224,9 @@
       "fontWeight": "400",
       "fontSize": 16,
       "color": "#000000",
+      "fontFallbackChain": [
+        "Inter"
+      ],
       "name": "Background"
     }
   ],
@@ -3985,5 +4234,8 @@
   "fontWeight": "400",
   "fontSize": 16,
   "color": "#000000",
+  "fontFallbackChain": [
+    "Inter"
+  ],
   "name": "DIV"
 }

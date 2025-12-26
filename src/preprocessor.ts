@@ -172,6 +172,11 @@ function resolveDefaults(node: NodeData): NodeData {
     resolved.flexContainerWithMargin = true;
   }
   
+  // Font fallback chain processing - parse CSS font-family string
+  if (resolved.fontFamily) {
+    resolved.fontFallbackChain = parseFontFallbackChain(resolved.fontFamily);
+  }
+  
   // Dimension defaults for images and SVGs
   if ((resolved.type === 'IMAGE_RECTANGLE' || resolved.type === 'SVG') && (!resolved.width || !resolved.height)) {
     if (!resolved.width) resolved.width = 100;
@@ -1128,9 +1133,37 @@ function convertBorderStyleToDashPattern(borderStyle: string, borderWidth: numbe
 }
 
 /**
- * Writes preprocessed data to debug file for review
- * @param data - The preprocessed node data
+ * Parses CSS font-family string into a fallback chain array
+ * @param fontFamily - CSS font-family string like "Helvetica, Arial, sans-serif"
+ * @returns Array of font names with generic families resolved
  */
+function parseFontFallbackChain(fontFamily: string): string[] {
+  const fonts = fontFamily
+    .split(',')
+    .map(font => font.trim().replace(/["']/g, '')) // Remove quotes
+    .filter(font => font.length > 0);
+  
+  const fallbackChain: string[] = [];
+  
+  for (const font of fonts) {
+    if (font === 'sans-serif') {
+      fallbackChain.push('Inter');
+    } else if (font === 'serif') {
+      fallbackChain.push('Times');
+    } else if (font === 'monospace') {
+      fallbackChain.push('Monaco');
+    } else {
+      fallbackChain.push(font);
+    }
+  }
+  
+  // Ensure Inter is always the final fallback
+  if (fallbackChain.indexOf('Inter') === -1) {
+    fallbackChain.push('Inter');
+  }
+  
+  return fallbackChain;
+}
 function writeDebugOutput(data: NodeData): void {
   try {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');

@@ -230,24 +230,24 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   const textNode = figma.createText();
   
   try {
-    const fontFamily = data.fontFamily!.split(',')[0].trim(); // Guaranteed by preprocessor
     const fontStyle = getFontStyle(data.fontWeight!); // Guaranteed by preprocessor
     
-    await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
-    textNode.fontName = { family: fontFamily, style: fontStyle };
-    textNode.characters = data.text;
-  } catch (error) {
-    // Fallback to Inter Regular
-    try {
-      const fontFamily = data.fontFamily!.split(',')[0].trim();
-      await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
-      textNode.fontName = { family: fontFamily, style: "Regular" };
-      textNode.characters = data.text;
-    } catch {
-      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-      textNode.fontName = { family: "Inter", style: "Regular" };
-      textNode.characters = data.text;
+    // Use preprocessed font fallback chain
+    for (const fontFamily of data.fontFallbackChain || ['Inter']) {
+      try {
+        await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
+        textNode.fontName = { family: fontFamily, style: fontStyle };
+        textNode.characters = data.text;
+        break;
+      } catch {
+        continue; // Try next font in chain
+      }
     }
+  } catch (error) {
+    // Final fallback to Inter Regular
+    await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+    textNode.fontName = { family: "Inter", style: "Regular" };
+    textNode.characters = data.text;
   }
   
   textNode.fontSize = toNumber(data.fontSize); // Guaranteed by preprocessor
@@ -300,24 +300,24 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   const textNode = figma.createText();
   
   try {
-    const fontFamily = data.fontFamily!.split(',')[0].trim(); // Guaranteed by preprocessor
     const fontStyle = getFontStyle(data.fontWeight!); // Guaranteed by preprocessor
     
-    await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
-    textNode.fontName = { family: fontFamily, style: fontStyle };
-    textNode.characters = data.text || "";
-  } catch (error) {
-    // Fallback to Inter Regular
-    try {
-      const fontFamily = data.fontFamily!.split(',')[0].trim();
-      await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
-      textNode.fontName = { family: fontFamily, style: "Regular" };
-      textNode.characters = data.text || "";
-    } catch {
-      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-      textNode.fontName = { family: "Inter", style: "Regular" };
-      textNode.characters = data.text || "";
+    // Use preprocessed font fallback chain
+    for (const fontFamily of data.fontFallbackChain || ['Inter']) {
+      try {
+        await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
+        textNode.fontName = { family: fontFamily, style: fontStyle };
+        textNode.characters = data.text || "";
+        break;
+      } catch {
+        continue; // Try next font in chain
+      }
     }
+  } catch (error) {
+    // Final fallback to Inter Regular
+    await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+    textNode.fontName = { family: "Inter", style: "Regular" };
+    textNode.characters = data.text || "";
   }
   
   textNode.fontSize = toNumber(data.fontSize); // Guaranteed by preprocessor

@@ -50,7 +50,7 @@
     - [x] Border style handling (dashed pattern conversion)
     - [x] Button-specific alignment override logic
     - [x] Margin handling for flex containers
-    - [ ] Font fallback chain logic
+    - [x] Font fallback chain logic
     - [ ] Line height unit conversion
     - [ ] Text alignment CSS-to-Figma mapping
     - [ ] Text decoration parsing

@@ -95,6 +95,9 @@ export interface NodeData {
   buttonCenterAlign?: boolean;
   flexContainerWithMargin?: boolean;
   
+  // Font processing (set by preprocessor)
+  fontFallbackChain?: string[];
+  
   // Text properties
   text?: string;
   color?: string;
