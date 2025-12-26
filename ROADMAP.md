@@ -19,9 +19,8 @@
   - [x] Merge adjacent text nodes with identical styling
   - [x] Handle pseudo-elements (::before, ::after)
   - [x] Optimize image handling
-- [ ] **Figma-specific optimizations**:
+- [x] **Figma-specific optimizations**:
   - [x] Auto layout preparation (pre-calculate layout modes)
-  - [ ] Component detection (identify repeated patterns)
   - [x] Layer naming (generate meaningful names)
 - [ ] **Data validation**:
   - [ ] Bounds checking (reasonable limits for dimensions/positions)
@@ -138,12 +137,31 @@
   - [x] Eliminate function duplication in build process
   - [x] Consider replacing custom bundler with Webpack/Rollup
 
-## Phase 6: Advanced Features
+## Phase 6: Component System & Design Tokens
+- [ ] **Pattern detection**: Identify repeated elements for componentization
+  - [ ] Structural fingerprinting (DOM hierarchy + CSS classes)
+  - [ ] Style similarity analysis (colors, fonts, dimensions, spacing)
+  - [ ] Content variation detection (same structure, different text/images)
+  - [ ] Minimum instance threshold (only componentize if 3+ instances)
+- [ ] **Component creation**: Convert patterns to Figma components
+  - [ ] Two-pass node creation (masters first, then instances)
+  - [ ] Smart component naming (Button/Primary, Card/Default)
+  - [ ] Instance property overrides (text content, image sources)
+  - [ ] Component organization (group related components)
+- [ ] **Component variants**: Multiple states and variations
+  - [ ] Variant grouping (primary/secondary buttons → component set)
+  - [ ] State detection (hover, active, disabled variations)
+  - [ ] Property-based variants (size, color, state)
+- [ ] **Design tokens**: Extract reusable design values
+  - [ ] Color palette extraction from components
+  - [ ] Typography scale detection
+  - [ ] Spacing system identification
+  - [ ] Token application to component properties
+
+## Phase 7: Advanced Features
 - [ ] **CSS Grid support**: Handle grid layouts
 - [ ] **Animations**: Basic transition/animation data
-- [ ] **Component variants**: Multiple states (hover, active, disabled)
 - [ ] **Nested components**: Create Figma components from repeated patterns
-- [ ] **Design tokens**: Extract colors, fonts, spacing into design tokens
 - [ ] **Advanced SVG support**: Parse SVG children (circle, path, etc.) and create proper Figma vector nodes with fills
 
 ## Recently Completed
