@@ -58,7 +58,7 @@
     - [x] Dimension fallbacks (`|| 100`)
     - [x] Hardcoded values (dash patterns, placeholder colors)
     - [x] Unit conversions (line height percentage calculation)
-    - [ ] Gap conversion with `toNumber(data.gap)`
+    - [x] Gap conversion with `toNumber(data.gap)`
   - [ ] **Business rules**: Move layout logic to preprocessor
     - [ ] Special button centering behavior
     - [ ] Block layout text-align handling

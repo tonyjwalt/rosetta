@@ -212,9 +212,9 @@ function resolveDefaults(node: NodeData): NodeData {
     resolved.borderRadius = DIMENSIONS.DEFAULT_BORDER_RADIUS;
   }
   
-  // Gap fallback for flex containers
-  if (resolved.display === 'flex' && (resolved.gap === undefined || resolved.gap === null)) {
-    resolved.gap = DIMENSIONS.DEFAULT_GAP;
+  // Gap conversion and fallback for flex containers
+  if (resolved.display === 'flex') {
+    resolved.gap = toNumber(resolved.gap) || DIMENSIONS.DEFAULT_GAP;
   }
   
   // Note: Name generation is handled by generateLayerNames step
@@ -452,11 +452,6 @@ function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeig
       bottom: toNumber(convertToPixels(node.margin.bottom, viewportWidth, viewportHeight, baseFontSize, node.fontSize)),
       left: toNumber(convertToPixels(node.margin.left, viewportWidth, viewportHeight, baseFontSize, node.fontSize))
     };
-  }
-  
-  // Convert gap
-  if (node.gap) {
-    converted.gap = toNumber(convertToPixels(node.gap, viewportWidth, viewportHeight, baseFontSize, node.fontSize));
   }
   
   // Recursively convert children
