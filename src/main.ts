@@ -3,6 +3,7 @@
 import { NodeData } from './types';
 import { createFrame, applyLayout, addTextNode, applyExternalLayout } from './node-factory';
 import { preprocessData } from './preprocessor';
+import { postProcessLayout } from './post-processor';
 import { toNumber } from './utils';
 
 // ============================================================================
@@ -57,6 +58,9 @@ async function processData(rootData: NodeData) {
   
   // Process all top-level children
   await processChildren(mainFrame, normalizedData);
+  
+  // Post-process to fix layout issues
+  postProcessLayout(mainFrame, normalizedData);
   
   // Focus on the created component and close plugin
   figma.viewport.scrollAndZoomIntoView([mainFrame]);

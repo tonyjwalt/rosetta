@@ -9,8 +9,9 @@
   - [x] Unit conversion (%, em, rem, vw, vh to pixels)
   - [x] Default value cleanup (remove properties set to defaults)
 - [x] **Preprocessor module**: Separate preprocessing logic into dedicated module
-- [ ] **Layout system fixes**:
+- [x] **Layout system fixes**:
   - [x] **Flex margin behavior**: Fix margin handling for flex items (wrapper conflicts with flex layout)
+  - [x] **Flex container width**: Fix flex containers with auto width to fill parent instead of hugging content
   - [x] Resolve conflicting layouts (flex vs float)
   - [x] Normalize positioning (relative with no offsets → static)
   - [x] Handle overflow (convert overflow: hidden to clipping)
@@ -127,9 +128,11 @@
 - [x] **Comprehensive testing**: 98% coverage on utility functions with Jest framework
 - [x] **Layer naming system**: Intelligent naming based on content and properties
 - [x] **Preprocessing pipeline**: 10-step data normalization and optimization
+- [x] **Post-processing system**: Layout fixes applied after tree construction for reliable flex container sizing
 
 ## Technical Debt
-- [ ] **Architecture improvements**:
+- [x] **Architecture improvements**:
+  - [x] Separate post-processing logic into dedicated module
   - [ ] Separate UI logic from core processing in main.ts
   - [ ] Split preprocessing pipeline into smaller, focused functions
   - [ ] Add proper TypeScript interfaces for all node types

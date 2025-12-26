@@ -102,16 +102,8 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Flex containers: hug contents along main axis by default
   frame.primaryAxisSizingMode = "AUTO";
   
-  // Set counter axis sizing based on widthCSS for horizontal flex (or heightCSS for vertical)
-  if (flexDirection === 'row') {
-    // For horizontal flex, counter axis is width - use FIXED to allow stretching
-    frame.counterAxisSizingMode = (data.widthCSS === "auto" || !data.widthCSS) ? "FIXED" : "AUTO";
-    console.log('Flex row container', data.type, 'widthCSS:', data.widthCSS, 'counterAxisSizingMode:', frame.counterAxisSizingMode);
-  } else {
-    // For vertical flex, counter axis is height - use FIXED to allow stretching
-    frame.counterAxisSizingMode = (data.heightCSS === "auto" || !data.heightCSS) ? "FIXED" : "AUTO";
-    console.log('Flex column container', data.type, 'heightCSS:', data.heightCSS, 'counterAxisSizingMode:', frame.counterAxisSizingMode);
-  }
+  // Set counter axis sizing - use AUTO for auto width/height to allow stretching
+  frame.counterAxisSizingMode = "AUTO";
   
   // Apply flex wrap
   if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
