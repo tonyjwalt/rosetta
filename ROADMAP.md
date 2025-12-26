@@ -17,7 +17,7 @@
   - [x] Handle overflow (convert overflow: hidden to clipping)
 - [x] **Content optimization**:
   - [x] Merge adjacent text nodes with identical styling
-  - [ ] Handle pseudo-elements (::before, ::after)
+  - [x] Handle pseudo-elements (::before, ::after)
   - [ ] Optimize image handling
 - [ ] **Figma-specific optimizations**:
   - [ ] Auto layout preparation (pre-calculate layout modes)

@@ -115,6 +115,49 @@ function extractStyles(element) {
     nodeData.textTransform = style.textTransform;
   }
 
+  // Extract pseudo-elements
+  const pseudoElements = [];
+  
+  // Check for ::before pseudo-element
+  const beforeStyle = window.getComputedStyle(element, '::before');
+  if (beforeStyle.content && beforeStyle.content !== 'none' && beforeStyle.content !== '""') {
+    pseudoElements.push({
+      type: 'PSEUDO_BEFORE',
+      content: beforeStyle.content.replace(/["']/g, ''), // Remove quotes
+      color: beforeStyle.color,
+      fontSize: parseFloat(beforeStyle.fontSize),
+      fontFamily: beforeStyle.fontFamily,
+      fontWeight: beforeStyle.fontWeight,
+      backgroundColor: beforeStyle.backgroundColor,
+      width: parseFloat(beforeStyle.width) || 0,
+      height: parseFloat(beforeStyle.height) || 0,
+      position: beforeStyle.position,
+      display: beforeStyle.display
+    });
+  }
+  
+  // Check for ::after pseudo-element
+  const afterStyle = window.getComputedStyle(element, '::after');
+  if (afterStyle.content && afterStyle.content !== 'none' && afterStyle.content !== '""') {
+    pseudoElements.push({
+      type: 'PSEUDO_AFTER',
+      content: afterStyle.content.replace(/["']/g, ''), // Remove quotes
+      color: afterStyle.color,
+      fontSize: parseFloat(afterStyle.fontSize),
+      fontFamily: afterStyle.fontFamily,
+      fontWeight: afterStyle.fontWeight,
+      backgroundColor: afterStyle.backgroundColor,
+      width: parseFloat(afterStyle.width) || 0,
+      height: parseFloat(afterStyle.height) || 0,
+      position: afterStyle.position,
+      display: afterStyle.display
+    });
+  }
+  
+  if (pseudoElements.length > 0) {
+    nodeData.pseudoElements = pseudoElements;
+  }
+
   // Recursively get children
   Array.from(element.children).forEach(child => {
     nodeData.children.push(extractStyles(child));

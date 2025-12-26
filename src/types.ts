@@ -80,5 +80,22 @@ export interface NodeData {
   textDecoration?: string;
   textTransform?: string;
   
+  // Pseudo-elements
+  pseudoElements?: PseudoElement[];
+  
   children?: NodeData[];
+}
+
+export interface PseudoElement {
+  type: 'PSEUDO_BEFORE' | 'PSEUDO_AFTER';
+  content: string;
+  color?: string;
+  fontSize?: number;
+  fontFamily?: string;
+  fontWeight?: string;
+  backgroundColor?: string;
+  width?: number;
+  height?: number;
+  position?: string;
+  display?: string;
 }

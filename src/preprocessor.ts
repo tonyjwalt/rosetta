@@ -31,19 +31,22 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 7: Merge adjacent text nodes with identical styling
   processed = mergeAdjacentTextNodes(processed);
   
-  // Step 8: Normalize margins to wrappers
+  // Step 8: Process pseudo-elements
+  processed = processPseudoElements(processed);
+  
+  // Step 9: Normalize margins to wrappers
   processed = normalizeNode(processed);
   
-  // Step 9: Generate meaningful layer names
+  // Step 10: Generate meaningful layer names
   processed = generateLayerNames(processed);
   
-  // Step 10: Optimize layout (flatten unnecessary nesting)
+  // Step 11: Optimize layout (flatten unnecessary nesting)
   processed = optimizeLayout(processed, true);
   
-  // Step 11: Remove invisible nodes
+  // Step 12: Remove invisible nodes
   processed = pruneInvisibleNodes(processed);
   
-  // Step 12: Clean up redundant defaults
+  // Step 13: Clean up redundant defaults
   processed = cleanupDefaults(processed);
   
   console.log('Preprocessing complete');
@@ -649,6 +652,69 @@ function createMergedTextNode(nodes: NodeData[]): NodeData {
     ...first,
     text: mergedText,
     name: generateNodeName({ ...first, text: mergedText })
+  };
+}
+
+/**
+ * Processes pseudo-elements by converting them to actual child nodes
+ * @param node - The node to process
+ * @returns Node with pseudo-elements converted to children
+ */
+function processPseudoElements(node: NodeData): NodeData {
+  const processed = { ...node };
+  
+  if (processed.pseudoElements && processed.pseudoElements.length > 0) {
+    const pseudoChildren: NodeData[] = [];
+    
+    // Process ::before elements (add at beginning)
+    const beforeElements = processed.pseudoElements.filter(p => p.type === 'PSEUDO_BEFORE');
+    beforeElements.forEach(pseudo => {
+      pseudoChildren.push(createPseudoNode(pseudo));
+    });
+    
+    // Add existing children
+    if (processed.children) {
+      pseudoChildren.push(...processed.children);
+    }
+    
+    // Process ::after elements (add at end)
+    const afterElements = processed.pseudoElements.filter(p => p.type === 'PSEUDO_AFTER');
+    afterElements.forEach(pseudo => {
+      pseudoChildren.push(createPseudoNode(pseudo));
+    });
+    
+    processed.children = pseudoChildren;
+    delete processed.pseudoElements;
+  }
+  
+  // Recursively process children
+  if (processed.children) {
+    processed.children = processed.children.map(child => processPseudoElements(child));
+  }
+  
+  return processed;
+}
+
+/**
+ * Creates a node from a pseudo-element
+ * @param pseudo - The pseudo-element data
+ * @returns NodeData representing the pseudo-element
+ */
+function createPseudoNode(pseudo: any): NodeData {
+  return {
+    type: pseudo.type,
+    text: pseudo.content,
+    color: pseudo.color,
+    fontSize: pseudo.fontSize,
+    fontFamily: pseudo.fontFamily,
+    fontWeight: pseudo.fontWeight,
+    backgroundColor: pseudo.backgroundColor,
+    width: pseudo.width,
+    height: pseudo.height,
+    display: pseudo.display || 'inline',
+    position: pseudo.position || 'static',
+    x: 0,
+    y: 0
   };
 }
 
