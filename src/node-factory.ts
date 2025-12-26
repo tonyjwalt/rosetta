@@ -22,7 +22,7 @@ export async function createImageNode(data: NodeData): Promise<RectangleNode> {
   rect.name = data.name!; // Guaranteed by preprocessor
   
   // Set dimensions
-  rect.resize(toNumber(data.width), toNumber(data.height));
+  rect.resize(data.width as number, data.height as number);
   
   // Create placeholder fill for image - color determined by preprocessor
   const placeholderFill: SolidPaint = {
@@ -31,7 +31,7 @@ export async function createImageNode(data: NodeData): Promise<RectangleNode> {
   };
   rect.fills = [placeholderFill];
   
-  rect.cornerRadius = toNumber(data.borderRadius);
+  rect.cornerRadius = data.borderRadius as number;
   
   // Apply opacity
   if (data.opacity !== undefined && data.opacity < 1) {
@@ -46,14 +46,14 @@ export async function createSVGNode(data: NodeData): Promise<FrameNode> {
   frame.name = data.name!; // Guaranteed by preprocessor
   
   // Set dimensions
-  frame.resize(toNumber(data.width), toNumber(data.height));
+  frame.resize(data.width as number, data.height as number);
   
   // Background color is already processed by preprocessor
   const bgColor = parseColor(data.backgroundColor!);
   frame.fills = [{ type: 'SOLID', color: bgColor }];
   
   // Apply border radius
-  frame.cornerRadius = toNumber(data.borderRadius);
+  frame.cornerRadius = data.borderRadius as number;
   
   // Apply opacity
   if (data.opacity !== undefined && data.opacity < 1) {
@@ -94,7 +94,7 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
   if (isPositiveNumber(data.borderWidth)) {
     const borderColor = parseColor(data.borderColor || '#000000');
     frame.strokes = [{ type: 'SOLID', color: borderColor }];
-    frame.strokeWeight = toNumber(data.borderWidth);
+    frame.strokeWeight = data.borderWidth as number;
     
     // Apply dash pattern if processed by preprocessor
     if (data.dashPattern) {
@@ -102,8 +102,8 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     }
   }
   
-  frame.cornerRadius = toNumber(data.borderRadius);
-  frame.resize(toNumber(data.width), toNumber(data.height));
+  frame.cornerRadius = data.borderRadius as number;
+  frame.resize(data.width as number, data.height as number);
   
   // Opacity
   if (data.opacity !== undefined && data.opacity < 1) {
@@ -141,10 +141,10 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
   
   if (padding.top || padding.right || padding.bottom || padding.left) {
-    frame.paddingTop = toNumber(padding.top);
-    frame.paddingRight = toNumber(padding.right);
-    frame.paddingBottom = toNumber(padding.bottom);
-    frame.paddingLeft = toNumber(padding.left);
+    frame.paddingTop = padding.top as number;
+    frame.paddingRight = padding.right as number;
+    frame.paddingBottom = padding.bottom as number;
+    frame.paddingLeft = padding.left as number;
   }
   
   return frame;
@@ -167,7 +167,7 @@ function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
 function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   const flexDirection = data.flexDirection!; // Guaranteed by preprocessor
   frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
-  frame.itemSpacing = toNumber(data.gap);
+  frame.itemSpacing = data.gap as number;
   
   // Flex containers: hug contents along main axis by default
   frame.primaryAxisSizingMode = "AUTO";
@@ -178,7 +178,7 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Apply flex wrap
   if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
     frame.layoutWrap = "WRAP";
-    frame.counterAxisSpacing = toNumber(data.gap); // Set vertical gap for wrapping
+    frame.counterAxisSpacing = data.gap as number; // Set vertical gap for wrapping
   }
   
   // Apply justify-content (primary axis alignment)
@@ -250,11 +250,11 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     textNode.characters = data.text;
   }
   
-  textNode.fontSize = toNumber(data.fontSize); // Guaranteed by preprocessor
+  textNode.fontSize = data.fontSize as number; // Guaranteed by preprocessor
   
   // Letter spacing
   if (data.letterSpacing !== undefined) {
-    textNode.letterSpacing = { value: toNumber(data.letterSpacing), unit: "PIXELS" };
+    textNode.letterSpacing = { value: data.letterSpacing as number, unit: "PIXELS" };
   }
   
   // Line height - use preprocessed Figma format
@@ -306,11 +306,11 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
     textNode.characters = data.text || "";
   }
   
-  textNode.fontSize = toNumber(data.fontSize); // Guaranteed by preprocessor
+  textNode.fontSize = data.fontSize as number; // Guaranteed by preprocessor
   
   // Letter spacing
   if (data.letterSpacing !== undefined) {
-    textNode.letterSpacing = { value: toNumber(data.letterSpacing), unit: "PIXELS" };
+    textNode.letterSpacing = { value: data.letterSpacing as number, unit: "PIXELS" };
   }
   
   // Line height - use preprocessed Figma format

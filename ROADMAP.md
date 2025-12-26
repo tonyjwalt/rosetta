@@ -57,7 +57,7 @@
   - [x] **Data transformations**: Pre-calculate all conversions
     - [x] Dimension fallbacks (`|| 100`)
     - [x] Hardcoded values (dash patterns, placeholder colors)
-    - [ ] Unit conversions (line height percentage calculation)
+    - [x] Unit conversions (line height percentage calculation)
     - [ ] Gap conversion with `toNumber(data.gap)`
   - [ ] **Business rules**: Move layout logic to preprocessor
     - [ ] Special button centering behavior
@@ -147,6 +147,7 @@
 - [ ] **Advanced SVG support**: Parse SVG children (circle, path, etc.) and create proper Figma vector nodes with fills
 
 ## Recently Completed
+- [x] **Unit conversions elimination**: Moved all remaining `toNumber()` calls from node-factory to preprocessor, ensuring all numeric values are pre-converted and type-safe
 - [x] **Hardcoded values centralization**: Created constants file and replaced all hardcoded values (placeholder colors, dash patterns, dimensions, unit conversions) with named constants for better maintainability
 - [x] **Dimension fallbacks**: Successfully implemented comprehensive dimension fallbacks (width, height, x, y, borderRadius, gap) in preprocessor, eliminating toNumber() fallbacks in node-factory
 - [x] **Default value handling in preprocessor**: Successfully moved all `|| "fallback"` logic from node-factory to preprocessor, making node-factory simpler and more reliable

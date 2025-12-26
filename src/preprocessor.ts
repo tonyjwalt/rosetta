@@ -414,6 +414,12 @@ function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeig
     converted.letterSpacing = convertToPixels(node.letterSpacing, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
   }
   
+  // Ensure all numeric values are converted to numbers
+  converted.fontSize = toNumber(converted.fontSize);
+  converted.letterSpacing = toNumber(converted.letterSpacing);
+  converted.borderWidth = toNumber(converted.borderWidth);
+  converted.borderRadius = toNumber(converted.borderRadius);
+  
   // Convert line height - handle all unit types and convert to Figma format
   if (node.lineHeight && node.lineHeight !== 'normal') {
     const fontSize = typeof node.fontSize === 'number' ? node.fontSize : (typeof node.fontSize === 'string' ? parseFloat(node.fontSize) : 16);
@@ -431,26 +437,26 @@ function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeig
   // Convert padding
   if (node.padding) {
     converted.padding = {
-      top: convertToPixels(node.padding.top, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
-      right: convertToPixels(node.padding.right, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
-      bottom: convertToPixels(node.padding.bottom, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
-      left: convertToPixels(node.padding.left, viewportWidth, viewportHeight, baseFontSize, node.fontSize)
+      top: toNumber(convertToPixels(node.padding.top, viewportWidth, viewportHeight, baseFontSize, node.fontSize)),
+      right: toNumber(convertToPixels(node.padding.right, viewportWidth, viewportHeight, baseFontSize, node.fontSize)),
+      bottom: toNumber(convertToPixels(node.padding.bottom, viewportWidth, viewportHeight, baseFontSize, node.fontSize)),
+      left: toNumber(convertToPixels(node.padding.left, viewportWidth, viewportHeight, baseFontSize, node.fontSize))
     };
   }
   
   // Convert margin
   if (node.margin) {
     converted.margin = {
-      top: convertToPixels(node.margin.top, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
-      right: convertToPixels(node.margin.right, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
-      bottom: convertToPixels(node.margin.bottom, viewportWidth, viewportHeight, baseFontSize, node.fontSize),
-      left: convertToPixels(node.margin.left, viewportWidth, viewportHeight, baseFontSize, node.fontSize)
+      top: toNumber(convertToPixels(node.margin.top, viewportWidth, viewportHeight, baseFontSize, node.fontSize)),
+      right: toNumber(convertToPixels(node.margin.right, viewportWidth, viewportHeight, baseFontSize, node.fontSize)),
+      bottom: toNumber(convertToPixels(node.margin.bottom, viewportWidth, viewportHeight, baseFontSize, node.fontSize)),
+      left: toNumber(convertToPixels(node.margin.left, viewportWidth, viewportHeight, baseFontSize, node.fontSize))
     };
   }
   
   // Convert gap
   if (node.gap) {
-    converted.gap = convertToPixels(node.gap, viewportWidth, viewportHeight, baseFontSize, node.fontSize);
+    converted.gap = toNumber(convertToPixels(node.gap, viewportWidth, viewportHeight, baseFontSize, node.fontSize));
   }
   
   // Recursively convert children
@@ -459,6 +465,12 @@ function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeig
       convertUnits(child, viewportWidth, viewportHeight, baseFontSize, toNumber(converted.width), toNumber(converted.height))
     );
   }
+  
+  // Ensure all dimensional values are numbers after conversion
+  converted.width = toNumber(converted.width);
+  converted.height = toNumber(converted.height);
+  converted.x = toNumber(converted.x);
+  converted.y = toNumber(converted.y);
   
   return converted;
 }
