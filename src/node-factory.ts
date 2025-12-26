@@ -123,6 +123,11 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     frame.effects = parseBoxShadow(data.boxShadow);
   }
   
+  // Clips content - set by preprocessor based on CSS overflow
+  if (data.clipsContent !== undefined) {
+    frame.clipsContent = data.clipsContent;
+  }
+  
   return frame;
 }
 

@@ -618,7 +618,11 @@ function normalizePositioning(node: NodeData): NodeData {
 function handleOverflow(node: NodeData): NodeData {
   const processed = { ...node };
   
-  if (processed.overflow === 'hidden') {
+  // Convert CSS overflow to Figma clipsContent
+  if (processed.overflow === 'visible') {
+    processed.clipsContent = false;
+    delete processed.overflow;
+  } else if (processed.overflow === 'hidden' || processed.overflow === 'scroll' || processed.overflow === 'auto') {
     processed.clipsContent = true;
     delete processed.overflow;
   }

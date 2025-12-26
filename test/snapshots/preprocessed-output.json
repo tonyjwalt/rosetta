@@ -24,7 +24,6 @@
   "flexWrap": "nowrap",
   "gap": 0,
   "boxSizing": "content-box",
-  "overflow": "visible",
   "boxShadow": null,
   "textShadow": null,
   "transform": null,
@@ -63,7 +62,6 @@
       "flexWrap": "nowrap",
       "gap": 0,
       "boxSizing": "content-box",
-      "overflow": "visible",
       "boxShadow": null,
       "textShadow": null,
       "transform": null,
@@ -108,7 +106,6 @@
               "flexWrap": "nowrap",
               "gap": 0,
               "boxSizing": "content-box",
-              "overflow": "visible",
               "boxShadow": null,
               "textShadow": null,
               "transform": null,
@@ -135,6 +132,7 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "clipsContent": false,
               "name": "Design System Test V..."
             }
           ],
@@ -184,7 +182,6 @@
               "flexWrap": "nowrap",
               "gap": 0,
               "boxSizing": "content-box",
-              "overflow": "visible",
               "boxShadow": null,
               "textShadow": null,
               "transform": null,
@@ -211,6 +208,7 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "clipsContent": false,
               "name": "Testing code-to-Figm..."
             }
           ],
@@ -257,7 +255,6 @@
           "flexWrap": "nowrap",
           "gap": 0,
           "boxSizing": "content-box",
-          "overflow": "visible",
           "boxShadow": "rgba(0, 0, 0, 0.1) 0px 2px 8px 0px",
           "textShadow": null,
           "transform": null,
@@ -290,7 +287,6 @@
               "flexWrap": "nowrap",
               "gap": 0,
               "boxSizing": "content-box",
-              "overflow": "visible",
               "boxShadow": null,
               "textShadow": null,
               "transform": null,
@@ -317,6 +313,7 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "clipsContent": false,
               "name": "Button Variants"
             },
             {
@@ -359,7 +356,6 @@
                   "flexShrink": 1,
                   "gap": 16,
                   "boxSizing": "content-box",
-                  "overflow": "visible",
                   "boxShadow": null,
                   "textShadow": null,
                   "transform": null,
@@ -400,7 +396,6 @@
                       "flexShrink": 1,
                       "gap": 0,
                       "boxSizing": "border-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -427,6 +422,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "clipsContent": false,
                       "name": "Small Primary"
                     },
                     {
@@ -463,7 +459,6 @@
                       "flexShrink": 1,
                       "gap": 0,
                       "boxSizing": "border-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -490,6 +485,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "clipsContent": false,
                       "name": "Medium Primary"
                     },
                     {
@@ -526,7 +522,6 @@
                       "flexShrink": 1,
                       "gap": 0,
                       "boxSizing": "border-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -553,6 +548,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "clipsContent": false,
                       "name": "Large Primary"
                     }
                   ],
@@ -574,6 +570,7 @@
                     "Inter"
                   ],
                   "textAlignFigma": "LEFT",
+                  "clipsContent": false,
                   "name": "Row Container"
                 }
               ],
@@ -625,7 +622,6 @@
                   "flexShrink": 1,
                   "gap": 16,
                   "boxSizing": "content-box",
-                  "overflow": "visible",
                   "boxShadow": null,
                   "textShadow": null,
                   "transform": null,
@@ -666,7 +662,6 @@
                       "flexShrink": 1,
                       "gap": 0,
                       "boxSizing": "border-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -693,6 +688,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "clipsContent": false,
                       "name": "Secondary"
                     },
                     {
@@ -729,7 +725,6 @@
                       "flexShrink": 1,
                       "gap": 0,
                       "boxSizing": "border-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -756,6 +751,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "clipsContent": false,
                       "name": "Danger"
                     },
                     {
@@ -795,7 +791,6 @@
                       "flexShrink": 1,
                       "gap": 0,
                       "boxSizing": "border-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -822,6 +817,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "clipsContent": false,
                       "name": "Outline"
                     },
                     {
@@ -859,7 +855,6 @@
                       "flexShrink": 1,
                       "gap": 0,
                       "boxSizing": "border-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -886,6 +881,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "clipsContent": false,
                       "name": "Disabled"
                     }
                   ],
@@ -907,6 +903,7 @@
                     "Inter"
                   ],
                   "textAlignFigma": "LEFT",
+                  "clipsContent": false,
                   "name": "Row Container"
                 }
               ],
@@ -936,6 +933,7 @@
             "Inter"
           ],
           "textAlignFigma": "LEFT",
+          "clipsContent": false,
           "name": "Background"
         },
         {
@@ -988,7 +986,6 @@
               "flexWrap": "nowrap",
               "gap": 0,
               "boxSizing": "content-box",
-              "overflow": "visible",
               "boxShadow": null,
               "textShadow": null,
               "transform": null,
@@ -1033,7 +1030,6 @@
                       "flexWrap": "nowrap",
                       "gap": 0,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -1078,7 +1074,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -1111,6 +1106,7 @@
                                 "value": 48,
                                 "unit": "PIXELS"
                               },
+                              "clipsContent": false,
                               "name": "Heading 1 - Font Wei..."
                             }
                           ],
@@ -1160,7 +1156,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -1192,6 +1187,7 @@
                                 "value": 41.6,
                                 "unit": "PIXELS"
                               },
+                              "clipsContent": false,
                               "name": "Heading 2 - Font Wei..."
                             }
                           ],
@@ -1241,7 +1237,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -1274,6 +1269,7 @@
                                 "value": 24,
                                 "unit": "PIXELS"
                               },
+                              "clipsContent": false,
                               "name": "Paragraph text with ..."
                             }
                           ],
@@ -1323,7 +1319,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -1358,6 +1353,7 @@
                                 "value": 24,
                                 "unit": "PIXELS"
                               },
+                              "clipsContent": false,
                               "name": "Text with underline ..."
                             }
                           ],
@@ -1387,6 +1383,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "SECTION"
                     }
                   ],
@@ -1436,7 +1433,6 @@
                       "flexWrap": "nowrap",
                       "gap": 0,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -1489,7 +1485,6 @@
                               "flexShrink": 1,
                               "gap": 16,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -1530,7 +1525,6 @@
                                   "flexShrink": 1,
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -1556,6 +1550,7 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "clipsContent": false,
                                   "name": "Flex Item 1"
                                 },
                                 {
@@ -1592,7 +1587,6 @@
                                   "flexShrink": 1,
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -1618,6 +1612,7 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "clipsContent": false,
                                   "name": "Flex Item 2"
                                 },
                                 {
@@ -1654,7 +1649,6 @@
                                   "flexShrink": 1,
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -1680,6 +1674,7 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "clipsContent": false,
                                   "name": "Flex Item 3"
                                 }
                               ],
@@ -1701,6 +1696,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Row Container"
                             }
                           ],
@@ -1758,7 +1754,6 @@
                               "flexShrink": 1,
                               "gap": 16,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -1799,7 +1794,6 @@
                                   "flexShrink": 1,
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -1825,6 +1819,7 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "clipsContent": false,
                                   "name": "Vertical Item 1"
                                 },
                                 {
@@ -1861,7 +1856,6 @@
                                   "flexShrink": 1,
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -1887,6 +1881,7 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "clipsContent": false,
                                   "name": "Vertical Item 2"
                                 }
                               ],
@@ -1908,6 +1903,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Column Container"
                             }
                           ],
@@ -1937,6 +1933,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "SECTION"
                     }
                   ],
@@ -1988,7 +1985,6 @@
                       "flexShrink": 1,
                       "gap": 16,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -2032,7 +2028,6 @@
                           "flexShrink": 1,
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": null,
                           "textShadow": null,
                           "transform": null,
@@ -2059,6 +2054,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Solid Border"
                         },
                         {
@@ -2098,7 +2094,6 @@
                           "flexShrink": 1,
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": null,
                           "textShadow": null,
                           "transform": null,
@@ -2129,6 +2124,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Dashed Border"
                         },
                         {
@@ -2165,7 +2161,6 @@
                           "flexShrink": 1,
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 12px 0px",
                           "textShadow": null,
                           "transform": null,
@@ -2192,6 +2187,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Box Shadow"
                         },
                         {
@@ -2228,7 +2224,6 @@
                           "flexShrink": 1,
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": "rgba(0, 0, 0, 0.1) 0px 2px 4px 0px, rgba(0, 0, 0, 0.1) 0px 8px 16px 0px",
                           "textShadow": null,
                           "transform": null,
@@ -2255,6 +2250,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Multiple Shadows"
                         }
                       ],
@@ -2276,6 +2272,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "Row Container"
                     }
                   ],
@@ -2337,7 +2334,6 @@
                       "flexWrap": "nowrap",
                       "gap": 0,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -2377,7 +2373,6 @@
                           "flexWrap": "nowrap",
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": null,
                           "textShadow": null,
                           "transform": null,
@@ -2404,6 +2399,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Absolute Position"
                         },
                         {
@@ -2438,7 +2434,6 @@
                           "flexWrap": "nowrap",
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": null,
                           "textShadow": null,
                           "transform": null,
@@ -2465,6 +2460,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Relative Position"
                         }
                       ],
@@ -2485,6 +2481,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "Background"
                     }
                   ],
@@ -2534,7 +2531,6 @@
                       "flexWrap": "nowrap",
                       "gap": 0,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -2585,7 +2581,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -2612,6 +2607,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Margin Test"
                             }
                           ],
@@ -2667,7 +2663,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -2694,6 +2689,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Padding Test"
                             }
                           ],
@@ -2737,7 +2733,6 @@
                           "flexWrap": "nowrap",
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": null,
                           "textShadow": null,
                           "transform": null,
@@ -2788,7 +2783,6 @@
                                   "flexWrap": "nowrap",
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -2815,6 +2809,7 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "LEFT",
+                                  "clipsContent": false,
                                   "name": "Nested Spacing"
                                 }
                               ],
@@ -2844,6 +2839,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Background"
                         }
                       ],
@@ -2864,6 +2860,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "SECTION"
                     }
                   ],
@@ -2915,7 +2912,6 @@
                       "flexShrink": 1,
                       "gap": 16,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -2956,7 +2952,6 @@
                           "flexShrink": 1,
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": null,
                           "textShadow": null,
                           "transform": null,
@@ -2983,6 +2978,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Gradient Background"
                         },
                         {
@@ -3020,7 +3016,6 @@
                           "flexShrink": 1,
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": null,
                           "textShadow": null,
                           "transform": null,
@@ -3047,6 +3042,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Opacity 0.7"
                         }
                       ],
@@ -3068,6 +3064,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "Row Container"
                     }
                   ],
@@ -3123,7 +3120,6 @@
                       "flexWrap": "nowrap",
                       "gap": 32,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": null,
                       "textShadow": null,
                       "transform": null,
@@ -3165,7 +3161,6 @@
                           "flexWrap": "nowrap",
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": "rgba(0, 0, 0, 0.1) 0px 2px 8px 0px",
                           "textShadow": null,
                           "transform": null,
@@ -3210,7 +3205,6 @@
                                   "flexWrap": "nowrap",
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -3237,6 +3231,7 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "LEFT",
+                                  "clipsContent": false,
                                   "name": "Card Title"
                                 }
                               ],
@@ -3286,7 +3281,6 @@
                                   "flexWrap": "nowrap",
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -3318,6 +3312,7 @@
                                     "value": 24,
                                     "unit": "PIXELS"
                                   },
+                                  "clipsContent": false,
                                   "name": "Card content with pa..."
                                 }
                               ],
@@ -3361,7 +3356,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "border-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -3388,6 +3382,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "CENTER",
+                              "clipsContent": false,
                               "name": "Action"
                             }
                           ],
@@ -3408,6 +3403,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Background"
                         },
                         {
@@ -3445,7 +3441,6 @@
                           "flexWrap": "nowrap",
                           "gap": 0,
                           "boxSizing": "content-box",
-                          "overflow": "visible",
                           "boxShadow": "rgba(0, 0, 0, 0.1) 0px 2px 8px 0px",
                           "textShadow": null,
                           "transform": null,
@@ -3490,7 +3485,6 @@
                                   "flexWrap": "nowrap",
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -3517,6 +3511,7 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "LEFT",
+                                  "clipsContent": false,
                                   "name": "Another Card"
                                 }
                               ],
@@ -3566,7 +3561,6 @@
                                   "flexWrap": "nowrap",
                                   "gap": 0,
                                   "boxSizing": "content-box",
-                                  "overflow": "visible",
                                   "boxShadow": null,
                                   "textShadow": null,
                                   "transform": null,
@@ -3598,6 +3592,7 @@
                                     "value": 24,
                                     "unit": "PIXELS"
                                   },
+                                  "clipsContent": false,
                                   "name": "More content to test..."
                                 }
                               ],
@@ -3641,7 +3636,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "border-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -3668,6 +3662,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "CENTER",
+                              "clipsContent": false,
                               "name": "Action"
                             }
                           ],
@@ -3688,6 +3683,7 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "clipsContent": false,
                           "name": "Background"
                         }
                       ],
@@ -3708,6 +3704,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "DIV"
                     }
                   ],
@@ -3737,6 +3734,7 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "clipsContent": false,
               "name": "Background"
             }
           ],
@@ -3798,7 +3796,6 @@
               "flexWrap": "nowrap",
               "gap": 0,
               "boxSizing": "content-box",
-              "overflow": "visible",
               "boxShadow": null,
               "textShadow": null,
               "transform": null,
@@ -3849,7 +3846,6 @@
                       "flexWrap": "nowrap",
                       "gap": 0,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 2px 8px 0px",
                       "textShadow": null,
                       "transform": null,
@@ -3894,7 +3890,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -3921,6 +3916,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Pseudo Elements Test"
                             }
                           ],
@@ -3976,7 +3972,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -4036,6 +4031,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "This is a quote with..."
                             }
                           ],
@@ -4091,7 +4087,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -4135,6 +4130,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Notifications"
                             }
                           ],
@@ -4184,7 +4180,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -4210,6 +4205,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "CENTER",
+                              "clipsContent": false,
                               "name": "Decorated Heading"
                             }
                           ],
@@ -4265,7 +4261,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -4309,6 +4304,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Hover me"
                             }
                           ],
@@ -4367,7 +4363,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -4411,6 +4406,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Click me"
                             }
                           ],
@@ -4440,6 +4436,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "Background"
                     }
                   ],
@@ -4495,7 +4492,6 @@
                       "flexWrap": "nowrap",
                       "gap": 0,
                       "boxSizing": "content-box",
-                      "overflow": "visible",
                       "boxShadow": "rgba(0, 0, 0, 0.1) 0px 2px 8px 0px",
                       "textShadow": null,
                       "transform": null,
@@ -4540,7 +4536,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": null,
                               "transform": null,
@@ -4567,6 +4562,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "name": "Images & Graphics Te..."
                             }
                           ],
@@ -4704,7 +4700,6 @@
                               "flexWrap": "nowrap",
                               "gap": 0,
                               "boxSizing": "content-box",
-                              "overflow": "visible",
                               "boxShadow": null,
                               "textShadow": "rgba(0, 0, 0, 0.7) 2px 2px 4px",
                               "transform": null,
@@ -4749,7 +4744,6 @@
                                       "flexWrap": "nowrap",
                                       "gap": 0,
                                       "boxSizing": "content-box",
-                                      "overflow": "visible",
                                       "boxShadow": null,
                                       "textShadow": "rgba(0, 0, 0, 0.7) 2px 2px 4px",
                                       "transform": null,
@@ -4776,6 +4770,7 @@
                                         "Inter"
                                       ],
                                       "textAlignFigma": "LEFT",
+                                      "clipsContent": false,
                                       "name": "Background Image Box"
                                     }
                                   ],
@@ -4825,7 +4820,6 @@
                                       "flexWrap": "nowrap",
                                       "gap": 0,
                                       "boxSizing": "content-box",
-                                      "overflow": "visible",
                                       "boxShadow": null,
                                       "textShadow": "rgba(0, 0, 0, 0.7) 2px 2px 4px",
                                       "transform": null,
@@ -4852,6 +4846,7 @@
                                         "Inter"
                                       ],
                                       "textAlignFigma": "LEFT",
+                                      "clipsContent": false,
                                       "name": "Content over backgro..."
                                     }
                                   ],
@@ -4881,6 +4876,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "clipsContent": false,
                               "backgroundImageSrc": "https://picsum.photos/600/400",
                               "backgroundImagePlaceholderColor": "rgb(230, 230, 230)",
                               "name": "BACKGROUND_IMAGE"
@@ -4992,6 +4988,7 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "clipsContent": false,
                       "name": "Background"
                     }
                   ],
@@ -5021,6 +5018,7 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "clipsContent": false,
               "name": "Background"
             }
           ],
@@ -5050,6 +5048,7 @@
         "Inter"
       ],
       "textAlignFigma": "LEFT",
+      "clipsContent": false,
       "name": "Background"
     }
   ],
@@ -5069,5 +5068,6 @@
     "Inter"
   ],
   "textAlignFigma": "LEFT",
+  "clipsContent": false,
   "name": "DIV"
 }
