@@ -33,12 +33,6 @@ export async function createImageNode(data: NodeData): Promise<RectangleNode> {
   };
   rect.fills = [placeholderFill];
   
-  // Add image source to name for reference
-  if (data.imageSrc) {
-    rect.name = `${rect.name} (${data.imageSrc})`;
-  }
-  
-  // Apply border radius
   rect.cornerRadius = toNumber(data.borderRadius);
   
   // Apply opacity
@@ -148,8 +142,8 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame.counterAxisAlignItems = "CENTER";
   }
   
-  // Apply padding - guaranteed by preprocessor
-  const padding = data.padding!;
+  // Apply padding - guaranteed by preprocessor, but add safety check
+  const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
   
   if (padding.top || padding.right || padding.bottom || padding.left) {
     frame.paddingTop = toNumber(padding.top);

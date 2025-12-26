@@ -3683,7 +3683,7 @@
                               "color": "#000000",
                               "imageSrc": "https://picsum.photos/300/200",
                               "imageAlt": "Test image",
-                              "name": "Test image"
+                              "name": "Test image (https://picsum.photos/300/200)"
                             }
                           ],
                           "name": "Wrapper"

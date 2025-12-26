@@ -286,7 +286,8 @@ function generateNodeName(node: NodeData): string {
   
   // Image nodes
   if (node.type === 'IMAGE_RECTANGLE') {
-    return node.imageAlt || 'Image';
+    const baseName = node.imageAlt || 'Image';
+    return node.imageSrc ? `${baseName} (${node.imageSrc})` : baseName;
   }
   
   // SVG nodes

@@ -31,21 +31,21 @@
   - [ ] Break down complex preprocessing functions (convertUnits, preprocessData)
   - [ ] Reduce cognitive complexity of 11-step pipeline
   - [ ] Optimize performance for large JSON structures (>1000 nodes)
-- [ ] **Node Factory Simplification** (Move business logic from node-factory to preprocessor):
-  - [ ] **Default value handling**: Move all `|| "fallback"` logic to preprocessor
-    - [ ] Image names (`data.imageAlt || data.name || "Image"`)
-    - [ ] SVG names (`data.name || "SVG Element"`)
-    - [ ] Frame names (`data.name || data.type || "Frame"`)
-    - [ ] Display values (`data.display || 'block'`)
-    - [ ] Padding defaults (`padding || { top: 0, right: 0, bottom: 0, left: 0 }`)
-    - [ ] Flex direction (`data.flexDirection || 'row'`)
-    - [ ] Font family (`data.fontFamily || "Inter"`)
-    - [ ] Font weight (`data.fontWeight || "400"`)
-    - [ ] Font size (`toNumber(data.fontSize) || 16`)
-    - [ ] Text align (`data.textAlign || "center"`)
-    - [ ] Text color (`parseColor(data.color || '#000000')`)
+- [x] **Node Factory Simplification** (Move business logic from node-factory to preprocessor):
+  - [x] **Default value handling**: Move all `|| "fallback"` logic to preprocessor
+    - [x] Image names (`data.imageAlt || data.name || "Image"`)
+    - [x] SVG names (`data.name || "SVG Element"`)
+    - [x] Frame names (`data.name || data.type || "Frame"`)
+    - [x] Display values (`data.display || 'block'`)
+    - [x] Padding defaults (`padding || { top: 0, right: 0, bottom: 0, left: 0 }`)
+    - [x] Flex direction (`data.flexDirection || 'row'`)
+    - [x] Font family (`data.fontFamily || "Inter"`)
+    - [x] Font weight (`data.fontWeight || "400"`)
+    - [x] Font size (`toNumber(data.fontSize) || 16`)
+    - [x] Text align (`data.textAlign || "center"`)
+    - [x] Text color (`parseColor(data.color || '#000000')`)
   - [ ] **Complex conditional logic**: Move business rules to preprocessor
-    - [ ] Image source name concatenation
+    - [x] Image source name concatenation
     - [ ] Background image placeholder logic with hardcoded colors
     - [ ] Border style handling (dashed pattern conversion)
     - [ ] Button-specific alignment override logic
@@ -145,6 +145,9 @@
 - [ ] **Nested components**: Create Figma components from repeated patterns
 - [ ] **Design tokens**: Extract colors, fonts, spacing into design tokens
 - [ ] **Advanced SVG support**: Parse SVG children (circle, path, etc.) and create proper Figma vector nodes with fills
+
+## Recently Completed
+- [x] **Default value handling in preprocessor**: Successfully moved all `|| "fallback"` logic from node-factory to preprocessor, making node-factory simpler and more reliable
 
 ## Completed Features
 - [x] Basic JSON parsing and node creation
