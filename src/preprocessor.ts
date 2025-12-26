@@ -162,6 +162,11 @@ function resolveDefaults(node: NodeData): NodeData {
     }
   }
   
+  // Button-specific alignment override - buttons always center their content
+  if (resolved.type === 'BUTTON') {
+    resolved.buttonCenterAlign = true;
+  }
+  
   // Dimension defaults for images and SVGs
   if ((resolved.type === 'IMAGE_RECTANGLE' || resolved.type === 'SVG') && (!resolved.width || !resolved.height)) {
     if (!resolved.width) resolved.width = 100;

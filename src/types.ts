@@ -91,6 +91,9 @@ export interface NodeData {
   // Figma-specific metadata
   figmaPlaceholder?: boolean;
   
+  // Layout processing flags (set by preprocessor)
+  buttonCenterAlign?: boolean;
+  
   // Text properties
   text?: string;
   color?: string;

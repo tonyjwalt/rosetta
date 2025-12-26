@@ -131,8 +131,8 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame = applyFlexLayout(frame, data);
   }
 
-  // Center align button content regardless of layout type (override any previous settings)
-  if (data.type === "BUTTON") {
+  // Apply button-specific centering if flagged by preprocessor
+  if (data.buttonCenterAlign) {
     frame.primaryAxisAlignItems = "CENTER";
     frame.counterAxisAlignItems = "CENTER";
   }

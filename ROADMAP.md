@@ -47,8 +47,8 @@
   - [ ] **Complex conditional logic**: Move business rules to preprocessor
     - [x] Image source name concatenation
     - [x] Background image placeholder logic with hardcoded colors
-    - [ ] Border style handling (dashed pattern conversion)
-    - [ ] Button-specific alignment override logic
+    - [x] Border style handling (dashed pattern conversion)
+    - [x] Button-specific alignment override logic
     - [ ] Margin handling for flex containers
     - [ ] Font fallback chain logic
     - [ ] Line height unit conversion

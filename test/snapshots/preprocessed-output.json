@@ -367,6 +367,7 @@
                       "fontStyle": "normal",
                       "lineHeight": "0",
                       "parentDisplay": "flex",
+                      "buttonCenterAlign": true,
                       "name": "Small Primary"
                     },
                     {
@@ -418,6 +419,7 @@
                       "fontStyle": "normal",
                       "lineHeight": "0",
                       "parentDisplay": "flex",
+                      "buttonCenterAlign": true,
                       "name": "Medium Primary"
                     },
                     {
@@ -469,6 +471,7 @@
                       "fontStyle": "normal",
                       "lineHeight": "0",
                       "parentDisplay": "flex",
+                      "buttonCenterAlign": true,
                       "name": "Large Primary"
                     }
                   ],
@@ -578,6 +581,7 @@
                       "fontStyle": "normal",
                       "lineHeight": "0",
                       "parentDisplay": "flex",
+                      "buttonCenterAlign": true,
                       "name": "Secondary"
                     },
                     {
@@ -629,6 +633,7 @@
                       "fontStyle": "normal",
                       "lineHeight": "0",
                       "parentDisplay": "flex",
+                      "buttonCenterAlign": true,
                       "name": "Danger"
                     },
                     {
@@ -683,6 +688,7 @@
                       "fontStyle": "normal",
                       "lineHeight": "0",
                       "parentDisplay": "flex",
+                      "buttonCenterAlign": true,
                       "name": "Outline"
                     },
                     {
@@ -735,6 +741,7 @@
                       "fontStyle": "normal",
                       "lineHeight": "0",
                       "parentDisplay": "flex",
+                      "buttonCenterAlign": true,
                       "name": "Disabled"
                     }
                   ],
@@ -2695,6 +2702,7 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "buttonCenterAlign": true,
                               "name": "Action"
                             }
                           ],
@@ -2910,6 +2918,7 @@
                               "fontStyle": "normal",
                               "lineHeight": "0",
                               "parentDisplay": "block",
+                              "buttonCenterAlign": true,
                               "name": "Action"
                             }
                           ],
