@@ -35,7 +35,7 @@ function extractStyles(element) {
   
   // Basic data structure
   const nodeData = {
-    type: element.tagName,
+    type: element.tagName.toUpperCase(),
     x: rect.left,
     y: rect.top,
     width: rect.width,
@@ -100,11 +100,14 @@ function extractStyles(element) {
     // Background image
     backgroundImage: style.backgroundImage !== 'none' ? style.backgroundImage : null,
     
+    // Text alignment (for all elements, not just text nodes)
+    textAlign: style.textAlign,
+    
     children: []
   };
 
   // Handle IMG elements
-  if (element.tagName === 'IMG') {
+  if (element.tagName.toUpperCase() === 'IMG') {
     nodeData.imageData = {
       src: element.src,
       alt: element.alt || '',
@@ -114,14 +117,9 @@ function extractStyles(element) {
     };
   }
   
-  // Handle SVG elements
-  if (element.tagName === 'SVG') {
-    nodeData.svgData = {
-      content: element.outerHTML,
-      viewBox: element.getAttribute('viewBox') || '',
-      width: element.getAttribute('width') || rect.width,
-      height: element.getAttribute('height') || rect.height
-    };
+  // Handle SVG elements - don't process children
+  if (element.tagName.toUpperCase() === 'SVG') {
+    return nodeData;
   }
 
   // Handle Text

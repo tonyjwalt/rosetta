@@ -70,6 +70,9 @@ export interface NodeData {
   // Background image
   backgroundImage?: string | null;
   
+  // Text alignment (applies to containers and text)
+  textAlign?: string;
+  
   // Image data
   imageData?: ImageData;
   svgData?: SVGData;
@@ -87,7 +90,6 @@ export interface NodeData {
   fontFamily?: string;
   fontStyle?: string;
   fontWeight?: string;
-  textAlign?: string;
   lineHeight?: string;
   letterSpacing?: number | string;
   textDecoration?: string;

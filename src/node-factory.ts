@@ -3,6 +3,75 @@
 import { NodeData } from './types';
 import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber } from './utils';
 
+export async function createImageNode(data: NodeData): Promise<RectangleNode> {
+  const rect = figma.createRectangle();
+  rect.name = data.imageAlt || data.name || "Image";
+  
+  // Set dimensions
+  rect.resize(toNumber(data.width) || 100, toNumber(data.height) || 100);
+  
+  // Create placeholder fill for image
+  // Note: Figma requires actual image bytes to create image fills
+  // This would need to be enhanced to fetch and process the image
+  const placeholderFill: SolidPaint = {
+    type: 'SOLID',
+    color: { r: 0.8, g: 0.8, b: 0.8 } // Gray placeholder
+  };
+  rect.fills = [placeholderFill];
+  
+  // Add image source to name for reference
+  if (data.imageSrc) {
+    rect.name = `${rect.name} (${data.imageSrc})`;
+  }
+  
+  // Apply border radius
+  rect.cornerRadius = toNumber(data.borderRadius);
+  
+  // Apply opacity
+  if (data.opacity !== undefined && data.opacity < 1) {
+    rect.opacity = data.opacity;
+  }
+  
+  return rect;
+}
+
+export async function createSVGNode(data: NodeData): Promise<FrameNode> {
+  const frame = figma.createFrame();
+  frame.name = data.name || "SVG Element";
+  
+  // Set dimensions
+  frame.resize(toNumber(data.width) || 100, toNumber(data.height) || 100);
+  
+  // Apply background color if present, otherwise use visible placeholder
+  if (!isTransparent(data.backgroundColor || '')) {
+    const bgColor = parseColor(data.backgroundColor || '#ffffff');
+    frame.fills = [{ type: 'SOLID', color: bgColor }];
+  } else {
+    // Always use visible placeholder for SVG content
+    const placeholderFill: SolidPaint = {
+      type: 'SOLID',
+      color: { r: 0.95, g: 0.95, b: 1.0 } // Light blue placeholder
+    };
+    frame.fills = [placeholderFill];
+  }
+  
+  // Apply border radius
+  frame.cornerRadius = toNumber(data.borderRadius);
+  
+  // Apply opacity
+  if (data.opacity !== undefined && data.opacity < 1) {
+    frame.opacity = data.opacity;
+  }
+  
+  // Add SVG indicator to name
+  frame.name = `${frame.name} (SVG)`;
+  
+  // Note: Full SVG support would require parsing the SVG content
+  // and creating appropriate vector nodes
+  
+  return frame;
+}
+
 export async function createFrame(data: NodeData): Promise<FrameNode> {
   const frame = figma.createFrame();
   frame.name = data.name || data.type || "Frame";
@@ -12,6 +81,19 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
   if (!isTransparent(data.backgroundColor || '')) {
     const bgColor = parseColor(data.backgroundColor || '#ffffff');
     frame.fills = [{ type: 'SOLID', color: bgColor }];
+  }
+  
+  // Background image
+  if (data.backgroundImageSrc) {
+    // Create placeholder for background image
+    // Note: Figma requires actual image bytes to create image fills
+    // This would need to be enhanced to fetch and process the image
+    const placeholderFill: SolidPaint = {
+      type: 'SOLID',
+      color: { r: 0.9, g: 0.9, b: 0.9 } // Light gray placeholder
+    };
+    frame.fills = [placeholderFill];
+    frame.name = `${frame.name} (Image: ${data.backgroundImageSrc})`;
   }
   
   // Border/Stroke
@@ -45,17 +127,17 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
 export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   const display = data.display || 'block';
 
+  // Set default alignment before applying layout-specific rules
+  frame.primaryAxisAlignItems = "MIN";
+  frame.counterAxisAlignItems = "MIN";
+
   if (display === 'block') {
     frame = applyBlockLayout(frame, data);
   } else if (display === 'flex') {
     frame = applyFlexLayout(frame, data);
   }
 
-  // Set sizing mode after layout mode is established
-  frame.primaryAxisAlignItems = "MIN";
-  frame.counterAxisAlignItems = "MIN";
-  
-  // Center align button content regardless of layout type
+  // Center align button content regardless of layout type (override any previous settings)
   if (data.type === "BUTTON") {
     frame.primaryAxisAlignItems = "CENTER";
     frame.counterAxisAlignItems = "CENTER";
@@ -91,6 +173,12 @@ function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.itemSpacing = 0;
   frame.primaryAxisSizingMode = (data.heightCSS === 'auto') ? "AUTO" : "FIXED";
   frame.counterAxisSizingMode = "AUTO";
+  
+  // Handle text-align for block containers
+  if (data.textAlign === 'center') {
+    frame.counterAxisAlignItems = "CENTER";
+  }
+  
   return frame;
 }
 
@@ -295,37 +383,44 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   return textNode;
 }
 
-export function applyExternalLayout(frame: FrameNode, data: NodeData): FrameNode {
+export function applyExternalLayout(frame: FrameNode | RectangleNode, data: NodeData): FrameNode | RectangleNode {
+  
+  // Only apply layout properties to frame nodes
+  if (frame.type !== 'FRAME') {
+    return frame;
+  }
+  
+  const frameNode = frame as FrameNode;
   
   // Flex containers with auto width should stretch to fill parent
   if (data.display === "flex" && (data.widthCSS === "auto" || !data.widthCSS)) {
     console.log('Setting flex container to STRETCH:', data.type, data.widthCSS);
-    frame.layoutAlign = "STRETCH";
+    frameNode.layoutAlign = "STRETCH";
   }
   
   // Block elements should stretch to fill their container if width isn't explicitly set
   if (data.display === "block" && data.widthCSS === "auto") {
-    frame.layoutAlign = "STRETCH";
+    frameNode.layoutAlign = "STRETCH";
   }
   
   // direct flex children should stretch to fill their container
   if (data.parentDisplay === "flex" && data.heightCSS === "auto") {
     console.log('Overriding layoutAlign for flex child:', data.type);
-    frame.layoutAlign = "STRETCH";
-    frame.primaryAxisSizingMode = "FIXED";
+    frameNode.layoutAlign = "STRETCH";
+    frameNode.primaryAxisSizingMode = "FIXED";
   }
   
   // Flex items with flex-grow should fill available space
   if (data.parentDisplay === "flex" && data.flexGrow && data.flexGrow > 0) {
-    frame.layoutGrow = data.flexGrow;
+    frameNode.layoutGrow = data.flexGrow;
   }
   
-  console.log('Final layoutAlign for', data.type, ':', frame.layoutAlign);
+  console.log('Final layoutAlign for', data.type, ':', frameNode.layoutAlign);
   
   // Handle absolute positioning if needed
   if (data.position === 'absolute') {
     // Position handling would go here
   }
   
-  return frame;
+  return frameNode;
 }

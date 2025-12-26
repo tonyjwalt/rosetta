@@ -1,7 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { NodeData } from './types';
-import { createFrame, applyLayout, addTextNode, applyExternalLayout } from './node-factory';
+import { createFrame, applyLayout, addTextNode, applyExternalLayout, createImageNode, createSVGNode } from './node-factory';
 import { preprocessData } from './preprocessor';
 import { postProcessLayout } from './post-processor';
 import { toNumber } from './utils';
@@ -71,26 +71,43 @@ async function processData(rootData: NodeData) {
  * Recursively creates Figma nodes from JSON data
  * @param data - The node data to convert
  * @param parentNode - The parent Figma node to append to
- * @returns Promise<FrameNode> - The created Figma frame
+ * @returns Promise<FrameNode | RectangleNode> - The created Figma node
  */
-async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode> {
-  // 1. Create the node
-  let newNode = await createFrame(data);
+async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode | RectangleNode> {
+  let newNode: FrameNode | RectangleNode;
+  
+  // Handle different node types
+  if (data.type === 'IMAGE_RECTANGLE') {
+    newNode = await createImageNode(data);
+    // Add to parent
+    parentNode.appendChild(newNode);
+    // Position the image node
+    newNode.x = toNumber(data.x) || 0;
+    newNode.y = toNumber(data.y) || 0;
+    return newNode;
+  } else if (data.type === 'SVG_ELEMENT') {
+    newNode = await createSVGNode(data);
+  } else {
+    // Default frame creation
+    newNode = await createFrame(data);
+  }
   
   // 2. Set internal styles (color, border, radius, effects) - already done in createFrame
   
   // 3. Configure container rules (auto layout direction, padding, spacing)
-  newNode = applyLayout(newNode, data);
-  newNode = await addTextNode(newNode, data);
+  newNode = applyLayout(newNode as FrameNode, data);
+  newNode = await addTextNode(newNode as FrameNode, data);
   
   // 4. Set external layout (fill, fixed, hug) BEFORE adding to parent
-  newNode = applyExternalLayout(newNode, data);
+  newNode = applyExternalLayout(newNode as FrameNode, data);
   
   // Add to parent after setting layout properties
   parentNode.appendChild(newNode);
   
-  // 5. Process children
-  await processChildren(newNode, data);
+  // 5. Process children (only for frame nodes)
+  if (newNode.type === 'FRAME') {
+    await processChildren(newNode as FrameNode, data);
+  }
   
   return newNode;
 }
@@ -106,7 +123,11 @@ async function processChildren(parentNode: FrameNode, parentData: NodeData) {
   for (const child of parentData.children) {    
     // Create child node and position it
     const childNode = await drawNode(child, parentNode);
-    childNode.x = toNumber(child.x) - toNumber(parentData.x) + toNumber(padding.left);
-    childNode.y = toNumber(child.y) - toNumber(parentData.y) + toNumber(padding.top);
+    
+    // Only position frame nodes (rectangles handle their own positioning)
+    if (childNode.type === 'FRAME') {
+      childNode.x = toNumber(child.x) - toNumber(parentData.x) + toNumber(padding.left);
+      childNode.y = toNumber(child.y) - toNumber(parentData.y) + toNumber(padding.top);
+    }
   }
 }

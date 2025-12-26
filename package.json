@@ -11,7 +11,9 @@
     "watch": "NODE_ENV=development rollup -c --watch",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "test:snapshot": "jest test/preprocessor-snapshot.test.ts",
+    "test:snapshot:update": "UPDATE_SNAPSHOTS=true jest test/preprocessor-snapshot.test.ts"
   },
   "author": "",
   "license": "",

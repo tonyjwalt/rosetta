@@ -52,6 +52,9 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 14: Clean up redundant defaults
   processed = cleanupDefaults(processed);
   
+  // Debug: Write preprocessed data to file for review
+  writeDebugOutput(processed);
+  
   console.log('Preprocessing complete');
   return processed;
 }
@@ -754,13 +757,6 @@ function optimizeImages(node: NodeData): NodeData {
     }
   }
   
-  // Handle SVG elements - preserve as vector content
-  if (processed.svgData) {
-    processed.type = 'SVG_ELEMENT';
-    processed.svgContent = processed.svgData.content;
-    delete processed.svgData;
-  }
-  
   // Recursively process children
   if (processed.children) {
     processed.children = processed.children.map(child => optimizeImages(child));
@@ -943,4 +939,21 @@ function isZeroBoxModel(boxModel: BoxModel): boolean {
          boxModel.right === 0 && 
          boxModel.bottom === 0 && 
          boxModel.left === 0;
+}
+
+/**
+ * Writes preprocessed data to debug file for review
+ * @param data - The preprocessed node data
+ */
+function writeDebugOutput(data: NodeData): void {
+  try {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    console.log('=== PREPROCESSED DATA DEBUG ===');
+    console.log(`Timestamp: ${timestamp}`);
+    console.log('Copy this JSON to a file for review:');
+    console.log(JSON.stringify(data, null, 2));
+    console.log('=== END DEBUG DATA ===');
+  } catch (error) {
+    console.warn('Failed to write debug output:', error);
+  }
 }

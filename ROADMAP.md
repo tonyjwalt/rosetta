@@ -52,7 +52,7 @@
 - [x] **Border support**: Add border width, style, and color properties
 - [x] **Shadow/effects**: Box-shadow and text-shadow support
 - [x] **Padding/margin**: Internal spacing for better text positioning
-- [ ] **Background images**: Support for background-image property
+- [x] **Background images**: Support for background-image property
 
 ## Phase 3: Font System Improvements
 - [ ] **Font weight validation**: Check available font styles before loading
@@ -105,6 +105,7 @@
 - [ ] **Component variants**: Multiple states (hover, active, disabled)
 - [ ] **Nested components**: Create Figma components from repeated patterns
 - [ ] **Design tokens**: Extract colors, fonts, spacing into design tokens
+- [ ] **Advanced SVG support**: Parse SVG children (circle, path, etc.) and create proper Figma vector nodes with fills
 
 ## Completed Features
 - [x] Basic JSON parsing and node creation
