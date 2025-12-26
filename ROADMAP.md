@@ -64,12 +64,12 @@
     - [x] Block layout text-align handling
     - [x] All flex layout property mappings (justify-content, align-items)
     - [x] Layout alignment logic based on display types
-  - [ ] **CSS-to-Figma mappings**: Pre-convert all CSS values
+  - [x] **CSS-to-Figma mappings**: Pre-convert all CSS values
     - [x] Justify-content values to Figma alignment
     - [x] Align-items values to Figma alignment
-    - [ ] Text-align values to Figma alignment
-    - [ ] Border-style to dash patterns
-    - [ ] Text-decoration to Figma decoration
+    - [x] Text-align values to Figma alignment
+    - [x] Border-style to dash patterns
+    - [x] Text-decoration to Figma decoration
 
 ## Phase 1: Node Type Handling
 - [x] **Apply enhanced extractor data**: Utilize new properties from comprehensive style extraction
