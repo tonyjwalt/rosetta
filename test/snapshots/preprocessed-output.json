@@ -473,6 +473,10 @@
                     }
                   ],
                   "parentDisplay": "block",
+                  "fontFamily": "Inter",
+                  "fontWeight": "400",
+                  "fontSize": 16,
+                  "color": "#000000",
                   "name": "Row Container"
                 }
               ],
@@ -735,6 +739,10 @@
                     }
                   ],
                   "parentDisplay": "block",
+                  "fontFamily": "Inter",
+                  "fontWeight": "400",
+                  "fontSize": 16,
+                  "color": "#000000",
                   "name": "Row Container"
                 }
               ],
@@ -742,6 +750,10 @@
             }
           ],
           "parentDisplay": "block",
+          "fontFamily": "Inter",
+          "fontWeight": "400",
+          "fontSize": 16,
+          "color": "#000000",
           "name": "Background"
         },
         {
@@ -1084,6 +1096,10 @@
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "SECTION"
                     }
                   ],
@@ -1342,6 +1358,10 @@
                                 }
                               ],
                               "parentDisplay": "block",
+                              "fontFamily": "Inter",
+                              "fontWeight": "400",
+                              "fontSize": 16,
+                              "color": "#000000",
                               "name": "Row Container"
                             }
                           ],
@@ -1504,6 +1524,10 @@
                                 }
                               ],
                               "parentDisplay": "block",
+                              "fontFamily": "Inter",
+                              "fontWeight": "400",
+                              "fontSize": 16,
+                              "color": "#000000",
                               "name": "Column Container"
                             }
                           ],
@@ -1511,6 +1535,10 @@
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "SECTION"
                     }
                   ],
@@ -1775,6 +1803,10 @@
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "Row Container"
                     }
                   ],
@@ -1938,6 +1970,10 @@
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "Background"
                     }
                   ],
@@ -2221,10 +2257,18 @@
                             }
                           ],
                           "parentDisplay": "block",
+                          "fontFamily": "Inter",
+                          "fontWeight": "400",
+                          "fontSize": 16,
+                          "color": "#000000",
                           "name": "Background"
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "SECTION"
                     }
                   ],
@@ -2382,6 +2426,10 @@
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "Row Container"
                     }
                   ],
@@ -2647,6 +2695,10 @@
                             }
                           ],
                           "parentDisplay": "grid",
+                          "fontFamily": "Inter",
+                          "fontWeight": "400",
+                          "fontSize": 16,
+                          "color": "#000000",
                           "name": "Background"
                         },
                         {
@@ -2858,10 +2910,18 @@
                             }
                           ],
                           "parentDisplay": "grid",
+                          "fontFamily": "Inter",
+                          "fontWeight": "400",
+                          "fontSize": 16,
+                          "color": "#000000",
                           "name": "Background"
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "DIV"
                     }
                   ],
@@ -2869,6 +2929,10 @@
                 }
               ],
               "parentDisplay": "block",
+              "fontFamily": "Inter",
+              "fontWeight": "400",
+              "fontSize": 16,
+              "color": "#000000",
               "name": "Background"
             }
           ],
@@ -3443,6 +3507,10 @@
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "Background"
                     }
                   ],
@@ -3609,9 +3677,13 @@
                               "textAlign": "start",
                               "children": [],
                               "parentDisplay": "block",
+                              "fontFamily": "Inter",
+                              "fontWeight": "400",
+                              "fontSize": 16,
+                              "color": "#000000",
                               "imageSrc": "https://picsum.photos/300/200",
                               "imageAlt": "Test image",
-                              "name": "IMAGE_RECTANGLE"
+                              "name": "Test image"
                             }
                           ],
                           "name": "Wrapper"
@@ -3785,6 +3857,10 @@
                                 }
                               ],
                               "parentDisplay": "block",
+                              "fontFamily": "Inter",
+                              "fontWeight": "400",
+                              "fontSize": 16,
+                              "color": "#000000",
                               "backgroundImageSrc": "https://picsum.photos/600/400",
                               "name": "BACKGROUND_IMAGE"
                             }
@@ -3842,15 +3918,23 @@
                               "textAlign": "center",
                               "children": [],
                               "parentDisplay": "block",
+                              "fontFamily": "Inter",
+                              "fontWeight": "400",
+                              "fontSize": 16,
+                              "color": "#000000",
                               "clipsContent": true,
                               "figmaPlaceholder": true,
-                              "name": "Background"
+                              "name": "SVG Element"
                             }
                           ],
                           "name": "Wrapper"
                         }
                       ],
                       "parentDisplay": "block",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
+                      "fontSize": 16,
+                      "color": "#000000",
                       "name": "Background"
                     }
                   ],
@@ -3858,6 +3942,10 @@
                 }
               ],
               "parentDisplay": "block",
+              "fontFamily": "Inter",
+              "fontWeight": "400",
+              "fontSize": 16,
+              "color": "#000000",
               "name": "Background"
             }
           ],
@@ -3865,8 +3953,16 @@
         }
       ],
       "parentDisplay": "block",
+      "fontFamily": "Inter",
+      "fontWeight": "400",
+      "fontSize": 16,
+      "color": "#000000",
       "name": "Background"
     }
   ],
+  "fontFamily": "Inter",
+  "fontWeight": "400",
+  "fontSize": 16,
+  "color": "#000000",
   "name": "DIV"
 }

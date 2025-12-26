@@ -19,10 +19,10 @@ import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumb
 
 export async function createImageNode(data: NodeData): Promise<RectangleNode> {
   const rect = figma.createRectangle();
-  rect.name = data.imageAlt || data.name || "Image";
+  rect.name = data.name!; // Guaranteed by preprocessor
   
   // Set dimensions
-  rect.resize(toNumber(data.width) || 100, toNumber(data.height) || 100);
+  rect.resize(toNumber(data.width), toNumber(data.height));
   
   // Create placeholder fill for image
   // Note: Figma requires actual image bytes to create image fills
@@ -51,13 +51,13 @@ export async function createImageNode(data: NodeData): Promise<RectangleNode> {
 
 export async function createSVGNode(data: NodeData): Promise<FrameNode> {
   const frame = figma.createFrame();
-  frame.name = data.name || "SVG Element";
+  frame.name = data.name!; // Guaranteed by preprocessor
   
   // Set dimensions
-  frame.resize(toNumber(data.width) || 100, toNumber(data.height) || 100);
+  frame.resize(toNumber(data.width), toNumber(data.height));
   
   // Background color is already processed by preprocessor
-  const bgColor = parseColor(data.backgroundColor || '#ffffff');
+  const bgColor = parseColor(data.backgroundColor!);
   frame.fills = [{ type: 'SOLID', color: bgColor }];
   
   // Apply border radius
@@ -79,12 +79,12 @@ export async function createSVGNode(data: NodeData): Promise<FrameNode> {
 
 export async function createFrame(data: NodeData): Promise<FrameNode> {
   const frame = figma.createFrame();
-  frame.name = data.name || data.type || "Frame";
+  frame.name = data.name!; // Guaranteed by preprocessor
   frame.fills = [];
   
   // Background
-  if (!isTransparent(data.backgroundColor || '')) {
-    const bgColor = parseColor(data.backgroundColor || '#ffffff');
+  if (!isTransparent(data.backgroundColor!)) {
+    const bgColor = parseColor(data.backgroundColor!);
     frame.fills = [{ type: 'SOLID', color: bgColor }];
   }
   
@@ -114,7 +114,7 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
   }
   
   frame.cornerRadius = toNumber(data.borderRadius);
-  frame.resize(toNumber(data.width) || 100, toNumber(data.height) || 100);
+  frame.resize(toNumber(data.width), toNumber(data.height));
   
   // Opacity
   if (data.opacity !== undefined && data.opacity < 1) {
@@ -130,7 +130,7 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
 }
 
 export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
-  const display = data.display || 'block';
+  const display = data.display!; // Guaranteed by preprocessor
 
   // Set default alignment before applying layout-specific rules
   frame.primaryAxisAlignItems = "MIN";
@@ -148,8 +148,8 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame.counterAxisAlignItems = "CENTER";
   }
   
-  // Apply padding
-  const padding = data.padding || { top: 0, right: 0, bottom: 0, left: 0 };
+  // Apply padding - guaranteed by preprocessor
+  const padding = data.padding!;
   
   if (padding.top || padding.right || padding.bottom || padding.left) {
     frame.paddingTop = toNumber(padding.top);
@@ -188,7 +188,7 @@ function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
 }
 
 function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
-  const flexDirection = data.flexDirection || 'row';
+  const flexDirection = data.flexDirection!; // Guaranteed by preprocessor
   frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
   frame.itemSpacing = toNumber(data.gap);
   
@@ -253,8 +253,8 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   const textNode = figma.createText();
   
   try {
-    const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
-    const fontStyle = getFontStyle(data.fontWeight || "400");
+    const fontFamily = data.fontFamily!.split(',')[0].trim(); // Guaranteed by preprocessor
+    const fontStyle = getFontStyle(data.fontWeight!); // Guaranteed by preprocessor
     
     await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
     textNode.fontName = { family: fontFamily, style: fontStyle };
@@ -262,7 +262,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   } catch (error) {
     // Fallback to Inter Regular
     try {
-      const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
+      const fontFamily = data.fontFamily!.split(',')[0].trim();
       await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
       textNode.fontName = { family: fontFamily, style: "Regular" };
       textNode.characters = data.text;
@@ -273,7 +273,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     }
   }
   
-  textNode.fontSize = toNumber(data.fontSize) || 16;
+  textNode.fontSize = toNumber(data.fontSize); // Guaranteed by preprocessor
   
   // Letter spacing
   if (data.letterSpacing !== undefined) {
@@ -290,12 +290,12 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     }
   }
   
-  // Text color
-  const textColor = parseColor(data.color || '#000000');
+  // Text color - guaranteed by preprocessor
+  const textColor = parseColor(data.color!);
   textNode.fills = [{ type: 'SOLID', color: textColor }];
   
-  // Text alignment
-  const textAlign = data.textAlign || "center";
+  // Text alignment - guaranteed by preprocessor
+  const textAlign = data.textAlign!;
   if (textAlign === "start" || textAlign === "left") {
     textNode.textAlignHorizontal = "LEFT";
   } else if (textAlign === "center") {
@@ -323,8 +323,8 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   const textNode = figma.createText();
   
   try {
-    const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
-    const fontStyle = getFontStyle(data.fontWeight || "400");
+    const fontFamily = data.fontFamily!.split(',')[0].trim(); // Guaranteed by preprocessor
+    const fontStyle = getFontStyle(data.fontWeight!); // Guaranteed by preprocessor
     
     await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
     textNode.fontName = { family: fontFamily, style: fontStyle };
@@ -332,7 +332,7 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   } catch (error) {
     // Fallback to Inter Regular
     try {
-      const fontFamily = (data.fontFamily || "Inter").split(',')[0].trim();
+      const fontFamily = data.fontFamily!.split(',')[0].trim();
       await figma.loadFontAsync({ family: fontFamily, style: "Regular" });
       textNode.fontName = { family: fontFamily, style: "Regular" };
       textNode.characters = data.text || "";
@@ -343,7 +343,7 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
     }
   }
   
-  textNode.fontSize = toNumber(data.fontSize) || 16;
+  textNode.fontSize = toNumber(data.fontSize); // Guaranteed by preprocessor
   
   // Letter spacing
   if (data.letterSpacing !== undefined) {
@@ -360,12 +360,12 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
     }
   }
   
-  // Text color
-  const textColor = parseColor(data.color || '#000000');
+  // Text color - guaranteed by preprocessor
+  const textColor = parseColor(data.color!);
   textNode.fills = [{ type: 'SOLID', color: textColor }];
   
-  // Text alignment
-  const textAlign = data.textAlign || "center";
+  // Text alignment - guaranteed by preprocessor
+  const textAlign = data.textAlign!;
   if (textAlign === "start" || textAlign === "left") {
     textNode.textAlignHorizontal = "LEFT";
   } else if (textAlign === "center") {

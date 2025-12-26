@@ -31,43 +31,46 @@ export function preprocessData(data: NodeData): NodeData {
   // Step 1: Add parent display context
   let processed = addParentDisplayStyle(data);
   
-  // Step 2: Convert CSS units to pixels
+  // Step 2: Resolve default values
+  processed = resolveDefaults(processed);
+  
+  // Step 3: Convert CSS units to pixels
   processed = convertUnits(processed);
   
-  // Step 3: Resolve conflicting layouts
+  // Step 4: Resolve conflicting layouts
   processed = resolveLayoutConflicts(processed);
   
-  // Step 4: Normalize positioning
+  // Step 5: Normalize positioning
   processed = normalizePositioning(processed);
   
-  // Step 5: Handle overflow
+  // Step 6: Handle overflow
   processed = handleOverflow(processed);
   
-  // Step 6: Collapse adjacent margins
+  // Step 7: Collapse adjacent margins
   processed = collapseMargins(processed);
   
-  // Step 7: Merge adjacent text nodes with identical styling
+  // Step 8: Merge adjacent text nodes with identical styling
   processed = mergeAdjacentTextNodes(processed);
   
-  // Step 8: Process pseudo-elements
+  // Step 9: Process pseudo-elements
   processed = processPseudoElements(processed);
   
-  // Step 9: Optimize image handling
+  // Step 10: Optimize image handling
   processed = optimizeImages(processed);
   
-  // Step 10: Normalize margins to wrappers
+  // Step 11: Normalize margins to wrappers
   processed = normalizeNode(processed);
   
-  // Step 11: Generate meaningful layer names
+  // Step 12: Generate meaningful layer names
   processed = generateLayerNames(processed);
   
-  // Step 12: Optimize layout (flatten unnecessary nesting)
+  // Step 13: Optimize layout (flatten unnecessary nesting)
   processed = optimizeLayout(processed, true);
   
-  // Step 13: Remove invisible nodes
+  // Step 14: Remove invisible nodes
   processed = pruneInvisibleNodes(processed);
   
-  // Step 14: Clean up redundant defaults
+  // Step 15: Clean up redundant defaults
   processed = cleanupDefaults(processed);
   
   // Debug: Write preprocessed data to file for review
@@ -75,6 +78,80 @@ export function preprocessData(data: NodeData): NodeData {
   
   console.log('Preprocessing complete');
   return processed;
+}
+
+/**
+ * Resolves all default values that are currently handled in node-factory
+ * @param node - The node to process
+ * @returns Node with all default values resolved
+ */
+function resolveDefaults(node: NodeData): NodeData {
+  const resolved = { ...node };
+  
+  // Display defaults
+  if (!resolved.display) {
+    resolved.display = 'block';
+  }
+  
+  // Flex direction defaults
+  if (resolved.display === 'flex' && !resolved.flexDirection) {
+    resolved.flexDirection = 'row';
+  }
+  
+  // Padding defaults - ensure padding object exists
+  if (!resolved.padding) {
+    resolved.padding = { top: 0, right: 0, bottom: 0, left: 0 };
+  }
+  
+  // Font defaults
+  if (!resolved.fontFamily) {
+    resolved.fontFamily = 'Inter';
+  }
+  if (!resolved.fontWeight) {
+    resolved.fontWeight = '400';
+  }
+  if (!resolved.fontSize) {
+    resolved.fontSize = 16;
+  }
+  
+  // Text alignment defaults
+  if (!resolved.textAlign) {
+    resolved.textAlign = 'center';
+  }
+  
+  // Text color defaults
+  if (!resolved.color) {
+    resolved.color = '#000000';
+  }
+  
+  // Background color defaults for frames and SVGs
+  if (!resolved.backgroundColor) {
+    if (resolved.type === 'SVG') {
+      // SVGs get a placeholder background if transparent (handled in optimizeImages)
+      resolved.backgroundColor = 'rgba(0, 0, 0, 0)';
+    } else {
+      resolved.backgroundColor = 'rgba(0, 0, 0, 0)';
+    }
+  }
+  
+  // Dimension defaults for images and SVGs
+  if ((resolved.type === 'IMAGE_RECTANGLE' || resolved.type === 'SVG') && (!resolved.width || !resolved.height)) {
+    if (!resolved.width) resolved.width = 100;
+    if (!resolved.height) resolved.height = 100;
+  }
+  
+  // Ensure all frames have dimensions
+  if (!resolved.width) resolved.width = 100;
+  if (!resolved.height) resolved.height = 100;
+  
+  // Note: Name generation is handled by generateLayerNames step
+  
+  // Recursively process children
+  if (resolved.children) {
+    resolved.children = resolved.children.map(child => resolveDefaults(child));
+  }
+  
+  return resolved;
 }
 
 /**
@@ -205,6 +282,16 @@ function generateNodeName(node: NodeData): string {
   // Button-like elements (actual BUTTON type or has button characteristics)
   if (node.type === 'BUTTON') {
     return 'Button';
+  }
+  
+  // Image nodes
+  if (node.type === 'IMAGE_RECTANGLE') {
+    return node.imageAlt || 'Image';
+  }
+  
+  // SVG nodes
+  if (node.type === 'SVG') {
+    return 'SVG Element';
   }
   
   // Wrapper nodes
