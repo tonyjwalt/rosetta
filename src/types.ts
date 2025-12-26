@@ -83,6 +83,10 @@ export interface NodeData {
   backgroundImageSrc?: string;
   svgContent?: string;
   
+  // Image placeholder colors (set by preprocessor)
+  imagePlaceholderColor?: string;
+  backgroundImagePlaceholderColor?: string;
+  
   // Figma-specific metadata
   figmaPlaceholder?: boolean;
   

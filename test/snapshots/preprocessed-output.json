@@ -3683,6 +3683,7 @@
                               "color": "#000000",
                               "imageSrc": "https://picsum.photos/300/200",
                               "imageAlt": "Test image",
+                              "imagePlaceholderColor": "rgb(204, 204, 204)",
                               "name": "Test image (https://picsum.photos/300/200)"
                             }
                           ],
@@ -3862,6 +3863,7 @@
                               "fontSize": 16,
                               "color": "#000000",
                               "backgroundImageSrc": "https://picsum.photos/600/400",
+                              "backgroundImagePlaceholderColor": "rgb(230, 230, 230)",
                               "name": "BACKGROUND_IMAGE"
                             }
                           ],

@@ -24,12 +24,10 @@ export async function createImageNode(data: NodeData): Promise<RectangleNode> {
   // Set dimensions
   rect.resize(toNumber(data.width), toNumber(data.height));
   
-  // Create placeholder fill for image
-  // Note: Figma requires actual image bytes to create image fills
-  // This would need to be enhanced to fetch and process the image
+  // Create placeholder fill for image - color determined by preprocessor
   const placeholderFill: SolidPaint = {
     type: 'SOLID',
-    color: { r: 0.8, g: 0.8, b: 0.8 } // Gray placeholder
+    color: parseColor(data.imagePlaceholderColor!)
   };
   rect.fills = [placeholderFill];
   
@@ -82,14 +80,11 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     frame.fills = [{ type: 'SOLID', color: bgColor }];
   }
   
-  // Background image
+  // Background image - placeholder color determined by preprocessor
   if (data.backgroundImageSrc) {
-    // Create placeholder for background image
-    // Note: Figma requires actual image bytes to create image fills
-    // This would need to be enhanced to fetch and process the image
     const placeholderFill: SolidPaint = {
       type: 'SOLID',
-      color: { r: 0.9, g: 0.9, b: 0.9 } // Light gray placeholder
+      color: parseColor(data.backgroundImagePlaceholderColor!)
     };
     frame.fills = [placeholderFill];
     frame.name = `${frame.name} (Image: ${data.backgroundImageSrc})`;

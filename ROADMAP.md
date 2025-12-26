@@ -46,7 +46,7 @@
     - [x] Text color (`parseColor(data.color || '#000000')`)
   - [ ] **Complex conditional logic**: Move business rules to preprocessor
     - [x] Image source name concatenation
-    - [ ] Background image placeholder logic with hardcoded colors
+    - [x] Background image placeholder logic with hardcoded colors
     - [ ] Border style handling (dashed pattern conversion)
     - [ ] Button-specific alignment override logic
     - [ ] Margin handling for flex containers

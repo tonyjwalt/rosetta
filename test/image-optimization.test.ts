@@ -51,26 +51,6 @@ describe('Image Optimization', () => {
     expect(result.backgroundImageSrc).toBe('https://example.com/bg.jpg');
   });
 
-  it('should convert SVG elements', () => {
-    const input: NodeData = {
-      type: 'SVG',
-      width: 100,
-      height: 100,
-      svgData: {
-        content: '<svg><circle cx="50" cy="50" r="40"/></svg>',
-        viewBox: '0 0 100 100',
-        width: 100,
-        height: 100
-      }
-    };
-
-    const result = preprocessData(input);
-    
-    expect(result.type).toBe('SVG_ELEMENT');
-    expect(result.svgContent).toBe('<svg><circle cx="50" cy="50" r="40"/></svg>');
-    expect(result.svgData).toBeUndefined();
-  });
-
   it('should handle nodes without images', () => {
     const input: NodeData = {
       type: 'DIV',

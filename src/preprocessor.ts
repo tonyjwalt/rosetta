@@ -847,6 +847,8 @@ function optimizeImages(node: NodeData): NodeData {
     // Keep image metadata for Figma processing
     processed.imageSrc = processed.imageData.src;
     processed.imageAlt = processed.imageData.alt;
+    // Set placeholder background color for images
+    processed.imagePlaceholderColor = 'rgb(204, 204, 204)'; // Gray placeholder
     // Remove original imageData after extraction
     delete processed.imageData;
   }
@@ -856,6 +858,8 @@ function optimizeImages(node: NodeData): NodeData {
     const urlMatch = processed.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
     if (urlMatch) {
       processed.backgroundImageSrc = urlMatch[1];
+      // Set placeholder background color for background images
+      processed.backgroundImagePlaceholderColor = 'rgb(230, 230, 230)'; // Light gray placeholder
       // Only change type if it's not already set to something specific
       if (!processed.type || processed.type === 'DIV') {
         processed.type = 'BACKGROUND_IMAGE';
@@ -863,7 +867,7 @@ function optimizeImages(node: NodeData): NodeData {
     }
   }
   
-  // Handle SVG elements - ensure visible background for Figma
+  // Handle SVG elements - just ensure visible background for Figma
   if (processed.type === 'SVG') {
     if (isTransparent(processed.backgroundColor || '')) {
       processed.backgroundColor = 'rgb(243, 243, 255)'; // Light blue placeholder
