@@ -110,6 +110,7 @@ export interface NodeData {
   textAlignFigma?: 'LEFT' | 'CENTER' | 'RIGHT'; // Processed text alignment for Figma
   letterSpacing?: number | string;
   textDecoration?: string;
+  textDecorationFigma?: 'UNDERLINE' | 'STRIKETHROUGH'; // Processed text decoration for Figma
   textTransform?: string;
   
   // Pseudo-elements

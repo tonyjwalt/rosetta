@@ -273,13 +273,9 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   textNode.textAlignVertical = "CENTER";
   textNode.textAutoResize = "WIDTH_AND_HEIGHT";
   
-  // Text decoration
-  if (data.textDecoration) {
-    if (data.textDecoration.includes("underline")) {
-      textNode.textDecoration = "UNDERLINE";
-    } else if (data.textDecoration.includes("line-through")) {
-      textNode.textDecoration = "STRIKETHROUGH";
-    }
+  // Text decoration - use preprocessed Figma format
+  if (data.textDecorationFigma) {
+    textNode.textDecoration = data.textDecorationFigma;
   }
   
   frame.appendChild(textNode);
@@ -333,13 +329,9 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   textNode.textAlignVertical = "CENTER";
   textNode.textAutoResize = "WIDTH_AND_HEIGHT";
   
-  // Text decoration
-  if (data.textDecoration) {
-    if (data.textDecoration.includes("underline")) {
-      textNode.textDecoration = "UNDERLINE";
-    } else if (data.textDecoration.includes("line-through")) {
-      textNode.textDecoration = "STRIKETHROUGH";
-    }
+  // Text decoration - use preprocessed Figma format
+  if (data.textDecorationFigma) {
+    textNode.textDecoration = data.textDecorationFigma;
   }
   
   return textNode;

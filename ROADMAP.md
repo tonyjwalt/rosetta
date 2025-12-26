@@ -53,7 +53,7 @@
     - [x] Font fallback chain logic
     - [x] Line height unit conversion
     - [x] Text alignment CSS-to-Figma mapping
-    - [ ] Text decoration parsing
+    - [x] Text decoration parsing
   - [ ] **Data transformations**: Pre-calculate all conversions
     - [ ] Dimension fallbacks (`|| 100`)
     - [ ] Hardcoded values (dash patterns, placeholder colors)

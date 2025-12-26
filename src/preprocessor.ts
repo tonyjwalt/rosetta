@@ -182,6 +182,14 @@ function resolveDefaults(node: NodeData): NodeData {
     resolved.textAlignFigma = convertTextAlignToFigma(resolved.textAlign);
   }
   
+  // Text decoration CSS-to-Figma conversion
+  if (resolved.textDecoration) {
+    const figmaDecoration = convertTextDecorationToFigma(resolved.textDecoration);
+    if (figmaDecoration) {
+      resolved.textDecorationFigma = figmaDecoration;
+    }
+  }
+  
   // Dimension defaults for images and SVGs
   if ((resolved.type === 'IMAGE_RECTANGLE' || resolved.type === 'SVG') && (!resolved.width || !resolved.height)) {
     if (!resolved.width) resolved.width = 100;
@@ -1236,6 +1244,24 @@ function convertTextAlignToFigma(textAlign: string): 'LEFT' | 'CENTER' | 'RIGHT'
     default:
       return 'LEFT'; // Fallback for unsupported values
   }
+}
+
+/**
+ * Converts CSS text-decoration to Figma text decoration
+ * @param textDecoration - CSS text-decoration value
+ * @returns Figma text decoration value
+ */
+function convertTextDecorationToFigma(textDecoration: string): 'UNDERLINE' | 'STRIKETHROUGH' | undefined {
+  const decoration = textDecoration.toLowerCase();
+  
+  if (decoration.includes('underline')) {
+    return 'UNDERLINE';
+  } else if (decoration.includes('line-through')) {
+    return 'STRIKETHROUGH';
+  }
+  
+  // Return undefined for 'none' or unsupported values
+  return undefined;
 }
 
 function writeDebugOutput(data: NodeData): void {

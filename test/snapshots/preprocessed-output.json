@@ -1182,6 +1182,7 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "textDecorationFigma": "UNDERLINE",
                               "lineHeightFigma": {
                                 "value": 24,
                                 "unit": "PIXELS"
