@@ -1697,6 +1697,10 @@
                           "fontStyle": "normal",
                           "lineHeight": "0",
                           "parentDisplay": "flex",
+                          "dashPattern": [
+                            6,
+                            4
+                          ],
                           "name": "Dashed Border"
                         },
                         {

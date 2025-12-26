@@ -26,6 +26,7 @@ export interface NodeData {
   borderWidth?: number | string;
   borderColor?: string;
   borderStyle?: string;
+  dashPattern?: number[]; // Processed dash pattern for Figma
   
   // Box model
   padding?: BoxModel;

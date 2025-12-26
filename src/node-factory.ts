@@ -96,9 +96,9 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     frame.strokes = [{ type: 'SOLID', color: borderColor }];
     frame.strokeWeight = toNumber(data.borderWidth);
     
-    // Handle border style if needed (Figma has limited support)
-    if (data.borderStyle === 'dashed') {
-      frame.dashPattern = [5, 5]; // Simple dashed pattern
+    // Apply dash pattern if processed by preprocessor
+    if (data.dashPattern) {
+      frame.dashPattern = data.dashPattern;
     }
   }
   

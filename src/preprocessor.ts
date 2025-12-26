@@ -154,6 +154,14 @@ function resolveDefaults(node: NodeData): NodeData {
     }
   }
   
+  // Border style processing - convert CSS border styles to Figma dash patterns
+  if (resolved.borderStyle && isPositiveNumber(resolved.borderWidth)) {
+    const dashPattern = convertBorderStyleToDashPattern(resolved.borderStyle, toNumber(resolved.borderWidth));
+    if (dashPattern) {
+      resolved.dashPattern = dashPattern;
+    }
+  }
+  
   // Dimension defaults for images and SVGs
   if ((resolved.type === 'IMAGE_RECTANGLE' || resolved.type === 'SVG') && (!resolved.width || !resolved.height)) {
     if (!resolved.width) resolved.width = 100;
@@ -1078,6 +1086,35 @@ function isZeroBoxModel(boxModel: BoxModel): boolean {
          boxModel.right === 0 && 
          boxModel.bottom === 0 && 
          boxModel.left === 0;
+}
+
+/**
+ * Converts CSS border-style to Figma dash pattern
+ * @param borderStyle - CSS border style (solid, dashed, dotted, etc.)
+ * @param borderWidth - Border width in pixels for scaling patterns
+ * @returns Dash pattern array for Figma, or undefined for solid borders
+ */
+function convertBorderStyleToDashPattern(borderStyle: string, borderWidth: number): number[] | undefined {
+  switch (borderStyle.toLowerCase()) {
+    case 'dashed':
+      // Dashed pattern: dash length = 3x border width, gap = 2x border width
+      return [Math.max(3 * borderWidth, 3), Math.max(2 * borderWidth, 2)];
+    
+    case 'dotted':
+      // Dotted pattern: dot = border width, gap = border width
+      return [Math.max(borderWidth, 1), Math.max(borderWidth, 1)];
+    
+    case 'double':
+      // Double border effect using alternating pattern
+      return [Math.max(borderWidth, 1), Math.max(borderWidth, 1), Math.max(borderWidth, 1), Math.max(2 * borderWidth, 2)];
+    
+    case 'solid':
+    case 'none':
+    case 'hidden':
+    default:
+      // Solid or unsupported styles don't need dash patterns
+      return undefined;
+  }
 }
 
 /**
