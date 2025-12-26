@@ -31,6 +31,45 @@
   - [ ] Break down complex preprocessing functions (convertUnits, preprocessData)
   - [ ] Reduce cognitive complexity of 11-step pipeline
   - [ ] Optimize performance for large JSON structures (>1000 nodes)
+- [ ] **Node Factory Simplification** (Move business logic from node-factory to preprocessor):
+  - [ ] **Default value handling**: Move all `|| "fallback"` logic to preprocessor
+    - [ ] Image names (`data.imageAlt || data.name || "Image"`)
+    - [ ] SVG names (`data.name || "SVG Element"`)
+    - [ ] Frame names (`data.name || data.type || "Frame"`)
+    - [ ] Display values (`data.display || 'block'`)
+    - [ ] Padding defaults (`padding || { top: 0, right: 0, bottom: 0, left: 0 }`)
+    - [ ] Flex direction (`data.flexDirection || 'row'`)
+    - [ ] Font family (`data.fontFamily || "Inter"`)
+    - [ ] Font weight (`data.fontWeight || "400"`)
+    - [ ] Font size (`toNumber(data.fontSize) || 16`)
+    - [ ] Text align (`data.textAlign || "center"`)
+    - [ ] Text color (`parseColor(data.color || '#000000')`)
+  - [ ] **Complex conditional logic**: Move business rules to preprocessor
+    - [ ] Image source name concatenation
+    - [ ] Background image placeholder logic with hardcoded colors
+    - [ ] Border style handling (dashed pattern conversion)
+    - [ ] Button-specific alignment override logic
+    - [ ] Margin handling for flex containers
+    - [ ] Font fallback chain logic
+    - [ ] Line height unit conversion
+    - [ ] Text alignment CSS-to-Figma mapping
+    - [ ] Text decoration parsing
+  - [ ] **Data transformations**: Pre-calculate all conversions
+    - [ ] Dimension fallbacks (`|| 100`)
+    - [ ] Hardcoded values (dash patterns, placeholder colors)
+    - [ ] Unit conversions (line height percentage calculation)
+    - [ ] Gap conversion with `toNumber(data.gap)`
+  - [ ] **Business rules**: Move layout logic to preprocessor
+    - [ ] Special button centering behavior
+    - [ ] Block layout text-align handling
+    - [ ] All flex layout property mappings (justify-content, align-items)
+    - [ ] Layout alignment logic based on display types
+  - [ ] **CSS-to-Figma mappings**: Pre-convert all CSS values
+    - [ ] Justify-content values to Figma alignment
+    - [ ] Align-items values to Figma alignment
+    - [ ] Text-align values to Figma alignment
+    - [ ] Border-style to dash patterns
+    - [ ] Text-decoration to Figma decoration
 
 ## Phase 1: Node Type Handling
 - [x] **Apply enhanced extractor data**: Utilize new properties from comprehensive style extraction
