@@ -1360,6 +1360,7 @@
                                   "fontWeight": "400",
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
+                                  "counterAxisAlignItems": "CENTER",
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1415,6 +1416,7 @@
                                   "fontWeight": "400",
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
+                                  "counterAxisAlignItems": "CENTER",
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1470,6 +1472,7 @@
                                   "fontWeight": "400",
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
+                                  "counterAxisAlignItems": "CENTER",
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1594,6 +1597,7 @@
                                   "fontWeight": "400",
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
+                                  "counterAxisAlignItems": "CENTER",
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1649,6 +1653,7 @@
                                   "fontWeight": "400",
                                   "fontStyle": "normal",
                                   "parentDisplay": "flex",
+                                  "counterAxisAlignItems": "CENTER",
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -3613,6 +3618,7 @@
                               "fontWeight": "600",
                               "fontStyle": "normal",
                               "parentDisplay": "block",
+                              "counterAxisAlignItems": "CENTER",
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"

@@ -61,7 +61,7 @@
     - [x] Gap conversion with `toNumber(data.gap)`
   - [ ] **Business rules**: Move layout logic to preprocessor
     - [x] Special button centering behavior
-    - [ ] Block layout text-align handling
+    - [x] Block layout text-align handling
     - [ ] All flex layout property mappings (justify-content, align-items)
     - [ ] Layout alignment logic based on display types
   - [ ] **CSS-to-Figma mappings**: Pre-convert all CSS values

@@ -169,6 +169,11 @@ function resolveDefaults(node: NodeData): NodeData {
     resolved.counterAxisAlignItems = "CENTER";
   }
   
+  // Block layout text-align handling - convert text alignment to layout alignment
+  if (resolved.display === 'block' && resolved.textAlign === 'center') {
+    resolved.counterAxisAlignItems = "CENTER";
+  }
+  
   // Flex container margin handling - flag for special processing
   if (resolved.display === 'flex' && resolved.margin) {
     resolved.flexContainerWithMargin = true;

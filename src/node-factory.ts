@@ -166,11 +166,6 @@ function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
   frame.primaryAxisSizingMode = (data.heightCSS === 'auto') ? "AUTO" : "FIXED";
   frame.counterAxisSizingMode = "AUTO";
   
-  // Handle text-align for block containers
-  if (data.textAlign === 'center') {
-    frame.counterAxisAlignItems = "CENTER";
-  }
-  
   return frame;
 }
 
