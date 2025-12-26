@@ -93,6 +93,7 @@ export interface NodeData {
   
   // Layout processing flags (set by preprocessor)
   buttonCenterAlign?: boolean;
+  flexContainerWithMargin?: boolean;
   
   // Text properties
   text?: string;

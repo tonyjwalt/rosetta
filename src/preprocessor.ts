@@ -167,6 +167,11 @@ function resolveDefaults(node: NodeData): NodeData {
     resolved.buttonCenterAlign = true;
   }
   
+  // Flex container margin handling - flag for special processing
+  if (resolved.display === 'flex' && resolved.margin) {
+    resolved.flexContainerWithMargin = true;
+  }
+  
   // Dimension defaults for images and SVGs
   if ((resolved.type === 'IMAGE_RECTANGLE' || resolved.type === 'SVG') && (!resolved.width || !resolved.height)) {
     if (!resolved.width) resolved.width = 100;

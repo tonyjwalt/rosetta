@@ -480,6 +480,7 @@
                   "fontWeight": "400",
                   "fontSize": 16,
                   "color": "#000000",
+                  "flexContainerWithMargin": true,
                   "name": "Row Container"
                 }
               ],
@@ -750,6 +751,7 @@
                   "fontWeight": "400",
                   "fontSize": 16,
                   "color": "#000000",
+                  "flexContainerWithMargin": true,
                   "name": "Row Container"
                 }
               ],
@@ -1369,6 +1371,7 @@
                               "fontWeight": "400",
                               "fontSize": 16,
                               "color": "#000000",
+                              "flexContainerWithMargin": true,
                               "name": "Row Container"
                             }
                           ],
@@ -1535,6 +1538,7 @@
                               "fontWeight": "400",
                               "fontSize": 16,
                               "color": "#000000",
+                              "flexContainerWithMargin": true,
                               "name": "Column Container"
                             }
                           ],
@@ -1818,6 +1822,7 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "flexContainerWithMargin": true,
                       "name": "Row Container"
                     }
                   ],
@@ -2441,6 +2446,7 @@
                       "fontWeight": "400",
                       "fontSize": 16,
                       "color": "#000000",
+                      "flexContainerWithMargin": true,
                       "name": "Row Container"
                     }
                   ],

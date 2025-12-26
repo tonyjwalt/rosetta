@@ -49,7 +49,7 @@
     - [x] Background image placeholder logic with hardcoded colors
     - [x] Border style handling (dashed pattern conversion)
     - [x] Button-specific alignment override logic
-    - [ ] Margin handling for flex containers
+    - [x] Margin handling for flex containers
     - [ ] Font fallback chain logic
     - [ ] Line height unit conversion
     - [ ] Text alignment CSS-to-Figma mapping

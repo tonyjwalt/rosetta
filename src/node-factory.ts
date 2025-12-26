@@ -147,18 +147,6 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame.paddingLeft = toNumber(padding.left);
   }
   
-  // Handle margins for flex containers (since they don't get wrapped)
-  if (display === 'flex' && data.margin) {
-    const margin = data.margin;
-    // Convert margins to Figma's layout positioning
-    // Note: This is a simplified approach - in a full implementation,
-    // we might need to handle this at the parent level
-    if (margin.top) {
-      // For now, we'll store margin info for parent to handle
-      // This could be improved by handling margins in the parent's layout
-    }
-  }
-  
   return frame;
 }
 
