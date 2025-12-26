@@ -165,7 +165,8 @@ function resolveDefaults(node: NodeData): NodeData {
   
   // Button-specific alignment override - buttons always center their content
   if (resolved.type === 'BUTTON') {
-    resolved.buttonCenterAlign = true;
+    resolved.primaryAxisAlignItems = "CENTER";
+    resolved.counterAxisAlignItems = "CENTER";
   }
   
   // Flex container margin handling - flag for special processing

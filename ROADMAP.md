@@ -60,7 +60,7 @@
     - [x] Unit conversions (line height percentage calculation)
     - [x] Gap conversion with `toNumber(data.gap)`
   - [ ] **Business rules**: Move layout logic to preprocessor
-    - [ ] Special button centering behavior
+    - [x] Special button centering behavior
     - [ ] Block layout text-align handling
     - [ ] All flex layout property mappings (justify-content, align-items)
     - [ ] Layout alignment logic based on display types

@@ -31,7 +31,10 @@ export async function createImageNode(data: NodeData): Promise<RectangleNode> {
   };
   rect.fills = [placeholderFill];
   
-  rect.cornerRadius = data.borderRadius as number;
+  // Apply border radius - guaranteed by preprocessor
+  if (typeof data.borderRadius === 'number') {
+    rect.cornerRadius = data.borderRadius;
+  }
   
   // Apply opacity
   if (data.opacity !== undefined && data.opacity < 1) {
@@ -52,8 +55,10 @@ export async function createSVGNode(data: NodeData): Promise<FrameNode> {
   const bgColor = parseColor(data.backgroundColor!);
   frame.fills = [{ type: 'SOLID', color: bgColor }];
   
-  // Apply border radius
-  frame.cornerRadius = data.borderRadius as number;
+  // Apply border radius - guaranteed by preprocessor
+  if (typeof data.borderRadius === 'number') {
+    frame.cornerRadius = data.borderRadius;
+  }
   
   // Apply opacity
   if (data.opacity !== undefined && data.opacity < 1) {
@@ -102,7 +107,10 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     }
   }
   
-  frame.cornerRadius = data.borderRadius as number;
+  // Apply border radius - guaranteed by preprocessor
+  if (typeof data.borderRadius === 'number') {
+    frame.cornerRadius = data.borderRadius;
+  }
   frame.resize(data.width as number, data.height as number);
   
   // Opacity
@@ -131,10 +139,12 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
     frame = applyFlexLayout(frame, data);
   }
 
-  // Apply button-specific centering if flagged by preprocessor
-  if (data.buttonCenterAlign) {
-    frame.primaryAxisAlignItems = "CENTER";
-    frame.counterAxisAlignItems = "CENTER";
+  // Apply pre-determined alignment from preprocessor
+  if (data.primaryAxisAlignItems) {
+    frame.primaryAxisAlignItems = data.primaryAxisAlignItems;
+  }
+  if (data.counterAxisAlignItems) {
+    frame.counterAxisAlignItems = data.counterAxisAlignItems;
   }
   
   // Apply padding - guaranteed by preprocessor, but add safety check
@@ -167,7 +177,11 @@ function applyBlockLayout(frame: FrameNode, data: NodeData): FrameNode {
 function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   const flexDirection = data.flexDirection!; // Guaranteed by preprocessor
   frame.layoutMode = flexDirection === 'column' ? "VERTICAL" : "HORIZONTAL";
-  frame.itemSpacing = data.gap as number;
+  
+  // Set item spacing - guaranteed by preprocessor for flex containers
+  if (typeof data.gap === 'number') {
+    frame.itemSpacing = data.gap;
+  }
   
   // Flex containers: hug contents along main axis by default
   frame.primaryAxisSizingMode = "AUTO";
@@ -178,7 +192,10 @@ function applyFlexLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Apply flex wrap
   if (data.flexWrap === 'wrap' || data.flexWrap === 'wrap-reverse') {
     frame.layoutWrap = "WRAP";
-    frame.counterAxisSpacing = data.gap as number; // Set vertical gap for wrapping
+    // Set vertical gap for wrapping - guaranteed by preprocessor for flex containers
+    if (typeof data.gap === 'number') {
+      frame.counterAxisSpacing = data.gap;
+    }
   }
   
   // Apply justify-content (primary axis alignment)

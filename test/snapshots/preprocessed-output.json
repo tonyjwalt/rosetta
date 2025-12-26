@@ -378,7 +378,8 @@
                       "fontWeight": "500",
                       "fontStyle": "normal",
                       "parentDisplay": "flex",
-                      "buttonCenterAlign": true,
+                      "primaryAxisAlignItems": "CENTER",
+                      "counterAxisAlignItems": "CENTER",
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -434,7 +435,8 @@
                       "fontWeight": "500",
                       "fontStyle": "normal",
                       "parentDisplay": "flex",
-                      "buttonCenterAlign": true,
+                      "primaryAxisAlignItems": "CENTER",
+                      "counterAxisAlignItems": "CENTER",
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -490,7 +492,8 @@
                       "fontWeight": "500",
                       "fontStyle": "normal",
                       "parentDisplay": "flex",
-                      "buttonCenterAlign": true,
+                      "primaryAxisAlignItems": "CENTER",
+                      "counterAxisAlignItems": "CENTER",
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -609,7 +612,8 @@
                       "fontWeight": "500",
                       "fontStyle": "normal",
                       "parentDisplay": "flex",
-                      "buttonCenterAlign": true,
+                      "primaryAxisAlignItems": "CENTER",
+                      "counterAxisAlignItems": "CENTER",
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -665,7 +669,8 @@
                       "fontWeight": "500",
                       "fontStyle": "normal",
                       "parentDisplay": "flex",
-                      "buttonCenterAlign": true,
+                      "primaryAxisAlignItems": "CENTER",
+                      "counterAxisAlignItems": "CENTER",
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -724,7 +729,8 @@
                       "fontWeight": "500",
                       "fontStyle": "normal",
                       "parentDisplay": "flex",
-                      "buttonCenterAlign": true,
+                      "primaryAxisAlignItems": "CENTER",
+                      "counterAxisAlignItems": "CENTER",
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -781,7 +787,8 @@
                       "fontWeight": "500",
                       "fontStyle": "normal",
                       "parentDisplay": "flex",
-                      "buttonCenterAlign": true,
+                      "primaryAxisAlignItems": "CENTER",
+                      "counterAxisAlignItems": "CENTER",
                       "fontFallbackChain": [
                         "Inter",
                         "Inter"
@@ -2909,7 +2916,8 @@
                               "fontWeight": "500",
                               "fontStyle": "normal",
                               "parentDisplay": "block",
-                              "buttonCenterAlign": true,
+                              "primaryAxisAlignItems": "CENTER",
+                              "counterAxisAlignItems": "CENTER",
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -3146,7 +3154,8 @@
                               "fontWeight": "500",
                               "fontStyle": "normal",
                               "parentDisplay": "block",
-                              "buttonCenterAlign": true,
+                              "primaryAxisAlignItems": "CENTER",
+                              "counterAxisAlignItems": "CENTER",
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"

@@ -95,6 +95,10 @@ export interface NodeData {
   buttonCenterAlign?: boolean;
   flexContainerWithMargin?: boolean;
   
+  // Figma layout alignment (set by preprocessor)
+  primaryAxisAlignItems?: "MIN" | "CENTER" | "MAX" | "SPACE_BETWEEN";
+  counterAxisAlignItems?: "MIN" | "CENTER" | "MAX";
+  
   // Font processing (set by preprocessor)
   fontFallbackChain?: string[];
   
