@@ -79,11 +79,7 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   // Handle different node types
   if (data.type === 'IMAGE_RECTANGLE') {
     newNode = await createImageNode(data);
-    // Add to parent
     parentNode.appendChild(newNode);
-    // Position the image node
-    newNode.x = toNumber(data.x) || 0;
-    newNode.y = toNumber(data.y) || 0;
     return newNode;
   } else if (data.type === 'SVG_ELEMENT') {
     newNode = await createSVGNode(data);
@@ -123,21 +119,12 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
 }
 
 /**
- * Processes child nodes and positions them relative to parent
+ * Processes child nodes
  */
 async function processChildren(parentNode: FrameNode, parentData: NodeData) {
   if (!parentData.children) return;
   
-  const padding = parentData.padding || { top: 0, right: 0, bottom: 0, left: 0 };
-  
   for (const child of parentData.children) {    
-    // Create child node and position it
-    const childNode = await drawNode(child, parentNode);
-    
-    // Only position frame nodes (rectangles handle their own positioning)
-    if (childNode.type === 'FRAME') {
-      childNode.x = toNumber(child.x) - toNumber(parentData.x) + toNumber(padding.left);
-      childNode.y = toNumber(child.y) - toNumber(parentData.y) + toNumber(padding.top);
-    }
+    await drawNode(child, parentNode);
   }
 }

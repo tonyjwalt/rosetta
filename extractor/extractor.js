@@ -76,9 +76,9 @@ function extractStyles(element) {
       left: parseFloat(style.marginLeft) || 0
     },
     
-    // Width constraints
-    minWidth: parseFloat(style.minWidth) || null,
-    maxWidth: parseFloat(style.maxWidth) || null,
+    // Width constraints (skip if null)
+    ...(parseFloat(style.minWidth) ? { minWidth: parseFloat(style.minWidth) } : {}),
+    ...(parseFloat(style.maxWidth) ? { maxWidth: parseFloat(style.maxWidth) } : {}),
     
     // Layout properties
     display: style.display,
@@ -91,23 +91,28 @@ function extractStyles(element) {
     bottom: getOriginalCSSValue('bottom') ? parseFloat(getOriginalCSSValue('bottom')) : undefined,
     left: getOriginalCSSValue('left') ? parseFloat(getOriginalCSSValue('left')) : undefined,
     
-    // Flexbox properties
-    flexDirection: style.flexDirection,
-    justifyContent: style.justifyContent,
-    alignItems: style.alignItems,
-    flexWrap: style.flexWrap,
+    // Flexbox properties (only if display is flex)
+    ...(style.display === 'flex' || style.display === 'inline-flex' ? {
+      flexDirection: style.flexDirection,
+      justifyContent: style.justifyContent,
+      alignItems: style.alignItems,
+      flexWrap: style.flexWrap,
+      gap: parseFloat(style.gap) || 0
+    } : {}),
+    
+    // Flex item properties (always include as elements can be flex items)
     flexGrow: parseFloat(style.flexGrow) || 0,
     flexShrink: parseFloat(style.flexShrink) || 1,
-    gap: parseFloat(style.gap) || 0,
     
-    // Grid properties (only if display is grid)
+    // Grid properties (only if display is grid, skip null values)
     ...(style.display === 'grid' || style.display === 'inline-grid' ? {
-      gridTemplateColumns: getOriginalCSSValue('gridTemplateColumns'),
-      gridTemplateRows: getOriginalCSSValue('gridTemplateRows'),
-      gridTemplateAreas: getOriginalCSSValue('gridTemplateAreas'),
-      gridGap: getOriginalCSSValue('gridGap') || style.gridGap,
-      gridColumnGap: getOriginalCSSValue('gridColumnGap') || style.gridColumnGap,
-      gridRowGap: getOriginalCSSValue('gridRowGap') || style.gridRowGap
+      ...(getOriginalCSSValue('gridTemplateColumns') ? { gridTemplateColumns: getOriginalCSSValue('gridTemplateColumns') } : {}),
+      ...(getOriginalCSSValue('gridTemplateRows') ? { gridTemplateRows: getOriginalCSSValue('gridTemplateRows') } : {}),
+      ...(getOriginalCSSValue('gridTemplateAreas') ? { gridTemplateAreas: getOriginalCSSValue('gridTemplateAreas') } : {}),
+      ...(getOriginalCSSValue('gridGap') || style.gridGap !== 'normal' ? { gridGap: getOriginalCSSValue('gridGap') || style.gridGap } : {}),
+      ...(getOriginalCSSValue('gridColumnGap') || style.gridColumnGap !== 'normal' ? { gridColumnGap: getOriginalCSSValue('gridColumnGap') || style.gridColumnGap } : {}),
+      ...(getOriginalCSSValue('gridRowGap') || style.gridRowGap !== 'normal' ? { gridRowGap: getOriginalCSSValue('gridRowGap') || style.gridRowGap } : {}),
+      gap: parseFloat(style.gap) || 0
     } : {}),
     
     // Box sizing
@@ -116,15 +121,15 @@ function extractStyles(element) {
     // Overflow
     overflow: style.overflow,
     
-    // Shadow effects
-    boxShadow: style.boxShadow !== 'none' ? style.boxShadow : null,
-    textShadow: style.textShadow !== 'none' ? style.textShadow : null,
+    // Shadow effects (skip if null)
+    ...(style.boxShadow !== 'none' ? { boxShadow: style.boxShadow } : {}),
+    ...(style.textShadow !== 'none' ? { textShadow: style.textShadow } : {}),
     
-    // Transform
-    transform: style.transform !== 'none' ? style.transform : null,
+    // Transform (skip if null)
+    ...(style.transform !== 'none' ? { transform: style.transform } : {}),
     
-    // Background image
-    backgroundImage: style.backgroundImage !== 'none' ? style.backgroundImage : null,
+    // Background image (skip if null)
+    ...(style.backgroundImage !== 'none' ? { backgroundImage: style.backgroundImage } : {}),
     
     // Text alignment (for all elements, not just text nodes)
     textAlign: style.textAlign,

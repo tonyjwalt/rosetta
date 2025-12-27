@@ -70,8 +70,11 @@ function applyAbsolutePositioning(figmaNode: FrameNode, originalData: NodeData):
       // Now we can safely set absolute positioning
       figmaNode.layoutPositioning = 'ABSOLUTE';
       
-      // Apply CSS positioning constraints
-      applyCSSPositioning(figmaNode, originalData, parent);
+      // Apply CSS positioning constraints and get constraint info
+      const constraints = applyCSSPositioning(figmaNode, originalData, parent);
+      
+      // Apply absolute positioning sizing rules
+      applyAbsolutePositioningSizing(figmaNode, constraints);
       
       console.log(`Applied absolute positioning in post-processor for ${originalData.name || originalData.type}`);
     }
@@ -92,38 +95,59 @@ function applyAbsolutePositioning(figmaNode: FrameNode, originalData: NodeData):
 /**
  * Applies CSS positioning constraints (top, right, bottom, left) to Figma nodes
  */
-function applyCSSPositioning(figmaNode: FrameNode, data: NodeData, parent: any): void {
-  // Determine constraint settings based on CSS positioning
+function applyCSSPositioning(figmaNode: FrameNode, data: NodeData, parent: any): {
+  horizontal: 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE';
+  vertical: 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE';
+} {
   let horizontalConstraint: 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE' = 'MIN';
   let verticalConstraint: 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE' = 'MIN';
   
-  // Handle top/bottom positioning using preserved CSS values
-  if (data.cssTop !== undefined) {
+  // Handle top/bottom positioning - stretch if both are set
+  if (data.cssTop !== undefined && data.cssBottom !== undefined) {
+    figmaNode.y = data.cssTop as number;
+    const parentHeight = parent.height || 0;
+    figmaNode.resize(figmaNode.width, parentHeight - (data.cssTop as number) - (data.cssBottom as number));
+    verticalConstraint = 'STRETCH';
+  } else if (data.cssTop !== undefined) {
     figmaNode.y = data.cssTop as number;
     verticalConstraint = 'MIN';
   } else if (data.cssBottom !== undefined) {
-    // Position from bottom: parent height - element height - bottom offset
     const parentHeight = parent.height || 0;
-    const elementHeight = figmaNode.height;
-    figmaNode.y = parentHeight - elementHeight - (data.cssBottom as number);
+    figmaNode.y = parentHeight - figmaNode.height - (data.cssBottom as number);
     verticalConstraint = 'MAX';
   }
   
-  // Handle left/right positioning using preserved CSS values
-  if (data.cssLeft !== undefined) {
+  // Handle left/right positioning - stretch if both are set
+  if (data.cssLeft !== undefined && data.cssRight !== undefined) {
+    figmaNode.x = data.cssLeft as number;
+    const parentWidth = parent.width || 0;
+    figmaNode.resize(parentWidth - (data.cssLeft as number) - (data.cssRight as number), figmaNode.height);
+    horizontalConstraint = 'STRETCH';
+  } else if (data.cssLeft !== undefined) {
     figmaNode.x = data.cssLeft as number;
     horizontalConstraint = 'MIN';
   } else if (data.cssRight !== undefined) {
-    // Position from right: parent width - element width - right offset
     const parentWidth = parent.width || 0;
-    const elementWidth = figmaNode.width;
-    figmaNode.x = parentWidth - elementWidth - (data.cssRight as number);
+    figmaNode.x = parentWidth - figmaNode.width - (data.cssRight as number);
     horizontalConstraint = 'MAX';
   }
   
-  // Set Figma constraints to match CSS positioning
   figmaNode.constraints = {
     horizontal: horizontalConstraint,
     vertical: verticalConstraint
   };
+  
+  return { horizontal: horizontalConstraint, vertical: verticalConstraint };
+}
+
+/**
+ * Applies sizing behavior for absolutely positioned elements
+ */
+function applyAbsolutePositioningSizing(
+  figmaNode: FrameNode, 
+  constraints: { horizontal: string; vertical: string }
+): void {
+  // Hug content unless constraints indicate stretching
+  figmaNode.layoutSizingHorizontal = constraints.horizontal === 'STRETCH' || constraints.horizontal === 'SCALE' ? 'FIXED' : 'HUG';
+  figmaNode.layoutSizingVertical = constraints.vertical === 'STRETCH' || constraints.vertical === 'SCALE' ? 'FIXED' : 'HUG';
 }
