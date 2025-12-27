@@ -15,7 +15,7 @@
  */
 
 import { NodeData } from './types';
-import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient } from './utils';
+import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient } from './utils';
 
 export async function createButtonNode(data: NodeData): Promise<FrameNode> {
   const frame = await createFrame(data);
@@ -111,10 +111,14 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
   }
   
   // Gradient background
-  if (data.backgroundImage && data.backgroundImage.includes('linear-gradient')) {
-    const gradient = parseLinearGradient(data.backgroundImage);
-    if (gradient) {
-      frame.fills = [gradient];
+  if (data.backgroundImage) {
+    const linearGradient = parseLinearGradient(data.backgroundImage);
+    const radialGradient = parseRadialGradient(data.backgroundImage);
+    
+    if (linearGradient) {
+      frame.fills = [linearGradient];
+    } else if (radialGradient) {
+      frame.fills = [radialGradient];
     }
   }
   

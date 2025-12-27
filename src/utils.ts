@@ -419,7 +419,7 @@ export function parseLinearGradient(backgroundImage: string): GradientPaint | nu
   
   // Convert CSS angle to Figma transform
   // CSS angles start from vertical (up) and move clockwise
-  // Convert to standard Cartesian coordinates (from horizontal right, counter-clockwise)
+  // Convert to standard Cartesian coordinates with small adjustment
   const cartesianRadians = (90 - angle) * Math.PI / 180;
   
   // Calculate the direction vector for the gradient line
@@ -428,7 +428,6 @@ export function parseLinearGradient(backgroundImage: string): GradientPaint | nu
   
   // The base gradient in Figma goes from (0, 0.5) to (1, 0.5)
   // We need to transform this to match our desired angle
-  // The transform maps the base horizontal gradient to our desired orientation
   const transform = [
     [cos, -sin, 0.5 - 0.5 * cos + 0.5 * sin],
     [sin, cos, 0.5 - 0.5 * sin - 0.5 * cos]
@@ -459,6 +458,103 @@ export function parseLinearGradient(backgroundImage: string): GradientPaint | nu
   
   return {
     type: 'GRADIENT_LINEAR',
+    gradientTransform: transform,
+    gradientStops
+  };
+}
+
+/**
+ * Parse CSS radial-gradient to Figma gradient fill
+ */
+export function parseRadialGradient(backgroundImage: string): GradientPaint | null {
+  if (!backgroundImage || !backgroundImage.includes('radial-gradient')) {
+    return null;
+  }
+  
+  // Parse radial-gradient(circle, rgb(255, 107, 107) 0%, rgb(78, 205, 196) 50%, rgb(69, 183, 209) 100%)
+  const startIndex = backgroundImage.indexOf('radial-gradient(');
+  if (startIndex === -1) {
+    return null;
+  }
+  
+  let parenCount = 0;
+  let endIndex = -1;
+  for (let i = startIndex + 16; i < backgroundImage.length; i++) { // 16 = 'radial-gradient('.length
+    if (backgroundImage[i] === '(') parenCount++;
+    if (backgroundImage[i] === ')') {
+      if (parenCount === 0) {
+        endIndex = i;
+        break;
+      }
+      parenCount--;
+    }
+  }
+  
+  if (endIndex === -1) {
+    return null;
+  }
+  
+  const gradientContent = backgroundImage.substring(startIndex + 16, endIndex);
+  
+  // Split by commas but be careful with rgb() functions
+  const parts: string[] = [];
+  let current = '';
+  let innerParenCount = 0;
+  
+  for (let i = 0; i < gradientContent.length; i++) {
+    const char = gradientContent[i];
+    if (char === '(') innerParenCount++;
+    if (char === ')') innerParenCount--;
+    
+    if (char === ',' && innerParenCount === 0) {
+      parts.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  
+  if (parts.length < 2) {
+    return null;
+  }
+  
+  // Skip shape parameter (circle/ellipse) - first part
+  let colorStartIndex = 0;
+  if (parts[0] && (parts[0].includes('circle') || parts[0].includes('ellipse'))) {
+    colorStartIndex = 1;
+  }
+  
+  // Parse color stops
+  const gradientStops: ColorStop[] = [];
+  for (let i = colorStartIndex; i < parts.length; i++) {
+    const colorStop = parts[i].trim();
+    
+    // Extract color and position - handle rgb() followed by percentage
+    const colorMatch = colorStop.match(/(rgb\([^)]+\))\s+(\d+)%/);
+    if (colorMatch) {
+      const [, colorStr, positionStr] = colorMatch;
+      const color = parseColor(colorStr);
+      const position = parseFloat(positionStr) / 100;
+      
+      gradientStops.push({
+        color: { ...color, a: 1 },
+        position
+      });
+    }
+  }
+  
+  if (gradientStops.length < 2) {
+    return null;
+  }
+  
+  const transform = [
+    [1, 0, 0],
+    [0, 1, 0]
+  ] as Transform;
+  
+  return {
+    type: 'GRADIENT_RADIAL',
     gradientTransform: transform,
     gradientStops
   };
