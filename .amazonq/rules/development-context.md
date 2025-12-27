@@ -1,32 +1,20 @@
-# JSON to Layers Plugin - Context Reference
+# JSON to Layers Plugin - Development Context
 
-## Current Project State
+## Architecture Overview
 
-### Architecture Overview
-- **Main Plugin**: `plugin/code.ts` (bundled from `src/` modules using Rollup)
+**For detailed architecture and module responsibilities, see [`src/README.md`](src/README.md)**
+
 - **Build System**: Rollup bundler with TypeScript support and debug data injection
 - **Testing**: Jest with TypeScript support, 88% coverage
-- **Preprocessing**: 11-step pipeline in `src/preprocessor.ts`
+- **Pipeline**: Preprocessor → Node-Factory → Post-Processor → Ready in Figma
 
 ### Key Modules
-1. **`src/preprocessor.ts`**: Main preprocessing pipeline with `preprocessData()` function
-2. **`src/utils.ts`**: Centralized utility functions (98.36% test coverage)
-3. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties
-4. **`src/node-factory.ts`**: Figma node creation logic
-5. **`src/main.ts`**: Plugin entry point and UI handling
-
-### Preprocessing Pipeline (11 Steps)
-1. **convertUnits**: CSS units to pixels with parent context
-2. **resolveLayoutConflicts**: Flex wins over float, normalize positioning
-3. **normalizeMargins**: Convert margins to wrappers for Figma compatibility
-4. **collapseMargins**: CSS margin collapse between adjacent elements
-5. **removeInvisibleNodes**: Safe removal preserving layout-impacting nodes
-6. **optimizeLayout**: Flatten unnecessary nesting
-7. **normalizeBoxModel**: Clean up padding/margin values
-8. **optimizeText**: Text node consolidation
-9. **generateLayerNames**: Intelligent naming based on content
-10. **validateBounds**: Ensure reasonable dimensions
-11. **cleanupProperties**: Remove default/invalid values
+1. **`src/preprocessor.ts`**: Data transformation and business logic
+2. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
+3. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
+4. **`src/utils.ts`**: Centralized utility functions (98.36% test coverage)
+5. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties
+6. **`src/main.ts`**: Plugin entry point and orchestration
 
 ## Development Standards & Patterns
 
@@ -36,9 +24,9 @@
 - **Test-First**: Add tests to `test/` directory before implementing features. make sure a test properly fails, then make it pass.
 
 ### Code Design
+- **Architecture Separation**: Follow the golden rule in `src/README.md` - intrinsic properties in node-factory, relationships in post-processor
 - **Centralized Utilities**: All shared functions go in `src/utils.ts` - Rollup handles proper bundling
 - **Type Safety**: Use helper functions for string/number conversion, never assume types
-- **Preprocessing Order**: Maintain the 11-step pipeline order - changes require updating both implementation and tests
 
 ### Implementation Guidelines
 - **Build Verification**: Always run `npm run build` after changes to catch TypeScript errors
@@ -53,11 +41,11 @@
 3. Import in other modules (never duplicate)
 4. Run `npm run build` to verify no conflicts
 
-#### Modifying Preprocessing
-1. Update `src/preprocessor.ts`
-2. Maintain step order (especially margin collapse before wrapping)
-3. Add tests to `test/preprocessor.test.ts`
-4. Verify with real-world CSS scenarios
+#### Modifying Architecture
+1. Check `src/README.md` for module responsibilities
+2. Follow the golden rule: intrinsic properties → node-factory, relationships → post-processor
+3. Update relevant module and add tests
+4. Verify with `npm run build`
 
 #### Handling CSS Properties
 - Support both string and number values
@@ -71,14 +59,13 @@
 - **Build Integration**: Ensure tests work with Rollup bundler system
 
 ### Known Limitations to Work Around
-- **Flex Margin Conflicts**: Margin wrappers interfere with flex layout - document workarounds
 - **Font Availability**: No validation before loading - handle gracefully
 - **Large JSON Performance**: Optimize for structures with >1000 nodes
 
 ## Quick Decision Framework
 
 ### When Adding Features
-1. Does it fit the 11-step preprocessing pipeline?
+1. Check `src/README.md` for correct module placement
 2. Are shared functions centralized in utils.ts?
 3. Does it maintain CSS compliance?
 4. Are there comprehensive tests?
@@ -86,7 +73,7 @@
 
 ### When Debugging
 1. Run `npm run build` to see Rollup bundling errors
-2. Verify preprocessing step order
+2. Check `src/README.md` for module responsibilities
 3. Confirm type conversions use helper functions
 4. Test with edge case CSS values
 
@@ -132,9 +119,9 @@
 - ✅ Margin collapse step ordering fixed
 - ✅ Font weight fallback system implemented
 - ✅ CSS unit conversion with parent context
+- ✅ Flex margin behavior fixed (wrapper conflicts resolved)
 
 ### Known Issues & Limitations
-- **Flex Margin Behavior**: Margin wrappers conflict with flex layout (roadmap item)
 - **Font Availability**: No validation of font availability before loading
 - **Visual Regression Testing**: Not yet implemented (planned MCP-based)
 
@@ -149,38 +136,36 @@ npm run lint     # ESLint
 ### File Structure
 ```
 json-to-layers/
-├── src/                    # Source modules
-│   ├── preprocessor.ts     # Main preprocessing pipeline
+├── src/                    # Source modules (see src/README.md for details)
+│   ├── preprocessor.ts     # Data transformation pipeline
+│   ├── node-factory.ts     # Figma node creation
+│   ├── post-processor.ts   # Layout relationships
 │   ├── utils.ts           # Centralized utilities
 │   ├── types.ts           # TypeScript interfaces
-│   ├── node-factory.ts    # Figma node creation
-│   └── main.ts            # Plugin entry point
+│   └── main.ts            # Plugin orchestration
 ├── plugin/                # Figma plugin files
-│   ├── code.ts           # Bundled source (generated by Rollup)
-│   ├── code.js           # Compiled JavaScript
+│   ├── code.js           # Compiled JavaScript (generated)
 │   ├── ui.html           # Plugin UI
 │   └── manifest.json     # Plugin manifest
 ├── test/                  # Test files
 │   ├── preprocessor.test.ts
 │   ├── utils.test.ts
 │   └── fixtures/         # Test data
-├── rollup.config.js      # Rollup configuration
-└── scripts/
-    └── inject-debug-data.js  # Debug data injection
+└── rollup.config.js      # Rollup configuration
 ```
 
 ### Next Priority Items
-1. Fix flex margin behavior (wrapper conflicts)
-2. Implement visual regression testing with MCP
-3. Add font availability validation
-4. Optimize for large JSON structures
-5. Add progress indicators for imports
+1. Implement visual regression testing with MCP
+2. Add font availability validation
+3. Optimize for large JSON structures
+4. Add progress indicators for imports
+5. Separate UI logic from core processing in main.ts
 
 ## Quick Reference Commands
 
 ### Common Tasks
 - **Add new utility function**: Add to `src/utils.ts` + test in `test/utils.test.ts`
-- **Modify preprocessing**: Update `src/preprocessor.ts` + test in `test/preprocessor.test.ts`
+- **Modify architecture**: Check `src/README.md` for correct module, follow separation of concerns
 - **Fix build errors**: Check for duplicate functions, centralize in utils.ts
 - **Update types**: Modify `src/types.ts` for new CSS properties
 
