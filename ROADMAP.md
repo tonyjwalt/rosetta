@@ -93,7 +93,7 @@
 - [x] **Background images**: Support for background-image property
 
 ## Phase 3: Font System Improvements
-- [ ] **Font weight validation**: Check available font styles before loading
+- [x] **Font weight validation**: Check available font styles before loading
 - [ ] **Font fallback chain**: Better handling of unavailable fonts (moved from preprocessing)
 - [ ] **Font fallback resolution**: Parse font-family lists and test availability with figma.loadFontAsync
 - [ ] **Custom font loading**: Support for non-system fonts

@@ -1,4 +1,12 @@
-import { parseColor, isTransparent, getFontStyle, parseBoxShadow } from '../src/utils';
+import { parseColor, isTransparent, getFontStyle, parseBoxShadow, validateFontAvailability } from '../src/utils';
+
+// Mock figma API for testing
+const mockFigma = {
+  loadFontAsync: jest.fn()
+};
+
+// Make figma available globally for tests
+(global as any).figma = mockFigma;
 
 describe('parseColor', () => {
   test('parses hex colors', () => {
@@ -114,5 +122,100 @@ describe('parseBoxShadow', () => {
     expect(parseBoxShadow('invalid')).toEqual([]);
     expect(parseBoxShadow('')).toEqual([]);
     expect(parseBoxShadow('none')).toEqual([]);
+  });
+});
+
+describe('validateFontAvailability', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('returns first available font from fallback chain', async () => {
+    // Mock successful font loading for Arial
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Arial' && style === 'Regular') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result = await validateFontAvailability('Arial, sans-serif', '400');
+    expect(result).toEqual({ family: 'Arial', style: 'Regular' });
+    expect(mockFigma.loadFontAsync).toHaveBeenCalledWith({ family: 'Arial', style: 'Regular' });
+  });
+
+  test('falls back to Inter when primary font unavailable', async () => {
+    // Mock font loading failure for primary font, success for Inter
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Inter' && style === 'Regular') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result = await validateFontAvailability('CustomFont, sans-serif', '400');
+    expect(result).toEqual({ family: 'Inter', style: 'Regular' });
+  });
+
+  test('handles font weight styles correctly', async () => {
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Arial' && style === 'Bold') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result = await validateFontAvailability('Arial', '700');
+    expect(result).toEqual({ family: 'Arial', style: 'Bold' });
+    expect(mockFigma.loadFontAsync).toHaveBeenCalledWith({ family: 'Arial', style: 'Bold' });
+  });
+
+  test('processes generic font families correctly', async () => {
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Times' && style === 'Regular') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result = await validateFontAvailability('serif', '400');
+    expect(result).toEqual({ family: 'Times', style: 'Regular' });
+  });
+
+  test('handles monospace fonts', async () => {
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Monaco' && style === 'Regular') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result = await validateFontAvailability('monospace', '400');
+    expect(result).toEqual({ family: 'Monaco', style: 'Regular' });
+  });
+
+  test('always falls back to Inter Regular as final fallback', async () => {
+    // Mock all fonts as unavailable except final Inter Regular fallback
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Inter' && style === 'Regular') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result = await validateFontAvailability('NonExistentFont', '400');
+    expect(result).toEqual({ family: 'Inter', style: 'Regular' });
+  });
+
+  test('handles complex font family strings', async () => {
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Helvetica Neue' && style === 'Light') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result = await validateFontAvailability('"Helvetica Neue", Arial, sans-serif', '300');
+    expect(result).toEqual({ family: 'Helvetica Neue', style: 'Light' });
   });
 });

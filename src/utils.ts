@@ -1,3 +1,5 @@
+/// <reference types="@figma/plugin-typings" />
+
 // Helper to check if color is transparent
 export function isTransparent(colorString: string): boolean {
   if (!colorString) return true;
@@ -234,4 +236,59 @@ export function validateFontWeight(fontWeight: string | number | undefined): str
   
   console.warn(`Invalid font-weight "${fontWeight}", using "400"`);
   return '400';
+}
+
+/**
+ * Validates font availability by attempting to load it with Figma API
+ * Returns the first available font from the fallback chain
+ */
+export async function validateFontAvailability(
+  fontFamily: string, 
+  fontWeight: string = '400'
+): Promise<{ family: string; style: string }> {
+  const fontStyle = getFontStyle(fontWeight);
+  const fallbackChain = parseFontFallbackChain(fontFamily);
+  
+  for (const family of fallbackChain) {
+    try {
+      await figma.loadFontAsync({ family, style: fontStyle });
+      return { family, style: fontStyle };
+    } catch {
+      continue;
+    }
+  }
+  
+  // Final fallback to Inter Regular
+  await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  return { family: 'Inter', style: 'Regular' };
+}
+
+/**
+ * Parses font-family string into fallback chain array
+ */
+export function parseFontFallbackChain(fontFamily: string): string[] {
+  const fonts = fontFamily
+    .split(',')
+    .map(font => font.trim().replace(/[\"']/g, ''))
+    .filter(font => font.length > 0);
+  
+  const fallbackChain: string[] = [];
+  
+  for (const font of fonts) {
+    if (font === 'sans-serif') {
+      fallbackChain.push('Inter');
+    } else if (font === 'serif') {
+      fallbackChain.push('Times');
+    } else if (font === 'monospace') {
+      fallbackChain.push('Monaco');
+    } else {
+      fallbackChain.push(font);
+    }
+  }
+  
+  if (fallbackChain.indexOf('Inter') === -1) {
+    fallbackChain.push('Inter');
+  }
+  
+  return fallbackChain;
 }

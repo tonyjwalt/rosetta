@@ -17,7 +17,7 @@
  */
 
 import { NodeData } from './types';
-import { isTransparent, isPositiveNumber, toNumber, validateColor, validateOpacity, validateDisplay, validateBorderStyle, validateTextAlign, validateFontWeight } from './utils';
+import { isTransparent, isPositiveNumber, toNumber, validateColor, validateOpacity, validateDisplay, validateBorderStyle, validateTextAlign, validateFontWeight, parseFontFallbackChain } from './utils';
 import type { BoxModel } from './types';
 import { PLACEHOLDER_COLORS, DASH_PATTERNS, TEXT, UNIT_CONVERSION, DIMENSIONS, BOUNDS, VALIDATION } from './constants';
 
@@ -1110,33 +1110,6 @@ function convertBorderStyleToDashPattern(borderStyle: string, borderWidth: numbe
     default:
       return undefined;
   }
-}
-
-function parseFontFallbackChain(fontFamily: string): string[] {
-  const fonts = fontFamily
-    .split(',')
-    .map(font => font.trim().replace(/[\"']/g, ''))
-    .filter(font => font.length > 0);
-  
-  const fallbackChain: string[] = [];
-  
-  for (const font of fonts) {
-    if (font === 'sans-serif') {
-      fallbackChain.push('Inter');
-    } else if (font === 'serif') {
-      fallbackChain.push('Times');
-    } else if (font === 'monospace') {
-      fallbackChain.push('Monaco');
-    } else {
-      fallbackChain.push(font);
-    }
-  }
-  
-  if (fallbackChain.indexOf('Inter') === -1) {
-    fallbackChain.push('Inter');
-  }
-  
-  return fallbackChain;
 }
 
 function convertLineHeightToFigma(lineHeight: string | number, fontSize: number): { value: number; unit: 'PIXELS' | 'PERCENT' } {

@@ -120,6 +120,7 @@
 - ✅ Font weight fallback system implemented
 - ✅ CSS unit conversion with parent context
 - ✅ Flex margin behavior fixed (wrapper conflicts resolved)
+- ✅ Font weight validation with Figma API availability checking
 
 ### Known Issues & Limitations
 - **Font Availability**: No validation of font availability before loading
@@ -153,13 +154,6 @@ json-to-layers/
 │   └── fixtures/         # Test data
 └── rollup.config.js      # Rollup configuration
 ```
-
-### Next Priority Items
-1. Implement visual regression testing with MCP
-2. Add font availability validation
-3. Optimize for large JSON structures
-4. Add progress indicators for imports
-5. Separate UI logic from core processing in main.ts
 
 ## Quick Reference Commands
 

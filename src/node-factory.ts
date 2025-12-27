@@ -15,7 +15,7 @@
  */
 
 import { NodeData } from './types';
-import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber } from './utils';
+import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability } from './utils';
 
 export async function createImageNode(data: NodeData): Promise<RectangleNode> {
   const rect = figma.createRectangle();
@@ -185,19 +185,10 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   const textNode = figma.createText();
   
   try {
-    const fontStyle = getFontStyle(data.fontWeight!); // Guaranteed by preprocessor
-    
-    // Use preprocessed font fallback chain
-    for (const fontFamily of data.fontFallbackChain || ['Inter']) {
-      try {
-        await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
-        textNode.fontName = { family: fontFamily, style: fontStyle };
-        textNode.characters = data.text;
-        break;
-      } catch {
-        continue; // Try next font in chain
-      }
-    }
+    // Use font validation to get the first available font
+    const validFont = await validateFontAvailability(data.fontFamily!, data.fontWeight!);
+    textNode.fontName = validFont;
+    textNode.characters = data.text;
   } catch (error) {
     // Final fallback to Inter Regular
     await figma.loadFontAsync({ family: "Inter", style: "Regular" });
@@ -241,19 +232,10 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   const textNode = figma.createText();
   
   try {
-    const fontStyle = getFontStyle(data.fontWeight!); // Guaranteed by preprocessor
-    
-    // Use preprocessed font fallback chain
-    for (const fontFamily of data.fontFallbackChain || ['Inter']) {
-      try {
-        await figma.loadFontAsync({ family: fontFamily, style: fontStyle });
-        textNode.fontName = { family: fontFamily, style: fontStyle };
-        textNode.characters = data.text || "";
-        break;
-      } catch {
-        continue; // Try next font in chain
-      }
-    }
+    // Use font validation to get the first available font
+    const validFont = await validateFontAvailability(data.fontFamily!, data.fontWeight!);
+    textNode.fontName = validFont;
+    textNode.characters = data.text || "";
   } catch (error) {
     // Final fallback to Inter Regular
     await figma.loadFontAsync({ family: "Inter", style: "Regular" });
