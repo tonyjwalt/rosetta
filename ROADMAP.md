@@ -29,7 +29,6 @@
 - [x] **Pipeline refactoring**:
   - [x] Break down complex preprocessing functions (convertUnits, preprocessData)
   - [x] Reduce cognitive complexity of the multi-step pipeline
-  - [] Optimize performance for large JSON structures (>1000 nodes)
 - [x] **Node Factory Simplification** (Move business logic from node-factory to preprocessor):
   - [x] **Default value handling**: Move all `|| "fallback"` logic to preprocessor
     - [x] Image names (`data.imageAlt || data.name || "Image"`)
@@ -96,8 +95,7 @@
 - [x] **Font weight validation**: Check available font styles before loading
 - [x] **Font fallback chain**: Better handling of unavailable fonts (moved from preprocessing)
 - [x] **Font fallback resolution**: Parse font-family lists and test availability with figma.loadFontAsync
-- [ ] **Custom font loading**: Support for non-system fonts
-- [ ] **Font size units**: Handle rem, em, px conversions
+- [x] **Font size units**: Handle rem, em, px conversions
 - [x] **Line height**: Support for line-height property
 
 ## Phase 4: Layout & Positioning
@@ -167,6 +165,8 @@
 - [ ] **Animations**: Basic transition/animation data
 - [ ] **Nested components**: Create Figma components from repeated patterns
 - [ ] **Advanced SVG support**: Parse SVG children (circle, path, etc.) and create proper Figma vector nodes with fills
+- [ ] **Custom font loading**: Support for non-system fonts (requires font URL fetching, format conversion, and Figma font registration)
+- [ ] **Performance optimization**: Optimize for large JSON structures (>1000 nodes)
 
 ## Recently Completed
 - [x] **Absolute positioning enhancements**: Complete CSS positioning system with proper Figma constraints
