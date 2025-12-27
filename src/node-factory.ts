@@ -190,10 +190,16 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     const fontWeight = data.fontWeight || '400';
     const validFont = await validateFontAvailability(fontFamily, fontWeight);
     
-    textNode.fontName = validFont;
+    // Provide user feedback for font fallbacks
+    if (validFont.fallbackUsed) {
+      console.warn(`Font fallback: "${fontFamily}" → "${validFont.family}" (${validFont.style})`);
+    }
+    
+    textNode.fontName = { family: validFont.family, style: validFont.style };
     textNode.characters = data.text;
   } catch (error) {
-    // Final fallback to Inter Regular
+    // Final fallback to Inter Regular with user notification
+    console.error(`Font loading failed for "${data.fontFamily}", using Inter Regular`);
     await figma.loadFontAsync({ family: "Inter", style: "Regular" });
     textNode.fontName = { family: "Inter", style: "Regular" };
     textNode.characters = data.text;
@@ -240,10 +246,16 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
     const fontWeight = data.fontWeight || '400';
     const validFont = await validateFontAvailability(fontFamily, fontWeight);
     
-    textNode.fontName = validFont;
+    // Provide user feedback for font fallbacks
+    if (validFont.fallbackUsed) {
+      console.warn(`Font fallback: "${fontFamily}" → "${validFont.family}" (${validFont.style})`);
+    }
+    
+    textNode.fontName = { family: validFont.family, style: validFont.style };
     textNode.characters = data.text || "";
   } catch (error) {
-    // Final fallback to Inter Regular
+    // Final fallback to Inter Regular with user notification
+    console.error(`Font loading failed for "${data.fontFamily}", using Inter Regular`);
     await figma.loadFontAsync({ family: "Inter", style: "Regular" });
     textNode.fontName = { family: "Inter", style: "Regular" };
     textNode.characters = data.text || "";

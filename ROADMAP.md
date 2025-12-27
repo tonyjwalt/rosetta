@@ -95,7 +95,7 @@
 ## Phase 3: Font System Improvements
 - [x] **Font weight validation**: Check available font styles before loading
 - [x] **Font fallback chain**: Better handling of unavailable fonts (moved from preprocessing)
-- [ ] **Font fallback resolution**: Parse font-family lists and test availability with figma.loadFontAsync
+- [x] **Font fallback resolution**: Parse font-family lists and test availability with figma.loadFontAsync
 - [ ] **Custom font loading**: Support for non-system fonts
 - [ ] **Font size units**: Handle rem, em, px conversions
 - [x] **Line height**: Support for line-height property

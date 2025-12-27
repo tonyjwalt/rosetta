@@ -1,5 +1,8 @@
 /// <reference types="@figma/plugin-typings" />
 
+// Font availability cache for performance optimization
+const fontCache = new Map<string, FontName>();
+
 // Helper to check if color is transparent
 export function isTransparent(colorString: string): boolean {
   if (!colorString) return true;
@@ -239,32 +242,83 @@ export function validateFontWeight(fontWeight: string | number | undefined): str
 }
 
 /**
- * Validates font availability by attempting to load it with Figma API
+ * Validates font availability with caching and enhanced error handling
  * Returns the first available font from the fallback chain
  */
 export async function validateFontAvailability(
   fontFamily: string, 
   fontWeight: string = '400'
-): Promise<{ family: string; style: string }> {
+): Promise<{ family: string; style: string; fallbackUsed?: boolean }> {
   const fontStyle = getFontStyle(fontWeight);
   const fallbackChain = parseFontFallbackChain(fontFamily);
+  const primaryFont = fallbackChain[0];
   
-  for (const family of fallbackChain) {
+  for (let i = 0; i < fallbackChain.length; i++) {
+    const family = fallbackChain[i];
+    const cacheKey = `${family}-${fontStyle}`;
+    
+    // Check cache first for performance
+    if (fontCache.has(cacheKey)) {
+      const cachedFont = fontCache.get(cacheKey)!;
+      return { 
+        ...cachedFont, 
+        fallbackUsed: family !== primaryFont 
+      };
+    }
+    
     try {
       await figma.loadFontAsync({ family, style: fontStyle });
-      return { family, style: fontStyle };
-    } catch {
-      continue;
+      const result = { family, style: fontStyle };
+      
+      // Cache successful font loads
+      fontCache.set(cacheKey, result);
+      
+      return { 
+        ...result, 
+        fallbackUsed: family !== primaryFont 
+      };
+    } catch (error) {
+      // Enhanced error handling - retry with Regular style for weight-specific failures
+      if (fontStyle !== 'Regular' && i === 0) {
+        try {
+          await figma.loadFontAsync({ family, style: 'Regular' });
+          const result = { family, style: 'Regular' };
+          fontCache.set(`${family}-Regular`, result);
+          
+          console.warn(`Font weight "${fontStyle}" not available for "${family}", using Regular`);
+          return { 
+            ...result, 
+            fallbackUsed: true 
+          };
+        } catch {
+          // Continue to next font in chain
+        }
+      }
+      
+      // Log specific font loading failures for debugging
+      if (i === 0) {
+        console.warn(`Primary font "${family}" (${fontStyle}) not available, trying fallbacks`);
+      }
     }
   }
   
   // Final fallback to Inter Regular
-  await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
-  return { family: 'Inter', style: 'Regular' };
+  const finalFallback = { family: 'Inter', style: 'Regular' };
+  try {
+    await figma.loadFontAsync(finalFallback);
+    fontCache.set('Inter-Regular', finalFallback);
+  } catch (error) {
+    console.error('Critical: Even Inter Regular font failed to load', error);
+  }
+  
+  return { 
+    ...finalFallback, 
+    fallbackUsed: true 
+  };
 }
 
 /**
- * Parses font-family string into fallback chain array
+ * Parses font-family string into fallback chain array with extended system font support
  */
 export function parseFontFallbackChain(fontFamily: string): string[] {
   const fonts = fontFamily
@@ -275,17 +329,23 @@ export function parseFontFallbackChain(fontFamily: string): string[] {
   const fallbackChain: string[] = [];
   
   for (const font of fonts) {
-    if (font === 'sans-serif') {
+    // Extended generic font family mappings
+    if (font === 'sans-serif' || font === 'system-ui') {
       fallbackChain.push('Inter');
-    } else if (font === 'serif') {
+    } else if (font === 'serif' || font === 'ui-serif') {
       fallbackChain.push('Times');
-    } else if (font === 'monospace') {
+    } else if (font === 'monospace' || font === 'ui-monospace') {
       fallbackChain.push('Monaco');
+    } else if (font === 'cursive') {
+      fallbackChain.push('Apple Chancery');
+    } else if (font === 'fantasy') {
+      fallbackChain.push('Papyrus');
     } else {
       fallbackChain.push(font);
     }
   }
   
+  // Add system-specific fallbacks
   if (fallbackChain.indexOf('Inter') === -1) {
     fallbackChain.push('Inter');
   }

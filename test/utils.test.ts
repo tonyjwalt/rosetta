@@ -140,7 +140,7 @@ describe('validateFontAvailability', () => {
     });
 
     const result = await validateFontAvailability('Arial, sans-serif', '400');
-    expect(result).toEqual({ family: 'Arial', style: 'Regular' });
+    expect(result).toEqual({ family: 'Arial', style: 'Regular', fallbackUsed: false });
     expect(mockFigma.loadFontAsync).toHaveBeenCalledWith({ family: 'Arial', style: 'Regular' });
   });
 
@@ -154,7 +154,7 @@ describe('validateFontAvailability', () => {
     });
 
     const result = await validateFontAvailability('CustomFont, sans-serif', '400');
-    expect(result).toEqual({ family: 'Inter', style: 'Regular' });
+    expect(result).toEqual({ family: 'Inter', style: 'Regular', fallbackUsed: true });
   });
 
   test('handles font weight styles correctly', async () => {
@@ -166,7 +166,7 @@ describe('validateFontAvailability', () => {
     });
 
     const result = await validateFontAvailability('Arial', '700');
-    expect(result).toEqual({ family: 'Arial', style: 'Bold' });
+    expect(result).toEqual({ family: 'Arial', style: 'Bold', fallbackUsed: false });
     expect(mockFigma.loadFontAsync).toHaveBeenCalledWith({ family: 'Arial', style: 'Bold' });
   });
 
@@ -179,7 +179,7 @@ describe('validateFontAvailability', () => {
     });
 
     const result = await validateFontAvailability('serif', '400');
-    expect(result).toEqual({ family: 'Times', style: 'Regular' });
+    expect(result).toEqual({ family: 'Times', style: 'Regular', fallbackUsed: false });
   });
 
   test('handles monospace fonts', async () => {
@@ -191,7 +191,7 @@ describe('validateFontAvailability', () => {
     });
 
     const result = await validateFontAvailability('monospace', '400');
-    expect(result).toEqual({ family: 'Monaco', style: 'Regular' });
+    expect(result).toEqual({ family: 'Monaco', style: 'Regular', fallbackUsed: false });
   });
 
   test('always falls back to Inter Regular as final fallback', async () => {
@@ -204,7 +204,7 @@ describe('validateFontAvailability', () => {
     });
 
     const result = await validateFontAvailability('NonExistentFont', '400');
-    expect(result).toEqual({ family: 'Inter', style: 'Regular' });
+    expect(result).toEqual({ family: 'Inter', style: 'Regular', fallbackUsed: true });
   });
 
   test('handles complex font family strings', async () => {
@@ -216,6 +216,37 @@ describe('validateFontAvailability', () => {
     });
 
     const result = await validateFontAvailability('"Helvetica Neue", Arial, sans-serif', '300');
-    expect(result).toEqual({ family: 'Helvetica Neue', style: 'Light' });
+    expect(result).toEqual({ family: 'Helvetica Neue', style: 'Light', fallbackUsed: false });
+  });
+
+  test('uses cache for performance optimization', async () => {
+    // First call should load font
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Arial' && style === 'Regular') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result1 = await validateFontAvailability('Arial', '400');
+    expect(result1).toEqual({ family: 'Arial', style: 'Regular', fallbackUsed: false });
+    
+    // Second call should use cache (no additional loadFontAsync calls)
+    const callCountAfterFirst = mockFigma.loadFontAsync.mock.calls.length;
+    const result2 = await validateFontAvailability('Arial', '400');
+    expect(result2).toEqual({ family: 'Arial', style: 'Regular', fallbackUsed: false });
+    expect(mockFigma.loadFontAsync.mock.calls.length).toBe(callCountAfterFirst);
+  });
+
+  test('handles extended generic font families', async () => {
+    mockFigma.loadFontAsync.mockImplementation(({ family, style }) => {
+      if (family === 'Inter' && style === 'Regular') {
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('Font not available'));
+    });
+
+    const result = await validateFontAvailability('system-ui', '400');
+    expect(result).toEqual({ family: 'Inter', style: 'Regular', fallbackUsed: false });
   });
 });
