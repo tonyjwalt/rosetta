@@ -45,6 +45,27 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - `addTextNode()` - Creates and styles text content
 - `applyExternalLayout()` - Sets post-children layout properties
 
+### `post-processor.ts` - Layout Relationship Handler
+**Purpose**: Applies layout relationships and constraints that require the full node tree
+**Responsibilities**:
+- Absolute positioning with proper parent layout mode setup
+- Figma constraint application (MIN/MAX/CENTER/STRETCH for responsive behavior)
+- Position calculations using actual parent dimensions
+- Layout relationship fixes (layoutAlign, layoutGrow for flex children)
+- Tree-dependent corrections (flex container sizing, responsive behavior)
+
+**Key Functions**:
+- `postProcessLayout()` - Main post-processing coordinator
+- `applyAbsolutePositioning()` - Sets layoutPositioning after ensuring parent context
+- `applyCSSPositioning()` - Calculates positions using parent dimensions and sets constraints
+- `fixFlexContainerSizing()` - Corrects flex container sizing after tree construction
+
+**Critical Timing Requirements**:
+- Must run AFTER complete node tree creation
+- Requires parent nodes to have established layout modes
+- Depends on actual parent dimensions for right/bottom positioning
+- Cannot create new nodes (only modify existing relationships)
+
 ### `types.ts` - Type Definitions
 **Purpose**: TypeScript interfaces and type definitions
 **Responsibilities**:
@@ -63,13 +84,15 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 ## Data Flow
 
 ```
-Raw DOM JSON → Preprocessor → Node Factory → Figma Nodes
-     ↓              ↓             ↓            ↓
-1. Extract     2. Normalize   3. Create    4. Render
-   from DOM       - Collapse     Frames       in Figma
-                  margins      - Apply
-                  - Wrap         styles
-                  margins      - Add text
+Raw DOM JSON → Preprocessor → Node Factory → Post-Processor → Ready in Figma
+     ↓              ↓             ↓              ↓             ↓
+1. Extract     2. Normalize   3. Create      4. Adjust     5. Complete
+   from DOM       - Collapse     & Add to     Relationships   Layout
+                  margins        Figma        - Absolute
+                  - Wrap         - Apply      positioning
+                  margins        styles       - Constraints
+                  - Convert      - Add text   - Layout fixes
+                  units
 ```
 
 ## Order of Operations (Figma Best Practices)
@@ -81,6 +104,33 @@ The `drawNode()` function follows Figma's recommended node creation sequence:
 3. **Container rules** - Auto layout direction, padding, spacing
 4. **Process children** - Recursive child creation
 5. **External layout** - layoutAlign, sizing modes, positioning
+
+## Architecture: Separation of Concerns
+
+### The Golden Rule
+> **If it requires knowledge of parent or sibling nodes, it belongs in post-processor. If it's an intrinsic property of the node itself, it belongs in node-factory.**
+
+### Preprocessor → Node-Factory → Post-Processor Pipeline
+
+**Preprocessor**: Data transformation and business logic
+- ✅ CSS unit conversion, layout conflict resolution, data normalization
+- ✅ Generate Figma-ready properties (figmaLayoutMode, textAlignFigma, etc.)
+- ❌ Never touches Figma API
+
+**Node-Factory**: Figma node creation and intrinsic properties  
+- ✅ Create nodes, set dimensions, colors, fonts, effects, auto-layout configuration
+- ✅ Properties that don't depend on parent-child relationships
+- ❌ Never set layoutPositioning='ABSOLUTE' or layout relationships
+
+**Post-Processor**: Tree-dependent relationships and constraints
+- ✅ Absolute positioning, Figma constraints, layout relationships
+- ✅ Properties requiring full tree context and parent dimensions
+- ❌ Never create nodes or set intrinsic visual properties
+
+### Critical Timing Issues
+- **Absolute Positioning**: Must ensure parent has layout mode before setting layoutPositioning
+- **Constraint Calculations**: Requires actual parent dimensions for right/bottom positioning
+- **Layout Relationships**: layoutAlign and layoutGrow depend on parent-child context
 
 ## Build System
 
