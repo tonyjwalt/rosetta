@@ -623,3 +623,22 @@ describe('preprocessData', () => {
     expect(result.name).toBe('Custom Name'); // Should preserve existing name
   });
 });
+  test('generates names for grid elements', () => {
+    const gridContainerInput: NodeData = {
+      type: 'DIV',
+      display: 'grid',
+      width: 300,
+      height: 200
+    };
+
+    const gridItemInput: NodeData = {
+      type: 'DIV',
+      gridColumn: '1 / 3',
+      width: 100,
+      height: 50
+    };
+
+    expect(preprocessData(gridContainerInput).name).toBe('Grid Container');
+    expect(preprocessData(gridItemInput).name).toBe('Grid Item');
+    expect(preprocessData(gridItemInput).isGridItem).toBe(true);
+  });

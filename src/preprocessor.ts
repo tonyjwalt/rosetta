@@ -1110,6 +1110,10 @@ function generateNodeName(node: NodeData): string {
     const direction = node.flexDirection === 'column' ? 'Column' : 'Row';
     return `${direction} Container`;
   }
+
+  if (node.display === 'grid') {
+    return `Grid Container`;
+  }
   
   if (node.type === 'BUTTON') return 'Button';
   if (node.type === 'IMAGE_RECTANGLE') {
@@ -1118,6 +1122,7 @@ function generateNodeName(node: NodeData): string {
   }
   if (node.type === 'SVG') return 'SVG Element';
   if (node.type?.includes('_WRAPPER')) return 'Wrapper';
+  if (node.isGridItem) return `Grid Item`;
   if (node.backgroundColor && !isTransparent(node.backgroundColor)) return 'Background';
   if (isPositiveNumber(node.borderWidth)) return 'Border Box';
   

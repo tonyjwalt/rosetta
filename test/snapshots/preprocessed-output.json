@@ -3376,7 +3376,7 @@
                       "isPositioned": false,
                       "positioningContext": "static",
                       "clipsContent": false,
-                      "name": "DIV"
+                      "name": "Grid Container"
                     }
                   ],
                   "figmaLayoutMode": "VERTICAL",
