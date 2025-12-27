@@ -1,7 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { NodeData } from './types';
-import { createFrame, applyLayout, addTextNode, applyExternalLayout, createImageNode, createSVGNode } from './node-factory';
+import { createFrame, applyLayout, addTextNode, applyExternalLayout, createImageNode, createSVGNode, createButtonNode, createHeadingNode, createParagraphNode, createContainerNode } from './node-factory';
 import { preprocessData } from './preprocessor';
 import { postProcessLayout } from './post-processor';
 import { toNumber } from './utils';
@@ -88,8 +88,17 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   } else if (data.type === 'SVG_ELEMENT') {
     newNode = await createSVGNode(data);
   } else {
-    // Default frame creation
-    newNode = await createFrame(data);
+    // Route based on HTML tag for semantic handling
+    if (data.type === 'BUTTON') {
+      newNode = await createButtonNode(data);
+    } else if (data.type && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.type) !== -1) {
+      newNode = await createHeadingNode(data);
+    } else if (data.type === 'P') {
+      newNode = await createParagraphNode(data);
+    } else {
+      // Default container (DIV or other elements)
+      newNode = await createContainerNode(data);
+    }
   }
   
   // 2. Set internal styles (color, border, radius, effects) - already done in createFrame

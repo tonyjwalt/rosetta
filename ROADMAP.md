@@ -76,13 +76,13 @@
   - [x] Apply border properties (width, color, style)
   - [x] Use enhanced typography (lineHeight, letterSpacing, textDecoration)
   - [x] Apply visual effects (boxShadow, textShadow, transform)
-- [ ] **Differentiate node types**: Create specific handling for different HTML elements
-  - [ ] P: Text nodes with paragraph styling
-  - [ ] H1: Text nodes with heading styling  
-  - [ ] BUTTON: Frames with background + centered text + padding
-  - [ ] DIV: Container frames (may or may not have text)
-- [ ] Create node type factory pattern
-- [ ] Add node-specific styling logic
+- [x] **Differentiate node types**: Create specific handling for different HTML elements
+  - [x] P: Text nodes with paragraph styling
+  - [x] H1-H6: Text nodes with heading styling  
+  - [x] BUTTON: Frames with background + centered text + padding
+  - [x] DIV: Container frames (may or may not have text)
+- [x] Create node type factory pattern
+- [x] Add node-specific styling logic
 
 ## Phase 2: Enhanced Styling
 - [x] **Opacity support**: Apply opacity values from JSON data

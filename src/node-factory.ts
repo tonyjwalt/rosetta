@@ -17,6 +17,31 @@
 import { NodeData } from './types';
 import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability } from './utils';
 
+export async function createButtonNode(data: NodeData): Promise<FrameNode> {
+  const frame = await createFrame(data);
+  frame.name = `Button: ${data.text || data.name || 'Button'}`;
+  return frame;
+}
+
+export async function createHeadingNode(data: NodeData): Promise<FrameNode> {
+  const frame = await createFrame(data);
+  const headingLevel = data.type || 'H1';
+  frame.name = `${headingLevel}: ${data.text || data.name || 'Heading'}`;
+  return frame;
+}
+
+export async function createParagraphNode(data: NodeData): Promise<FrameNode> {
+  const frame = await createFrame(data);
+  frame.name = `Paragraph: ${data.text?.substring(0, 30) || data.name || 'Text'}${data.text && data.text.length > 30 ? '...' : ''}`;
+  return frame;
+}
+
+export async function createContainerNode(data: NodeData): Promise<FrameNode> {
+  const frame = await createFrame(data);
+  // Keep existing naming logic for containers
+  return frame;
+}
+
 export async function createImageNode(data: NodeData): Promise<RectangleNode> {
   const rect = figma.createRectangle();
   rect.name = data.name!; // Guaranteed by preprocessor
