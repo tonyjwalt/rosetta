@@ -314,6 +314,12 @@ function convertBorderUnits(node: NodeData, context: UnitContext): void {
 function convertBoxModelUnits(node: NodeData, context: UnitContext): void {
   if (node.padding) node.padding = convertBoxModel(node.padding, context);
   if (node.margin) node.margin = convertBoxModel(node.margin, context);
+  
+  // Convert position offsets
+  if (node.top !== undefined) node.top = convertToPixels(node.top, context, 'height');
+  if (node.right !== undefined) node.right = convertToPixels(node.right, context, 'width');
+  if (node.bottom !== undefined) node.bottom = convertToPixels(node.bottom, context, 'height');
+  if (node.left !== undefined) node.left = convertToPixels(node.left, context, 'width');
 }
 
 function convertChildrenUnits(node: NodeData, context: UnitContext): void {
@@ -341,6 +347,12 @@ function normalizeNumericValues(node: NodeData): void {
   if (node.letterSpacing !== undefined && node.letterSpacing !== null) node.letterSpacing = toNumber(node.letterSpacing);
   if (node.borderWidth !== undefined && node.borderWidth !== null) node.borderWidth = toNumber(node.borderWidth);
   if (node.borderRadius !== undefined && node.borderRadius !== null) node.borderRadius = toNumber(node.borderRadius);
+  
+  // Convert position offsets to numbers
+  if (node.top !== undefined && node.top !== null) node.top = toNumber(node.top);
+  if (node.right !== undefined && node.right !== null) node.right = toNumber(node.right);
+  if (node.bottom !== undefined && node.bottom !== null) node.bottom = toNumber(node.bottom);
+  if (node.left !== undefined && node.left !== null) node.left = toNumber(node.left);
 }
 
 function convertToPixels(
@@ -604,8 +616,20 @@ function resolveLayoutConflicts(node: NodeData): NodeData {
 function normalizePositioning(node: NodeData): NodeData {
   const normalized = { ...node };
   
+  // Determine if element is positioned
+  const position = normalized.position || 'static';
+  normalized.isPositioned = position !== 'static';
+  normalized.positioningContext = position as any;
+  
+  // Calculate computed position for positioned elements
+  if (normalized.isPositioned) {
+    calculateComputedPosition(normalized);
+  }
+  
+  // Clean up relative positioning without offsets
   if (normalized.position === 'relative' && !hasPositionOffsets(normalized)) {
     normalized.position = 'static';
+    normalized.isPositioned = false;
   }
   
   if (normalized.children) {
@@ -636,6 +660,25 @@ function handleOverflow(node: NodeData): NodeData {
 
 function hasPositionOffsets(node: NodeData): boolean {
   return !!(node.top || node.right || node.bottom || node.left);
+}
+
+function calculateComputedPosition(node: NodeData): void {
+  // Preserve original CSS positioning properties for post-processor
+  // Don't calculate computed positions here - let post-processor handle CSS constraints
+  
+  // Only store the original position properties that were explicitly set
+  if (node.top !== undefined) {
+    node.cssTop = toNumber(node.top);
+  }
+  if (node.right !== undefined) {
+    node.cssRight = toNumber(node.right);
+  }
+  if (node.bottom !== undefined) {
+    node.cssBottom = toNumber(node.bottom);
+  }
+  if (node.left !== undefined) {
+    node.cssLeft = toNumber(node.left);
+  }
 }
 
 // === OPTIMIZATION FUNCTIONS ===

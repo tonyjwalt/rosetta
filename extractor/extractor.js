@@ -29,6 +29,11 @@ function extractStyles(element) {
       return 'auto';
     }
     
+    // For position properties, return null if not explicitly set
+    if (['top', 'right', 'bottom', 'left'].includes(property)) {
+      return null;
+    }
+    
     // Fallback to computed value for other properties
     return style[property];
   }
@@ -74,6 +79,12 @@ function extractStyles(element) {
     display: style.display,
     position: style.position,
     zIndex: style.zIndex !== 'auto' ? parseInt(style.zIndex) : 0,
+    
+    // Position offsets (for positioned elements) - only capture explicitly set values
+    top: getOriginalCSSValue('top') ? parseFloat(getOriginalCSSValue('top')) : undefined,
+    right: getOriginalCSSValue('right') ? parseFloat(getOriginalCSSValue('right')) : undefined,
+    bottom: getOriginalCSSValue('bottom') ? parseFloat(getOriginalCSSValue('bottom')) : undefined,
+    left: getOriginalCSSValue('left') ? parseFloat(getOriginalCSSValue('left')) : undefined,
     
     // Flexbox properties
     flexDirection: style.flexDirection,

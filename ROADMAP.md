@@ -105,7 +105,11 @@
 - [ ] **Responsive sizing**: Better width/height calculations
 - [ ] **Z-index handling**: Layer ordering support
 - [x] **Flexbox support**: Handle flex properties (justify-content, align-items)
-- [ ] **Absolute positioning**: Better handling of positioned elements
+- [x] **Absolute positioning**: Complete CSS positioning system with Figma constraints
+  - [x] CSS positioning property preservation (top, right, bottom, left)
+  - [x] Post-processor constraint application (MIN for left/top, MAX for right/bottom)
+  - [x] Proper positioning calculation relative to parent dimensions
+  - [x] Figma constraint mapping for responsive behavior
 
 ## Phase 5: Testing & Developer Experience
 - [x] **Unit testing setup**: Traditional testing for utility functions
@@ -165,6 +169,11 @@
 - [ ] **Advanced SVG support**: Parse SVG children (circle, path, etc.) and create proper Figma vector nodes with fills
 
 ## Recently Completed
+- [x] **Absolute positioning enhancements**: Complete CSS positioning system with proper Figma constraints
+  - [x] CSS positioning property preservation (cssTop, cssRight, cssBottom, cssLeft)
+  - [x] Post-processor positioning application with correct Figma constraints (MIN/MAX)
+  - [x] Right/bottom positioning support with proper constraint mapping
+  - [x] Fixed constraint type errors and updated test expectations
 - [x] **Unit conversions elimination**: Moved all remaining `toNumber()` calls from node-factory to preprocessor, ensuring all numeric values are pre-converted and type-safe
 - [x] **Hardcoded values centralization**: Created constants file and replaced all hardcoded values (placeholder colors, dash patterns, dimensions, unit conversions) with named constants for better maintainability
 - [x] **Dimension fallbacks**: Successfully implemented comprehensive dimension fallbacks (width, height, x, y, borderRadius, gap) in preprocessor, eliminating toNumber() fallbacks in node-factory

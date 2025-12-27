@@ -301,9 +301,19 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
   
   const frameNode = frame as FrameNode;
   
+  // Handle absolute positioning
+  if (data.isPositioned && data.positioningContext === 'absolute') {
+    applyAbsolutePositioning(frameNode, data);
+    return frameNode;
+  }
+  
+  // Handle relative positioning
+  if (data.isPositioned && data.positioningContext === 'relative') {
+    applyRelativePositioning(frameNode, data);
+  }
+  
   // Flex containers with auto width should stretch to fill parent
   if (data.display === "flex" && (data.widthCSS === "auto" || !data.widthCSS)) {
-    console.log('Setting flex container to STRETCH:', data.type, data.widthCSS);
     frameNode.layoutAlign = "STRETCH";
   }
   
@@ -314,7 +324,6 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
   
   // direct flex children should stretch to fill their container
   if (data.parentDisplay === "flex" && data.heightCSS === "auto") {
-    console.log('Overriding layoutAlign for flex child:', data.type);
     frameNode.layoutAlign = "STRETCH";
     frameNode.primaryAxisSizingMode = "FIXED";
   }
@@ -324,12 +333,32 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
     frameNode.layoutGrow = data.flexGrow;
   }
   
-  console.log('Final layoutAlign for', data.type, ':', frameNode.layoutAlign);
-  
-  // Handle absolute positioning if needed
-  if (data.position === 'absolute') {
-    // Position handling would go here
-  }
-  
   return frameNode;
+}
+
+function applyAbsolutePositioning(frame: FrameNode, data: NodeData): void {
+  // Skip absolute positioning during node creation - handle in post-processor
+  // when all nodes are created and parent layout modes are established
+  
+  // Use computed position if available, otherwise fall back to x/y
+  const x = data.computedX !== undefined ? data.computedX : (data.x as number || 0);
+  const y = data.computedY !== undefined ? data.computedY : (data.y as number || 0);
+  
+  frame.x = x;
+  frame.y = y;
+  
+  console.log(`Deferred absolute positioning to post-processor: x=${x}, y=${y} for ${data.name || data.type}`);
+}
+
+function applyRelativePositioning(frame: FrameNode, data: NodeData): void {
+  // For relative positioning, adjust position within normal flow
+  if (data.computedX !== undefined || data.computedY !== undefined) {
+    const x = data.computedX !== undefined ? data.computedX : (data.x as number || 0);
+    const y = data.computedY !== undefined ? data.computedY : (data.y as number || 0);
+    
+    frame.x = x;
+    frame.y = y;
+    
+    console.log(`Applied relative positioning: x=${x}, y=${y} for ${data.name || data.type}`);
+  }
 }

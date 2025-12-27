@@ -74,5 +74,71 @@
         "height": 60
       }
     ]
+  },
+  "absolutePositioned": {
+    "type": "DIV",
+    "position": "absolute",
+    "top": 50,
+    "left": 100,
+    "width": 150,
+    "height": 80,
+    "backgroundColor": "#ff6b6b",
+    "zIndex": 10,
+    "x": 0,
+    "y": 0,
+    "children": [
+      {
+        "type": "P",
+        "text": "Absolutely positioned",
+        "color": "#ffffff"
+      }
+    ]
+  },
+  "relativePositioned": {
+    "type": "DIV",
+    "position": "relative",
+    "top": 20,
+    "left": 30,
+    "width": 200,
+    "height": 100,
+    "backgroundColor": "#4ecdc4",
+    "x": 50,
+    "y": 50,
+    "children": [
+      {
+        "type": "P",
+        "text": "Relatively positioned",
+        "color": "#ffffff"
+      }
+    ]
+  },
+  "nestedPositioning": {
+    "type": "DIV",
+    "position": "relative",
+    "width": 300,
+    "height": 200,
+    "backgroundColor": "#f8f9fa",
+    "x": 0,
+    "y": 0,
+    "children": [
+      {
+        "type": "DIV",
+        "position": "absolute",
+        "top": 20,
+        "right": 20,
+        "width": 100,
+        "height": 50,
+        "backgroundColor": "#ffd93d",
+        "x": 0,
+        "y": 0,
+        "children": [
+          {
+            "type": "P",
+            "text": "Nested absolute",
+            "fontSize": 12
+          }
+        ]
+      }
+    ]
   }
 }

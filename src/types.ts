@@ -49,6 +49,18 @@ export interface NodeData {
   bottom?: number | string;
   left?: number | string;
   
+  // Preserved CSS positioning properties (set by preprocessor)
+  cssTop?: number;
+  cssRight?: number;
+  cssBottom?: number;
+  cssLeft?: number;
+  
+  // Positioning context (set by preprocessor)
+  isPositioned?: boolean;
+  positioningContext?: 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
+  computedX?: number;
+  computedY?: number;
+  
   // Flexbox properties
   flexDirection?: string;
   justifyContent?: string;

@@ -1,7 +1,7 @@
 {
   "type": "DIV",
   "x": 8,
-  "y": -2294,
+  "y": -569.5,
   "width": 1000,
   "height": 3557.1484375,
   "widthCSS": "auto",
@@ -33,7 +33,7 @@
     {
       "type": "DIV",
       "x": 8,
-      "y": -2294,
+      "y": -569.5,
       "width": 1000,
       "height": 3557.1484375,
       "widthCSS": "auto",
@@ -71,7 +71,7 @@
         {
           "type": "H1_WRAPPER",
           "x": 40,
-          "y": -2240.5625,
+          "y": -516.0625,
           "width": 936,
           "height": 38.5,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -132,6 +132,8 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "isPositioned": false,
+              "positioningContext": "static",
               "clipsContent": false,
               "name": "Design System Test V..."
             }
@@ -147,7 +149,7 @@
         {
           "type": "P_WRAPPER",
           "x": 40,
-          "y": -2180.625,
+          "y": -456.125,
           "width": 936,
           "height": 19.5,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -208,6 +210,8 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "isPositioned": false,
+              "positioningContext": "static",
               "clipsContent": false,
               "name": "Testing code-to-Figm..."
             }
@@ -223,7 +227,7 @@
         {
           "type": "DIV",
           "x": 40,
-          "y": -2145.125,
+          "y": -420.625,
           "width": 936,
           "height": 224,
           "widthCSS": "auto",
@@ -264,7 +268,7 @@
             {
               "type": "H3",
               "x": 65,
-              "y": -2120.125,
+              "y": -395.625,
               "width": 886,
               "height": 24.5,
               "widthCSS": "auto",
@@ -313,13 +317,15 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "isPositioned": false,
+              "positioningContext": "static",
               "clipsContent": false,
               "name": "Button Variants"
             },
             {
               "type": "DIV_WRAPPER",
               "x": 65,
-              "y": -2063.625,
+              "y": -339.125,
               "width": 886,
               "height": 54,
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -365,7 +371,7 @@
                     {
                       "type": "BUTTON",
                       "x": 65,
-                      "y": -2063.625,
+                      "y": -339.125,
                       "width": 124.3203125,
                       "height": 54,
                       "widthCSS": "auto",
@@ -422,13 +428,15 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Small Primary"
                     },
                     {
                       "type": "BUTTON",
                       "x": 205.3203125,
-                      "y": -2063.625,
+                      "y": -339.125,
                       "width": 173.578125,
                       "height": 54,
                       "widthCSS": "auto",
@@ -485,13 +493,15 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Medium Primary"
                     },
                     {
                       "type": "BUTTON",
                       "x": 394.8984375,
-                      "y": -2063.625,
+                      "y": -339.125,
                       "width": 184.53125,
                       "height": 54,
                       "widthCSS": "auto",
@@ -548,6 +558,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Large Primary"
                     }
@@ -570,6 +582,8 @@
                     "Inter"
                   ],
                   "textAlignFigma": "LEFT",
+                  "isPositioned": false,
+                  "positioningContext": "static",
                   "clipsContent": false,
                   "name": "Row Container"
                 }
@@ -585,7 +599,7 @@
             {
               "type": "DIV_WRAPPER",
               "x": 65,
-              "y": -1993.625,
+              "y": -269.125,
               "width": 886,
               "height": 47.5,
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -631,7 +645,7 @@
                     {
                       "type": "BUTTON",
                       "x": 65,
-                      "y": -1993.625,
+                      "y": -269.125,
                       "width": 130.875,
                       "height": 47.5,
                       "widthCSS": "auto",
@@ -688,13 +702,15 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Secondary"
                     },
                     {
                       "type": "BUTTON",
                       "x": 211.875,
-                      "y": -1993.625,
+                      "y": -269.125,
                       "width": 103.7578125,
                       "height": 47.5,
                       "widthCSS": "auto",
@@ -751,13 +767,15 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Danger"
                     },
                     {
                       "type": "BUTTON",
                       "x": 331.6328125,
-                      "y": -1993.625,
+                      "y": -269.125,
                       "width": 106.4296875,
                       "height": 47.5,
                       "widthCSS": "auto",
@@ -817,13 +835,15 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Outline"
                     },
                     {
                       "type": "BUTTON",
                       "x": 454.0625,
-                      "y": -1993.625,
+                      "y": -269.125,
                       "width": 114.5,
                       "height": 47.5,
                       "widthCSS": "auto",
@@ -881,6 +901,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "CENTER",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Disabled"
                     }
@@ -903,6 +925,8 @@
                     "Inter"
                   ],
                   "textAlignFigma": "LEFT",
+                  "isPositioned": false,
+                  "positioningContext": "static",
                   "clipsContent": false,
                   "name": "Row Container"
                 }
@@ -933,13 +957,15 @@
             "Inter"
           ],
           "textAlignFigma": "LEFT",
+          "isPositioned": false,
+          "positioningContext": "static",
           "clipsContent": false,
           "name": "Background"
         },
         {
           "type": "DIV_WRAPPER",
           "x": 40,
-          "y": -1873.125,
+          "y": -148.625,
           "width": 936,
           "height": 1666.09375,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -957,7 +983,7 @@
             {
               "type": "DIV",
               "x": 40,
-              "y": -1873.125,
+              "y": -148.625,
               "width": 936,
               "height": 1666.09375,
               "widthCSS": "auto",
@@ -995,7 +1021,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -1841.125,
+                  "y": -116.625,
                   "width": 872,
                   "height": 185.59375,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1039,7 +1065,7 @@
                         {
                           "type": "H1_WRAPPER",
                           "x": 72,
-                          "y": -1841.125,
+                          "y": -116.625,
                           "width": 872,
                           "height": 48,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1106,6 +1132,8 @@
                                 "value": 48,
                                 "unit": "PIXELS"
                               },
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Heading 1 - Font Wei..."
                             }
@@ -1121,7 +1149,7 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 72,
-                          "y": -1777.125,
+                          "y": -52.625,
                           "width": 872,
                           "height": 41.59375,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1187,6 +1215,8 @@
                                 "value": 41.6,
                                 "unit": "PIXELS"
                               },
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Heading 2 - Font Wei..."
                             }
@@ -1202,7 +1232,7 @@
                         {
                           "type": "P_WRAPPER",
                           "x": 72,
-                          "y": -1719.53125,
+                          "y": 4.96875,
                           "width": 872,
                           "height": 24,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1269,6 +1299,8 @@
                                 "value": 24,
                                 "unit": "PIXELS"
                               },
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Paragraph text with ..."
                             }
@@ -1284,7 +1316,7 @@
                         {
                           "type": "P_WRAPPER",
                           "x": 72,
-                          "y": -1679.53125,
+                          "y": 44.96875,
                           "width": 872,
                           "height": 24,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1353,6 +1385,8 @@
                                 "value": 24,
                                 "unit": "PIXELS"
                               },
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Text with underline ..."
                             }
@@ -1383,6 +1417,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "SECTION"
                     }
@@ -1398,7 +1434,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -1607.53125,
+                  "y": 116.96875,
                   "width": 872,
                   "height": 250.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1442,7 +1478,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 72,
-                          "y": -1607.53125,
+                          "y": 116.96875,
                           "width": 872,
                           "height": 83.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1494,7 +1530,7 @@
                                 {
                                   "type": "DIV",
                                   "x": 88,
-                                  "y": -1591.53125,
+                                  "y": 132.96875,
                                   "width": 269.3359375,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1550,13 +1586,15 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Flex Item 1"
                                 },
                                 {
                                   "type": "DIV",
                                   "x": 373.3359375,
-                                  "y": -1591.53125,
+                                  "y": 132.96875,
                                   "width": 269.3359375,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1612,13 +1650,15 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Flex Item 2"
                                 },
                                 {
                                   "type": "DIV",
                                   "x": 658.671875,
-                                  "y": -1591.53125,
+                                  "y": 132.96875,
                                   "width": 269.3359375,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1674,6 +1714,8 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Flex Item 3"
                                 }
@@ -1696,6 +1738,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Row Container"
                             }
@@ -1711,7 +1755,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 72,
-                          "y": -1508.03125,
+                          "y": 216.46875,
                           "width": 872,
                           "height": 151,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1763,7 +1807,7 @@
                                 {
                                   "type": "DIV",
                                   "x": 88,
-                                  "y": -1492.03125,
+                                  "y": 232.46875,
                                   "width": 840,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1819,13 +1863,15 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Vertical Item 1"
                                 },
                                 {
                                   "type": "DIV",
                                   "x": 88,
-                                  "y": -1424.53125,
+                                  "y": 299.96875,
                                   "width": 840,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1881,6 +1927,8 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "CENTER",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Vertical Item 2"
                                 }
@@ -1903,6 +1951,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Column Container"
                             }
@@ -1933,6 +1983,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "SECTION"
                     }
@@ -1948,7 +2000,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -1309.03125,
+                  "y": 415.46875,
                   "width": 872,
                   "height": 55.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1994,7 +2046,7 @@
                         {
                           "type": "DIV",
                           "x": 72,
-                          "y": -1309.03125,
+                          "y": 415.46875,
                           "width": 128.875,
                           "height": 55.5,
                           "widthCSS": "auto",
@@ -2054,13 +2106,15 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Solid Border"
                         },
                         {
                           "type": "DIV",
                           "x": 216.875,
-                          "y": -1309.03125,
+                          "y": 415.46875,
                           "width": 149.03125,
                           "height": 55.5,
                           "widthCSS": "auto",
@@ -2124,13 +2178,15 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Dashed Border"
                         },
                         {
                           "type": "DIV",
                           "x": 381.90625,
-                          "y": -1309.03125,
+                          "y": 415.46875,
                           "width": 125.84375,
                           "height": 55.5,
                           "widthCSS": "auto",
@@ -2187,13 +2243,15 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Box Shadow"
                         },
                         {
                           "type": "DIV",
                           "x": 523.75,
-                          "y": -1309.03125,
+                          "y": 415.46875,
                           "width": 165.984375,
                           "height": 55.5,
                           "widthCSS": "auto",
@@ -2250,6 +2308,8 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Multiple Shadows"
                         }
@@ -2272,6 +2332,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Row Container"
                     }
@@ -2287,7 +2349,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -1205.53125,
+                  "y": 518.96875,
                   "width": 872,
                   "height": 182,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2305,7 +2367,7 @@
                     {
                       "type": "DIV",
                       "x": 72,
-                      "y": -1205.53125,
+                      "y": 518.96875,
                       "width": 872,
                       "height": 182,
                       "widthCSS": "auto",
@@ -2343,7 +2405,7 @@
                         {
                           "type": "DIV",
                           "x": 776.6796875,
-                          "y": -1185.53125,
+                          "y": 538.96875,
                           "width": 147.3203125,
                           "height": 35.5,
                           "widthCSS": "auto",
@@ -2367,6 +2429,8 @@
                           "display": "block",
                           "position": "absolute",
                           "zIndex": 10,
+                          "top": 20,
+                          "right": 20,
                           "flexDirection": "row",
                           "justifyContent": "normal",
                           "alignItems": "normal",
@@ -2399,13 +2463,17 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": true,
+                          "positioningContext": "absolute",
+                          "cssTop": 20,
+                          "cssRight": 20,
                           "clipsContent": false,
                           "name": "Absolute Position"
                         },
                         {
                           "type": "DIV",
                           "x": 88,
-                          "y": -1189.53125,
+                          "y": 534.96875,
                           "width": 140.0703125,
                           "height": 35.5,
                           "widthCSS": "fit-content",
@@ -2460,6 +2528,8 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Relative Position"
                         }
@@ -2481,6 +2551,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Background"
                     }
@@ -2496,7 +2568,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -975.53125,
+                  "y": 748.96875,
                   "width": 872,
                   "height": 330.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2540,7 +2612,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 88,
-                          "y": -975.53125,
+                          "y": 748.96875,
                           "width": 840,
                           "height": 51.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2607,6 +2679,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Margin Test"
                             }
@@ -2622,7 +2696,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 72,
-                          "y": -892.03125,
+                          "y": 832.46875,
                           "width": 872,
                           "height": 83.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2689,6 +2763,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Padding Test"
                             }
@@ -2704,7 +2780,7 @@
                         {
                           "type": "DIV",
                           "x": 72,
-                          "y": -792.53125,
+                          "y": 931.96875,
                           "width": 872,
                           "height": 147.5,
                           "widthCSS": "auto",
@@ -2742,7 +2818,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 120,
-                              "y": -744.53125,
+                              "y": 979.96875,
                               "width": 776,
                               "height": 51.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2809,6 +2885,8 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "LEFT",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Nested Spacing"
                                 }
@@ -2839,6 +2917,8 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Background"
                         }
@@ -2860,6 +2940,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "SECTION"
                     }
@@ -2875,7 +2957,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -597.03125,
+                  "y": 1127.46875,
                   "width": 872,
                   "height": 83.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2921,7 +3003,7 @@
                         {
                           "type": "DIV",
                           "x": 72,
-                          "y": -597.03125,
+                          "y": 1127.46875,
                           "width": 428,
                           "height": 83.5,
                           "widthCSS": "auto",
@@ -2978,13 +3060,15 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Gradient Background"
                         },
                         {
                           "type": "DIV",
                           "x": 516,
-                          "y": -597.03125,
+                          "y": 1127.46875,
                           "width": 428,
                           "height": 83.5,
                           "widthCSS": "auto",
@@ -3042,6 +3126,8 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Opacity 0.7"
                         }
@@ -3064,6 +3150,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Row Container"
                     }
@@ -3079,7 +3167,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -465.53125,
+                  "y": 1258.96875,
                   "width": 872,
                   "height": 178.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3097,7 +3185,7 @@
                     {
                       "type": "DIV",
                       "x": 72,
-                      "y": -465.53125,
+                      "y": 1258.96875,
                       "width": 872,
                       "height": 178.5,
                       "widthCSS": "auto",
@@ -3129,7 +3217,7 @@
                         {
                           "type": "DIV",
                           "x": 72,
-                          "y": -465.53125,
+                          "y": 1258.96875,
                           "width": 420,
                           "height": 178.5,
                           "widthCSS": "auto",
@@ -3170,7 +3258,7 @@
                             {
                               "type": "H3_WRAPPER",
                               "x": 97,
-                              "y": -440.53125,
+                              "y": 1283.96875,
                               "width": 370,
                               "height": 24.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3231,6 +3319,8 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "LEFT",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Card Title"
                                 }
@@ -3246,7 +3336,7 @@
                             {
                               "type": "P_WRAPPER",
                               "x": 97,
-                              "y": -400.03125,
+                              "y": 1324.46875,
                               "width": 370,
                               "height": 24,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3312,6 +3402,8 @@
                                     "value": 24,
                                     "unit": "PIXELS"
                                   },
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Card content with pa..."
                                 }
@@ -3327,7 +3419,7 @@
                             {
                               "type": "BUTTON",
                               "x": 97,
-                              "y": -352.03125,
+                              "y": 1372.46875,
                               "width": 89,
                               "height": 40,
                               "widthCSS": "auto",
@@ -3382,6 +3474,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "CENTER",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Action"
                             }
@@ -3403,13 +3497,15 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Background"
                         },
                         {
                           "type": "DIV",
                           "x": 524,
-                          "y": -465.53125,
+                          "y": 1258.96875,
                           "width": 420,
                           "height": 178.5,
                           "widthCSS": "auto",
@@ -3450,7 +3546,7 @@
                             {
                               "type": "H3_WRAPPER",
                               "x": 549,
-                              "y": -440.53125,
+                              "y": 1283.96875,
                               "width": 370,
                               "height": 24.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3511,6 +3607,8 @@
                                     "Inter"
                                   ],
                                   "textAlignFigma": "LEFT",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "Another Card"
                                 }
@@ -3526,7 +3624,7 @@
                             {
                               "type": "P_WRAPPER",
                               "x": 549,
-                              "y": -400.03125,
+                              "y": 1324.46875,
                               "width": 370,
                               "height": 24,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3592,6 +3690,8 @@
                                     "value": 24,
                                     "unit": "PIXELS"
                                   },
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "clipsContent": false,
                                   "name": "More content to test..."
                                 }
@@ -3607,7 +3707,7 @@
                             {
                               "type": "BUTTON",
                               "x": 549,
-                              "y": -352.03125,
+                              "y": 1372.46875,
                               "width": 89,
                               "height": 40,
                               "widthCSS": "auto",
@@ -3662,6 +3762,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "CENTER",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Action"
                             }
@@ -3683,6 +3785,8 @@
                             "Inter"
                           ],
                           "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
                           "clipsContent": false,
                           "name": "Background"
                         }
@@ -3704,6 +3808,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "DIV"
                     }
@@ -3734,6 +3840,8 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "isPositioned": false,
+              "positioningContext": "static",
               "clipsContent": false,
               "name": "Background"
             }
@@ -3749,7 +3857,7 @@
         {
           "type": "DIV_WRAPPER",
           "x": 40,
-          "y": -159.03125,
+          "y": 1565.46875,
           "width": 936,
           "height": 1390.1796875,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3767,7 +3875,7 @@
             {
               "type": "DIV",
               "x": 40,
-              "y": -159.03125,
+              "y": 1565.46875,
               "width": 936,
               "height": 1390.1796875,
               "widthCSS": "auto",
@@ -3805,7 +3913,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -127.03125,
+                  "y": 1597.46875,
                   "width": 872,
                   "height": 457.328125,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3855,7 +3963,7 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 104,
-                          "y": -75.1171875,
+                          "y": 1649.3828125,
                           "width": 808,
                           "height": 29.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3916,6 +4024,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Pseudo Elements Test"
                             }
@@ -3931,7 +4041,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": -25.703125,
+                          "y": 1698.796875,
                           "width": 808,
                           "height": 67.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4031,6 +4141,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "This is a quote with..."
                             }
@@ -4046,7 +4158,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 120,
-                          "y": 73.796875,
+                          "y": 1798.296875,
                           "width": 127.4375,
                           "height": 35.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4130,6 +4242,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Notifications"
                             }
@@ -4145,7 +4259,7 @@
                         {
                           "type": "H3_WRAPPER",
                           "x": 104,
-                          "y": 157.296875,
+                          "y": 1881.796875,
                           "width": 808,
                           "height": 29.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4205,6 +4319,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "CENTER",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Decorated Heading"
                             }
@@ -4220,7 +4336,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 120,
-                          "y": 240.796875,
+                          "y": 1965.296875,
                           "width": 105.046875,
                           "height": 35.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4304,6 +4420,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Hover me"
                             }
@@ -4319,7 +4437,7 @@
                         {
                           "type": "A_WRAPPER",
                           "x": 257.046875,
-                          "y": 234.796875,
+                          "y": 1959.296875,
                           "width": 137.703125,
                           "height": 47.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4406,6 +4524,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Click me"
                             }
@@ -4436,6 +4556,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Background"
                     }
@@ -4451,7 +4573,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 394.296875,
+                  "y": 2118.796875,
                   "width": 872,
                   "height": 740.8515625,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4501,7 +4623,7 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 104,
-                          "y": 446.2109375,
+                          "y": 2170.7109375,
                           "width": 808,
                           "height": 29.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4562,6 +4684,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "name": "Images & Graphics Te..."
                             }
@@ -4577,7 +4701,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": 507.7109375,
+                          "y": 2232.2109375,
                           "width": 808,
                           "height": 204,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4595,7 +4719,7 @@
                             {
                               "type": "IMAGE_RECTANGLE",
                               "x": 104,
-                              "y": 507.7109375,
+                              "y": 2232.2109375,
                               "width": 300,
                               "height": 200,
                               "widthCSS": "auto",
@@ -4642,6 +4766,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "imageSrc": "https://picsum.photos/300/200",
                               "imageAlt": "Test image",
                               "imagePlaceholderColor": "rgb(204, 204, 204)",
@@ -4659,7 +4785,7 @@
                         {
                           "type": "BACKGROUND_IMAGE_WRAPPER",
                           "x": 104,
-                          "y": 743.7109375,
+                          "y": 2468.2109375,
                           "width": 808,
                           "height": 191.4375,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4709,7 +4835,7 @@
                                 {
                                   "type": "H3_WRAPPER",
                                   "x": 152,
-                                  "y": 810.4296875,
+                                  "y": 2534.9296875,
                                   "width": 712,
                                   "height": 22.5,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4770,6 +4896,8 @@
                                         "Inter"
                                       ],
                                       "textAlignFigma": "LEFT",
+                                      "isPositioned": false,
+                                      "positioningContext": "static",
                                       "clipsContent": false,
                                       "name": "Background Image Box"
                                     }
@@ -4785,7 +4913,7 @@
                                 {
                                   "type": "P_WRAPPER",
                                   "x": 152,
-                                  "y": 851.6484375,
+                                  "y": 2576.1484375,
                                   "width": 712,
                                   "height": 19.5,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4846,6 +4974,8 @@
                                         "Inter"
                                       ],
                                       "textAlignFigma": "LEFT",
+                                      "isPositioned": false,
+                                      "positioningContext": "static",
                                       "clipsContent": false,
                                       "name": "Content over backgro..."
                                     }
@@ -4876,6 +5006,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "LEFT",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": false,
                               "backgroundImageSrc": "https://picsum.photos/600/400",
                               "backgroundImagePlaceholderColor": "rgb(230, 230, 230)",
@@ -4893,7 +5025,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": 967.1484375,
+                          "y": 2691.6484375,
                           "width": 808,
                           "height": 104,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4911,7 +5043,7 @@
                             {
                               "type": "SVG",
                               "x": 458,
-                              "y": 967.1484375,
+                              "y": 2691.6484375,
                               "width": 100,
                               "height": 100,
                               "widthCSS": "auto",
@@ -4957,6 +5089,8 @@
                                 "Inter"
                               ],
                               "textAlignFigma": "CENTER",
+                              "isPositioned": false,
+                              "positioningContext": "static",
                               "clipsContent": true,
                               "figmaPlaceholder": true,
                               "name": "SVG Element"
@@ -4988,6 +5122,8 @@
                         "Inter"
                       ],
                       "textAlignFigma": "LEFT",
+                      "isPositioned": false,
+                      "positioningContext": "static",
                       "clipsContent": false,
                       "name": "Background"
                     }
@@ -5018,6 +5154,8 @@
                 "Inter"
               ],
               "textAlignFigma": "LEFT",
+              "isPositioned": false,
+              "positioningContext": "static",
               "clipsContent": false,
               "name": "Background"
             }
@@ -5048,6 +5186,8 @@
         "Inter"
       ],
       "textAlignFigma": "LEFT",
+      "isPositioned": false,
+      "positioningContext": "static",
       "clipsContent": false,
       "name": "Background"
     }
@@ -5068,6 +5208,8 @@
     "Inter"
   ],
   "textAlignFigma": "LEFT",
+  "isPositioned": false,
+  "positioningContext": "static",
   "clipsContent": false,
   "name": "DIV"
 }
