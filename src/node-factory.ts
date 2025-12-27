@@ -185,8 +185,11 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   const textNode = figma.createText();
   
   try {
-    // Use font validation to get the first available font
-    const validFont = await validateFontAvailability(data.fontFamily!, data.fontWeight!);
+    // Use improved font fallback chain from preprocessor
+    const fontFamily = data.fontFamily || 'Inter';
+    const fontWeight = data.fontWeight || '400';
+    const validFont = await validateFontAvailability(fontFamily, fontWeight);
+    
     textNode.fontName = validFont;
     textNode.characters = data.text;
   } catch (error) {
@@ -232,8 +235,11 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   const textNode = figma.createText();
   
   try {
-    // Use font validation to get the first available font
-    const validFont = await validateFontAvailability(data.fontFamily!, data.fontWeight!);
+    // Use improved font fallback chain from preprocessor
+    const fontFamily = data.fontFamily || 'Inter';
+    const fontWeight = data.fontWeight || '400';
+    const validFont = await validateFontAvailability(fontFamily, fontWeight);
+    
     textNode.fontName = validFont;
     textNode.characters = data.text || "";
   } catch (error) {

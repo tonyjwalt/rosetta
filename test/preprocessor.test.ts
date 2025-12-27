@@ -27,6 +27,20 @@ describe('preprocessData', () => {
     expect(result.name).toBe('Column Container');
   });
 
+  test('parses font fallback chain during preprocessing', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      text: 'Hello World',
+      fontFamily: 'Arial, sans-serif',
+      fontWeight: '400',
+      width: 100,
+      height: 50
+    };
+
+    const result = preprocessData(input);
+    expect(result.fontFallbackChain).toEqual(['Arial', 'Inter']);
+  });
+
   test('normalizes relative positioning without offsets', () => {
     const input: NodeData = {
       type: 'DIV',
