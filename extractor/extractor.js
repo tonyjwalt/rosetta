@@ -34,6 +34,11 @@ function extractStyles(element) {
       return null;
     }
     
+    // For grid template properties, return null if not explicitly set
+    if (['gridTemplateColumns', 'gridTemplateRows', 'gridTemplateAreas'].includes(property)) {
+      return null;
+    }
+    
     // Fallback to computed value for other properties
     return style[property];
   }
@@ -95,6 +100,16 @@ function extractStyles(element) {
     flexShrink: parseFloat(style.flexShrink) || 1,
     gap: parseFloat(style.gap) || 0,
     
+    // Grid properties (only if display is grid)
+    ...(style.display === 'grid' || style.display === 'inline-grid' ? {
+      gridTemplateColumns: getOriginalCSSValue('gridTemplateColumns'),
+      gridTemplateRows: getOriginalCSSValue('gridTemplateRows'),
+      gridTemplateAreas: getOriginalCSSValue('gridTemplateAreas'),
+      gridGap: getOriginalCSSValue('gridGap') || style.gridGap,
+      gridColumnGap: getOriginalCSSValue('gridColumnGap') || style.gridColumnGap,
+      gridRowGap: getOriginalCSSValue('gridRowGap') || style.gridRowGap
+    } : {}),
+    
     // Box sizing
     boxSizing: style.boxSizing,
     
@@ -150,6 +165,14 @@ function extractStyles(element) {
 
   // Extract pseudo-elements
   const pseudoElements = [];
+  
+  // Add grid item properties if parent is grid
+  const parent = element.parentElement;
+  if (parent && (window.getComputedStyle(parent).display === 'grid' || window.getComputedStyle(parent).display === 'inline-grid')) {
+    if (style.gridColumn !== 'auto') nodeData.gridColumn = style.gridColumn;
+    if (style.gridRow !== 'auto') nodeData.gridRow = style.gridRow;
+    if (style.gridArea !== 'auto') nodeData.gridArea = style.gridArea;
+  }
   
   // Check for ::before pseudo-element
   const beforeStyle = window.getComputedStyle(element, '::before');

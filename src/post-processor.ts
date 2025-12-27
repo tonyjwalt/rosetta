@@ -29,6 +29,18 @@ function fixFlexContainerSizing(figmaNode: FrameNode, originalData: NodeData): v
     }
   }
   
+  // Check if this node is a grid container that should fill width
+  if (originalData.display === 'grid') {
+    if (figmaNode.layoutMode === 'GRID') {
+      try {
+        figmaNode.layoutSizingHorizontal = 'FILL';
+      } catch (error) {
+        // Fallback to older API if newer one fails
+        figmaNode.layoutAlign = 'STRETCH';
+      }
+    }
+  }
+  
   // Recursively process children
   if (originalData.children && figmaNode.children) {
     for (let i = 0; i < originalData.children.length; i++) {

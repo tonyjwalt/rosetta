@@ -48,7 +48,7 @@ function validateInputData(data: NodeData): void {
 }
 
 function prepareDataStructure(data: NodeData): NodeData {
-  let processed = addParentDisplayStyle(data);
+  let processed = addParentDisplayStyle(data, undefined, undefined);
   
   const prunedResult = pruneInvisibleNodes(processed);
   if (prunedResult === null) {
@@ -110,12 +110,28 @@ function detectCircularReferences(node: NodeData, visited = new Set<NodeData>(),
   visited.delete(node);
 }
 
-function addParentDisplayStyle(node: NodeData, parentDisplay?: string): NodeData {
+function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGridProps?: { minWidth?: number; layoutGrow?: number }): NodeData {
   const nodeWithParent = { ...node, parentDisplay };
   
+  // If parent is a grid container, apply grid properties to this child
+  if (parentDisplay === 'grid' && parentGridProps) {
+    if (parentGridProps.minWidth) {
+      nodeWithParent.figmaGridMinWidth = parentGridProps.minWidth;
+    }
+    if (parentGridProps.layoutGrow) {
+      nodeWithParent.figmaGridLayoutGrow = parentGridProps.layoutGrow;
+    }
+  }
+  
   if (node.children) {
+    // Pass grid properties to children if this node is a grid container
+    const gridProps = node.display === 'grid' ? {
+      minWidth: node.figmaGridMinWidth || 300, // Default minWidth for grid children
+      layoutGrow: 1 // Default layoutGrow for grid children (1fr behavior)
+    } : undefined;
+    
     nodeWithParent.children = node.children.map(child => 
-      addParentDisplayStyle(child, node.display || 'block')
+      addParentDisplayStyle(child, node.display || 'block', gridProps)
     );
   }
   
@@ -195,11 +211,17 @@ function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeig
   convertTypographyUnits(converted, context);
   convertBorderUnits(converted, context);
   convertBoxModelUnits(converted, context);
+  convertGridUnits(converted, context);
   convertChildrenUnits(converted, context);
   normalizeNumericValues(converted);
   
   // Apply dimension defaults after unit conversion
   applyDimensionDefaults(converted);
+  
+  // Set grid spacing after unit conversion
+  if (converted.display === 'grid') {
+    applyGridSpacing(converted);
+  }
   
   return converted;
 }
@@ -225,6 +247,15 @@ function applyLayoutDefaults(node: NodeData): void {
   
   if (node.display === 'flex') {
     applyFlexDefaults(node);
+  }
+  
+  if (node.display === 'grid') {
+    applyGridDefaults(node);
+  }
+  
+  // Process grid item positioning regardless of display type
+  if (node.gridColumn || node.gridRow || node.gridArea) {
+    applyGridItemDefaults(node);
   }
   
   if (!node.primaryAxisAlignItems && !node.counterAxisAlignItems) {
@@ -256,6 +287,12 @@ function applyDimensionDefaults(node: NodeData): void {
   if (node.display === 'flex') node.gap = toNumber(node.gap) || DIMENSIONS.DEFAULT_GAP;
 }
 
+function applyGridSpacing(node: NodeData): void {
+  // Set grid spacing after unit conversion - prioritize gridColumnGap, then gap, then gridGap
+  node.figmaGridColumnGap = toNumber(node.gridColumnGap) || toNumber(node.gap) || toNumber(node.gridGap) || 0;
+  node.figmaGridRowGap = toNumber(node.gridRowGap) || toNumber(node.gap) || toNumber(node.gridGap) || 0;
+}
+
 function applyTypographyDefaults(node: NodeData): void {
   if (node.fontFamily) node.fontFallbackChain = parseFontFallbackChain(node.fontFamily);
   if (node.textAlign) node.textAlignFigma = convertTextAlignToFigma(node.textAlign);
@@ -276,6 +313,35 @@ function applyFlexDefaults(node: NodeData): void {
   
   if (node.alignItems) {
     node.counterAxisAlignItems = convertAlignItemsToFigma(node.alignItems);
+  }
+}
+
+function applyGridDefaults(node: NodeData): void {
+  // CSS Grid maps to Figma's Grid Layout Mode
+  node.figmaLayoutMode = 'GRID';
+  
+  // Extract minWidth from gridTemplateColumns like "repeat(auto-fit, minmax(300px, 1fr))"
+  if (node.gridTemplateColumns) {
+    const minWidthMatch = node.gridTemplateColumns.match(/minmax\((\d+)px/);
+    if (minWidthMatch) {
+      node.figmaGridMinWidth = parseInt(minWidthMatch[1]);
+      node.figmaGridLayoutGrow = 1; // 1fr behavior
+    }
+  }
+  
+  // Don't set spacing here - it will be set after unit conversion
+  
+  // Grid containers should fill width and hug height
+  node.figmaPrimaryAxisSizingMode = 'AUTO';
+  node.figmaCounterAxisSizingMode = 'AUTO';
+}
+
+function applyGridItemDefaults(node: NodeData): void {
+  // Grid items get layoutGrow and minWidth from parent grid
+  // This will be handled in post-processor when we have parent context
+  // For now, just mark that this node is a grid item
+  if (node.gridColumn || node.gridRow || node.gridArea) {
+    node.isGridItem = true;
   }
 }
 
@@ -322,6 +388,13 @@ function convertBoxModelUnits(node: NodeData, context: UnitContext): void {
   if (node.left !== undefined) node.left = convertToPixels(node.left, context, 'width');
 }
 
+function convertGridUnits(node: NodeData, context: UnitContext): void {
+  if (node.gap) node.gap = convertToPixels(node.gap, context);
+  if (node.gridGap) node.gridGap = convertToPixels(node.gridGap, context);
+  if (node.gridColumnGap) node.gridColumnGap = convertToPixels(node.gridColumnGap, context);
+  if (node.gridRowGap) node.gridRowGap = convertToPixels(node.gridRowGap, context);
+}
+
 function convertChildrenUnits(node: NodeData, context: UnitContext): void {
   if (node.children) {
     const childContext = {
@@ -347,6 +420,12 @@ function normalizeNumericValues(node: NodeData): void {
   if (node.letterSpacing !== undefined && node.letterSpacing !== null) node.letterSpacing = toNumber(node.letterSpacing);
   if (node.borderWidth !== undefined && node.borderWidth !== null) node.borderWidth = toNumber(node.borderWidth);
   if (node.borderRadius !== undefined && node.borderRadius !== null) node.borderRadius = toNumber(node.borderRadius);
+  
+  // Convert grid gap values to numbers
+  if (node.gap !== undefined && node.gap !== null) node.gap = toNumber(node.gap);
+  if (node.gridGap !== undefined && node.gridGap !== null) node.gridGap = toNumber(node.gridGap);
+  if (node.gridColumnGap !== undefined && node.gridColumnGap !== null) node.gridColumnGap = toNumber(node.gridColumnGap);
+  if (node.gridRowGap !== undefined && node.gridRowGap !== null) node.gridRowGap = toNumber(node.gridRowGap);
   
   // Convert position offsets to numbers
   if (node.top !== undefined && node.top !== null) node.top = toNumber(node.top);
@@ -1213,7 +1292,7 @@ function getDefaultAlignmentForDisplayType(
 }
 
 function calculateFigmaLayoutConfig(node: NodeData): {
-  layoutMode: 'VERTICAL' | 'HORIZONTAL' | 'NONE';
+  layoutMode: 'VERTICAL' | 'HORIZONTAL' | 'NONE' | 'GRID';
   primaryAxisSizingMode: 'AUTO' | 'FIXED';
   counterAxisSizingMode: 'AUTO' | 'FIXED';
   layoutWrap: 'NO_WRAP' | 'WRAP';
@@ -1237,6 +1316,15 @@ function calculateFigmaLayoutConfig(node: NodeData): {
       itemSpacing,
       counterAxisSpacing
     };
+  } else if (display === 'grid') {
+    return {
+      layoutMode: 'GRID',
+      primaryAxisSizingMode: 'AUTO',
+      counterAxisSizingMode: 'AUTO',
+      layoutWrap: 'NO_WRAP',
+      itemSpacing: node.figmaGridColumnGap || 0,
+      counterAxisSpacing: node.figmaGridRowGap || 0
+    };
   } else if (display === 'block') {
     return {
       layoutMode: 'VERTICAL',
@@ -1257,6 +1345,10 @@ function calculateFigmaLayoutConfig(node: NodeData): {
     };
   }
 }
+
+
+
+
 
 function writeDebugOutput(data: NodeData): void {
   try {

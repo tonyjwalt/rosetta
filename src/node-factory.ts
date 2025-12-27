@@ -171,26 +171,57 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
 export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Apply preprocessed Figma layout configuration
   if (data.figmaLayoutMode && data.figmaLayoutMode !== 'NONE') {
-    frame.layoutMode = data.figmaLayoutMode;
-    
-    // Apply sizing modes
-    if (data.figmaPrimaryAxisSizingMode) {
-      frame.primaryAxisSizingMode = data.figmaPrimaryAxisSizingMode;
-    }
-    if (data.figmaCounterAxisSizingMode) {
-      frame.counterAxisSizingMode = data.figmaCounterAxisSizingMode;
-    }
-    
-    // Apply spacing
-    if (typeof data.figmaItemSpacing === 'number') {
-      frame.itemSpacing = data.figmaItemSpacing;
-    }
-    
-    // Apply wrap and counter axis spacing
-    if (data.figmaLayoutWrap === 'WRAP') {
-      frame.layoutWrap = 'WRAP';
-      if (typeof data.figmaCounterAxisSpacing === 'number') {
-        frame.counterAxisSpacing = data.figmaCounterAxisSpacing;
+    if (data.figmaLayoutMode === 'GRID') {
+      // Apply Grid Layout Mode
+      frame.layoutMode = 'GRID';
+      
+      // Apply sizing modes
+      if (data.figmaPrimaryAxisSizingMode) {
+        frame.primaryAxisSizingMode = data.figmaPrimaryAxisSizingMode;
+      }
+      if (data.figmaCounterAxisSizingMode) {
+        frame.counterAxisSizingMode = data.figmaCounterAxisSizingMode;
+      }
+      
+      // Set grid spacing - use semantic grid properties directly
+      if (typeof data.figmaGridColumnGap === 'number') {
+        (frame as any).gridColumnGap = data.figmaGridColumnGap;
+      }
+      if (typeof data.figmaGridRowGap === 'number') {
+        (frame as any).gridRowGap = data.figmaGridRowGap;
+      }
+
+      
+      // Define column sizes for repeat(auto-fit, minmax(300px, 1fr))
+      if (data.figmaGridMinWidth) {
+        frame.gridColumnSizes = [
+          { type: 'FIXED', value: data.figmaGridMinWidth },
+          { type: 'FLEX', value: 1 }
+        ];
+      }
+    } else {
+      // Apply Auto Layout
+      frame.layoutMode = data.figmaLayoutMode;
+      
+      // Apply sizing modes
+      if (data.figmaPrimaryAxisSizingMode) {
+        frame.primaryAxisSizingMode = data.figmaPrimaryAxisSizingMode;
+      }
+      if (data.figmaCounterAxisSizingMode) {
+        frame.counterAxisSizingMode = data.figmaCounterAxisSizingMode;
+      }
+      
+      // Apply spacing
+      if (typeof data.figmaItemSpacing === 'number') {
+        frame.itemSpacing = data.figmaItemSpacing;
+      }
+      
+      // Apply wrap and counter axis spacing
+      if (data.figmaLayoutWrap === 'WRAP') {
+        frame.layoutWrap = 'WRAP';
+        if (typeof data.figmaCounterAxisSpacing === 'number') {
+          frame.counterAxisSpacing = data.figmaCounterAxisSpacing;
+        }
       }
     }
   }
@@ -347,6 +378,21 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
   // Handle relative positioning
   if (data.isPositioned && data.positioningContext === 'relative') {
     applyRelativePositioning(frameNode, data);
+  }
+  
+  // Grid containers should stretch to fill their parent width
+  if (data.display === 'grid') {
+    frameNode.layoutAlign = 'STRETCH';
+    frameNode.layoutSizingVertical = "HUG";
+  }
+  
+  // Grid children get layoutGrow and minWidth
+  if (data.parentDisplay === 'grid' && data.figmaGridLayoutGrow) {
+    frameNode.layoutGrow = data.figmaGridLayoutGrow;
+    if (data.figmaGridMinWidth) {
+      frameNode.minWidth = data.figmaGridMinWidth;
+    }
+    frameNode.layoutSizingVertical = "HUG";
   }
   
   // Flex containers with auto width should stretch to fill parent

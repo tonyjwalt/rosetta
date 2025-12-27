@@ -107,11 +107,12 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   newNode = applyLayout(newNode as FrameNode, data);
   newNode = await addTextNode(newNode as FrameNode, data);
   
-  // 4. Set external layout (fill, fixed, hug) BEFORE adding to parent
-  newNode = applyExternalLayout(newNode as FrameNode, data);
-  
+  // 4. Set external layout (fill, fixed, hug) AFTER adding to parent
   // Add to parent after setting layout properties
   parentNode.appendChild(newNode);
+
+  newNode = applyExternalLayout(newNode as FrameNode, data);
+  
   
   // 5. Process children (only for frame nodes)
   if (newNode.type === 'FRAME') {

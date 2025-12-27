@@ -70,6 +70,22 @@ export interface NodeData {
   flexShrink?: number;
   gap?: number | string;
   
+  // Grid properties
+  gridTemplateColumns?: string;
+  gridTemplateRows?: string;
+  gridTemplateAreas?: string;
+  gridGap?: number | string;
+  gridColumnGap?: number | string;
+  gridRowGap?: number | string;
+  gridColumn?: string;
+  gridRow?: string;
+  gridArea?: string;
+  
+  // Figma grid layout properties (processed)
+  figmaGridMinWidth?: number;
+  figmaGridLayoutGrow?: number;
+  isGridItem?: boolean;
+  
   // Box sizing and overflow
   boxSizing?: string;
   overflow?: string;
@@ -112,12 +128,16 @@ export interface NodeData {
   counterAxisAlignItems?: "MIN" | "CENTER" | "MAX";
   
   // Figma auto-layout configuration (set by preprocessor)
-  figmaLayoutMode?: 'VERTICAL' | 'HORIZONTAL' | 'NONE';
+  figmaLayoutMode?: 'VERTICAL' | 'HORIZONTAL' | 'NONE' | 'GRID';
   figmaPrimaryAxisSizingMode?: 'AUTO' | 'FIXED';
   figmaCounterAxisSizingMode?: 'AUTO' | 'FIXED';
   figmaLayoutWrap?: 'NO_WRAP' | 'WRAP';
   figmaItemSpacing?: number;
   figmaCounterAxisSpacing?: number;
+  
+  // Figma grid-specific spacing (set by preprocessor)
+  figmaGridColumnGap?: number;
+  figmaGridRowGap?: number;
   
   // Font processing (set by preprocessor)
   fontFallbackChain?: string[];
