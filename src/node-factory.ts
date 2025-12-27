@@ -15,7 +15,7 @@
  */
 
 import { NodeData } from './types';
-import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability } from './utils';
+import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient } from './utils';
 
 export async function createButtonNode(data: NodeData): Promise<FrameNode> {
   const frame = await createFrame(data);
@@ -108,6 +108,14 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
   if (!isTransparent(data.backgroundColor!)) {
     const bgColor = parseColor(data.backgroundColor!);
     frame.fills = [{ type: 'SOLID', color: bgColor }];
+  }
+  
+  // Gradient background
+  if (data.backgroundImage && data.backgroundImage.includes('linear-gradient')) {
+    const gradient = parseLinearGradient(data.backgroundImage);
+    if (gradient) {
+      frame.fills = [gradient];
+    }
   }
   
   // Background image - placeholder color determined by preprocessor

@@ -352,3 +352,114 @@ export function parseFontFallbackChain(fontFamily: string): string[] {
   
   return fallbackChain;
 }
+
+/**
+ * Parse CSS linear-gradient to Figma gradient fill
+ */
+export function parseLinearGradient(backgroundImage: string): GradientPaint | null {
+  if (!backgroundImage || !backgroundImage.includes('linear-gradient')) {
+    return null;
+  }
+  
+  // Parse linear-gradient(135deg, rgb(102, 126, 234) 0%, rgb(118, 75, 162) 100%)
+  // Need to find the matching closing parenthesis
+  const startIndex = backgroundImage.indexOf('linear-gradient(');
+  if (startIndex === -1) {
+    return null;
+  }
+  
+  let parenCount = 0;
+  let endIndex = -1;
+  for (let i = startIndex + 16; i < backgroundImage.length; i++) { // 16 = 'linear-gradient('.length
+    if (backgroundImage[i] === '(') parenCount++;
+    if (backgroundImage[i] === ')') {
+      if (parenCount === 0) {
+        endIndex = i;
+        break;
+      }
+      parenCount--;
+    }
+  }
+  
+  if (endIndex === -1) {
+    return null;
+  }
+  
+  const gradientContent = backgroundImage.substring(startIndex + 16, endIndex);
+  
+  // Split by commas but be careful with rgb() functions
+  const parts: string[] = [];
+  let current = '';
+  let innerParenCount = 0;
+  
+  for (let i = 0; i < gradientContent.length; i++) {
+    const char = gradientContent[i];
+    if (char === '(') innerParenCount++;
+    if (char === ')') innerParenCount--;
+    
+    if (char === ',' && innerParenCount === 0) {
+      parts.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  
+  if (parts.length < 3) {
+    return null;
+  }
+  
+  // Parse angle (first part)
+  const angleStr = parts[0];
+  let angle = 0;
+  if (angleStr.includes('deg')) {
+    angle = parseFloat(angleStr);
+  }
+  
+  // Convert CSS angle to Figma transform
+  // CSS angles start from vertical (up) and move clockwise
+  // Convert to standard Cartesian coordinates (from horizontal right, counter-clockwise)
+  const cartesianRadians = (90 - angle) * Math.PI / 180;
+  
+  // Calculate the direction vector for the gradient line
+  const cos = Math.cos(cartesianRadians);
+  const sin = Math.sin(cartesianRadians);
+  
+  // The base gradient in Figma goes from (0, 0.5) to (1, 0.5)
+  // We need to transform this to match our desired angle
+  // The transform maps the base horizontal gradient to our desired orientation
+  const transform = [
+    [cos, -sin, 0.5 - 0.5 * cos + 0.5 * sin],
+    [sin, cos, 0.5 - 0.5 * sin - 0.5 * cos]
+  ] as Transform;
+  
+  // Parse color stops
+  const gradientStops: ColorStop[] = [];
+  for (let i = 1; i < parts.length; i++) {
+    const colorStop = parts[i].trim();
+    
+    // Extract color and position - handle rgb() followed by percentage
+    const colorMatch = colorStop.match(/(rgb\([^)]+\))\s+(\d+)%/);
+    if (colorMatch) {
+      const [, colorStr, positionStr] = colorMatch;
+      const color = parseColor(colorStr);
+      const position = parseFloat(positionStr) / 100;
+      
+      gradientStops.push({
+        color: { ...color, a: 1 },
+        position
+      });
+    }
+  }
+  
+  if (gradientStops.length < 2) {
+    return null;
+  }
+  
+  return {
+    type: 'GRADIENT_LINEAR',
+    gradientTransform: transform,
+    gradientStops
+  };
+}
