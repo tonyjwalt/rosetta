@@ -50,6 +50,12 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - `validateInput()` - Input validation and circular reference detection (validation.ts)
 - `convertUnits()` - CSS unit conversion with parent context (units.ts)
 - `resolveLayoutConflicts()` - Layout conflict resolution (layout.ts)
+- `calculateFigmaLayoutConfig()` - Layout configuration with display-specific helpers (layout.ts)
+  - `calculateFlexConfig()` - Flex-specific configuration
+  - `calculateGridConfig()` - Grid-specific configuration
+  - `calculateInlineBlockConfig()` - Inline-block configuration
+  - `calculateBlockConfig()` - Block configuration
+  - `calculateDefaultConfig()` - Default fallback configuration
 - `collapseMargins()` - CSS margin collapse simulation (optimization.ts)
 - `convertCSSToFigma()` - CSS property mapping (css-conversion.ts)
 
@@ -99,9 +105,28 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 **Purpose**: Shared utility functions for data processing
 **Responsibilities**:
 - Color parsing and conversion (CSS to Figma RGB)
-- Font weight mapping (CSS to Figma font styles)
-- Transparency detection
-- Data validation helpers
+- Font weight mapping and validation with fallback chain processing
+- CSS gradient parsing (linear and radial) with focused helper functions
+- Transparency detection and validation helpers
+- Data validation and type conversion utilities
+
+**Key Functions**:
+- `parseColor()` - CSS color string to Figma RGB conversion
+- `validateFontAvailability()` - Font loading with caching and fallback chain
+  - `checkFontCache()` - Cache lookup logic
+  - `loadFontWithRetry()` - Font loading with retry mechanism
+  - `tryFallbackWeight()` - Weight fallback handling
+  - `loadFinalFallback()` - Final Inter fallback
+- `parseLinearGradient()` - CSS linear gradient to Figma gradient conversion
+  - `extractGradientContent()` - Parenthesis matching and content extraction
+  - `splitGradientParts()` - Comma splitting with nested parentheses
+  - `parseGradientAngle()` - Angle parsing logic
+  - `calculateLinearGradientTransform()` - Transform calculation
+  - `parseColorStops()` - Color stop parsing
+- `parseRadialGradient()` - CSS radial gradient conversion
+  - `calculateRadialGradientTransform()` - Radial transform calculation
+- `isTransparent()`, `isPositiveNumber()`, `toNumber()` - Data validation helpers
+- `validateColor()`, `validateOpacity()`, `validateDisplay()` - CSS property validation
 
 ## Data Flow
 

@@ -13,12 +13,12 @@
    - `index.ts` - Main pipeline orchestration (preprocessData function)
    - `validation.ts` - Input validation, bounds checking, circular reference detection
    - `units.ts` - CSS unit conversion (convertUnits, parseValueAndUnit)
-   - `layout.ts` - Layout conflict resolution, positioning normalization
+   - `layout.ts` - Layout conflict resolution, positioning normalization, layout configuration with display-specific helpers
    - `optimization.ts` - Node optimization, margin collapse, text merging
    - `css-conversion.ts` - CSS-to-Figma property mapping (alignment, colors)
 2. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
 3. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
-4. **`src/utils.ts`**: Centralized utility functions (98.36% test coverage)
+4. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, and data validation
 5. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties
 6. **`src/main.ts`**: Plugin entry point and orchestration
 
@@ -32,6 +32,7 @@
 ### Code Design
 - **Architecture Separation**: Follow the golden rule in `src/README.md` - intrinsic properties in node-factory, relationships in post-processor
 - **Centralized Utilities**: All shared functions go in `src/utils.ts` - Rollup handles proper bundling
+- **Function Extraction**: Complex functions broken into focused helpers following stepdown rule
 - **Type Safety**: Use helper functions for string/number conversion, never assume types
 
 ### Implementation Guidelines
@@ -46,6 +47,12 @@
 2. Add comprehensive tests to `test/utils.test.ts`
 3. Import in other modules (never duplicate)
 4. Run `npm run build` to verify no conflicts
+
+#### Function Extraction (Phase 3 Complete)
+- **Gradient Parsing**: `parseLinearGradient()` and `parseRadialGradient()` use focused helpers
+- **Font Validation**: `validateFontAvailability()` broken into cache, retry, and fallback helpers
+- **Layout Configuration**: `calculateFigmaLayoutConfig()` uses display-specific configuration functions
+- **Pattern**: Main functions read like "table of contents", helpers handle implementation details
 
 #### Modifying Architecture
 1. Check `src/README.md` for module responsibilities
@@ -94,12 +101,17 @@
 #### Font Weight System
 - CSS-compliant fallback: <400 looks lighter first, 400-500 looks in range, >500 looks heavier
 - Supports all 9 standard weights (100-900)
-- Located in `src/utils.ts`
+- Located in `src/utils.ts` with focused helper functions for cache, retry, and fallback handling
 
 #### CSS Unit Conversion
 - Context-aware percentage conversion using parent dimensions
 - Supports px, %, em, rem, vw, vh units
 - `convertUnits()` and `convertToPixels()` functions in preprocessor
+
+#### CSS Gradient Parsing
+- Linear and radial gradient support with focused helper functions
+- `parseLinearGradient()` and `parseRadialGradient()` use extracted helpers for content parsing, angle calculation, and transform generation
+- Located in `src/utils.ts`
 
 #### Type Safety
 - Helper functions: `isPositiveNumber()`, `toNumber()` for string/number conversion
@@ -132,12 +144,12 @@ json-to-layers/
 │   │   ├── index.ts        # Main pipeline orchestration
 │   │   ├── validation.ts   # Input validation and bounds checking
 │   │   ├── units.ts        # CSS unit conversion functions
-│   │   ├── layout.ts       # Layout conflict resolution
+│   │   ├── layout.ts       # Layout conflict resolution with display-specific helpers
 │   │   ├── optimization.ts # Node optimization and merging
 │   │   └── css-conversion.ts # CSS-to-Figma property mapping
 │   ├── node-factory.ts     # Figma node creation
 │   ├── post-processor.ts   # Layout relationships
-│   ├── utils.ts           # Centralized utilities
+│   ├── utils.ts           # Centralized utilities with focused helper functions
 │   ├── types.ts           # TypeScript interfaces
 │   └── main.ts            # Plugin orchestration
 ├── plugin/                # Figma plugin files

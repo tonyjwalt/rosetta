@@ -256,62 +256,105 @@ export async function validateFontAvailability(
   const fallbackChain = parseFontFallbackChain(fontFamily);
   const primaryFont = fallbackChain[0];
   
+  // Try each font in the fallback chain
   for (let i = 0; i < fallbackChain.length; i++) {
     const family = fallbackChain[i];
-    const cacheKey = `${family}-${fontStyle}`;
     
-    // Check cache first for performance
-    if (fontCache.has(cacheKey)) {
-      const cachedFont = fontCache.get(cacheKey)!;
-      return { 
-        ...cachedFont, 
-        fallbackUsed: family !== primaryFont 
-      };
-    }
+    const cachedResult = checkFontCache(family, fontStyle, primaryFont);
+    if (cachedResult) return cachedResult;
     
-    // Try to load font with retry mechanism
-    const loadResult = await retryOnce(
-      () => figma.loadFontAsync({ family, style: fontStyle }),
-      'font',
-      `Loading font "${family}" (${fontStyle})`
-    );
+    const loadResult = await loadFontWithRetry(family, fontStyle, primaryFont);
+    if (loadResult) return loadResult;
     
-    if (loadResult !== null) {
-      const result = { family, style: fontStyle };
-      fontCache.set(cacheKey, result);
-      
-      if (family !== primaryFont) {
-        errorReporter.reportFallback('font', `Font "${primaryFont}" not available`, primaryFont, family);
-      }
-      
-      return { 
-        ...result, 
-        fallbackUsed: family !== primaryFont 
-      };
-    }
-    
-    // Enhanced error handling - retry with Regular style for weight-specific failures
-    if (fontStyle !== 'Regular' && i === 0) {
-      const regularResult = await retryOnce(
-        () => figma.loadFontAsync({ family, style: 'Regular' }),
-        'font',
-        `Loading font "${family}" (Regular as fallback)`
-      );
-      
-      if (regularResult !== null) {
-        const result = { family, style: 'Regular' };
-        fontCache.set(`${family}-Regular`, result);
-        
-        errorReporter.reportFallback('font', `Font weight "${fontStyle}" not available for "${family}"`, fontStyle, 'Regular');
-        return { 
-          ...result, 
-          fallbackUsed: true 
-        };
-      }
+    // Try fallback weight for primary font
+    if (i === 0) {
+      const fallbackWeightResult = await tryFallbackWeight(family, fontStyle);
+      if (fallbackWeightResult) return fallbackWeightResult;
     }
   }
   
   // Final fallback to Inter Regular
+  return await loadFinalFallback(primaryFont);
+}
+
+// === FONT VALIDATION HELPERS ===
+
+function checkFontCache(
+  family: string, 
+  fontStyle: string, 
+  primaryFont: string
+): { family: string; style: string; fallbackUsed?: boolean } | null {
+  const cacheKey = `${family}-${fontStyle}`;
+  
+  if (fontCache.has(cacheKey)) {
+    const cachedFont = fontCache.get(cacheKey)!;
+    return { 
+      ...cachedFont, 
+      fallbackUsed: family !== primaryFont 
+    };
+  }
+  
+  return null;
+}
+
+async function loadFontWithRetry(
+  family: string, 
+  fontStyle: string, 
+  primaryFont: string
+): Promise<{ family: string; style: string; fallbackUsed?: boolean } | null> {
+  const loadResult = await retryOnce(
+    () => figma.loadFontAsync({ family, style: fontStyle }),
+    'font',
+    `Loading font "${family}" (${fontStyle})`
+  );
+  
+  if (loadResult !== null) {
+    const result = { family, style: fontStyle };
+    const cacheKey = `${family}-${fontStyle}`;
+    fontCache.set(cacheKey, result);
+    
+    if (family !== primaryFont) {
+      errorReporter.reportFallback('font', `Font "${primaryFont}" not available`, primaryFont, family);
+    }
+    
+    return { 
+      ...result, 
+      fallbackUsed: family !== primaryFont 
+    };
+  }
+  
+  return null;
+}
+
+async function tryFallbackWeight(
+  family: string, 
+  originalStyle: string
+): Promise<{ family: string; style: string; fallbackUsed?: boolean } | null> {
+  if (originalStyle === 'Regular') return null;
+  
+  const regularResult = await retryOnce(
+    () => figma.loadFontAsync({ family, style: 'Regular' }),
+    'font',
+    `Loading font "${family}" (Regular as fallback)`
+  );
+  
+  if (regularResult !== null) {
+    const result = { family, style: 'Regular' };
+    fontCache.set(`${family}-Regular`, result);
+    
+    errorReporter.reportFallback('font', `Font weight "${originalStyle}" not available for "${family}"`, originalStyle, 'Regular');
+    return { 
+      ...result, 
+      fallbackUsed: true 
+    };
+  }
+  
+  return null;
+}
+
+async function loadFinalFallback(
+  primaryFont: string
+): Promise<{ family: string; style: string; fallbackUsed: boolean }> {
   const finalFallback = { family: 'Inter', style: 'Regular' };
   const interResult = await retryOnce(
     () => figma.loadFontAsync(finalFallback),
@@ -376,100 +419,17 @@ export function parseLinearGradient(backgroundImage: string): GradientPaint | nu
     return null;
   }
   
-  // Parse linear-gradient(135deg, rgb(102, 126, 234) 0%, rgb(118, 75, 162) 100%)
-  // Need to find the matching closing parenthesis
-  const startIndex = backgroundImage.indexOf('linear-gradient(');
-  if (startIndex === -1) {
-    return null;
-  }
+  const gradientContent = extractGradientContent(backgroundImage, 'linear-gradient');
+  if (!gradientContent) return null;
   
-  let parenCount = 0;
-  let endIndex = -1;
-  for (let i = startIndex + 16; i < backgroundImage.length; i++) { // 16 = 'linear-gradient('.length
-    if (backgroundImage[i] === '(') parenCount++;
-    if (backgroundImage[i] === ')') {
-      if (parenCount === 0) {
-        endIndex = i;
-        break;
-      }
-      parenCount--;
-    }
-  }
+  const parts = splitGradientParts(gradientContent);
+  if (parts.length < 3) return null;
   
-  if (endIndex === -1) {
-    return null;
-  }
+  const angle = parseGradientAngle(parts[0]);
+  const transform = calculateLinearGradientTransform(angle);
+  const gradientStops = parseColorStops(parts.slice(1));
   
-  const gradientContent = backgroundImage.substring(startIndex + 16, endIndex);
-  
-  // Split by commas but be careful with rgb() functions
-  const parts: string[] = [];
-  let current = '';
-  let innerParenCount = 0;
-  
-  for (let i = 0; i < gradientContent.length; i++) {
-    const char = gradientContent[i];
-    if (char === '(') innerParenCount++;
-    if (char === ')') innerParenCount--;
-    
-    if (char === ',' && innerParenCount === 0) {
-      parts.push(current.trim());
-      current = '';
-    } else {
-      current += char;
-    }
-  }
-  if (current.trim()) parts.push(current.trim());
-  
-  if (parts.length < 3) {
-    return null;
-  }
-  
-  // Parse angle (first part)
-  const angleStr = parts[0];
-  let angle = 0;
-  if (angleStr.includes('deg')) {
-    angle = parseFloat(angleStr);
-  }
-  
-  // Convert CSS angle to Figma transform
-  // CSS angles start from vertical (up) and move clockwise
-  // Convert to standard Cartesian coordinates with small adjustment
-  const cartesianRadians = (90 - angle) * Math.PI / 180;
-  
-  // Calculate the direction vector for the gradient line
-  const cos = Math.cos(cartesianRadians);
-  const sin = Math.sin(cartesianRadians);
-  
-  // The base gradient in Figma goes from (0, 0.5) to (1, 0.5)
-  // We need to transform this to match our desired angle
-  const transform = [
-    [cos, -sin, 0.5 - 0.5 * cos + 0.5 * sin],
-    [sin, cos, 0.5 - 0.5 * sin - 0.5 * cos]
-  ] as Transform;
-  
-  // Parse color stops
-  const gradientStops: ColorStop[] = [];
-  for (let i = 1; i < parts.length; i++) {
-    const colorStop = parts[i].trim();
-    
-    // Extract color and position - handle rgb() followed by percentage
-    const colorMatch = colorStop.match(/(rgb\([^)]+\))\s+(\d+)%/);
-    if (colorMatch) {
-      const [, colorStr, positionStr] = colorMatch;
-      const color = parseColor(colorStr);
-      const position = parseFloat(positionStr) / 100;
-      
-      gradientStops.push({
-        color: { ...color, a: 1 },
-        position
-      });
-    }
-  }
-  
-  if (gradientStops.length < 2) {
-    return null;
-  }
+  if (gradientStops.length < 2) return null;
   
   return {
     type: 'GRADIENT_LINEAR',
@@ -486,15 +446,37 @@ export function parseRadialGradient(backgroundImage: string): GradientPaint | nu
     return null;
   }
   
-  // Parse radial-gradient(circle, rgb(255, 107, 107) 0%, rgb(78, 205, 196) 50%, rgb(69, 183, 209) 100%)
-  const startIndex = backgroundImage.indexOf('radial-gradient(');
-  if (startIndex === -1) {
-    return null;
-  }
+  const gradientContent = extractGradientContent(backgroundImage, 'radial-gradient');
+  if (!gradientContent) return null;
   
+  const parts = splitGradientParts(gradientContent);
+  if (parts.length < 2) return null;
+  
+  const colorStartIndex = parts[0] && (parts[0].includes('circle') || parts[0].includes('ellipse')) ? 1 : 0;
+  const gradientStops = parseColorStops(parts.slice(colorStartIndex));
+  
+  if (gradientStops.length < 2) return null;
+  
+  const transform = calculateRadialGradientTransform();
+  
+  return {
+    type: 'GRADIENT_RADIAL',
+    gradientTransform: transform,
+    gradientStops
+  };
+}
+
+// === GRADIENT PARSING HELPERS ===
+
+function extractGradientContent(backgroundImage: string, gradientType: string): string | null {
+  const startIndex = backgroundImage.indexOf(`${gradientType}(`);
+  if (startIndex === -1) return null;
+  
+  const prefixLength = gradientType.length + 1; // +1 for opening parenthesis
   let parenCount = 0;
   let endIndex = -1;
-  for (let i = startIndex + 16; i < backgroundImage.length; i++) { // 16 = 'radial-gradient('.length
+  
+  for (let i = startIndex + prefixLength; i < backgroundImage.length; i++) {
     if (backgroundImage[i] === '(') parenCount++;
     if (backgroundImage[i] === ')') {
       if (parenCount === 0) {
@@ -505,48 +487,60 @@ export function parseRadialGradient(backgroundImage: string): GradientPaint | nu
     }
   }
   
-  if (endIndex === -1) {
-    return null;
-  }
-  
-  const gradientContent = backgroundImage.substring(startIndex + 16, endIndex);
-  
-  // Split by commas but be careful with rgb() functions
+  return endIndex === -1 ? null : backgroundImage.substring(startIndex + prefixLength, endIndex);
+}
+
+function splitGradientParts(gradientContent: string): string[] {
   const parts: string[] = [];
   let current = '';
-  let innerParenCount = 0;
+  let parenCount = 0;
   
   for (let i = 0; i < gradientContent.length; i++) {
     const char = gradientContent[i];
-    if (char === '(') innerParenCount++;
-    if (char === ')') innerParenCount--;
+    if (char === '(') parenCount++;
+    if (char === ')') parenCount--;
     
-    if (char === ',' && innerParenCount === 0) {
+    if (char === ',' && parenCount === 0) {
       parts.push(current.trim());
       current = '';
     } else {
       current += char;
     }
   }
+  
   if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+function parseGradientAngle(angleStr: string): number {
+  if (!angleStr.includes('deg')) return 0;
+  return parseFloat(angleStr) || 0;
+}
+
+function calculateLinearGradientTransform(angle: number): Transform {
+  // Convert CSS angle to Figma transform
+  const cartesianRadians = (90 - angle) * Math.PI / 180;
+  const cos = Math.cos(cartesianRadians);
+  const sin = Math.sin(cartesianRadians);
   
-  if (parts.length < 2) {
-    return null;
-  }
-  
-  // Skip shape parameter (circle/ellipse) - first part
-  let colorStartIndex = 0;
-  if (parts[0] && (parts[0].includes('circle') || parts[0].includes('ellipse'))) {
-    colorStartIndex = 1;
-  }
-  
-  // Parse color stops
+  return [
+    [cos, -sin, 0.5 - 0.5 * cos + 0.5 * sin],
+    [sin, cos, 0.5 - 0.5 * sin - 0.5 * cos]
+  ] as Transform;
+}
+
+function calculateRadialGradientTransform(): Transform {
+  return [
+    [1, 0, 0],
+    [0, 1, 0]
+  ] as Transform;
+}
+
+function parseColorStops(colorParts: string[]): ColorStop[] {
   const gradientStops: ColorStop[] = [];
-  for (let i = colorStartIndex; i < parts.length; i++) {
-    const colorStop = parts[i].trim();
-    
-    // Extract color and position - handle rgb() followed by percentage
-    const colorMatch = colorStop.match(/(rgb\([^)]+\))\s+(\d+)%/);
+  
+  for (const colorStop of colorParts) {
+    const colorMatch = colorStop.trim().match(/(rgb\([^)]+\))\s+(\d+)%/);
     if (colorMatch) {
       const [, colorStr, positionStr] = colorMatch;
       const color = parseColor(colorStr);
@@ -559,18 +553,5 @@ export function parseRadialGradient(backgroundImage: string): GradientPaint | nu
     }
   }
   
-  if (gradientStops.length < 2) {
-    return null;
-  }
-  
-  const transform = [
-    [1, 0, 0],
-    [0, 1, 0]
-  ] as Transform;
-  
-  return {
-    type: 'GRADIENT_RADIAL',
-    gradientTransform: transform,
-    gradientStops
-  };
+  return gradientStops;
 }

@@ -163,42 +163,72 @@ export function calculateFigmaLayoutConfig(node: NodeData): {
   const display = node.display || 'block';
   
   if (display === 'flex') {
-    const flexDirection = node.flexDirection || 'row';
-    const layoutMode = flexDirection === 'column' ? 'VERTICAL' : 'HORIZONTAL';
-    const layoutWrap = (node.flexWrap === 'wrap' || node.flexWrap === 'wrap-reverse') ? 'WRAP' : 'NO_WRAP';
-    const itemSpacing = (typeof node.gap === 'number') ? node.gap : 0;
-    const counterAxisSpacing = layoutWrap === 'WRAP' ? itemSpacing : 0;
-    
-    return {
-      layoutMode,
-      primaryAxisSizingMode: 'AUTO',
-      counterAxisSizingMode: 'AUTO',
-      layoutWrap,
-      itemSpacing,
-      counterAxisSpacing
-    };
+    return calculateFlexConfig(node);
   } else if (display === 'grid') {
-    return {
-      layoutMode: 'GRID',
-      primaryAxisSizingMode: 'AUTO',
-      counterAxisSizingMode: 'AUTO',
-      layoutWrap: 'NO_WRAP',
-      itemSpacing: node.figmaGridColumnGap || 0,
-      counterAxisSpacing: node.figmaGridRowGap || 0
-    };
+    return calculateGridConfig(node);
   } else if (display === 'inline-block') {
-    // Buttons with text and padding need auto-layout for proper centering
-    if (node.type === 'BUTTON' && node.text && hasNonZeroPadding(node.padding)) {
-      return {
-        layoutMode: 'HORIZONTAL',
-        primaryAxisSizingMode: 'AUTO',
-        counterAxisSizingMode: 'AUTO',
-        layoutWrap: 'NO_WRAP',
-        itemSpacing: 0,
-        counterAxisSpacing: 0
-      };
-    }
-    
+    return calculateInlineBlockConfig(node);
+  } else if (display === 'block') {
+    return calculateBlockConfig(node);
+  } else {
+    return calculateDefaultConfig();
+  }
+}
+
+// === LAYOUT CONFIGURATION HELPERS ===
+
+function calculateFlexConfig(node: NodeData): {
+  layoutMode: 'VERTICAL' | 'HORIZONTAL';
+  primaryAxisSizingMode: 'AUTO';
+  counterAxisSizingMode: 'AUTO';
+  layoutWrap: 'NO_WRAP' | 'WRAP';
+  itemSpacing: number;
+  counterAxisSpacing: number;
+} {
+  const flexDirection = node.flexDirection || 'row';
+  const layoutMode = flexDirection === 'column' ? 'VERTICAL' : 'HORIZONTAL';
+  const layoutWrap = (node.flexWrap === 'wrap' || node.flexWrap === 'wrap-reverse') ? 'WRAP' : 'NO_WRAP';
+  const itemSpacing = (typeof node.gap === 'number') ? node.gap : 0;
+  const counterAxisSpacing = layoutWrap === 'WRAP' ? itemSpacing : 0;
+  
+  return {
+    layoutMode,
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    layoutWrap,
+    itemSpacing,
+    counterAxisSpacing
+  };
+}
+
+function calculateGridConfig(node: NodeData): {
+  layoutMode: 'GRID';
+  primaryAxisSizingMode: 'AUTO';
+  counterAxisSizingMode: 'AUTO';
+  layoutWrap: 'NO_WRAP';
+  itemSpacing: number;
+  counterAxisSpacing: number;
+} {
+  return {
+    layoutMode: 'GRID',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    layoutWrap: 'NO_WRAP',
+    itemSpacing: node.figmaGridColumnGap || 0,
+    counterAxisSpacing: node.figmaGridRowGap || 0
+  };
+}
+
+function calculateInlineBlockConfig(node: NodeData): {
+  layoutMode: 'HORIZONTAL';
+  primaryAxisSizingMode: 'AUTO';
+  counterAxisSizingMode: 'AUTO';
+  layoutWrap: 'NO_WRAP';
+  itemSpacing: number;
+  counterAxisSpacing: number;
+} {
+  // Buttons with text and padding need auto-layout for proper centering
+  if (node.type === 'BUTTON' && node.text && hasNonZeroPadding(node.padding)) {
     return {
       layoutMode: 'HORIZONTAL',
       primaryAxisSizingMode: 'AUTO',
@@ -207,27 +237,54 @@ export function calculateFigmaLayoutConfig(node: NodeData): {
       itemSpacing: 0,
       counterAxisSpacing: 0
     };
-  } else if (display === 'block') {
-    const isInlineBlockWrapper = node.children?.length === 1 && node.children[0].display === 'inline-block';
-    
-    return {
-      layoutMode: 'VERTICAL',
-      primaryAxisSizingMode: isInlineBlockWrapper ? 'AUTO' : (node.heightCSS === 'auto') ? 'AUTO' : 'FIXED',
-      counterAxisSizingMode: 'AUTO',
-      layoutWrap: 'NO_WRAP',
-      itemSpacing: 0,
-      counterAxisSpacing: 0
-    };
-  } else {
-    return {
-      layoutMode: 'NONE',
-      primaryAxisSizingMode: 'FIXED',
-      counterAxisSizingMode: 'FIXED',
-      layoutWrap: 'NO_WRAP',
-      itemSpacing: 0,
-      counterAxisSpacing: 0
-    };
   }
+  
+  return {
+    layoutMode: 'HORIZONTAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    layoutWrap: 'NO_WRAP',
+    itemSpacing: 0,
+    counterAxisSpacing: 0
+  };
+}
+
+function calculateBlockConfig(node: NodeData): {
+  layoutMode: 'VERTICAL';
+  primaryAxisSizingMode: 'AUTO' | 'FIXED';
+  counterAxisSizingMode: 'AUTO';
+  layoutWrap: 'NO_WRAP';
+  itemSpacing: number;
+  counterAxisSpacing: number;
+} {
+  const isInlineBlockWrapper = node.children?.length === 1 && node.children[0].display === 'inline-block';
+  
+  return {
+    layoutMode: 'VERTICAL',
+    primaryAxisSizingMode: isInlineBlockWrapper ? 'AUTO' : (node.heightCSS === 'auto') ? 'AUTO' : 'FIXED',
+    counterAxisSizingMode: 'AUTO',
+    layoutWrap: 'NO_WRAP',
+    itemSpacing: 0,
+    counterAxisSpacing: 0
+  };
+}
+
+function calculateDefaultConfig(): {
+  layoutMode: 'NONE';
+  primaryAxisSizingMode: 'FIXED';
+  counterAxisSizingMode: 'FIXED';
+  layoutWrap: 'NO_WRAP';
+  itemSpacing: number;
+  counterAxisSpacing: number;
+} {
+  return {
+    layoutMode: 'NONE',
+    primaryAxisSizingMode: 'FIXED',
+    counterAxisSizingMode: 'FIXED',
+    layoutWrap: 'NO_WRAP',
+    itemSpacing: 0,
+    counterAxisSpacing: 0
+  };
 }
 
 // === HELPER FUNCTIONS ===
