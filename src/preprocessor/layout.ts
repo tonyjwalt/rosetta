@@ -179,8 +179,8 @@ export function calculateFigmaLayoutConfig(node: NodeData): {
 
 function calculateFlexConfig(node: NodeData): {
   layoutMode: 'VERTICAL' | 'HORIZONTAL';
-  primaryAxisSizingMode: 'AUTO';
-  counterAxisSizingMode: 'AUTO';
+  primaryAxisSizingMode: 'AUTO' | 'FIXED';
+  counterAxisSizingMode: 'AUTO' | 'FIXED';
   layoutWrap: 'NO_WRAP' | 'WRAP';
   itemSpacing: number;
   counterAxisSpacing: number;
@@ -191,10 +191,24 @@ function calculateFlexConfig(node: NodeData): {
   const itemSpacing = (typeof node.gap === 'number') ? node.gap : 0;
   const counterAxisSpacing = layoutWrap === 'WRAP' ? itemSpacing : 0;
   
+  // Smart sizing mode detection to fix HUG vs STRETCH conflict
+  const hasExplicitWidth = node.width && node.widthCSS !== 'auto';
+  const hasExplicitHeight = node.height && node.heightCSS !== 'auto';
+  
+  // If container has explicit dimensions, use FIXED to allow children to stretch
+  // Otherwise use AUTO (HUG) to size based on content
+  const primaryAxisSizingMode = layoutMode === 'HORIZONTAL' 
+    ? (hasExplicitWidth ? 'FIXED' : 'AUTO')
+    : (hasExplicitHeight ? 'FIXED' : 'AUTO');
+    
+  const counterAxisSizingMode = layoutMode === 'HORIZONTAL'
+    ? (hasExplicitHeight ? 'FIXED' : 'AUTO') 
+    : (hasExplicitWidth ? 'FIXED' : 'AUTO');
+  
   return {
     layoutMode,
-    primaryAxisSizingMode: 'AUTO',
-    counterAxisSizingMode: 'AUTO',
+    primaryAxisSizingMode,
+    counterAxisSizingMode,
     layoutWrap,
     itemSpacing,
     counterAxisSpacing
