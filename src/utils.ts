@@ -1,5 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
+import { errorReporter, retryOnce } from './error-handler';
+
 // Font availability cache for performance optimization
 const fontCache = new Map<string, FontName>();
 
@@ -145,7 +147,7 @@ export function validateColor(color: string | undefined, fallback: string = '#00
     return color;
   }
   
-  console.warn(`Invalid color "${color}", using fallback "${fallback}"`);
+  errorReporter.reportFallback('validation', `Invalid color "${color}"`, color, fallback);
   return fallback;
 }
 
@@ -158,7 +160,7 @@ export function validateOpacity(opacity: number | string | undefined): number {
   const num = typeof opacity === 'string' ? parseFloat(opacity) : opacity;
   
   if (isNaN(num)) {
-    console.warn(`Invalid opacity "${opacity}", using 1`);
+    errorReporter.reportFallback('validation', `Invalid opacity "${opacity}"`, opacity, 1);
     return 1;
   }
   
@@ -178,7 +180,7 @@ export function validateDisplay(display: string | undefined): string {
     return display;
   }
   
-  console.warn(`Invalid display "${display}", using "block"`);
+  errorReporter.reportFallback('validation', `Invalid display "${display}"`, display, 'block');
   return 'block';
 }
 
@@ -194,7 +196,7 @@ export function validateBorderStyle(borderStyle: string | undefined): string {
     return borderStyle;
   }
   
-  console.warn(`Invalid border-style "${borderStyle}", using "solid"`);
+  errorReporter.reportFallback('validation', `Invalid border-style "${borderStyle}"`, borderStyle, 'solid');
   return 'solid';
 }
 
@@ -210,7 +212,7 @@ export function validateTextAlign(textAlign: string | undefined): string {
     return textAlign;
   }
   
-  console.warn(`Invalid text-align "${textAlign}", using "left"`);
+  errorReporter.reportFallback('validation', `Invalid text-align "${textAlign}"`, textAlign, 'left');
   return 'left';
 }
 
@@ -234,10 +236,11 @@ export function validateFontWeight(fontWeight: string | number | undefined): str
     const closest = weights.reduce((prev, curr) => 
       Math.abs(curr - num) < Math.abs(prev - num) ? curr : prev
     );
+    errorReporter.reportFallback('validation', `Invalid font-weight "${fontWeight}"`, fontWeight, String(closest));
     return String(closest);
   }
   
-  console.warn(`Invalid font-weight "${fontWeight}", using "400"`);
+  errorReporter.reportFallback('validation', `Invalid font-weight "${fontWeight}"`, fontWeight, '400');
   return '400';
 }
 
@@ -266,51 +269,63 @@ export async function validateFontAvailability(
       };
     }
     
-    try {
-      await figma.loadFontAsync({ family, style: fontStyle });
+    // Try to load font with retry mechanism
+    const loadResult = await retryOnce(
+      () => figma.loadFontAsync({ family, style: fontStyle }),
+      'font',
+      `Loading font "${family}" (${fontStyle})`
+    );
+    
+    if (loadResult !== null) {
       const result = { family, style: fontStyle };
-      
-      // Cache successful font loads
       fontCache.set(cacheKey, result);
+      
+      if (family !== primaryFont) {
+        errorReporter.reportFallback('font', `Font "${primaryFont}" not available`, primaryFont, family);
+      }
       
       return { 
         ...result, 
         fallbackUsed: family !== primaryFont 
       };
-    } catch (error) {
-      // Enhanced error handling - retry with Regular style for weight-specific failures
-      if (fontStyle !== 'Regular' && i === 0) {
-        try {
-          await figma.loadFontAsync({ family, style: 'Regular' });
-          const result = { family, style: 'Regular' };
-          fontCache.set(`${family}-Regular`, result);
-          
-          console.warn(`Font weight "${fontStyle}" not available for "${family}", using Regular`);
-          return { 
-            ...result, 
-            fallbackUsed: true 
-          };
-        } catch {
-          // Continue to next font in chain
-        }
-      }
+    }
+    
+    // Enhanced error handling - retry with Regular style for weight-specific failures
+    if (fontStyle !== 'Regular' && i === 0) {
+      const regularResult = await retryOnce(
+        () => figma.loadFontAsync({ family, style: 'Regular' }),
+        'font',
+        `Loading font "${family}" (Regular as fallback)`
+      );
       
-      // Log specific font loading failures for debugging
-      if (i === 0) {
-        console.warn(`Primary font "${family}" (${fontStyle}) not available, trying fallbacks`);
+      if (regularResult !== null) {
+        const result = { family, style: 'Regular' };
+        fontCache.set(`${family}-Regular`, result);
+        
+        errorReporter.reportFallback('font', `Font weight "${fontStyle}" not available for "${family}"`, fontStyle, 'Regular');
+        return { 
+          ...result, 
+          fallbackUsed: true 
+        };
       }
     }
   }
   
   // Final fallback to Inter Regular
   const finalFallback = { family: 'Inter', style: 'Regular' };
-  try {
-    await figma.loadFontAsync(finalFallback);
+  const interResult = await retryOnce(
+    () => figma.loadFontAsync(finalFallback),
+    'font',
+    'Loading Inter Regular as final fallback'
+  );
+  
+  if (interResult !== null) {
     fontCache.set('Inter-Regular', finalFallback);
-  } catch (error) {
-    console.error('Critical: Even Inter Regular font failed to load', error);
+  } else {
+    errorReporter.reportError('font', 'Critical: Even Inter Regular font failed to load');
   }
   
+  errorReporter.reportFallback('font', `All fonts in chain failed for "${primaryFont}"`, primaryFont, 'Inter');
   return { 
     ...finalFallback, 
     fallbackUsed: true 

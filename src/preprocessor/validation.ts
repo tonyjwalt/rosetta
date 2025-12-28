@@ -1,6 +1,7 @@
 import { NodeData } from '../types';
 import { validateColor, validateOpacity, validateDisplay, validateBorderStyle, validateTextAlign, validateFontWeight } from '../utils';
 import { VALIDATION, DIMENSIONS, BOUNDS } from '../constants';
+import { errorReporter } from '../error-handler';
 
 // === CIRCULAR REFERENCE DETECTION ===
 
@@ -50,14 +51,14 @@ export function validateBounds(node: NodeData): NodeData {
   
   if (typeof validated.width === 'number') {
     if (validated.width < 0 || validated.width > BOUNDS.MAX_DIMENSION) {
-      console.warn(`Width ${validated.width} out of bounds, using ${DIMENSIONS.DEFAULT_WIDTH}`);
+      errorReporter.reportFallback('validation', `Width ${validated.width} out of bounds`, validated.width, DIMENSIONS.DEFAULT_WIDTH);
       validated.width = DIMENSIONS.DEFAULT_WIDTH;
     }
   }
   
   if (typeof validated.height === 'number') {
     if (validated.height < 0 || validated.height > BOUNDS.MAX_DIMENSION) {
-      console.warn(`Height ${validated.height} out of bounds, using ${DIMENSIONS.DEFAULT_HEIGHT}`);
+      errorReporter.reportFallback('validation', `Height ${validated.height} out of bounds`, validated.height, DIMENSIONS.DEFAULT_HEIGHT);
       validated.height = DIMENSIONS.DEFAULT_HEIGHT;
     }
   }
@@ -83,19 +84,19 @@ function getNodeIdentifier(node: NodeData): string {
 
 function validateDimensions(node: NodeData): void {
   if (typeof node.width === 'number' && node.width < 0) {
-    console.warn(`Negative width ${node.width}, using ${DIMENSIONS.DEFAULT_WIDTH}`);
+    errorReporter.reportFallback('validation', `Negative width ${node.width}`, node.width, DIMENSIONS.DEFAULT_WIDTH);
     node.width = DIMENSIONS.DEFAULT_WIDTH;
   }
   if (typeof node.height === 'number' && node.height < 0) {
-    console.warn(`Negative height ${node.height}, using ${DIMENSIONS.DEFAULT_HEIGHT}`);
+    errorReporter.reportFallback('validation', `Negative height ${node.height}`, node.height, DIMENSIONS.DEFAULT_HEIGHT);
     node.height = DIMENSIONS.DEFAULT_HEIGHT;
   }
   if (typeof node.borderWidth === 'number' && node.borderWidth < 0) {
-    console.warn(`Negative border width ${node.borderWidth}, using 0`);
+    errorReporter.reportFallback('validation', `Negative border width ${node.borderWidth}`, node.borderWidth, 0);
     node.borderWidth = 0;
   }
   if (typeof node.borderRadius === 'number' && node.borderRadius < 0) {
-    console.warn(`Negative border radius ${node.borderRadius}, using 0`);
+    errorReporter.reportFallback('validation', `Negative border radius ${node.borderRadius}`, node.borderRadius, 0);
     node.borderRadius = 0;
   }
 }
@@ -103,14 +104,14 @@ function validateDimensions(node: NodeData): void {
 function validatePositionBounds(node: NodeData): void {
   if (typeof node.x === 'number') {
     if (node.x < BOUNDS.MIN_POSITION || node.x > BOUNDS.MAX_POSITION) {
-      console.warn(`X position ${node.x} out of bounds, using ${DIMENSIONS.DEFAULT_POSITION}`);
+      errorReporter.reportFallback('validation', `X position ${node.x} out of bounds`, node.x, DIMENSIONS.DEFAULT_POSITION);
       node.x = DIMENSIONS.DEFAULT_POSITION;
     }
   }
   
   if (typeof node.y === 'number') {
     if (node.y < BOUNDS.MIN_POSITION || node.y > BOUNDS.MAX_POSITION) {
-      console.warn(`Y position ${node.y} out of bounds, using ${DIMENSIONS.DEFAULT_POSITION}`);
+      errorReporter.reportFallback('validation', `Y position ${node.y} out of bounds`, node.y, DIMENSIONS.DEFAULT_POSITION);
       node.y = DIMENSIONS.DEFAULT_POSITION;
     }
   }
@@ -119,7 +120,7 @@ function validatePositionBounds(node: NodeData): void {
 function validateFontSizeBounds(node: NodeData): void {
   if (typeof node.fontSize === 'number') {
     if (node.fontSize < BOUNDS.MIN_FONT_SIZE || node.fontSize > BOUNDS.MAX_FONT_SIZE) {
-      console.warn(`Font size ${node.fontSize} out of bounds, using 16`);
+      errorReporter.reportFallback('validation', `Font size ${node.fontSize} out of bounds`, node.fontSize, 16);
       node.fontSize = 16;
     }
   }

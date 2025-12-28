@@ -5,6 +5,7 @@ import { createFrame, applyLayout, addTextNode, applyExternalLayout, createImage
 import { preprocessData } from './preprocessor/index';
 import { postProcessLayout } from './post-processor';
 import { toNumber } from './utils';
+import { errorReporter, safeExecute } from './error-handler';
 
 // ============================================================================
 // Debug
@@ -36,7 +37,9 @@ function requestData() {
         const rootData = JSON.parse(msg.jsonStr);
         await processData(rootData);
       } catch (error) {
-        figma.notify('Invalid JSON data. Please check your input.');
+        const message = error instanceof Error ? error.message : 'Unknown parsing error';
+        errorReporter.reportError('validation', `JSON parsing failed: ${message}`);
+        figma.notify(`Invalid JSON: ${message}`);
         figma.closePlugin();
       }
     }
@@ -48,23 +51,55 @@ function requestData() {
  * @param rootData - The root node data from JSON
  */
 async function processData(rootData: NodeData) {
-  // Normalize the data before processing
-  const normalizedData = preprocessData(rootData);
-  // Create main container frame on the Figma page
-  const mainFrame = figma.createFrame();
-  mainFrame.name = "Imported Component";
-  mainFrame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
-  figma.currentPage.appendChild(mainFrame);
+  errorReporter.reset();
   
-  // Process all top-level children
-  await processChildren(mainFrame, normalizedData);
-  
-  // Post-process to fix layout issues
-  postProcessLayout(mainFrame, normalizedData);
-  
-  // Focus on the created component and close plugin
-  figma.viewport.scrollAndZoomIntoView([mainFrame]);
-  figma.closePlugin();
+  try {
+    // Normalize the data before processing
+    const normalizedData = preprocessData(rootData);
+    
+    // Create main container frame on the Figma page
+    const mainFrame = await safeExecute(
+      () => {
+        const frame = figma.createFrame();
+        frame.name = "Imported Component";
+        frame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
+        figma.currentPage.appendChild(frame);
+        return frame;
+      },
+      'figma-api',
+      'Creating main container frame'
+    );
+    
+    if (!mainFrame) {
+      figma.notify('Failed to create main container');
+      figma.closePlugin();
+      return;
+    }
+    
+    errorReporter.incrementNodesCreated();
+    
+    // Process all top-level children with error handling
+    await processChildren(mainFrame, normalizedData);
+    
+    // Post-process to fix layout issues
+    await safeExecute(
+      () => postProcessLayout(mainFrame, normalizedData),
+      'layout',
+      'Post-processing layout'
+    );
+    
+    // Show summary and focus on created component
+    errorReporter.showSummary();
+    figma.viewport.scrollAndZoomIntoView([mainFrame]);
+    figma.closePlugin();
+    
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    errorReporter.reportError('figma-api', `Processing failed: ${message}`);
+    errorReporter.showSummary();
+    figma.notify(`Processing failed: ${message}`);
+    figma.closePlugin();
+  }
 }
 
 /**
@@ -73,44 +108,52 @@ async function processData(rootData: NodeData) {
  * @param parentNode - The parent Figma node to append to
  * @returns Promise<FrameNode | RectangleNode> - The created Figma node
  */
-async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode | RectangleNode> {
-  let newNode: FrameNode | RectangleNode;
+async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode | RectangleNode | null> {
+  const nodeContext = `${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}"`;
   
-  // Handle different node types
-  if (data.type === 'IMAGE_RECTANGLE') {
-    newNode = await createImageNode(data);
-    parentNode.appendChild(newNode);
-    return newNode;
-  } else if (data.type === 'SVG_ELEMENT') {
-    newNode = await createSVGNode(data);
-  } else {
-    // Route based on HTML tag for semantic handling
-    if (data.type === 'BUTTON') {
-      newNode = await createButtonNode(data);
-    } else if (data.type && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.type) !== -1) {
-      newNode = await createHeadingNode(data);
-    } else if (data.type === 'P') {
-      newNode = await createParagraphNode(data);
+  const newNode = await safeExecute(async () => {
+    let node: FrameNode | RectangleNode;
+    
+    // Handle different node types
+    if (data.type === 'IMAGE_RECTANGLE') {
+      node = await createImageNode(data);
+      parentNode.appendChild(node);
+      return node;
+    } else if (data.type === 'SVG_ELEMENT') {
+      node = await createSVGNode(data);
     } else {
-      // Default container (DIV or other elements)
-      newNode = await createContainerNode(data);
+      // Route based on HTML tag for semantic handling
+      if (data.type === 'BUTTON') {
+        node = await createButtonNode(data);
+      } else if (data.type && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.type) !== -1) {
+        node = await createHeadingNode(data);
+      } else if (data.type === 'P') {
+        node = await createParagraphNode(data);
+      } else {
+        // Default container (DIV or other elements)
+        node = await createContainerNode(data);
+      }
     }
+    
+    // Apply layout and styling
+    node = applyLayout(node as FrameNode, data);
+    node = await addTextNode(node as FrameNode, data);
+    
+    // Add to parent and apply external layout
+    parentNode.appendChild(node);
+    node = applyExternalLayout(node as FrameNode, data);
+    
+    return node;
+  }, 'figma-api', `Creating node: ${nodeContext}`);
+  
+  if (!newNode) {
+    errorReporter.reportSkip('figma-api', `Failed to create node: ${nodeContext}`);
+    return null;
   }
   
-  // 2. Set internal styles (color, border, radius, effects) - already done in createFrame
+  errorReporter.incrementNodesCreated();
   
-  // 3. Configure container rules (auto layout direction, padding, spacing)
-  newNode = applyLayout(newNode as FrameNode, data);
-  newNode = await addTextNode(newNode as FrameNode, data);
-  
-  // 4. Set external layout (fill, fixed, hug) AFTER adding to parent
-  // Add to parent after setting layout properties
-  parentNode.appendChild(newNode);
-
-  newNode = applyExternalLayout(newNode as FrameNode, data);
-  
-  
-  // 5. Process children (only for frame nodes)
+  // Process children (only for frame nodes)
   if (newNode.type === 'FRAME') {
     await processChildren(newNode as FrameNode, data);
   }
@@ -119,12 +162,13 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
 }
 
 /**
- * Processes child nodes
+ * Processes child nodes with error handling - continues on failures
  */
 async function processChildren(parentNode: FrameNode, parentData: NodeData) {
   if (!parentData.children) return;
   
-  for (const child of parentData.children) {    
+  for (const child of parentData.children) {
     await drawNode(child, parentNode);
+    // Continue processing even if individual child fails
   }
 }

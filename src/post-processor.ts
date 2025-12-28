@@ -1,6 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { NodeData } from './types';
+import { errorReporter, safeExecute } from './error-handler';
 
 /**
  * Post-processes the created Figma nodes to fix layout issues
@@ -8,8 +9,17 @@ import { NodeData } from './types';
  * @param originalData - The original JSON data for the node
  */
 export function postProcessLayout(figmaNode: FrameNode, originalData: NodeData): void {
-  fixFlexContainerSizing(figmaNode, originalData);
-  applyAbsolutePositioning(figmaNode, originalData);
+  safeExecute(
+    () => fixFlexContainerSizing(figmaNode, originalData),
+    'layout',
+    'Fixing flex container sizing'
+  );
+  
+  safeExecute(
+    () => applyAbsolutePositioning(figmaNode, originalData),
+    'layout', 
+    'Applying absolute positioning'
+  );
 }
 
 /**
@@ -20,24 +30,32 @@ function fixFlexContainerSizing(figmaNode: FrameNode, originalData: NodeData): v
   // Check if this node is a flex container with auto width that should fill
   if (originalData.display === 'flex' && (originalData.widthCSS === 'auto' || !originalData.widthCSS)) {
     if (figmaNode.layoutMode === 'HORIZONTAL' || figmaNode.layoutMode === 'VERTICAL') {
-      try {
-        figmaNode.layoutSizingHorizontal = 'FILL';
-      } catch (error) {
+      safeExecute(
+        () => {
+          figmaNode.layoutSizingHorizontal = 'FILL';
+        },
+        'layout',
+        `Setting flex container sizing for ${originalData.name || 'unnamed node'}`
+      ).then(() => {}, () => {
         // Fallback to older API if newer one fails
         figmaNode.layoutAlign = 'STRETCH';
-      }
+      });
     }
   }
   
   // Check if this node is a grid container that should fill width
   if (originalData.display === 'grid') {
     if (figmaNode.layoutMode === 'GRID') {
-      try {
-        figmaNode.layoutSizingHorizontal = 'FILL';
-      } catch (error) {
+      safeExecute(
+        () => {
+          figmaNode.layoutSizingHorizontal = 'FILL';
+        },
+        'layout',
+        `Setting grid container sizing for ${originalData.name || 'unnamed node'}`
+      ).then(() => {}, () => {
         // Fallback to older API if newer one fails
         figmaNode.layoutAlign = 'STRETCH';
-      }
+      });
     }
   }
   

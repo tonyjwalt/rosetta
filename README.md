@@ -15,6 +15,7 @@ json-to-layers/
 │   ├── main.ts       # Plugin entry point and orchestration
 │   ├── types.ts      # Type definitions
 │   ├── utils.ts      # Utility functions
+│   ├── error-handler.ts # Centralized error handling and reporting
 │   ├── node-factory.ts # Figma node creation
 │   ├── preprocessor/ # Data preprocessing modules
 │   │   ├── index.ts  # Main pipeline orchestration
@@ -72,7 +73,7 @@ json-to-layers/
 
 ### Architecture
 
-The plugin follows a clean 4-stage pipeline:
+The plugin follows a clean 4-stage pipeline with comprehensive error handling:
 
 1. **Preprocessing** (`preprocessor/`) - Modular data transformation pipeline:
    - `validation.ts` - Input validation and circular reference detection
@@ -83,8 +84,9 @@ The plugin follows a clean 4-stage pipeline:
 2. **Node Creation** (`node-factory.ts`) - Creates Figma nodes with initial styling and layout
 3. **Tree Building** (`main.ts`) - Orchestrates the recursive node creation process
 4. **Post-processing** (`post-processor.ts`) - Applies layout fixes after the entire tree is built
+5. **Error Handling** (`error-handler.ts`) - Centralized error reporting and graceful degradation
 
-This architecture ensures reliable flex container sizing and clean separation of concerns.
+This architecture ensures reliable flex container sizing, clean separation of concerns, and robust error recovery.
 
 #### Design Principle: Smart Preprocessing, Simple Node Creation
 
@@ -96,12 +98,23 @@ The modular `preprocessor/` directory handles all business logic, data transform
 - **Debuggability**: Preprocessed data can be inspected and validated before Figma operations
 - **Modularity**: 6 focused modules (50-200 lines each) instead of 1 monolithic file (1000+ lines)
 
+### Error Handling & Reliability
+
+- **Philosophy**: "Create as close to the capture as possible, let user finish manually if needed"
+- **Graceful Degradation**: Continue processing on failures, collect issues, show summary
+- **Debug Mode**: Verbose logging and detailed error context for development
+- **Production Mode**: User-friendly messages and essential warnings only
+- **Fallback System**: Font fallbacks, validation fallbacks, retry mechanisms
+- **Final Summary**: Shows nodes created vs issues encountered
+
 ### Debug Mode
 
 - **Development builds** (`npm run build:dev` or `npm run watch`) include sample debug data and skip the UI
 - **Production builds** (`npm run build`) show the normal UI for JSON input
 - Debug mode is controlled by `NODE_ENV` environment variable
 - **Debug Output**: Preprocessor logs transformed data to console for inspection and testing
+- **Error Tracking**: Comprehensive issue collection and reporting in debug mode
+- **Fallback Notifications**: Always shows when fallback values are used
 
 ## Roadmap
 

@@ -4,6 +4,23 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 
 ## File Overview
 
+### `error-handler.ts` - Centralized Error System
+**Purpose**: Centralized error reporting and graceful degradation
+**Responsibilities**:
+- Issue collection and categorization (fallbacks, warnings, errors, skips)
+- Debug vs production mode logging with centralized flag logic
+- Final summary reporting (nodes created vs issues encountered)
+- Retry mechanisms for transient failures (font loading)
+- User notifications and actionable error messages
+
+**Key Functions**:
+- `errorReporter.reportFallback()` - Log fallback usage with original/fallback values
+- `errorReporter.reportWarning()` - Log warnings for recoverable issues
+- `errorReporter.reportError()` - Log errors for failed operations
+- `errorReporter.showSummary()` - Display final processing summary
+- `safeExecute()` - Execute functions with error handling and fallbacks
+- `retryOnce()` - Retry operations once before failing
+
 ### `main.ts` - Plugin Orchestrator
 **Purpose**: Main entry point and orchestration logic
 **Responsibilities**:
@@ -97,6 +114,11 @@ Raw DOM JSON → Preprocessor Modules → Node Factory → Post-Processor → Re
                   - Resolve layout      - Apply      positioning
                   - Optimize nodes      styles       - Constraints
                   - Convert CSS         - Add text   - Layout fixes
+
+                  Error Handling (Cross-cutting):
+                  - Collect issues at each stage
+                  - Continue on failures with fallbacks
+                  - Show final summary with statistics
 ```
 
 ## Order of Operations (Figma Best Practices)

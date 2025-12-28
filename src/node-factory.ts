@@ -16,6 +16,7 @@
 
 import { NodeData } from './types';
 import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient } from './utils';
+import { errorReporter, safeExecute } from './error-handler';
 
 export async function createButtonNode(data: NodeData): Promise<FrameNode> {
   const frame = await createFrame(data);
@@ -250,56 +251,55 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
 export async function addTextNode(frame: FrameNode, data: NodeData): Promise<FrameNode> {
   if (!data.text) return frame;
   
-  const textNode = figma.createText();
-  
-  try {
+  const textNode = await safeExecute(async () => {
+    const node = figma.createText();
+    
     // Use improved font fallback chain from preprocessor
     const fontFamily = data.fontFamily || 'Inter';
     const fontWeight = data.fontWeight || '400';
     const validFont = await validateFontAvailability(fontFamily, fontWeight);
     
-    // Provide user feedback for font fallbacks
-    if (validFont.fallbackUsed) {
-      console.warn(`Font fallback: "${fontFamily}" → "${validFont.family}" (${validFont.style})`);
+    node.fontName = { family: validFont.family, style: validFont.style };
+    node.characters = data.text || '';
+    
+    return node;
+  }, 'figma-api', `Creating text node: "${data.text.substring(0, 30)}..."`);
+  
+  if (!textNode) {
+    errorReporter.reportSkip('figma-api', `Failed to create text node for: "${data.text}"`);
+    return frame;
+  }
+  
+  // Apply text properties with error handling
+  await safeExecute(() => {
+    textNode.fontSize = data.fontSize as number; // Guaranteed by preprocessor
+    
+    // Letter spacing
+    if (data.letterSpacing !== undefined) {
+      textNode.letterSpacing = { value: data.letterSpacing as number, unit: "PIXELS" };
     }
     
-    textNode.fontName = { family: validFont.family, style: validFont.style };
-    textNode.characters = data.text;
-  } catch (error) {
-    // Final fallback to Inter Regular with user notification
-    console.error(`Font loading failed for "${data.fontFamily}", using Inter Regular`);
-    await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-    textNode.fontName = { family: "Inter", style: "Regular" };
-    textNode.characters = data.text;
-  }
-  
-  textNode.fontSize = data.fontSize as number; // Guaranteed by preprocessor
-  
-  // Letter spacing
-  if (data.letterSpacing !== undefined) {
-    textNode.letterSpacing = { value: data.letterSpacing as number, unit: "PIXELS" };
-  }
-  
-  // Line height - use preprocessed Figma format
-  if (data.lineHeightFigma) {
-    textNode.lineHeight = data.lineHeightFigma;
-  }
-  
-  // Text color - guaranteed by preprocessor
-  const textColor = parseColor(data.color!);
-  textNode.fills = [{ type: 'SOLID', color: textColor }];
-  
-  // Text alignment - use preprocessed Figma format
-  if (data.textAlignFigma) {
-    textNode.textAlignHorizontal = data.textAlignFigma;
-  }
-  textNode.textAlignVertical = "CENTER";
-  textNode.textAutoResize = "WIDTH_AND_HEIGHT";
-  
-  // Text decoration - use preprocessed Figma format
-  if (data.textDecorationFigma) {
-    textNode.textDecoration = data.textDecorationFigma;
-  }
+    // Line height - use preprocessed Figma format
+    if (data.lineHeightFigma) {
+      textNode.lineHeight = data.lineHeightFigma;
+    }
+    
+    // Text color - guaranteed by preprocessor
+    const textColor = parseColor(data.color!);
+    textNode.fills = [{ type: 'SOLID', color: textColor }];
+    
+    // Text alignment - use preprocessed Figma format
+    if (data.textAlignFigma) {
+      textNode.textAlignHorizontal = data.textAlignFigma;
+    }
+    textNode.textAlignVertical = "CENTER";
+    textNode.textAutoResize = "WIDTH_AND_HEIGHT";
+    
+    // Text decoration - use preprocessed Figma format
+    if (data.textDecorationFigma) {
+      textNode.textDecoration = data.textDecorationFigma;
+    }
+  }, 'figma-api', 'Applying text properties');
   
   frame.appendChild(textNode);
   return frame;
