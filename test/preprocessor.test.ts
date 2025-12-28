@@ -1,4 +1,4 @@
-import { preprocessData } from '../src/preprocessor';
+import { preprocessData } from '../src/preprocessor/index';
 import { NodeData } from '../src/types';
 
 describe('preprocessData', () => {
@@ -94,7 +94,7 @@ describe('preprocessData', () => {
     expect(result.float).toBeUndefined();
   });
 
-  test('converts inline-block to block', () => {
+  test('preserves inline-block display', () => {
     const input: NodeData = {
       type: 'DIV',
       display: 'inline-block',
@@ -103,7 +103,8 @@ describe('preprocessData', () => {
     };
 
     const result = preprocessData(input);
-    expect(result.display).toBe('block');
+    expect(result.display).toBe('inline-block');
+    expect(result.figmaLayoutMode).toBe('HORIZONTAL');
   });
 
   test('wraps nodes with margins in wrapper', () => {

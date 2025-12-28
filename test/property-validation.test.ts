@@ -1,4 +1,4 @@
-import { preprocessData } from '../src/preprocessor';
+import { preprocessData } from '../src/preprocessor/index';
 
 describe('Property Validation', () => {
   it('should validate and fix invalid colors', () => {

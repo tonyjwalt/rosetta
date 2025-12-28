@@ -1,4 +1,4 @@
-import { preprocessData } from '../src/preprocessor';
+import { preprocessData } from '../src/preprocessor/index';
 import type { NodeData } from '../src/types';
 
 describe('Flex Margin Integration Tests', () => {

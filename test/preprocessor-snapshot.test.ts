@@ -1,4 +1,4 @@
-import { preprocessData } from '../src/preprocessor';
+import { preprocessData } from '../src/preprocessor/index';
 import * as fs from 'fs';
 import * as path from 'path';
 

@@ -9,7 +9,13 @@
 - **Pipeline**: Preprocessor → Node-Factory → Post-Processor → Ready in Figma
 
 ### Key Modules
-1. **`src/preprocessor.ts`**: Data transformation and business logic
+1. **`src/preprocessor/`**: Modular data transformation pipeline:
+   - `index.ts` - Main pipeline orchestration (preprocessData function)
+   - `validation.ts` - Input validation, bounds checking, circular reference detection
+   - `units.ts` - CSS unit conversion (convertUnits, parseValueAndUnit)
+   - `layout.ts` - Layout conflict resolution, positioning normalization
+   - `optimization.ts` - Node optimization, margin collapse, text merging
+   - `css-conversion.ts` - CSS-to-Figma property mapping (alignment, colors)
 2. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
 3. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
 4. **`src/utils.ts`**: Centralized utility functions (98.36% test coverage)
@@ -122,7 +128,13 @@ npm run lint     # ESLint
 ```
 json-to-layers/
 ├── src/                    # Source modules (see src/README.md for details)
-│   ├── preprocessor.ts     # Data transformation pipeline
+│   ├── preprocessor/       # Modular data transformation pipeline
+│   │   ├── index.ts        # Main pipeline orchestration
+│   │   ├── validation.ts   # Input validation and bounds checking
+│   │   ├── units.ts        # CSS unit conversion functions
+│   │   ├── layout.ts       # Layout conflict resolution
+│   │   ├── optimization.ts # Node optimization and merging
+│   │   └── css-conversion.ts # CSS-to-Figma property mapping
 │   ├── node-factory.ts     # Figma node creation
 │   ├── post-processor.ts   # Layout relationships
 │   ├── utils.ts           # Centralized utilities
@@ -143,7 +155,7 @@ json-to-layers/
 
 ### Common Tasks
 - **Add new utility function**: Add to `src/utils.ts` + test in `test/utils.test.ts`
-- **Modify architecture**: Check `src/README.md` for correct module, follow separation of concerns
+- **Modify preprocessing logic**: Check appropriate module in `src/preprocessor/` directory
 - **Fix build errors**: Check for duplicate functions, centralize in utils.ts
 - **Update types**: Modify `src/types.ts` for new CSS properties
 

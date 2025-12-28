@@ -16,7 +16,13 @@ json-to-layers/
 │   ├── types.ts      # Type definitions
 │   ├── utils.ts      # Utility functions
 │   ├── node-factory.ts # Figma node creation
-│   ├── preprocessor.ts # Data preprocessing
+│   ├── preprocessor/ # Data preprocessing modules
+│   │   ├── index.ts  # Main pipeline orchestration
+│   │   ├── validation.ts # Input validation and bounds checking
+│   │   ├── units.ts  # CSS unit conversion functions
+│   │   ├── layout.ts # Layout conflict resolution
+│   │   ├── optimization.ts # Node optimization and merging
+│   │   └── css-conversion.ts # CSS-to-Figma property mapping
 │   └── post-processor.ts # Layout fixes after tree construction
 ├── extractor/        # DOM extraction script
 │   ├── README.md     # Extractor documentation
@@ -68,7 +74,12 @@ json-to-layers/
 
 The plugin follows a clean 4-stage pipeline:
 
-1. **Preprocessing** (`preprocessor.ts`) - Normalizes JSON data, handles margins, optimizes layout
+1. **Preprocessing** (`preprocessor/`) - Modular data transformation pipeline:
+   - `validation.ts` - Input validation and circular reference detection
+   - `units.ts` - CSS unit conversion (px, %, em, rem, vw, vh)
+   - `layout.ts` - Layout conflict resolution and positioning
+   - `optimization.ts` - Node optimization and margin collapse
+   - `css-conversion.ts` - CSS-to-Figma property mapping
 2. **Node Creation** (`node-factory.ts`) - Creates Figma nodes with initial styling and layout
 3. **Tree Building** (`main.ts`) - Orchestrates the recursive node creation process
 4. **Post-processing** (`post-processor.ts`) - Applies layout fixes after the entire tree is built
@@ -77,12 +88,13 @@ This architecture ensures reliable flex container sizing and clean separation of
 
 #### Design Principle: Smart Preprocessing, Simple Node Creation
 
-The `preprocessor.ts` handles all business logic, data transformations, and defaults, while `node-factory.ts` remains focused purely on Figma API calls. This separation ensures:
+The modular `preprocessor/` directory handles all business logic, data transformations, and defaults, while `node-factory.ts` remains focused purely on Figma API calls. This separation ensures:
 
-- **Testability**: Complex logic is isolated in the preprocessor where it can be easily unit tested
-- **Maintainability**: Node factory stays simple and focused on Figma-specific operations
+- **Testability**: Complex logic is isolated in focused modules where it can be easily unit tested
+- **Maintainability**: Each module has a single responsibility (validation, units, layout, etc.)
 - **Reliability**: All data normalization happens before node creation, reducing edge cases
 - **Debuggability**: Preprocessed data can be inspected and validated before Figma operations
+- **Modularity**: 6 focused modules (50-200 lines each) instead of 1 monolithic file (1000+ lines)
 
 ### Debug Mode
 

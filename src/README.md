@@ -18,18 +18,23 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - `processChildren()` - Child node processing and positioning
 - `requestData()` - UI interaction handling
 
-### `preprocessor.ts` - Data Normalization
-**Purpose**: Transforms raw DOM data into Figma-optimized structure
+### `preprocessor/` - Modular Data Transformation Pipeline
+**Purpose**: Transforms raw DOM data into Figma-optimized structure through focused modules
 **Responsibilities**:
-- CSS margin collapse simulation
-- Margin-to-wrapper conversion (creates transparent wrapper nodes)
-- Data structure optimization for Figma's layout system
-- Recursive tree processing
+- **`index.ts`**: Main pipeline orchestration and data flow coordination
+- **`validation.ts`**: Input validation, circular reference detection, bounds checking
+- **`units.ts`**: CSS unit conversion (px, %, em, rem, vw, vh) with parent context
+- **`layout.ts`**: Layout conflict resolution, positioning normalization, Figma layout configuration
+- **`optimization.ts`**: Node optimization, margin collapse simulation, text merging, layer naming
+- **`css-conversion.ts`**: CSS-to-Figma property mapping (colors, fonts, alignment)
 
 **Key Functions**:
-- `normalizeData()` - Main normalization pipeline
-- `collapseMargins()` - Handles CSS margin collapse between adjacent elements
-- `normalizeNode()` - Wraps nodes with margins in transparent containers
+- `preprocessData()` - Main preprocessing pipeline coordinator (index.ts)
+- `validateInput()` - Input validation and circular reference detection (validation.ts)
+- `convertUnits()` - CSS unit conversion with parent context (units.ts)
+- `resolveLayoutConflicts()` - Layout conflict resolution (layout.ts)
+- `collapseMargins()` - CSS margin collapse simulation (optimization.ts)
+- `convertCSSToFigma()` - CSS property mapping (css-conversion.ts)
 
 ### `node-factory.ts` - Figma Node Creation
 **Purpose**: Creates and configures Figma nodes with proper styling
@@ -84,15 +89,14 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 ## Data Flow
 
 ```
-Raw DOM JSON → Preprocessor → Node Factory → Post-Processor → Ready in Figma
-     ↓              ↓             ↓              ↓             ↓
-1. Extract     2. Normalize   3. Create      4. Adjust     5. Complete
-   from DOM       - Collapse     & Add to     Relationships   Layout
-                  margins        Figma        - Absolute
-                  - Wrap         - Apply      positioning
-                  margins        styles       - Constraints
-                  - Convert      - Add text   - Layout fixes
-                  units
+Raw DOM JSON → Preprocessor Modules → Node Factory → Post-Processor → Ready in Figma
+     ↓              ↓                    ↓              ↓             ↓
+1. Extract     2. Modular Pipeline    3. Create      4. Adjust     5. Complete
+   from DOM       - Validate input      & Add to     Relationships   Layout
+                  - Convert units       Figma        - Absolute
+                  - Resolve layout      - Apply      positioning
+                  - Optimize nodes      styles       - Constraints
+                  - Convert CSS         - Add text   - Layout fixes
 ```
 
 ## Order of Operations (Figma Best Practices)
@@ -110,10 +114,10 @@ The `drawNode()` function follows Figma's recommended node creation sequence:
 ### The Golden Rule
 > **If it requires knowledge of parent or sibling nodes, it belongs in post-processor. If it's an intrinsic property of the node itself, it belongs in node-factory.**
 
-### Preprocessor → Node-Factory → Post-Processor Pipeline
+### Preprocessor Modules → Node-Factory → Post-Processor Pipeline
 
-**Preprocessor**: Data transformation and business logic
-- ✅ CSS unit conversion, layout conflict resolution, data normalization
+**Preprocessor Modules**: Modular data transformation and business logic
+- ✅ CSS unit conversion, layout conflict resolution, data normalization (6 focused modules)
 - ✅ Generate Figma-ready properties (figmaLayoutMode, textAlignFigma, etc.)
 - ❌ Never touches Figma API
 

@@ -2,7 +2,7 @@
 
 import { NodeData } from './types';
 import { createFrame, applyLayout, addTextNode, applyExternalLayout, createImageNode, createSVGNode, createButtonNode, createHeadingNode, createParagraphNode, createContainerNode } from './node-factory';
-import { preprocessData } from './preprocessor';
+import { preprocessData } from './preprocessor/index';
 import { postProcessLayout } from './post-processor';
 import { toNumber } from './utils';
 

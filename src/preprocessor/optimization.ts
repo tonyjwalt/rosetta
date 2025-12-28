@@ -1,0 +1,391 @@
+import { NodeData, BoxModel } from '../types';
+import { toNumber, isTransparent, isPositiveNumber } from '../utils';
+import { PLACEHOLDER_COLORS, TEXT } from '../constants';
+import { calculateFigmaLayoutConfig } from './layout';
+
+// === MARGIN COLLAPSE ===
+
+export function collapseMargins(node: NodeData): NodeData {
+  if (!node.children || node.children.length < 2) {
+    if (node.children) {
+      node.children = node.children.map(child => collapseMargins(child));
+    }
+    return node;
+  }
+  
+  const processedChildren = [...node.children];
+  
+  for (let i = 0; i < processedChildren.length - 1; i++) {
+    const current = processedChildren[i];
+    const next = processedChildren[i + 1];
+    
+    if (current.margin && next.margin) {
+      const currentBottom = toNumber(current.margin.bottom);
+      const nextTop = toNumber(next.margin.top);
+      
+      if (currentBottom > 0 && nextTop > 0) {
+        const collapsedMargin = Math.max(currentBottom, nextTop);
+        
+        if (currentBottom >= nextTop) {
+          current.margin.bottom = collapsedMargin;
+          next.margin.top = 0;
+        } else {
+          current.margin.bottom = 0;
+          next.margin.top = collapsedMargin;
+        }
+      }
+    }
+  }
+  
+  processedChildren.forEach(child => collapseMargins(child));
+  
+  return { ...node, children: processedChildren };
+}
+
+// === TEXT NODE MERGING ===
+
+export function mergeAdjacentTextNodes(node: NodeData): NodeData {
+  if (!node.children || node.children.length < 2) {
+    if (node.children) {
+      node.children = node.children.map(child => mergeAdjacentTextNodes(child));
+    }
+    return node;
+  }
+  
+  const mergedChildren: NodeData[] = [];
+  let i = 0;
+  
+  while (i < node.children.length) {
+    const current = node.children[i];
+    
+    if (isTextNode(current)) {
+      const mergeGroup = [current];
+      let j = i + 1;
+      
+      while (j < node.children.length && canMergeTextNodes(current, node.children[j])) {
+        mergeGroup.push(node.children[j]);
+        j++;
+      }
+      
+      if (mergeGroup.length > 1) {
+        const mergedNode = createMergedTextNode(mergeGroup);
+        mergedChildren.push(mergeAdjacentTextNodes(mergedNode));
+      } else {
+        mergedChildren.push(mergeAdjacentTextNodes(current));
+      }
+      
+      i = j;
+    } else {
+      mergedChildren.push(mergeAdjacentTextNodes(current));
+      i++;
+    }
+  }
+  
+  return { ...node, children: mergedChildren };
+}
+
+// === PSEUDO ELEMENTS ===
+
+export function processPseudoElements(node: NodeData): NodeData {
+  const processed = { ...node };
+  
+  if (processed.pseudoElements && processed.pseudoElements.length > 0) {
+    const pseudoChildren: NodeData[] = [];
+    
+    const beforeElements = processed.pseudoElements.filter(p => p.type === 'PSEUDO_BEFORE');
+    beforeElements.forEach(pseudo => {
+      pseudoChildren.push(createPseudoNode(pseudo));
+    });
+    
+    if (processed.children) {
+      pseudoChildren.push(...processed.children);
+    }
+    
+    const afterElements = processed.pseudoElements.filter(p => p.type === 'PSEUDO_AFTER');
+    afterElements.forEach(pseudo => {
+      pseudoChildren.push(createPseudoNode(pseudo));
+    });
+    
+    processed.children = pseudoChildren;
+    delete processed.pseudoElements;
+  }
+  
+  if (processed.children) {
+    processed.children = processed.children.map(child => processPseudoElements(child));
+  }
+  
+  return processed;
+}
+
+// === IMAGE OPTIMIZATION ===
+
+export function optimizeImages(node: NodeData): NodeData {
+  const processed = { ...node };
+  
+  if (processed.imageData) {
+    processed.type = 'IMAGE_RECTANGLE';
+    processed.imageSrc = processed.imageData.src;
+    processed.imageAlt = processed.imageData.alt;
+    processed.imagePlaceholderColor = PLACEHOLDER_COLORS.IMAGE;
+    delete processed.imageData;
+  }
+  
+  if (processed.backgroundImage && processed.backgroundImage.includes('url(')) {
+    const urlMatch = processed.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
+    if (urlMatch) {
+      processed.backgroundImageSrc = urlMatch[1];
+      processed.backgroundImagePlaceholderColor = PLACEHOLDER_COLORS.BACKGROUND_IMAGE;
+      if (!processed.type || processed.type === 'DIV') {
+        processed.type = 'BACKGROUND_IMAGE';
+      }
+    }
+  }
+  
+  if (processed.type === 'SVG') {
+    if (isTransparent(processed.backgroundColor || '')) {
+      processed.backgroundColor = PLACEHOLDER_COLORS.SVG;
+      processed.figmaPlaceholder = true;
+    }
+  }
+  
+  if (processed.children) {
+    processed.children = processed.children.map(child => optimizeImages(child));
+  }
+  
+  return processed;
+}
+
+// === NODE NORMALIZATION ===
+
+export function normalizeNode(node: NodeData): NodeData {
+  let normalizedNode = { ...node };
+  
+  const margin = node.margin;
+  const hasMargin = margin && (margin.top || margin.right || margin.bottom || margin.left);
+  
+  if (hasMargin) {
+    const nodeWithoutMargin = {
+      ...normalizedNode,
+      x: 0,
+      y: 0
+    };
+    
+    delete nodeWithoutMargin.margin;
+    
+    if (nodeWithoutMargin.children) {
+      nodeWithoutMargin.children = nodeWithoutMargin.children.map(child => normalizeNode(child));
+    }
+    
+    const wrapper: NodeData = {
+      type: `${node.type || 'DIV'}_WRAPPER`,
+      x: node.x,
+      y: node.y,
+      width: node.width,
+      height: node.height,
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      display: 'block',
+      padding: margin,
+      parentDisplay: node.parentDisplay,
+      widthCSS: node.widthCSS,
+      heightCSS: node.heightCSS,
+      flexGrow: node.flexGrow,
+      flexShrink: node.flexShrink,
+      children: [nodeWithoutMargin]
+    };
+    
+    const layoutConfig = calculateFigmaLayoutConfig(wrapper);
+    wrapper.figmaLayoutMode = layoutConfig.layoutMode;
+    wrapper.figmaPrimaryAxisSizingMode = layoutConfig.primaryAxisSizingMode;
+    wrapper.figmaCounterAxisSizingMode = layoutConfig.counterAxisSizingMode;
+    wrapper.figmaLayoutWrap = layoutConfig.layoutWrap;
+    wrapper.figmaItemSpacing = layoutConfig.itemSpacing;
+    wrapper.figmaCounterAxisSpacing = layoutConfig.counterAxisSpacing;
+    
+    return wrapper;
+  }
+  
+  if (normalizedNode.children) {
+    normalizedNode.children = normalizedNode.children.map(child => normalizeNode(child));
+  }
+  
+  return normalizedNode;
+}
+
+// === LAYER NAME GENERATION ===
+
+export function generateLayerNames(node: NodeData): NodeData {
+  const named = { ...node };
+  
+  if (!named.name) {
+    named.name = generateNodeName(named);
+  }
+  
+  if (named.children) {
+    named.children = named.children.map(child => generateLayerNames(child));
+  }
+  
+  return named;
+}
+
+export function generateNodeName(node: NodeData): string {
+  if (node.text) {
+    const text = node.text.trim();
+    if (text.length > TEXT.TRUNCATION_LENGTH) {
+      return text.substring(0, TEXT.TRUNCATION_LENGTH) + '...';
+    }
+    return text || 'Text';
+  }
+  
+  if (node.display === 'flex') {
+    const direction = node.flexDirection === 'column' ? 'Column' : 'Row';
+    return `${direction} Container`;
+  }
+
+  if (node.display === 'grid') {
+    return `Grid Container`;
+  }
+  
+  if (node.type === 'BUTTON') return 'Button';
+  if (node.type === 'IMAGE_RECTANGLE') {
+    const baseName = node.imageAlt || 'Image';
+    return node.imageSrc ? `${baseName} (${node.imageSrc})` : baseName;
+  }
+  if (node.type === 'SVG') return 'SVG Element';
+  if (node.type?.includes('_WRAPPER')) return 'Wrapper';
+  if (node.isGridItem) return `Grid Item`;
+  if (node.backgroundColor && !isTransparent(node.backgroundColor)) return 'Background';
+  if (isPositiveNumber(node.borderWidth)) return 'Border Box';
+  
+  return node.type || 'Container';
+}
+
+// === LAYOUT OPTIMIZATION ===
+
+export function optimizeLayout(node: NodeData, isRoot: boolean = false): NodeData {
+  if (isRoot) {
+    if (node.children) {
+      node.children = node.children.map(child => optimizeLayout(child, false));
+    }
+    return node;
+  }
+  
+  if (node.children) {
+    node.children = node.children.map(child => optimizeLayout(child, false));
+  }
+  
+  if (canFlattenNode(node)) {
+    const child = node.children![0];
+    return {
+      ...child,
+      x: toNumber(child.x) + toNumber(node.x),
+      y: toNumber(child.y) + toNumber(node.y),
+      parentDisplay: node.parentDisplay
+    };
+  }
+  
+  return node;
+}
+
+// === HELPER FUNCTIONS ===
+
+function isTextNode(node: NodeData): boolean {
+  return !!(node.text && node.text.trim());
+}
+
+function canMergeTextNodes(node1: NodeData, node2: NodeData): boolean {
+  if (!isTextNode(node1) || !isTextNode(node2)) return false;
+  if (node1.children?.length || node2.children?.length) return false;
+  
+  const textProperties = [
+    'color', 'fontSize', 'fontFamily', 'fontStyle', 'fontWeight',
+    'textAlign', 'lineHeight', 'letterSpacing', 'textDecoration', 'textTransform'
+  ] as const;
+  
+  for (const prop of textProperties) {
+    if (node1[prop] !== node2[prop]) return false;
+  }
+  
+  const visualProperties = [
+    'backgroundColor', 'borderWidth', 'borderColor', 'borderStyle',
+    'borderRadius', 'opacity', 'boxShadow', 'textShadow'
+  ] as const;
+  
+  for (const prop of visualProperties) {
+    if (node1[prop] !== node2[prop]) return false;
+  }
+  
+  if (node1.display !== node2.display ||
+      node1.position !== node2.position ||
+      node1.zIndex !== node2.zIndex) return false;
+  
+  if (node1.x !== node2.x || node1.y !== node2.y ||
+      node1.width !== node2.width || node1.height !== node2.height) return false;
+  
+  if (!areBoxModelsEqual(node1.padding, node2.padding) ||
+      !areBoxModelsEqual(node1.margin, node2.margin)) return false;
+  
+  return true;
+}
+
+function createMergedTextNode(nodes: NodeData[]): NodeData {
+  const first = nodes[0];
+  const mergedText = nodes.map(node => node.text || '').join('');
+  
+  return {
+    ...first,
+    text: mergedText,
+    name: generateNodeName({ ...first, text: mergedText })
+  };
+}
+
+function createPseudoNode(pseudo: any): NodeData {
+  return {
+    type: pseudo.type,
+    text: pseudo.content,
+    color: pseudo.color,
+    fontSize: pseudo.fontSize,
+    fontFamily: pseudo.fontFamily,
+    fontWeight: pseudo.fontWeight,
+    backgroundColor: pseudo.backgroundColor,
+    width: pseudo.width,
+    height: pseudo.height,
+    display: pseudo.display || 'inline',
+    position: pseudo.position || 'static',
+    x: 0,
+    y: 0
+  };
+}
+
+function canFlattenNode(node: NodeData): boolean {
+  if (!node.children || node.children.length !== 1) return false;
+  if (node.parentDisplay === 'flex') return false;
+  if (node.display === 'flex') return false;
+  if (node.position === 'absolute' || node.position === 'relative') return false;
+  if (hasVisualProperties(node)) return false;
+  if (node.type?.includes('_WRAPPER')) return false;
+  if (node.text) return false;
+  
+  return true;
+}
+
+function hasVisualProperties(node: NodeData): boolean {
+  return !!(node.backgroundColor && !isTransparent(node.backgroundColor)) ||
+         isPositiveNumber(node.borderWidth) ||
+         !!(node.boxShadow) ||
+         !!(node.opacity && node.opacity < 1) ||
+         isPositiveNumber(node.borderRadius) ||
+         !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left)) ||
+         !!(node.imageSrc) ||
+         !!(node.backgroundImageSrc) ||
+         !!(node.svgContent);
+}
+
+function areBoxModelsEqual(box1?: BoxModel, box2?: BoxModel): boolean {
+  if (!box1 && !box2) return true;
+  if (!box1 || !box2) return false;
+  
+  return box1.top === box2.top &&
+         box1.right === box2.right &&
+         box1.bottom === box2.bottom &&
+         box1.left === box2.left;
+}

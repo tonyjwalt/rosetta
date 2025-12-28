@@ -1,4 +1,4 @@
-import { preprocessData } from '../src/preprocessor';
+import { preprocessData } from '../src/preprocessor/index';
 import { NodeData } from '../src/types';
 
 describe('Overflow Handling', () => {

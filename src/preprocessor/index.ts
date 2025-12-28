@@ -1,0 +1,253 @@
+/**
+ * Preprocessor - Data Transformation Pipeline
+ * 
+ * DESIGN PRINCIPLE: This module handles ALL business logic, data transformations,
+ * and default value resolution. The node-factory should receive clean, normalized
+ * data that requires no further processing - just direct Figma API calls.
+ * 
+ * This module is responsible for:
+ * - Converting CSS units to pixels
+ * - Resolving layout conflicts
+ * - Normalizing margins to wrappers
+ * - Optimizing images and SVGs
+ * - Generating meaningful layer names
+ * - Cleaning up redundant properties
+ * 
+ * The goal is to make node-factory as simple and reliable as possible.
+ */
+
+import { NodeData, BoxModel } from '../types';
+import { isTransparent, isPositiveNumber, toNumber } from '../utils';
+import { DIMENSIONS } from '../constants';
+
+// Import specialized modules
+import { detectCircularReferences, validateProperties, validateBounds } from './validation';
+import { convertUnits } from './units';
+import { resolveLayoutConflicts, normalizePositioning, handleOverflow, applyLayoutDefaults } from './layout';
+import { collapseMargins, mergeAdjacentTextNodes, processPseudoElements, optimizeImages, normalizeNode, generateLayerNames, optimizeLayout } from './optimization';
+import { applyTypographyDefaults, applyBorderDefaults } from './css-conversion';
+
+// === MAIN FUNCTION ===
+
+/**
+ * Main preprocessing function - transforms raw JSON data into Figma-ready structure
+ * @param data - The raw root node data from JSON
+ * @returns Normalized root data ready for processing
+ */
+export function preprocessData(data: NodeData): NodeData {
+  console.log('Starting preprocessing...');
+  
+  validateInputData(data);
+  let processed = prepareDataStructure(data);
+  processed = applyDataTransformations(processed);
+  processed = optimizeDataStructure(processed);
+  processed = finalizeProcessing(processed);
+  
+  console.log('Preprocessing complete');
+  return processed;
+}
+
+// === LEVEL 1: PIPELINE ORCHESTRATION ===
+
+function validateInputData(data: NodeData): void {
+  detectCircularReferences(data);
+}
+
+function prepareDataStructure(data: NodeData): NodeData {
+  let processed = addParentDisplayStyle(data, undefined, undefined);
+  
+  const prunedResult = pruneInvisibleNodes(processed);
+  if (prunedResult === null) {
+    processed = createFallbackNode();
+  } else {
+    processed = prunedResult;
+  }
+  
+  return processed;
+}
+
+function applyDataTransformations(data: NodeData): NodeData {
+  let processed = resolveDefaults(data);
+  processed = validateProperties(processed);
+  processed = convertUnits(processed);
+  processed = validateBounds(processed);
+  processed = resolveLayoutConflicts(processed);
+  processed = normalizePositioning(processed);
+  processed = handleOverflow(processed);
+  
+  return processed;
+}
+
+function optimizeDataStructure(data: NodeData): NodeData {
+  let processed = collapseMargins(data);
+  processed = mergeAdjacentTextNodes(processed);
+  processed = processPseudoElements(processed);
+  processed = optimizeImages(processed);
+  processed = normalizeNode(processed);
+  processed = generateLayerNames(processed);
+  processed = optimizeLayout(processed, true);
+  
+  return processed;
+}
+
+function finalizeProcessing(data: NodeData): NodeData {
+  const processed = cleanupDefaults(data);
+  writeDebugOutput(processed);
+  return processed;
+}
+
+// === LEVEL 2: CORE TRANSFORMATION FUNCTIONS ===
+
+function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGridProps?: { minWidth?: number; layoutGrow?: number }): NodeData {
+  const nodeWithParent = { ...node, parentDisplay };
+  
+  // If parent is a grid container, apply grid properties to this child
+  if (parentDisplay === 'grid' && parentGridProps) {
+    if (parentGridProps.minWidth) {
+      nodeWithParent.figmaGridMinWidth = parentGridProps.minWidth;
+    }
+    if (parentGridProps.layoutGrow) {
+      nodeWithParent.figmaGridLayoutGrow = parentGridProps.layoutGrow;
+    }
+  }
+  
+  if (node.children) {
+    // Pass grid properties to children if this node is a grid container
+    const gridProps = node.display === 'grid' ? {
+      minWidth: node.figmaGridMinWidth || 300, // Default minWidth for grid children
+      layoutGrow: 1 // Default layoutGrow for grid children (1fr behavior)
+    } : undefined;
+    
+    nodeWithParent.children = node.children.map(child => 
+      addParentDisplayStyle(child, node.display || 'block', gridProps)
+    );
+  }
+  
+  return nodeWithParent;
+}
+
+function pruneInvisibleNodes(node: NodeData): NodeData | null {
+  if (node.children) {
+    const processedChildren = node.children
+      .map(child => pruneInvisibleNodes(child))
+      .filter((child): child is NodeData => child !== null);
+    
+    node = { ...node, children: processedChildren };
+  }
+  
+  const isInvisible = (
+    (node.width === 0 && node.height === 0) &&
+    isTransparent(node.backgroundColor || '') &&
+    (!node.borderWidth || node.borderWidth === 0) &&
+    (!node.children || node.children.length === 0) &&
+    !node.text &&
+    !hasLayoutImpact(node)
+  );
+  
+  return isInvisible ? null : node;
+}
+
+function createFallbackNode(): NodeData {
+  return {
+    type: 'DIV',
+    width: 100,
+    height: 100,
+    display: 'block',
+    fontFamily: 'Inter',
+    fontWeight: '400',
+    fontSize: 16,
+    textAlign: 'center',
+    color: '#000000',
+    backgroundColor: 'rgba(0, 0, 0, 0)',
+    x: 0,
+    y: 0,
+    name: 'Empty Container'
+  };
+}
+
+function resolveDefaults(node: NodeData): NodeData {
+  const resolved = { ...node };
+  
+  if (!resolved.display) resolved.display = 'block';
+  if (resolved.display === 'flex' && !resolved.flexDirection) resolved.flexDirection = 'row';
+  if (!resolved.padding) resolved.padding = { top: 0, right: 0, bottom: 0, left: 0 };
+  if (!resolved.fontFamily) resolved.fontFamily = 'Inter';
+  if (!resolved.fontWeight) resolved.fontWeight = '400';
+  if (!resolved.fontSize) resolved.fontSize = 16;
+  if (!resolved.textAlign) resolved.textAlign = 'center';
+  if (!resolved.color) resolved.color = '#000000';
+  if (!resolved.backgroundColor) resolved.backgroundColor = 'rgba(0, 0, 0, 0)';
+  
+  applyBorderDefaults(resolved);
+  applyLayoutDefaults(resolved);
+  applyTypographyDefaults(resolved);
+  
+  // Don't apply dimension defaults here - let unit conversion happen first
+  
+  if (resolved.children) {
+    resolved.children = resolved.children.map(child => resolveDefaults(child));
+  }
+  
+  return resolved;
+}
+
+function cleanupDefaults(node: NodeData): NodeData {
+  const cleaned = { ...node };
+  
+  if (cleaned.padding && isZeroBoxModel(cleaned.padding)) delete cleaned.padding;
+  if (cleaned.borderWidth === 0) {
+    delete cleaned.borderWidth;
+    delete cleaned.borderColor;
+    delete cleaned.borderStyle;
+  }
+  if (cleaned.opacity === 1) delete cleaned.opacity;
+  if (cleaned.letterSpacing === 0) delete cleaned.letterSpacing;
+  if (cleaned.lineHeight === 'normal') delete cleaned.lineHeight;
+  if (cleaned.textDecoration === 'none') delete cleaned.textDecoration;
+  if (cleaned.textTransform === 'none') delete cleaned.textTransform;
+  if (cleaned.zIndex === 0 && (!cleaned.position || cleaned.position === 'static')) delete cleaned.zIndex;
+  
+  if (cleaned.display !== 'flex' && cleaned.parentDisplay !== 'flex') {
+    if (cleaned.flexGrow === 0) delete cleaned.flexGrow;
+    if (cleaned.flexShrink === 1) delete cleaned.flexShrink;
+  }
+  
+  if (cleaned.children) {
+    cleaned.children = cleaned.children.map(child => cleanupDefaults(child));
+  }
+  
+  return cleaned;
+}
+
+// === HELPER FUNCTIONS ===
+
+function hasLayoutImpact(node: NodeData): boolean {
+  return !!(node.display === 'flex') ||
+         !!(node.position === 'absolute' || node.position === 'relative' || node.position === 'fixed') ||
+         !!(node.margin && (node.margin.top || node.margin.right || node.margin.bottom || node.margin.left)) ||
+         !!(node.padding && (node.padding.top || node.padding.right || node.padding.bottom || node.padding.left)) ||
+         isPositiveNumber(node.gap) ||
+         !!(node.flexGrow && node.flexGrow > 0) ||
+         !!(node.flexShrink && node.flexShrink !== 1) ||
+         !!(node.zIndex && node.zIndex !== 0);
+}
+
+function isZeroBoxModel(boxModel: BoxModel): boolean {
+  return boxModel.top === 0 && 
+         boxModel.right === 0 && 
+         boxModel.bottom === 0 && 
+         boxModel.left === 0;
+}
+
+function writeDebugOutput(data: NodeData): void {
+  try {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    console.log('=== PREPROCESSED DATA DEBUG ===');
+    console.log(`Timestamp: ${timestamp}`);
+    console.log('Copy this JSON to a file for review:');
+    console.log(JSON.stringify(data, null, 2));
+    console.log('=== END DEBUG DATA ===');
+  } catch (error) {
+    console.warn('Failed to write debug output:', error);
+  }
+}
