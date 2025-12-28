@@ -61,6 +61,25 @@ This document defines the coding standards and workflow for this project. Use th
 
 ## 🛠 Implementation Examples
 
+### Performance Monitoring
+```typescript
+// Time synchronous operations
+const result = PerformanceLogger.time('operation-name', () => {
+  // Your code here
+  return processData();
+});
+
+// Time asynchronous operations
+const result = await PerformanceLogger.timeAsync('async-operation', async () => {
+  // Your async code here
+  return await fetchData();
+});
+
+// Check font cache performance
+const stats = getFontCacheStats();
+console.log(`Cache hit rate: ${stats.hitRate}%`);
+```
+
 ### Guard Clauses (Preferred)
 ```javascript
 // GOOD: Flat and readable

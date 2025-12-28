@@ -17,7 +17,7 @@
  */
 
 import { NodeData, BoxModel } from '../types';
-import { isTransparent, isPositiveNumber, toNumber } from '../utils';
+import { isTransparent, isPositiveNumber, toNumber, PerformanceLogger } from '../utils';
 import { DIMENSIONS } from '../constants';
 
 // Import specialized modules
@@ -35,16 +35,30 @@ import { applyTypographyDefaults, applyBorderDefaults } from './css-conversion';
  * @returns Normalized root data ready for processing
  */
 export function preprocessData(data: NodeData): NodeData {
-  console.log('Starting preprocessing...');
-  
-  validateInputData(data);
-  let processed = prepareDataStructure(data);
-  processed = applyDataTransformations(processed);
-  processed = optimizeDataStructure(processed);
-  processed = finalizeProcessing(processed);
-  
-  console.log('Preprocessing complete');
-  return processed;
+  return PerformanceLogger.time('preprocessData', () => {
+    console.log('Starting preprocessing...');
+    
+    // Count nodes for performance metrics
+    const nodeCount = countNodes(data);
+    const depth = calculateDepth(data);
+    
+    validateInputData(data);
+    let processed = prepareDataStructure(data);
+    processed = applyDataTransformations(processed);
+    processed = optimizeDataStructure(processed);
+    processed = finalizeProcessing(processed);
+    
+    // Log dataset metrics
+    PerformanceLogger.logMetrics({ 
+      operation: 'preprocessData-complete', 
+      duration: 0, // Will be overridden by timer
+      nodeCount, 
+      depth 
+    });
+    
+    console.log('Preprocessing complete');
+    return processed;
+  });
 }
 
 // === LEVEL 1: PIPELINE ORCHESTRATION ===
@@ -250,4 +264,36 @@ function writeDebugOutput(data: NodeData): void {
   } catch (error) {
     console.warn('Failed to write debug output:', error);
   }
+}
+
+function countNodes(node: NodeData, visited = new Set<NodeData>()): number {
+  if (visited.has(node)) {
+    return 0; // Skip circular references
+  }
+  
+  visited.add(node);
+  let count = 1;
+  
+  if (node.children) {
+    count += node.children.reduce((sum, child) => sum + countNodes(child, visited), 0);
+  }
+  
+  visited.delete(node);
+  return count;
+}
+
+function calculateDepth(node: NodeData, currentDepth: number = 0, visited = new Set<NodeData>()): number {
+  if (visited.has(node)) {
+    return currentDepth; // Skip circular references
+  }
+  
+  if (!node.children || node.children.length === 0) {
+    return currentDepth;
+  }
+  
+  visited.add(node);
+  const maxDepth = Math.max(...node.children.map(child => calculateDepth(child, currentDepth + 1, visited)));
+  visited.delete(node);
+  
+  return maxDepth;
 }

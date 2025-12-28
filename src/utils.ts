@@ -2,8 +2,90 @@
 
 import { errorReporter, retryOnce } from './error-handler';
 
-// Font availability cache for performance optimization
+// Font availability cache for performance optimization with LRU eviction
 const fontCache = new Map<string, FontName>();
+const FONT_CACHE_LIMIT = 100;
+let fontCacheHits = 0;
+let fontCacheMisses = 0;
+
+// Simple LRU eviction for font cache
+function evictOldestFont(): void {
+  if (fontCache.size >= FONT_CACHE_LIMIT) {
+    const firstKey = fontCache.keys().next().value;
+    if (firstKey) {
+      fontCache.delete(firstKey);
+    }
+  }
+}
+
+// Get font cache statistics
+export function getFontCacheStats(): { hits: number; misses: number; size: number; hitRate: number } {
+  const total = fontCacheHits + fontCacheMisses;
+  const hitRate = total > 0 ? (fontCacheHits / total) * 100 : 0;
+  
+  return {
+    hits: fontCacheHits,
+    misses: fontCacheMisses,
+    size: fontCache.size,
+    hitRate: Math.round(hitRate * 10) / 10 // Round to 1 decimal
+  };
+}
+
+// Performance monitoring
+export interface PerformanceMetrics {
+  operation: string;
+  duration: number;
+  nodeCount?: number;
+  depth?: number;
+}
+
+export class PerformanceLogger {
+  static time<T>(operation: string, fn: () => T): T {
+    const start = Date.now();
+    const result = fn();
+    const duration = Date.now() - start;
+    
+    this.logMetrics({ operation, duration });
+    return result;
+  }
+  
+  static async timeAsync<T>(operation: string, fn: () => Promise<T>): Promise<T> {
+    const start = Date.now();
+    const result = await fn();
+    const duration = Date.now() - start;
+    
+    this.logMetrics({ operation, duration });
+    return result;
+  }
+  
+  static logMetrics(metrics: PerformanceMetrics): void {
+    const { operation, duration, nodeCount, depth } = metrics;
+    
+    // Log performance warnings
+    if (duration > 5000) {
+      console.warn(`⚠️ Slow operation: ${operation} took ${duration.toFixed(1)}ms`);
+    } else if (duration > 1000) {
+      console.log(`⏱️ ${operation}: ${duration.toFixed(1)}ms`);
+    }
+    
+    // Log dataset warnings
+    if (nodeCount && nodeCount > 500) {
+      console.warn(`⚠️ Large dataset: ${nodeCount} nodes`);
+    }
+    
+    if (depth && depth > 50) {
+      console.warn(`⚠️ Deep nesting: ${depth} levels`);
+    }
+    
+    // Log font cache performance if this is a font operation
+    if (operation === 'validateFontAvailability') {
+      const stats = getFontCacheStats();
+      if (stats.hitRate < 50 && stats.hits + stats.misses > 10) {
+        console.warn(`⚠️ Low font cache hit rate: ${stats.hitRate}% (${stats.hits}/${stats.hits + stats.misses})`);
+      }
+    }
+  }
+}
 
 // Helper to check if color is transparent
 export function isTransparent(colorString: string): boolean {
@@ -252,29 +334,31 @@ export async function validateFontAvailability(
   fontFamily: string, 
   fontWeight: string = '400'
 ): Promise<{ family: string; style: string; fallbackUsed?: boolean }> {
-  const fontStyle = getFontStyle(fontWeight);
-  const fallbackChain = parseFontFallbackChain(fontFamily);
-  const primaryFont = fallbackChain[0];
-  
-  // Try each font in the fallback chain
-  for (let i = 0; i < fallbackChain.length; i++) {
-    const family = fallbackChain[i];
+  return PerformanceLogger.timeAsync('validateFontAvailability', async () => {
+    const fontStyle = getFontStyle(fontWeight);
+    const fallbackChain = parseFontFallbackChain(fontFamily);
+    const primaryFont = fallbackChain[0];
     
-    const cachedResult = checkFontCache(family, fontStyle, primaryFont);
-    if (cachedResult) return cachedResult;
-    
-    const loadResult = await loadFontWithRetry(family, fontStyle, primaryFont);
-    if (loadResult) return loadResult;
-    
-    // Try fallback weight for primary font
-    if (i === 0) {
-      const fallbackWeightResult = await tryFallbackWeight(family, fontStyle);
-      if (fallbackWeightResult) return fallbackWeightResult;
+    // Try each font in the fallback chain
+    for (let i = 0; i < fallbackChain.length; i++) {
+      const family = fallbackChain[i];
+      
+      const cachedResult = checkFontCache(family, fontStyle, primaryFont);
+      if (cachedResult) return cachedResult;
+      
+      const loadResult = await loadFontWithRetry(family, fontStyle, primaryFont);
+      if (loadResult) return loadResult;
+      
+      // Try fallback weight for primary font
+      if (i === 0) {
+        const fallbackWeightResult = await tryFallbackWeight(family, fontStyle);
+        if (fallbackWeightResult) return fallbackWeightResult;
+      }
     }
-  }
-  
-  // Final fallback to Inter Regular
-  return await loadFinalFallback(primaryFont);
+    
+    // Final fallback to Inter Regular
+    return await loadFinalFallback(primaryFont);
+  });
 }
 
 // === FONT VALIDATION HELPERS ===
@@ -287,13 +371,20 @@ function checkFontCache(
   const cacheKey = `${family}-${fontStyle}`;
   
   if (fontCache.has(cacheKey)) {
+    fontCacheHits++;
     const cachedFont = fontCache.get(cacheKey)!;
+    
+    // Move to end for LRU (delete and re-add)
+    fontCache.delete(cacheKey);
+    fontCache.set(cacheKey, cachedFont);
+    
     return { 
       ...cachedFont, 
       fallbackUsed: family !== primaryFont 
     };
   }
   
+  fontCacheMisses++;
   return null;
 }
 
@@ -311,6 +402,9 @@ async function loadFontWithRetry(
   if (loadResult !== null) {
     const result = { family, style: fontStyle };
     const cacheKey = `${family}-${fontStyle}`;
+    
+    // Evict oldest font if cache is full
+    evictOldestFont();
     fontCache.set(cacheKey, result);
     
     if (family !== primaryFont) {
@@ -340,6 +434,7 @@ async function tryFallbackWeight(
   
   if (regularResult !== null) {
     const result = { family, style: 'Regular' };
+    evictOldestFont();
     fontCache.set(`${family}-Regular`, result);
     
     errorReporter.reportFallback('font', `Font weight "${originalStyle}" not available for "${family}"`, originalStyle, 'Regular');
@@ -363,6 +458,7 @@ async function loadFinalFallback(
   );
   
   if (interResult !== null) {
+    evictOldestFont();
     fontCache.set('Inter-Regular', finalFallback);
   } else {
     errorReporter.reportError('font', 'Critical: Even Inter Regular font failed to load');

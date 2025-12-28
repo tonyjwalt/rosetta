@@ -18,9 +18,10 @@
    - `css-conversion.ts` - CSS-to-Figma property mapping (alignment, colors)
 2. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
 3. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
-4. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, and data validation
+4. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, data validation, and performance monitoring
 5. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties
 6. **`src/main.ts`**: Plugin entry point and orchestration
+7. **`src/error-handler.ts`**: Centralized error handling and graceful degradation
 
 ## Development Standards & Patterns
 
@@ -47,6 +48,12 @@
 2. Add comprehensive tests to `test/utils.test.ts`
 3. Import in other modules (never duplicate)
 4. Run `npm run build` to verify no conflicts
+
+#### Performance Monitoring
+- **PerformanceLogger**: Use `PerformanceLogger.time()` for sync operations, `PerformanceLogger.timeAsync()` for async
+- **Font Cache Stats**: Use `getFontCacheStats()` to monitor cache performance
+- **Automatic Warnings**: System automatically warns about large datasets (>500 nodes), deep nesting (>50 levels), slow operations (>5s)
+- **Console Output**: Performance metrics appear in browser DevTools console when running plugin
 
 #### Function Extraction (Phase 3 Complete)
 - **Gradient Parsing**: `parseLinearGradient()` and `parseRadialGradient()` use focused helpers
@@ -102,6 +109,8 @@
 - CSS-compliant fallback: <400 looks lighter first, 400-500 looks in range, >500 looks heavier
 - Supports all 9 standard weights (100-900)
 - Located in `src/utils.ts` with focused helper functions for cache, retry, and fallback handling
+- **LRU Font Cache**: 100-font limit with automatic eviction prevents memory leaks
+- **Cache Statistics**: `getFontCacheStats()` provides hits, misses, size, and hit rate metrics
 
 #### CSS Unit Conversion
 - Context-aware percentage conversion using parent dimensions
@@ -117,6 +126,12 @@
 - Helper functions: `isPositiveNumber()`, `toNumber()` for string/number conversion
 - NodeData interface supports `string | number` for CSS properties
 - Centralized in `src/utils.ts` to avoid build duplicates
+
+#### Performance Monitoring
+- **PerformanceLogger**: `time()` and `timeAsync()` methods for operation timing
+- **Automatic Warnings**: Large datasets (>500 nodes), deep nesting (>50 levels), slow operations (>5s)
+- **Font Cache Monitoring**: Tracks hit/miss rates, warns when performance drops (<50% hit rate)
+- **Console Output**: All metrics logged to browser DevTools console
 
 #### Build System Benefits
 - Rollup handles proper dependency resolution (no function duplication)

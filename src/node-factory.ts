@@ -15,7 +15,7 @@
  */
 
 import { NodeData } from './types';
-import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient } from './utils';
+import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient, PerformanceLogger } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
 export async function createButtonNode(data: NodeData): Promise<FrameNode> {
@@ -101,72 +101,74 @@ export async function createSVGNode(data: NodeData): Promise<FrameNode> {
 }
 
 export async function createFrame(data: NodeData): Promise<FrameNode> {
-  const frame = figma.createFrame();
-  frame.name = data.name!; // Guaranteed by preprocessor
-  frame.fills = [];
-  
-  // Background
-  if (!isTransparent(data.backgroundColor!)) {
-    const bgColor = parseColor(data.backgroundColor!);
-    frame.fills = [{ type: 'SOLID', color: bgColor }];
-  }
-  
-  // Gradient background
-  if (data.backgroundImage) {
-    const linearGradient = parseLinearGradient(data.backgroundImage);
-    const radialGradient = parseRadialGradient(data.backgroundImage);
+  return PerformanceLogger.timeAsync('createFigmaNode', async () => {
+    const frame = figma.createFrame();
+    frame.name = data.name!; // Guaranteed by preprocessor
+    frame.fills = [];
     
-    if (linearGradient) {
-      frame.fills = [linearGradient];
-    } else if (radialGradient) {
-      frame.fills = [radialGradient];
+    // Background
+    if (!isTransparent(data.backgroundColor!)) {
+      const bgColor = parseColor(data.backgroundColor!);
+      frame.fills = [{ type: 'SOLID', color: bgColor }];
     }
-  }
-  
-  // Background image - placeholder color determined by preprocessor
-  if (data.backgroundImageSrc) {
-    const placeholderFill: SolidPaint = {
-      type: 'SOLID',
-      color: parseColor(data.backgroundImagePlaceholderColor!)
-    };
-    frame.fills = [placeholderFill];
-    frame.name = `${frame.name} (Image: ${data.backgroundImageSrc})`;
-  }
-  
-  // Border/Stroke
-  if (isPositiveNumber(data.borderWidth)) {
-    const borderColor = parseColor(data.borderColor || '#000000');
-    frame.strokes = [{ type: 'SOLID', color: borderColor }];
-    frame.strokeWeight = data.borderWidth as number;
     
-    // Apply dash pattern if processed by preprocessor
-    if (data.dashPattern) {
-      frame.dashPattern = data.dashPattern;
+    // Gradient background
+    if (data.backgroundImage) {
+      const linearGradient = parseLinearGradient(data.backgroundImage);
+      const radialGradient = parseRadialGradient(data.backgroundImage);
+      
+      if (linearGradient) {
+        frame.fills = [linearGradient];
+      } else if (radialGradient) {
+        frame.fills = [radialGradient];
+      }
     }
-  }
-  
-  // Apply border radius - guaranteed by preprocessor
-  if (typeof data.borderRadius === 'number') {
-    frame.cornerRadius = data.borderRadius;
-  }
-  frame.resize(data.width as number, data.height as number);
-  
-  // Opacity
-  if (data.opacity !== undefined && data.opacity < 1) {
-    frame.opacity = data.opacity;
-  }
-  
-  // Box Shadow
-  if (data.boxShadow) {
-    frame.effects = parseBoxShadow(data.boxShadow);
-  }
-  
-  // Clips content - set by preprocessor based on CSS overflow
-  if (data.clipsContent !== undefined) {
-    frame.clipsContent = data.clipsContent;
-  }
-  
-  return frame;
+    
+    // Background image - placeholder color determined by preprocessor
+    if (data.backgroundImageSrc) {
+      const placeholderFill: SolidPaint = {
+        type: 'SOLID',
+        color: parseColor(data.backgroundImagePlaceholderColor!)
+      };
+      frame.fills = [placeholderFill];
+      frame.name = `${frame.name} (Image: ${data.backgroundImageSrc})`;
+    }
+    
+    // Border/Stroke
+    if (isPositiveNumber(data.borderWidth)) {
+      const borderColor = parseColor(data.borderColor || '#000000');
+      frame.strokes = [{ type: 'SOLID', color: borderColor }];
+      frame.strokeWeight = data.borderWidth as number;
+      
+      // Apply dash pattern if processed by preprocessor
+      if (data.dashPattern) {
+        frame.dashPattern = data.dashPattern;
+      }
+    }
+    
+    // Apply border radius - guaranteed by preprocessor
+    if (typeof data.borderRadius === 'number') {
+      frame.cornerRadius = data.borderRadius;
+    }
+    frame.resize(data.width as number, data.height as number);
+    
+    // Opacity
+    if (data.opacity !== undefined && data.opacity < 1) {
+      frame.opacity = data.opacity;
+    }
+    
+    // Box Shadow
+    if (data.boxShadow) {
+      frame.effects = parseBoxShadow(data.boxShadow);
+    }
+    
+    // Clips content - set by preprocessor based on CSS overflow
+    if (data.clipsContent !== undefined) {
+      frame.clipsContent = data.clipsContent;
+    }
+    
+    return frame;
+  });
 }
 
 export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {

@@ -116,6 +116,23 @@ The modular `preprocessor/` directory handles all business logic, data transform
 - **Error Tracking**: Comprehensive issue collection and reporting in debug mode
 - **Fallback Notifications**: Always shows when fallback values are used
 
+### Performance Monitoring
+
+The plugin includes built-in performance monitoring to help identify bottlenecks and optimize processing:
+
+- **Automatic Timing**: Operations >1s are logged: `⏱️ preprocessData: 1234.5ms`
+- **Performance Warnings**: Slow operations >5s trigger warnings: `⚠️ Slow operation: preprocessData took 6000.0ms`
+- **Dataset Warnings**: Large datasets (>500 nodes) and deep nesting (>50 levels) are flagged
+- **Font Cache Monitoring**: Low cache hit rates (<50%) are reported: `⚠️ Low font cache hit rate: 27.3%`
+- **LRU Font Cache**: 100-font limit with automatic eviction prevents memory leaks
+
+**Viewing Performance Metrics**: Open browser DevTools (F12) → Console tab when running the plugin in Figma.
+
+**Performance Utilities**:
+- `PerformanceLogger.time()` - Time synchronous operations
+- `PerformanceLogger.timeAsync()` - Time asynchronous operations  
+- `getFontCacheStats()` - Get font cache statistics (hits, misses, hit rate)
+
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for planned features and improvements.

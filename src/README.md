@@ -102,18 +102,20 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - Type safety for all data transformations
 
 ### `utils.ts` - Helper Utilities
-**Purpose**: Shared utility functions for data processing
+**Purpose**: Shared utility functions for data processing and performance monitoring
 **Responsibilities**:
 - Color parsing and conversion (CSS to Figma RGB)
 - Font weight mapping and validation with fallback chain processing
 - CSS gradient parsing (linear and radial) with focused helper functions
 - Transparency detection and validation helpers
 - Data validation and type conversion utilities
+- Performance monitoring and timing utilities
+- Font cache management with LRU eviction
 
 **Key Functions**:
 - `parseColor()` - CSS color string to Figma RGB conversion
 - `validateFontAvailability()` - Font loading with caching and fallback chain
-  - `checkFontCache()` - Cache lookup logic
+  - `checkFontCache()` - Cache lookup logic with LRU behavior
   - `loadFontWithRetry()` - Font loading with retry mechanism
   - `tryFallbackWeight()` - Weight fallback handling
   - `loadFinalFallback()` - Final Inter fallback
@@ -127,6 +129,11 @@ This directory contains the modular source code for the JSON to Layers Figma plu
   - `calculateRadialGradientTransform()` - Radial transform calculation
 - `isTransparent()`, `isPositiveNumber()`, `toNumber()` - Data validation helpers
 - `validateColor()`, `validateOpacity()`, `validateDisplay()` - CSS property validation
+- **Performance Monitoring**:
+  - `PerformanceLogger.time()` - Time synchronous operations
+  - `PerformanceLogger.timeAsync()` - Time asynchronous operations
+  - `getFontCacheStats()` - Font cache statistics (hits, misses, hit rate)
+  - Automatic warnings for large datasets (>500 nodes), deep nesting (>50 levels), slow operations (>5s)
 
 ## Data Flow
 
