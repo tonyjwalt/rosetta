@@ -1,7 +1,7 @@
 {
   "type": "DIV",
   "x": 8,
-  "y": -474,
+  "y": -1474,
   "width": 1000,
   "height": 3557.1484375,
   "widthCSS": "auto",
@@ -22,7 +22,7 @@
     {
       "type": "DIV",
       "x": 8,
-      "y": -474,
+      "y": -1474,
       "width": 1000,
       "height": 3557.1484375,
       "widthCSS": "auto",
@@ -49,7 +49,7 @@
         {
           "type": "H1_WRAPPER",
           "x": 40,
-          "y": -420.5625,
+          "y": -1420.5625,
           "width": 936,
           "height": 38.5,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -116,7 +116,7 @@
         {
           "type": "P_WRAPPER",
           "x": 40,
-          "y": -360.625,
+          "y": -1360.625,
           "width": 936,
           "height": 19.5,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -183,7 +183,7 @@
         {
           "type": "DIV",
           "x": 40,
-          "y": -325.125,
+          "y": -1325.125,
           "width": 936,
           "height": 224,
           "widthCSS": "auto",
@@ -214,7 +214,7 @@
             {
               "type": "H3",
               "x": 65,
-              "y": -300.125,
+              "y": -1300.125,
               "width": 886,
               "height": 24.5,
               "widthCSS": "auto",
@@ -260,7 +260,7 @@
             {
               "type": "DIV_WRAPPER",
               "x": 65,
-              "y": -243.625,
+              "y": -1243.625,
               "width": 886,
               "height": 54,
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -300,7 +300,7 @@
                     {
                       "type": "BUTTON",
                       "x": 65,
-                      "y": -243.625,
+                      "y": -1243.625,
                       "width": 124.3203125,
                       "height": 54,
                       "widthCSS": "auto",
@@ -354,7 +354,7 @@
                     {
                       "type": "BUTTON",
                       "x": 205.3203125,
-                      "y": -243.625,
+                      "y": -1243.625,
                       "width": 173.578125,
                       "height": 54,
                       "widthCSS": "auto",
@@ -408,7 +408,7 @@
                     {
                       "type": "BUTTON",
                       "x": 394.8984375,
-                      "y": -243.625,
+                      "y": -1243.625,
                       "width": 184.53125,
                       "height": 54,
                       "widthCSS": "auto",
@@ -495,7 +495,7 @@
             {
               "type": "DIV_WRAPPER",
               "x": 65,
-              "y": -173.625,
+              "y": -1173.625,
               "width": 886,
               "height": 47.5,
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -535,7 +535,7 @@
                     {
                       "type": "BUTTON",
                       "x": 65,
-                      "y": -173.625,
+                      "y": -1173.625,
                       "width": 130.875,
                       "height": 47.5,
                       "widthCSS": "auto",
@@ -589,7 +589,7 @@
                     {
                       "type": "BUTTON",
                       "x": 211.875,
-                      "y": -173.625,
+                      "y": -1173.625,
                       "width": 103.7578125,
                       "height": 47.5,
                       "widthCSS": "auto",
@@ -643,7 +643,7 @@
                     {
                       "type": "BUTTON",
                       "x": 331.6328125,
-                      "y": -173.625,
+                      "y": -1173.625,
                       "width": 106.4296875,
                       "height": 47.5,
                       "widthCSS": "auto",
@@ -700,7 +700,7 @@
                     {
                       "type": "BUTTON",
                       "x": 454.0625,
-                      "y": -173.625,
+                      "y": -1173.625,
                       "width": 114.5,
                       "height": 47.5,
                       "widthCSS": "auto",
@@ -811,7 +811,7 @@
         {
           "type": "DIV_WRAPPER",
           "x": 40,
-          "y": -53.125,
+          "y": -1053.125,
           "width": 936,
           "height": 1666.09375,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -829,7 +829,7 @@
             {
               "type": "DIV",
               "x": 40,
-              "y": -53.125,
+              "y": -1053.125,
               "width": 936,
               "height": 1666.09375,
               "widthCSS": "auto",
@@ -856,7 +856,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": -21.125,
+                  "y": -1021.125,
                   "width": 872,
                   "height": 185.59375,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -889,7 +889,7 @@
                         {
                           "type": "H1_WRAPPER",
                           "x": 72,
-                          "y": -21.125,
+                          "y": -1021.125,
                           "width": 872,
                           "height": 48,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -962,7 +962,7 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 72,
-                          "y": 42.875,
+                          "y": -957.125,
                           "width": 872,
                           "height": 41.59375,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1034,7 +1034,7 @@
                         {
                           "type": "P_WRAPPER",
                           "x": 72,
-                          "y": 100.46875,
+                          "y": -899.53125,
                           "width": 872,
                           "height": 24,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1107,7 +1107,7 @@
                         {
                           "type": "P_WRAPPER",
                           "x": 72,
-                          "y": 140.46875,
+                          "y": -859.53125,
                           "width": 872,
                           "height": 24,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1214,7 +1214,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 212.46875,
+                  "y": -787.53125,
                   "width": 872,
                   "height": 250.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1247,7 +1247,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 72,
-                          "y": 212.46875,
+                          "y": -787.53125,
                           "width": 872,
                           "height": 83.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1293,7 +1293,7 @@
                                 {
                                   "type": "DIV",
                                   "x": 88,
-                                  "y": 228.46875,
+                                  "y": -771.53125,
                                   "width": 269.3359375,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1346,7 +1346,7 @@
                                 {
                                   "type": "DIV",
                                   "x": 373.3359375,
-                                  "y": 228.46875,
+                                  "y": -771.53125,
                                   "width": 269.3359375,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1399,7 +1399,7 @@
                                 {
                                   "type": "DIV",
                                   "x": 658.671875,
-                                  "y": 228.46875,
+                                  "y": -771.53125,
                                   "width": 269.3359375,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1485,7 +1485,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 72,
-                          "y": 311.96875,
+                          "y": -688.03125,
                           "width": 872,
                           "height": 151,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1531,7 +1531,7 @@
                                 {
                                   "type": "DIV",
                                   "x": 88,
-                                  "y": 327.96875,
+                                  "y": -672.03125,
                                   "width": 840,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1584,7 +1584,7 @@
                                 {
                                   "type": "DIV",
                                   "x": 88,
-                                  "y": 395.46875,
+                                  "y": -604.53125,
                                   "width": 840,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1702,7 +1702,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 510.96875,
+                  "y": -489.03125,
                   "width": 872,
                   "height": 55.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1742,7 +1742,7 @@
                         {
                           "type": "DIV",
                           "x": 72,
-                          "y": 510.96875,
+                          "y": -489.03125,
                           "width": 128.875,
                           "height": 55.5,
                           "widthCSS": "auto",
@@ -1799,7 +1799,7 @@
                         {
                           "type": "DIV",
                           "x": 216.875,
-                          "y": 510.96875,
+                          "y": -489.03125,
                           "width": 149.03125,
                           "height": 55.5,
                           "widthCSS": "auto",
@@ -1860,7 +1860,7 @@
                         {
                           "type": "DIV",
                           "x": 381.90625,
-                          "y": 510.96875,
+                          "y": -489.03125,
                           "width": 125.84375,
                           "height": 55.5,
                           "widthCSS": "auto",
@@ -1915,7 +1915,7 @@
                         {
                           "type": "DIV",
                           "x": 523.75,
-                          "y": 510.96875,
+                          "y": -489.03125,
                           "width": 165.984375,
                           "height": 55.5,
                           "widthCSS": "auto",
@@ -2003,7 +2003,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 614.46875,
+                  "y": -385.53125,
                   "width": 872,
                   "height": 182,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2021,7 +2021,7 @@
                     {
                       "type": "DIV",
                       "x": 72,
-                      "y": 614.46875,
+                      "y": -385.53125,
                       "width": 872,
                       "height": 182,
                       "widthCSS": "auto",
@@ -2048,7 +2048,7 @@
                         {
                           "type": "DIV",
                           "x": 776.6796875,
-                          "y": 634.46875,
+                          "y": -365.53125,
                           "width": 147.3203125,
                           "height": 35.5,
                           "widthCSS": "auto",
@@ -2105,7 +2105,7 @@
                         {
                           "type": "DIV",
                           "x": 88,
-                          "y": 630.46875,
+                          "y": -369.53125,
                           "width": 140.0703125,
                           "height": 35.5,
                           "widthCSS": "fit-content",
@@ -2189,7 +2189,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 844.46875,
+                  "y": -155.53125,
                   "width": 872,
                   "height": 330.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2222,7 +2222,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 88,
-                          "y": 844.46875,
+                          "y": -155.53125,
                           "width": 840,
                           "height": 51.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2295,7 +2295,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 72,
-                          "y": 927.96875,
+                          "y": -72.03125,
                           "width": 872,
                           "height": 83.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2368,7 +2368,7 @@
                         {
                           "type": "DIV",
                           "x": 72,
-                          "y": 1027.46875,
+                          "y": 27.46875,
                           "width": 872,
                           "height": 147.5,
                           "widthCSS": "auto",
@@ -2395,7 +2395,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 120,
-                              "y": 1075.46875,
+                              "y": 75.46875,
                               "width": 776,
                               "height": 51.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2523,7 +2523,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 1222.96875,
+                  "y": 222.96875,
                   "width": 872,
                   "height": 83.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2563,7 +2563,7 @@
                         {
                           "type": "DIV",
                           "x": 72,
-                          "y": 1222.96875,
+                          "y": 222.96875,
                           "width": 206,
                           "height": 83.5,
                           "widthCSS": "auto",
@@ -2618,7 +2618,7 @@
                         {
                           "type": "DIV",
                           "x": 294,
-                          "y": 1222.96875,
+                          "y": 222.96875,
                           "width": 206,
                           "height": 83.5,
                           "widthCSS": "auto",
@@ -2673,7 +2673,7 @@
                         {
                           "type": "DIV",
                           "x": 516,
-                          "y": 1222.96875,
+                          "y": 222.96875,
                           "width": 206,
                           "height": 83.5,
                           "widthCSS": "auto",
@@ -2728,7 +2728,7 @@
                         {
                           "type": "DIV",
                           "x": 738,
-                          "y": 1222.96875,
+                          "y": 222.96875,
                           "width": 206,
                           "height": 83.5,
                           "widthCSS": "auto",
@@ -2816,7 +2816,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 1354.46875,
+                  "y": 354.46875,
                   "width": 872,
                   "height": 178.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2834,7 +2834,7 @@
                     {
                       "type": "DIV",
                       "x": 72,
-                      "y": 1354.46875,
+                      "y": 354.46875,
                       "width": 872,
                       "height": 178.5,
                       "widthCSS": "auto",
@@ -2860,7 +2860,7 @@
                         {
                           "type": "DIV",
                           "x": 72,
-                          "y": 1354.46875,
+                          "y": 354.46875,
                           "width": 420,
                           "height": 178.5,
                           "widthCSS": "auto",
@@ -2891,7 +2891,7 @@
                             {
                               "type": "H3_WRAPPER",
                               "x": 97,
-                              "y": 1379.46875,
+                              "y": 379.46875,
                               "width": 370,
                               "height": 24.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2958,7 +2958,7 @@
                             {
                               "type": "P_WRAPPER",
                               "x": 97,
-                              "y": 1419.96875,
+                              "y": 419.96875,
                               "width": 370,
                               "height": 24,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3030,7 +3030,7 @@
                             {
                               "type": "BUTTON",
                               "x": 97,
-                              "y": 1467.96875,
+                              "y": 467.96875,
                               "width": 89,
                               "height": 40,
                               "widthCSS": "auto",
@@ -3049,7 +3049,7 @@
                                 "bottom": 0,
                                 "left": 0
                               },
-                              "display": "block",
+                              "display": "inline-block",
                               "position": "static",
                               "boxSizing": "border-box",
                               "textAlign": "center",
@@ -3064,8 +3064,8 @@
                               "primaryAxisAlignItems": "CENTER",
                               "counterAxisAlignItems": "CENTER",
                               "figmaLayoutMode": "NONE",
-                              "figmaPrimaryAxisSizingMode": "FIXED",
-                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
                               "figmaLayoutWrap": "NO_WRAP",
                               "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
@@ -3107,7 +3107,7 @@
                         {
                           "type": "DIV",
                           "x": 524,
-                          "y": 1354.46875,
+                          "y": 354.46875,
                           "width": 420,
                           "height": 178.5,
                           "widthCSS": "auto",
@@ -3138,7 +3138,7 @@
                             {
                               "type": "H3_WRAPPER",
                               "x": 549,
-                              "y": 1379.46875,
+                              "y": 379.46875,
                               "width": 370,
                               "height": 24.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3205,7 +3205,7 @@
                             {
                               "type": "P_WRAPPER",
                               "x": 549,
-                              "y": 1419.96875,
+                              "y": 419.96875,
                               "width": 370,
                               "height": 24,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3277,7 +3277,7 @@
                             {
                               "type": "BUTTON",
                               "x": 549,
-                              "y": 1467.96875,
+                              "y": 467.96875,
                               "width": 89,
                               "height": 40,
                               "widthCSS": "auto",
@@ -3296,7 +3296,7 @@
                                 "bottom": 0,
                                 "left": 0
                               },
-                              "display": "block",
+                              "display": "inline-block",
                               "position": "static",
                               "boxSizing": "border-box",
                               "textAlign": "center",
@@ -3311,8 +3311,8 @@
                               "primaryAxisAlignItems": "CENTER",
                               "counterAxisAlignItems": "CENTER",
                               "figmaLayoutMode": "NONE",
-                              "figmaPrimaryAxisSizingMode": "FIXED",
-                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
                               "figmaLayoutWrap": "NO_WRAP",
                               "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
@@ -3422,7 +3422,7 @@
         {
           "type": "DIV_WRAPPER",
           "x": 40,
-          "y": 1660.96875,
+          "y": 660.96875,
           "width": 936,
           "height": 1390.1796875,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3440,7 +3440,7 @@
             {
               "type": "DIV",
               "x": 40,
-              "y": 1660.96875,
+              "y": 660.96875,
               "width": 936,
               "height": 1390.1796875,
               "widthCSS": "auto",
@@ -3467,7 +3467,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 1692.96875,
+                  "y": 692.96875,
                   "width": 872,
                   "height": 457.328125,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3507,7 +3507,7 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 104,
-                          "y": 1744.8828125,
+                          "y": 744.8828125,
                           "width": 808,
                           "height": 29.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3574,7 +3574,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": 1794.296875,
+                          "y": 794.296875,
                           "width": 808,
                           "height": 67.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3680,7 +3680,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 120,
-                          "y": 1893.796875,
+                          "y": 893.796875,
                           "width": 127.4375,
                           "height": 35.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3711,7 +3711,7 @@
                                 "bottom": 8,
                                 "left": 16
                               },
-                              "display": "block",
+                              "display": "inline-block",
                               "position": "static",
                               "boxSizing": "content-box",
                               "textAlign": "start",
@@ -3743,8 +3743,8 @@
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
                               "figmaLayoutMode": "NONE",
-                              "figmaPrimaryAxisSizingMode": "FIXED",
-                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
                               "figmaLayoutWrap": "NO_WRAP",
                               "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
@@ -3770,7 +3770,7 @@
                         {
                           "type": "H3_WRAPPER",
                           "x": 104,
-                          "y": 1977.296875,
+                          "y": 977.296875,
                           "width": 808,
                           "height": 29.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3836,7 +3836,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 120,
-                          "y": 2060.796875,
+                          "y": 1060.796875,
                           "width": 105.046875,
                           "height": 35.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3867,7 +3867,7 @@
                                 "bottom": 8,
                                 "left": 16
                               },
-                              "display": "block",
+                              "display": "inline-block",
                               "position": "static",
                               "boxSizing": "content-box",
                               "textAlign": "start",
@@ -3899,8 +3899,8 @@
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
                               "figmaLayoutMode": "NONE",
-                              "figmaPrimaryAxisSizingMode": "FIXED",
-                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
                               "figmaLayoutWrap": "NO_WRAP",
                               "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
@@ -3926,7 +3926,7 @@
                         {
                           "type": "A_WRAPPER",
                           "x": 257.046875,
-                          "y": 2054.796875,
+                          "y": 1054.796875,
                           "width": 137.703125,
                           "height": 47.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3960,7 +3960,7 @@
                                 "bottom": 12,
                                 "left": 24
                               },
-                              "display": "block",
+                              "display": "inline-block",
                               "position": "static",
                               "boxSizing": "content-box",
                               "textAlign": "start",
@@ -3992,8 +3992,8 @@
                               "primaryAxisAlignItems": "MIN",
                               "counterAxisAlignItems": "MIN",
                               "figmaLayoutMode": "NONE",
-                              "figmaPrimaryAxisSizingMode": "FIXED",
-                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaPrimaryAxisSizingMode": "AUTO",
+                              "figmaCounterAxisSizingMode": "AUTO",
                               "figmaLayoutWrap": "NO_WRAP",
                               "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
@@ -4051,7 +4051,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 2214.296875,
+                  "y": 1214.296875,
                   "width": 872,
                   "height": 740.8515625,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4091,7 +4091,7 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 104,
-                          "y": 2266.2109375,
+                          "y": 1266.2109375,
                           "width": 808,
                           "height": 29.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4158,7 +4158,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": 2327.7109375,
+                          "y": 1327.7109375,
                           "width": 808,
                           "height": 204,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4176,7 +4176,7 @@
                             {
                               "type": "IMAGE_RECTANGLE",
                               "x": 104,
-                              "y": 2327.7109375,
+                              "y": 1327.7109375,
                               "width": 300,
                               "height": 200,
                               "widthCSS": "auto",
@@ -4233,7 +4233,7 @@
                         {
                           "type": "BACKGROUND_IMAGE_WRAPPER",
                           "x": 104,
-                          "y": 2563.7109375,
+                          "y": 1563.7109375,
                           "width": 808,
                           "height": 191.4375,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4274,7 +4274,7 @@
                                 {
                                   "type": "H3_WRAPPER",
                                   "x": 152,
-                                  "y": 2630.4296875,
+                                  "y": 1630.4296875,
                                   "width": 712,
                                   "height": 22.5,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4342,7 +4342,7 @@
                                 {
                                   "type": "P_WRAPPER",
                                   "x": 152,
-                                  "y": 2671.6484375,
+                                  "y": 1671.6484375,
                                   "width": 712,
                                   "height": 19.5,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4444,7 +4444,7 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": 2787.1484375,
+                          "y": 1787.1484375,
                           "width": 808,
                           "height": 104,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4462,7 +4462,7 @@
                             {
                               "type": "SVG",
                               "x": 458,
-                              "y": 2787.1484375,
+                              "y": 1787.1484375,
                               "width": 100,
                               "height": 100,
                               "widthCSS": "auto",

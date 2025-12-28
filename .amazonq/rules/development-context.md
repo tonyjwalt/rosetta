@@ -106,22 +106,6 @@
 - Tree-shaking eliminates unused code
 - Standard tooling vs custom scripts
 
-### Test Coverage Status
-- **Overall**: 88% coverage
-- **utils.ts**: 98.36% coverage (26/26 functions tested)
-- **preprocessor.ts**: Comprehensive test suite with 26 tests
-- **Excluded**: Figma plugin files (main.ts, node-factory.ts) due to type conflicts
-
-### Recent Fixes
-- ✅ Duplicate function implementations resolved
-- ✅ TypeScript compilation errors fixed
-- ✅ Build system working correctly
-- ✅ Margin collapse step ordering fixed
-- ✅ Font weight fallback system implemented
-- ✅ CSS unit conversion with parent context
-- ✅ Flex margin behavior fixed (wrapper conflicts resolved)
-- ✅ Font weight validation with Figma API availability checking
-
 ### Known Issues & Limitations
 - **Font Availability**: No validation of font availability before loading
 - **Visual Regression Testing**: Not yet implemented (planned MCP-based)

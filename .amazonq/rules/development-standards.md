@@ -16,12 +16,19 @@ This document defines the coding standards and workflow for this project. Use th
 * **The Execution Plan:** For complex tasks, provide a high-level plan or "Contract" (Pre-conditions, Post-conditions, and Invariants) for approval before writing code.
 
 ### 2. Test-Driven Development (TDD)
-* **The Red-Green-Refactor Cycle:** 1.  **Red:** Write a test that accurately captures the requirement.
-    2.  **Verification:** Explicitly confirm/explain why the test fails before writing the implementation. Never trust a test you haven't seen fail.
+* **The Red-Green-Refactor Cycle:** 
+    1.  **Red:** Write a test that accurately captures the requirement.
+    2.  **Verification:** Explicitly confirm/explain why the test fails before writing the implementation Never trust a test you haven't seen fail.
     3.  **Green:** Write the minimum code necessary to pass the test.
     4.  **Refactor:** Clean up the code while keeping the tests passing.
 * **Pragmatic Paranoia:** Focus on meaningful tests. Don't test trivial code; test complex logic, boundary conditions, and "impossible" edge cases.
 
+### 3. Development Loop
+  1. Idea -> AI creates plan.md
+  2. Review -> You edit plan.md (add constraints)
+  3. Tests -> AI writes failing tests based on plan.
+  4. Code -> AI writes code to pass tests.
+  5. Refactor -> You review and commit.
 ---
 
 ## 🤝 Collaboration Protocol

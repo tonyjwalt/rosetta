@@ -43,6 +43,23 @@ function extractStyles(element) {
     return style[property];
   }
   
+  // Get the display value, but fix browser defaults for certain elements
+  function getDisplayValue() {
+    const explicitDisplay = getOriginalCSSValue('display');
+    
+    // If display was explicitly set, use that value
+    if (explicitDisplay && explicitDisplay !== 'initial' && explicitDisplay !== 'unset') {
+      return explicitDisplay;
+    }
+    
+    // Fix browser defaults for button elements - they should be inline-block by default
+    if (element.tagName.toUpperCase() === 'BUTTON' && style.display === 'block') {
+      return 'inline-block';
+    }
+    
+    return style.display;
+  }
+  
   // Basic data structure
   const nodeData = {
     type: element.tagName.toUpperCase(),
@@ -80,8 +97,8 @@ function extractStyles(element) {
     ...(parseFloat(style.minWidth) ? { minWidth: parseFloat(style.minWidth) } : {}),
     ...(parseFloat(style.maxWidth) ? { maxWidth: parseFloat(style.maxWidth) } : {}),
     
-    // Layout properties
-    display: style.display,
+    // Layout properties - use corrected display value
+    display: getDisplayValue(),
     position: style.position,
     zIndex: style.zIndex !== 'auto' ? parseInt(style.zIndex) : 0,
     

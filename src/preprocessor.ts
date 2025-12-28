@@ -683,7 +683,7 @@ function resolveLayoutConflicts(node: NodeData): NodeData {
   
   if (resolved.display === 'flex' && resolved.float) delete resolved.float;
   if (resolved.position === 'relative' && !hasPositionOffsets(resolved)) resolved.position = 'static';
-  if (resolved.display === 'inline-block') resolved.display = 'block';
+
   
   if (resolved.children) {
     resolved.children = resolved.children.map(child => resolveLayoutConflicts(child));
@@ -1170,6 +1170,11 @@ function isZeroBoxModel(boxModel: BoxModel): boolean {
          boxModel.left === 0;
 }
 
+function hasNonZeroPadding(padding?: BoxModel): boolean {
+  if (!padding) return false;
+  return toNumber(padding.top) > 0 || toNumber(padding.right) > 0 || toNumber(padding.bottom) > 0 || toNumber(padding.left) > 0;
+}
+
 // === CSS-TO-FIGMA CONVERSION FUNCTIONS ===
 
 function convertBorderStyleToDashPattern(borderStyle: string, borderWidth: number): number[] | undefined {
@@ -1330,10 +1335,33 @@ function calculateFigmaLayoutConfig(node: NodeData): {
       itemSpacing: node.figmaGridColumnGap || 0,
       counterAxisSpacing: node.figmaGridRowGap || 0
     };
+  } else if (display === 'inline-block') {
+    // Buttons with text and padding need auto-layout for proper centering
+    if (node.type === 'BUTTON' && node.text && hasNonZeroPadding(node.padding)) {
+      return {
+        layoutMode: 'HORIZONTAL',
+        primaryAxisSizingMode: 'AUTO',
+        counterAxisSizingMode: 'AUTO',
+        layoutWrap: 'NO_WRAP',
+        itemSpacing: 0,
+        counterAxisSpacing: 0
+      };
+    }
+    
+    return {
+      layoutMode: 'NONE',
+      primaryAxisSizingMode: 'AUTO',
+      counterAxisSizingMode: 'AUTO',
+      layoutWrap: 'NO_WRAP',
+      itemSpacing: 0,
+      counterAxisSpacing: 0
+    };
   } else if (display === 'block') {
+    const isInlineBlockWrapper = node.children?.length === 1 && node.children[0].display === 'inline-block';
+    
     return {
       layoutMode: 'VERTICAL',
-      primaryAxisSizingMode: (node.heightCSS === 'auto') ? 'AUTO' : 'FIXED',
+      primaryAxisSizingMode: isInlineBlockWrapper ? 'AUTO' : (node.heightCSS === 'auto') ? 'AUTO' : 'FIXED',
       counterAxisSizingMode: 'AUTO',
       layoutWrap: 'NO_WRAP',
       itemSpacing: 0,
