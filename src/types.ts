@@ -191,3 +191,15 @@ export interface SVGData {
   width: number | string;
   height: number | string;
 }
+
+export interface UIMessage {
+  type: 'draw-json' | 'show-extractor';
+  jsonStr?: string;
+}
+
+export interface ProcessingResult {
+  success: boolean;
+  nodesCreated: number;
+  errorCount: number;
+  processingTime?: number;
+}

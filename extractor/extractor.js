@@ -247,4 +247,4 @@ function extractStyles(element) {
 // Copy to clipboard
 const data = extractStyles($0); // $0 is the currently selected element in DevTools
 copy(JSON.stringify(data));
-console.log("Copied design data to clipboard!");
+console.log("✅ Design data copied to clipboard! Ready to paste into Figma plugin.");

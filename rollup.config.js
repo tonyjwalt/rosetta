@@ -6,6 +6,24 @@ const { readFileSync } = require('fs');
 const sampleData = readFileSync('./extractor/sample-capture.json', 'utf8');
 const isDevelopment = process.env.NODE_ENV === 'development';
 
+// Plugin to inject extractor code at build time
+function injectExtractor() {
+  return {
+    name: 'inject-extractor',
+    transform(code, id) {
+      if (id.endsWith('ui-controller.ts')) {
+        const extractorCode = readFileSync('./extractor/extractor.js', 'utf8');
+        // Escape backticks and replace the placeholder
+        const escapedCode = extractorCode.replace(/`/g, '\\`').replace(/\$/g, '\\$');
+        return code.replace(
+          /const EXTRACTOR_CODE = `[\s\S]*?`;/,
+          `const EXTRACTOR_CODE = \`${escapedCode}\`;`
+        );
+      }
+    }
+  };
+}
+
 module.exports = {
   input: 'src/main.ts',
   output: {
@@ -17,6 +35,7 @@ module.exports = {
     typescript({
       tsconfig: './src/tsconfig.json'
     }),
+    injectExtractor(), // Add the extractor injection plugin
     replace({
       // Environment-based replacements
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'production'),

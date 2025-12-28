@@ -171,6 +171,14 @@ class ErrorReporter {
       totalIssues: this.issues.length
     };
   }
+
+  getNodesCreated(): number {
+    return this.nodesCreated;
+  }
+
+  getErrorCount(): number {
+    return this.issues.filter(issue => issue.type === 'error').length;
+  }
 }
 
 // Singleton instance
