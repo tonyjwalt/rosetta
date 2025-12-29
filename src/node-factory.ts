@@ -153,15 +153,10 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     
     // Set explicit dimensions based on sizing mode
     // FIXED axes use explicit dimensions, AUTO axes let Figma calculate
-    console.log(`[DEBUG] Node: ${data.name}, Primary: ${data.figmaPrimaryAxisSizingMode}, Counter: ${data.figmaCounterAxisSizingMode}, Width: ${data.width}, Height: ${data.height}`);
-    
     if (data.figmaPrimaryAxisSizingMode === 'FIXED' || data.figmaCounterAxisSizingMode === 'FIXED') {
       const width = data.figmaCounterAxisSizingMode === 'FIXED' ? (data.width as number) : 100;
       const height = data.figmaPrimaryAxisSizingMode === 'FIXED' ? (data.height as number) : 100;
-      console.log(`[DEBUG] Resizing ${data.name} to ${width}x${height}`);
       frame.resize(width, height);
-    } else {
-      console.log(`[DEBUG] Skipping resize for ${data.name} - both axes are AUTO`);
     }
     
     // Opacity

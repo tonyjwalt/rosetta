@@ -2,7 +2,7 @@ import { preprocessData } from '../src/preprocessor/index';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const sampleInput = require('../extractor/sample-capture.json');
+const sampleInput = require('../debug/sample-capture.json');
 
 describe('Preprocessor Snapshot Tests', () => {
   const snapshotPath = path.join(__dirname, 'snapshots', 'preprocessed-output.json');

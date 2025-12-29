@@ -13,7 +13,9 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "test:snapshot": "jest test/preprocessor-snapshot.test.ts",
-    "test:snapshot:update": "UPDATE_SNAPSHOTS=true jest test/preprocessor-snapshot.test.ts"
+    "test:snapshot:update": "UPDATE_SNAPSHOTS=true jest test/preprocessor-snapshot.test.ts",
+    "debug:preprocessor": "node scripts/debug-preprocessor.js",
+    "debug:clean": "node scripts/clean-debug.js"
   },
   "author": "",
   "license": "",
@@ -29,6 +31,7 @@
     "jest": "^30.2.0",
     "rollup": "^4.54.0",
     "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
     "tslib": "^2.8.1",
     "typescript": "^5.3.2"
   },
