@@ -187,6 +187,51 @@ function applyGridItemDefaults(node: NodeData): void {
   }
 }
 
+// === SMART SIZING DETECTION ===
+
+export function determineSizingMode(node: NodeData, axis: 'horizontal' | 'vertical'): 'FIXED' | 'AUTO' {
+  const isHorizontal = axis === 'horizontal';
+  const dimension = isHorizontal ? node.width : node.height;
+  
+  // FIXED: Only for explicit pixel dimensions
+  if (dimension && typeof dimension === 'number') {
+    return 'FIXED';
+  }
+  
+  // AUTO: Everything else (auto, percentage, flex-grow, content-based)
+  return 'AUTO';
+}
+
+export function detectSizingConflicts(parent: NodeData, children: NodeData[]): {
+  hasConflicts: boolean;
+  recommendations: { parentSizing?: 'FIXED' | 'AUTO'; childIndex?: number }[];
+} {
+  const recommendations: { parentSizing?: 'FIXED' | 'AUTO'; childIndex?: number }[] = [];
+  let hasConflicts = false;
+  
+  if (!parent.display || parent.display !== 'flex') {
+    return { hasConflicts, recommendations };
+  }
+  
+  const flexDirection = parent.flexDirection || 'row';
+  const primaryAxis = flexDirection === 'column' ? 'vertical' : 'horizontal';
+  
+  // Check for children that need FILL behavior (percentage or flex-grow)
+  children.forEach((child, index) => {
+    const needsFill = child.flexGrow || 
+                     (primaryAxis === 'horizontal' && child.widthCSS === '100%') ||
+                     (primaryAxis === 'vertical' && child.heightCSS === '100%');
+    
+    if (needsFill) {
+      // Child needs FILL, force parent to FIXED to prevent deadlock
+      hasConflicts = true;
+      recommendations.push({ parentSizing: 'FIXED', childIndex: index });
+    }
+  });
+  
+  return { hasConflicts, recommendations };
+}
+
 // === FIGMA LAYOUT CONFIGURATION ===
 
 export function calculateFigmaLayoutConfig(node: NodeData): {
@@ -228,19 +273,20 @@ function calculateFlexConfig(node: NodeData): {
   const itemSpacing = (typeof node.gap === 'number') ? node.gap : 0;
   const counterAxisSpacing = layoutWrap === 'WRAP' ? itemSpacing : 0;
   
-  // Smart sizing mode detection to fix HUG vs STRETCH conflict
-  const hasExplicitWidth = node.width && node.widthCSS !== 'auto';
-  const hasExplicitHeight = node.height && node.heightCSS !== 'auto';
+  // Use smart sizing detection with conflict resolution
+  const primaryAxis = layoutMode === 'HORIZONTAL' ? 'horizontal' : 'vertical';
+  const counterAxis = layoutMode === 'HORIZONTAL' ? 'vertical' : 'horizontal';
   
-  // If container has explicit dimensions, use FIXED to allow children to stretch
-  // Otherwise use AUTO (HUG) to size based on content
-  const primaryAxisSizingMode = layoutMode === 'HORIZONTAL' 
-    ? (hasExplicitWidth ? 'FIXED' : 'AUTO')
-    : (hasExplicitHeight ? 'FIXED' : 'AUTO');
-    
-  const counterAxisSizingMode = layoutMode === 'HORIZONTAL'
-    ? (hasExplicitHeight ? 'FIXED' : 'AUTO') 
-    : (hasExplicitWidth ? 'FIXED' : 'AUTO');
+  let primaryAxisSizingMode = determineSizingMode(node, primaryAxis);
+  let counterAxisSizingMode = determineSizingMode(node, counterAxis);
+  
+  // Apply conflict resolution if children need FILL
+  if (node.children) {
+    const conflicts = detectSizingConflicts(node, node.children);
+    if (conflicts.hasConflicts) {
+      primaryAxisSizingMode = 'FIXED';
+    }
+  }
   
   return {
     layoutMode,
@@ -310,9 +356,14 @@ function calculateBlockConfig(node: NodeData): {
 } {
   const isInlineBlockWrapper = node.children?.length === 1 && node.children[0].display === 'inline-block';
   
+  // Use smart sizing for vertical (primary) axis
+  const primaryAxisSizingMode = isInlineBlockWrapper 
+    ? 'AUTO' 
+    : determineSizingMode(node, 'vertical');
+  
   return {
     layoutMode: 'VERTICAL',
-    primaryAxisSizingMode: isInlineBlockWrapper ? 'AUTO' : (node.heightCSS === 'auto') ? 'AUTO' : 'FIXED',
+    primaryAxisSizingMode,
     counterAxisSizingMode: 'AUTO',
     layoutWrap: 'NO_WRAP',
     itemSpacing: 0,

@@ -15,8 +15,8 @@ Implement proper CSS display type resolution and Figma layout mode mapping for a
 - Grid: "min-width: auto" trap causes blowout
 
 ## Implementation Priority:
-1. **Display Type Resolution** (set defaults from HTML node type + CSS overrides) ← **CURRENT**
-2. **Smart Sizing Detection** (fixes critical HUG/FILL conflicts)
+1. **Display Type Resolution** (set defaults from HTML node type + CSS overrides) ← **COMPLETE** ✅
+2. **Smart Sizing Detection** (fixes critical HUG/FILL conflicts) ← **CURRENT**
 3. **Block layout configuration**
 4. **Inline-block layout configuration**  
 5. **Grid space distribution algorithm**
@@ -24,7 +24,7 @@ Implement proper CSS display type resolution and Figma layout mode mapping for a
 
 ## Architecture Changes Required
 
-### 1. Display Type Resolution System
+### 1. Display Type Resolution System ✅
 - **Create `determineDisplayType()` function**: Set defaults based on HTML node type
 - **Apply CSS overrides**: Honor explicit `display` CSS property
 - **Update layout pipeline**: Use resolved display type for all downstream logic
@@ -85,5 +85,6 @@ Implement proper CSS display type resolution and Figma layout mode mapping for a
 
 ## Current Status
 **Phase**: 1B - Core Implementation
-**Current Task**: Display Type Resolution (see current-task.md)
+**Current Task**: Smart Sizing Detection (see scratchpad.md)
 **Files Modified**: `src/preprocessor/layout.ts`
+**Previous Task**: Display Type Resolution ✅ Complete

@@ -150,7 +150,12 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     if (typeof data.borderRadius === 'number') {
       frame.cornerRadius = data.borderRadius;
     }
-    frame.resize(data.width as number, data.height as number);
+    
+    // Only set explicit dimensions when sizing mode is FIXED
+    // For AUTO (HUG) sizing, let Figma calculate dimensions based on content
+    if (data.figmaPrimaryAxisSizingMode === 'FIXED' && data.figmaCounterAxisSizingMode === 'FIXED') {
+      frame.resize(data.width as number, data.height as number);
+    }
     
     // Opacity
     if (data.opacity !== undefined && data.opacity < 1) {
@@ -394,6 +399,9 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
   // Block elements should stretch to fill their container if width isn't explicitly set
   if (data.display === "block" && data.widthCSS === "auto") {
     frameNode.layoutAlign = "STRETCH";
+  }
+    if (data.heightCSS === "auto") {
+    frameNode.layoutSizingVertical = "HUG";
   }
   
   // direct flex children should stretch to fill their container
