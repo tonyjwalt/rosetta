@@ -105,9 +105,28 @@ function optimizeDataStructure(data: NodeData): NodeData {
 }
 
 function finalizeProcessing(data: NodeData): NodeData {
-  const processed = cleanupDefaults(data);
+  let processed = cleanupDefaults(data);
+  processed = removeUndefinedPropertiesRecursively(processed);
   writeDebugOutput(processed);
   return processed;
+}
+
+function removeUndefinedPropertiesRecursively(node: NodeData): NodeData {
+  const cleaned = { ...node };
+  
+  // Remove undefined properties from this node
+  for (const key in cleaned) {
+    if (cleaned[key as keyof NodeData] === undefined) {
+      delete cleaned[key as keyof NodeData];
+    }
+  }
+  
+  // Recursively clean children
+  if (cleaned.children) {
+    cleaned.children = cleaned.children.map(child => removeUndefinedPropertiesRecursively(child));
+  }
+  
+  return cleaned;
 }
 
 // === LEVEL 2: CORE TRANSFORMATION FUNCTIONS ===

@@ -141,18 +141,27 @@ export function applyLayoutDefaults(node: NodeData): void {
   
   // Use centralized layout rules system
   const layoutConfig = calculateLayoutConfig(node);
-  node.figmaLayoutMode = layoutConfig.layoutMode;
-  node.figmaPrimaryAxisSizingMode = layoutConfig.primaryAxisSizingMode;
-  node.figmaCounterAxisSizingMode = layoutConfig.counterAxisSizingMode;
-  node.figmaLayoutWrap = layoutConfig.layoutWrap;
-  node.figmaItemSpacing = layoutConfig.itemSpacing;
-  node.figmaCounterAxisSpacing = layoutConfig.counterAxisSpacing;
   
-  // Set new layout sizing properties
-  node.figmaLayoutSizingVertical = layoutConfig.layoutSizingVertical;
-  node.figmaLayoutSizingHorizontal = layoutConfig.layoutSizingHorizontal;
-  node.figmaLayoutAlign = layoutConfig.layoutAlign;
-  node.figmaLayoutGrow = layoutConfig.layoutGrow;
+  // Map of layout config keys to node property names
+  const propertyMap = {
+    layoutMode: 'figmaLayoutMode',
+    primaryAxisSizingMode: 'figmaPrimaryAxisSizingMode',
+    counterAxisSizingMode: 'figmaCounterAxisSizingMode',
+    layoutWrap: 'figmaLayoutWrap',
+    itemSpacing: 'figmaItemSpacing',
+    counterAxisSpacing: 'figmaCounterAxisSpacing',
+    layoutSizingVertical: 'figmaLayoutSizingVertical',
+    layoutSizingHorizontal: 'figmaLayoutSizingHorizontal',
+    layoutAlign: 'figmaLayoutAlign',
+    layoutGrow: 'figmaLayoutGrow'
+  };
+  
+  // Apply properties based on layout config (including undefined to unset)
+  for (const configKey in propertyMap) {
+    const nodeProperty = propertyMap[configKey as keyof typeof propertyMap];
+    const value = layoutConfig[configKey as keyof typeof layoutConfig];
+    (node as any)[nodeProperty] = value;
+  }
   
   if (node.display === 'flex' && node.margin) {
     node.flexContainerWithMargin = true;

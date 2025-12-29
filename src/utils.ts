@@ -651,3 +651,18 @@ function parseColorStops(colorParts: string[]): ColorStop[] {
   
   return gradientStops;
 }
+
+/**
+ * Removes properties with undefined values from an object
+ */
+export function removeUndefinedProperties<T extends Record<string, any>>(obj: T): Partial<T> {
+  const result: Partial<T> = {};
+  
+  for (const key in obj) {
+    if (obj[key] !== undefined) {
+      result[key] = obj[key];
+    }
+  }
+  
+  return result;
+}
