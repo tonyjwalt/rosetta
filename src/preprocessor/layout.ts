@@ -63,9 +63,46 @@ export function handleOverflow(node: NodeData): NodeData {
   return processed;
 }
 
+// === DISPLAY TYPE RESOLUTION ===
+
+function getDefaultDisplayType(nodeType: string): string {
+  switch (nodeType?.toLowerCase()) {
+    case 'div':
+    case 'p':
+    case 'h1':
+    case 'h2':
+    case 'h3':
+    case 'h4':
+    case 'h5':
+    case 'h6':
+    case 'section':
+    case 'article':
+      return 'block';
+    case 'span':
+    case 'a':
+    case 'strong':
+    case 'em':
+    case 'code':
+      return 'inline';
+    case 'button':
+    case 'input':
+    case 'img':
+      return 'inline-block';
+    default:
+      return 'block';
+  }
+}
+
+function determineDisplayType(node: NodeData): string {
+  const defaultDisplay = getDefaultDisplayType(node.type || '');
+  return node.display || defaultDisplay;
+}
+
 // === LAYOUT DEFAULTS ===
 
 export function applyLayoutDefaults(node: NodeData): void {
+  // Resolve display type before layout configuration
+  node.display = determineDisplayType(node);
   if (node.type === 'BUTTON') {
     node.primaryAxisAlignItems = "CENTER";
     node.counterAxisAlignItems = "CENTER";

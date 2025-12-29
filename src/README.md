@@ -66,7 +66,7 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - **`index.ts`**: Main pipeline orchestration and data flow coordination
 - **`validation.ts`**: Input validation, circular reference detection, bounds checking
 - **`units.ts`**: CSS unit conversion (px, %, em, rem, vw, vh) with parent context
-- **`layout.ts`**: Layout conflict resolution, positioning normalization, Figma layout configuration
+- **`layout.ts`**: Layout conflict resolution, positioning normalization, display type resolution, Figma layout configuration
 - **`optimization.ts`**: Node optimization, margin collapse simulation, text merging, layer naming
 - **`css-conversion.ts`**: CSS-to-Figma property mapping (colors, fonts, alignment)
 
@@ -75,6 +75,7 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - `validateInput()` - Input validation and circular reference detection (validation.ts)
 - `convertUnits()` - CSS unit conversion with parent context (units.ts)
 - `resolveLayoutConflicts()` - Layout conflict resolution (layout.ts)
+- `determineDisplayType()` - Display type resolution from HTML elements and CSS overrides (layout.ts)
 - `calculateFigmaLayoutConfig()` - Layout configuration with display-specific helpers (layout.ts)
   - `calculateFlexConfig()` - Flex-specific configuration
   - `calculateGridConfig()` - Grid-specific configuration

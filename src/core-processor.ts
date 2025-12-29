@@ -20,13 +20,16 @@ export async function processData(rootData: NodeData): Promise<ProcessingResult>
     // Normalize the data before processing
     const normalizedData = preprocessData(rootData);
     
-    // Create main container frame on the Figma page
+    // Create main container frame
     const mainFrame = await safeExecute(
       () => {
         const frame = figma.createFrame();
         frame.name = "Imported Component";
         frame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
+        
+        // Keep on canvas for now - will optimize later
         figma.currentPage.appendChild(frame);
+        
         return frame;
       },
       'figma-api',

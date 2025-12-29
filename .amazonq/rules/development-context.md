@@ -64,7 +64,8 @@
 - **Console Output**: Performance metrics appear in browser DevTools console when running plugin
 
 #### Layout System Architecture (Phase 1 Implementation)
-- **Detached Root Pattern**: Create root, `root.remove()`, build tree in memory, single `appendChild()` for performance
+- **Canvas-Attached Processing**: Nodes created directly on canvas for stability (detached root pattern attempted but reverted due to Figma API limitations)
+- **Figma API Limitation Discovered**: `parentNode.appendChild(node)` fails when parent is detached; `frame.remove()` invalidates node IDs
 - **Two-Pass Processing**: Structure phase (layoutMode) + Sizing phase (layoutSizing shorthands) for parent-child dependencies
 - **Smart Sizing Detection**: Layout-specific rules (Block: FILL/HUG, Flex: conflict resolution, Grid: Fill + minWidth)
 - **Conflict Resolution**: Auto-detect HUG parent + FILL child conflicts, force parent to FIXED
@@ -163,6 +164,8 @@
 ### Known Issues & Limitations
 - **Font Availability**: No validation of font availability before loading
 - **Visual Regression Testing**: Not yet implemented (planned MCP-based)
+- **Detached Root Pattern**: Cannot be implemented due to Figma API limitation - `appendChild()` requires parent attached to document
+- **Performance Optimization**: Canvas-attached processing used instead of detached root for stability
 
 ### Development Commands
 ```bash
