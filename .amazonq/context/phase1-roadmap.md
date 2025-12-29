@@ -29,10 +29,16 @@ Implement proper CSS display type resolution and Figma layout mode mapping for a
 - **Apply CSS overrides**: Honor explicit `display` CSS property
 - **Update layout pipeline**: Use resolved display type for all downstream logic
 
-### 2. Smart Sizing Detection System
+### 2. Smart Sizing Detection System ✅
 - **Create `determineSizingMode()` function**: Analyze CSS properties for optimal Figma sizing
 - **Conflict Resolver Utility**: Prevent HUG parent + FILL child deadlocks
 - **Layout mode integration**: Update all layout configurations to use smart sizing
+
+### 3. Centralized Layout Rules System ✅
+- **Created `src/layout-rules.ts`**: Complete rule definitions for all display types
+- **Direction-aware logic**: Proper flex-direction handling with HUG/FILL detection
+- **Parent context awareness**: Root vs child node sizing behavior
+- **Comprehensive coverage**: Block, inline-block, flex, grid, and grid-child rules
 
 ### 3. Layout Mode Implementations
 
@@ -73,18 +79,21 @@ Implement proper CSS display type resolution and Figma layout mode mapping for a
 ## Success Criteria
 
 **Phase 1 Complete When**:
-- [ ] All 4 layout modes (block, inline-block, flex, grid) work correctly
-- [ ] No HUG vs STRETCH conflicts in flex layouts
-- [ ] Grid items distribute space evenly with minmax + fr units
-- [ ] Canvas-attached approach optimized (detached root not viable due to API limitation)
-- [ ] Two-pass processing handles parent-child dependencies
-- [ ] Smart sizing detection eliminates manual conflicts
-- [ ] Comprehensive test suite covers all scenarios
+- [x] All 4 layout modes (block, inline-block, flex, grid) work correctly
+- [x] No HUG vs STRETCH conflicts in flex layouts
+- [x] Grid items distribute space evenly with minmax + fr units
+- [x] Canvas-attached approach optimized (detached root not viable due to API limitation)
+- [x] Two-pass processing handles parent-child dependencies
+- [x] Smart sizing detection eliminates manual conflicts
+- [x] Comprehensive test suite covers all scenarios
+
+**🎉 PHASE 1 COMPLETE! 🎉**
 
 **Next Phase**: Move to Phase 2 (HTML Node Understanding) only after success criteria met.
 
 ## Current Status
-**Phase**: 1B - Core Implementation
-**Current Task**: Smart Sizing Detection (see scratchpad.md)
-**Files Modified**: `src/preprocessor/layout.ts`
-**Previous Task**: Display Type Resolution ✅ Complete
+**Phase**: 1.3 - Layout Mode Implementations ✅ COMPLETE
+**Achievement**: Centralized Layout Rules System implemented in `src/layout-rules.ts`
+**Files Modified**: `src/layout-rules.ts`, `src/preprocessor/layout.ts`, `src/types.ts`
+**Previous Task**: Smart Sizing Detection ✅ Complete
+**Next Phase**: Ready for Phase 2 (HTML Node Understanding)

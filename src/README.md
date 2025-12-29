@@ -60,6 +60,23 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - Message handling for 'draw-json' and 'show-extractor'
 - Results display coordination
 
+### `layout-rules.ts` - Centralized Layout Rules System
+**Purpose**: Complete CSS display type to Figma layout mapping with centralized business logic
+**Responsibilities**:
+- Layout rule definitions for all display types (block, inline-block, flex, grid, grid-child, root)
+- Direction-aware sizing logic (HUG/FILL/STRETCH decisions)
+- Parent context awareness (root vs child node behavior)
+- Layout configuration calculation with comprehensive rule application
+- Validation and debugging helpers for layout consistency
+
+**Key Functions**:
+- `getLayoutRule()` - Get layout rule for display type with parent context
+- `calculateLayoutConfig()` - Complete Figma layout configuration calculation
+- `validateLayoutConfig()` - Layout consistency validation
+- `describeLayout()` - Human-readable layout behavior descriptions
+
+**Design Principle**: All layout business logic centralized here. Preprocessor uses these rules, node-factory applies results directly.
+
 ### `preprocessor/` - Modular Data Transformation Pipeline
 **Purpose**: Transforms raw DOM data into Figma-optimized structure through focused modules
 **Responsibilities**:

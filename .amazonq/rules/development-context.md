@@ -25,11 +25,12 @@
    - `layout.ts` - Layout conflict resolution, positioning normalization, layout configuration with display-specific helpers
    - `optimization.ts` - Node optimization, margin collapse, text merging
    - `css-conversion.ts` - CSS-to-Figma property mapping (alignment, colors)
-5. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
-6. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
-7. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, data validation, and performance monitoring
-8. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties, UI messages, and processing results
-9. **`src/error-handler.ts`**: Centralized error handling and graceful degradation
+5. **`src/layout-rules.ts`**: Centralized layout rules system with complete CSS display type to Figma layout mapping
+6. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
+7. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
+8. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, data validation, and performance monitoring
+9. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties, UI messages, and processing results
+10. **`src/error-handler.ts`**: Centralized error handling and graceful degradation
 
 ## Development Standards & Patterns
 
@@ -189,6 +190,7 @@ json-to-layers/
 │   │   ├── layout.ts       # Layout conflict resolution with display-specific helpers
 │   │   ├── optimization.ts # Node optimization and merging
 │   │   └── css-conversion.ts # CSS-to-Figma property mapping
+│   ├── layout-rules.ts     # Centralized layout rules system
 │   ├── node-factory.ts     # Figma node creation
 │   ├── post-processor.ts   # Layout relationships
 │   ├── utils.ts           # Centralized utilities with focused helper functions

@@ -68,7 +68,7 @@ function validateInputData(data: NodeData): void {
 }
 
 function prepareDataStructure(data: NodeData): NodeData {
-  let processed = addParentDisplayStyle(data, undefined, undefined);
+  let processed = addParentDisplayStyle(data, undefined, undefined, undefined);
   
   const prunedResult = pruneInvisibleNodes(processed);
   if (prunedResult === null) {
@@ -112,8 +112,14 @@ function finalizeProcessing(data: NodeData): NodeData {
 
 // === LEVEL 2: CORE TRANSFORMATION FUNCTIONS ===
 
-function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGridProps?: { minWidth?: number; layoutGrow?: number }): NodeData {
+function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGridProps?: { minWidth?: number; layoutGrow?: number }, parentFlexProps?: { flexDirection?: string; alignItems?: string }): NodeData {
   const nodeWithParent = { ...node, parentDisplay };
+  
+  // If parent is a flex container, apply flex properties to this child
+  if (parentDisplay === 'flex' && parentFlexProps) {
+    nodeWithParent.parentFlexDirection = parentFlexProps.flexDirection;
+    nodeWithParent.parentAlignItems = parentFlexProps.alignItems;
+  }
   
   // If parent is a grid container, apply grid properties to this child
   if (parentDisplay === 'grid' && parentGridProps) {
@@ -132,8 +138,14 @@ function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGri
       layoutGrow: 1 // Default layoutGrow for grid children (1fr behavior)
     } : undefined;
     
+    // Pass flex properties to children if this node is a flex container
+    const flexProps = node.display === 'flex' ? {
+      flexDirection: node.flexDirection || 'row',
+      alignItems: node.alignItems || 'stretch'
+    } : undefined;
+    
     nodeWithParent.children = node.children.map(child => 
-      addParentDisplayStyle(child, node.display || 'block', gridProps)
+      addParentDisplayStyle(child, node.display || 'block', gridProps, flexProps)
     );
   }
   

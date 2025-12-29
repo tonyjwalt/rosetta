@@ -70,6 +70,10 @@ export interface NodeData {
   flexShrink?: number;
   gap?: number | string;
   
+  // Parent flexbox context (for flex children)
+  parentFlexDirection?: string;
+  parentAlignItems?: string;
+  
   // Grid properties
   gridTemplateColumns?: string;
   gridTemplateRows?: string;

@@ -92,30 +92,17 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     primaryAxisSizingMode: 'AUTO',
     counterAxisSizingMode: 'AUTO',
     getSizing: (node: NodeData): FigmaLayoutSizing => {
-      const flexDirection = node.flexDirection || 'row';
-      const isVertical = flexDirection === 'column';
       const hasFlexGrow = node.flexGrow && node.flexGrow > 0;
       // Root node (no parent) should never use FILL sizing
       const hasAutoLayoutParent = node.parentDisplay && 
         ['block', 'flex', 'inline-block'].indexOf(node.parentDisplay) !== -1;
       
-      if (isVertical) {
-        // VERTICAL flex container: Primary = height, Counter = width
-        return {
-          layoutSizingVertical: hasFlexGrow ? undefined : 'HUG',
-          layoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : 'HUG',
+      return {
+          layoutSizingVertical: hasFlexGrow ? undefined : 'HUG',           // Height: Hug content (unless flex-grow)
+          layoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : 'HUG',   // Width: Fill parent width
           layoutAlign: hasFlexGrow ? 'STRETCH' : undefined,
           layoutGrow: hasFlexGrow ? node.flexGrow : undefined
         };
-      } else {
-        // HORIZONTAL flex container: Primary = width, Counter = height  
-        return {
-          layoutSizingHorizontal: hasFlexGrow ? undefined : 'HUG',
-          layoutSizingVertical: hasAutoLayoutParent ? 'FILL' : 'HUG',
-          layoutAlign: hasFlexGrow ? 'STRETCH' : undefined,
-          layoutGrow: hasFlexGrow ? node.flexGrow : undefined
-        };
-      }
     }
   },
 
@@ -140,20 +127,7 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     }
   },
 
-  // GRID CHILD LAYOUT
-  // CSS: child of display: grid parent
-  // Behavior: Stretch to fill assigned grid area
-  'grid-child': {
-    layoutMode: 'NONE',
-    primaryAxisSizingMode: 'FIXED',
-    counterAxisSizingMode: 'FIXED',
-    getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      layoutSizingVertical: 'HUG',
-      layoutSizingHorizontal: undefined,
-      layoutAlign: 'STRETCH',             // Fill grid cell
-      layoutGrow: node.figmaGridLayoutGrow || 1
-    })
-  },
+
 
   // DEFAULT/FALLBACK LAYOUT
   // CSS: any other display value
@@ -171,6 +145,35 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
   }
 };
 
+// === CSS SIZING OVERRIDES ===
+
+/**
+ * Apply CSS sizing value overrides to display-based sizing
+ */
+function applyCSSizingOverrides(sizing: FigmaLayoutSizing, node: NodeData): FigmaLayoutSizing {
+  const result = { ...sizing };
+  
+  // Override horizontal sizing based on widthCSS
+  if (node.widthCSS) {
+    if (node.widthCSS === 'fit-content' || node.widthCSS === 'max-content' || node.widthCSS === 'min-content') {
+      result.layoutSizingHorizontal = 'HUG';
+    } else if (node.widthCSS === '100%') {
+      result.layoutSizingHorizontal = 'FILL';
+    }
+  }
+  
+  // Override vertical sizing based on heightCSS
+  if (node.heightCSS) {
+    if (node.heightCSS === 'fit-content' || node.heightCSS === 'max-content' || node.heightCSS === 'min-content') {
+      result.layoutSizingVertical = 'HUG';
+    } else if (node.heightCSS === '100%') {
+      result.layoutSizingVertical = 'FILL';
+    }
+  }
+  
+  return result;
+}
+
 // === RULE APPLICATION FUNCTIONS ===
 
 /**
@@ -182,12 +185,45 @@ export function getLayoutRule(display: string, parentDisplay?: string): LayoutRu
     return LAYOUT_RULES.root;
   }
   
-  // Special case: grid children get different rules
-  if (parentDisplay === 'grid') {
-    return LAYOUT_RULES['grid-child'];
+  return LAYOUT_RULES[display] || LAYOUT_RULES.default;
+}
+
+/**
+ * Apply parent context sizing overrides (flex children, grid children)
+ */
+function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): FigmaLayoutSizing {
+  const result = { ...sizing };
+  
+  // Flex child sizing overrides
+  if (node.parentDisplay === 'flex') {
+    const parentFlexDirection = node.parentFlexDirection || 'row';
+    const hasFlexGrow = node.flexGrow && node.flexGrow > 0;
+    const parentAlignItems = node.parentAlignItems || 'stretch';
+    
+    if (parentFlexDirection === 'column') {
+      // Parent is VERTICAL: Main axis = height, Cross axis = width
+      result.layoutSizingVertical = hasFlexGrow ? undefined : 'HUG';  // Main axis: HUG unless flex-grow
+      result.layoutSizingHorizontal = parentAlignItems === 'stretch' ? undefined : 'HUG'; // Cross axis: stretch by default
+      result.layoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
+      result.layoutGrow = hasFlexGrow ? node.flexGrow : undefined;
+    } else {
+      // Parent is HORIZONTAL: Main axis = width, Cross axis = height
+      result.layoutSizingHorizontal = hasFlexGrow ? undefined : 'HUG';  // Main axis: HUG unless flex-grow
+      result.layoutSizingVertical = parentAlignItems === 'stretch' ? undefined : 'HUG'; // Cross axis: stretch by default
+      result.layoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
+      result.layoutGrow = hasFlexGrow ? node.flexGrow : undefined;
+    }
   }
   
-  return LAYOUT_RULES[display] || LAYOUT_RULES.default;
+  // Grid child sizing overrides
+  if (node.parentDisplay === 'grid') {
+    result.layoutSizingVertical = 'HUG';
+    result.layoutSizingHorizontal = undefined;
+    result.layoutAlign = 'STRETCH';             // Fill grid cell
+    result.layoutGrow = node.figmaGridLayoutGrow || 1;
+  }
+  
+  return result;
 }
 
 /**
@@ -210,23 +246,35 @@ export function calculateLayoutConfig(node: NodeData): {
   
   // Override layoutMode for flex direction
   let layoutMode = rule.layoutMode;
+  let layoutWrap = rule.layoutWrap;
   if (node.display === 'flex') {
     const flexDirection = node.flexDirection || 'row';
     layoutMode = flexDirection === 'column' ? 'VERTICAL' : 'HORIZONTAL';
+    
+    // Handle flexWrap
+    if (node.flexWrap === 'wrap') {
+      layoutWrap = 'WRAP';
+    }
   }
   
   // Calculate spacing
   const itemSpacing = (typeof node.gap === 'number') ? node.gap : 0;
-  const counterAxisSpacing = rule.layoutWrap === 'WRAP' ? itemSpacing : 0;
+  const counterAxisSpacing = layoutWrap === 'WRAP' ? itemSpacing : 0;
+  
+  // Apply parent context sizing overrides (flex children, grid children)
+  const contextSizing = applyParentContextSizing(sizing, node);
+  
+  // Apply CSS sizing value overrides
+  const finalSizing = applyCSSizingOverrides(contextSizing, node);
   
   return {
     layoutMode,
     primaryAxisSizingMode: rule.primaryAxisSizingMode,
     counterAxisSizingMode: rule.counterAxisSizingMode,
-    layoutWrap: rule.layoutWrap,
+    layoutWrap,
     itemSpacing,
     counterAxisSpacing,
-    ...sizing
+    ...finalSizing
   };
 }
 
@@ -265,10 +313,9 @@ export function describeLayout(display: string, parentDisplay?: string): string 
     'inline-block': 'Inline-block: Flow horizontally, size to content',
     flex: 'Flex: Direction-aware with flex-grow support',
     grid: 'Grid: Stretch to fill grid cells',
-    'grid-child': 'Grid child: Stretch to fill assigned grid area',
     default: 'Default: Fixed sizing, no auto-layout'
   };
   
-  const key = parentDisplay === 'grid' ? 'grid-child' : display;
+  const key = display;
   return descriptions[key] || descriptions.default;
 }
