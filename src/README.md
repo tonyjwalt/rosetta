@@ -99,7 +99,7 @@ This directory contains the modular source code for the JSON to Layers Figma plu
   - `calculateInlineBlockConfig()` - Inline-block configuration
   - `calculateBlockConfig()` - Block configuration
   - `calculateDefaultConfig()` - Default fallback configuration
-- `collapseMargins()` - CSS margin collapse simulation (optimization.ts)
+- `collapseMargins()` - CSS margin collapse simulation with parent-child and sibling collapse (optimization.ts)
 - `convertCSSToFigma()` - CSS property mapping (css-conversion.ts)
 
 ### `node-factory.ts` - Figma Node Creation
@@ -248,7 +248,8 @@ The modular source files are concatenated into a single `plugin/code.ts` file us
 ### Margin Handling
 - **Problem**: CSS margins don't map directly to Figma's padding-based system
 - **Solution**: Create transparent wrapper nodes that convert margins to padding
-- **Process**: Collapse adjacent margins first, then wrap remaining margins
+- **Process**: Collapse adjacent margins first (both sibling-to-sibling and parent-child), then wrap remaining margins
+- **CSS Compliance**: Implements proper margin collapse rules - larger margin wins, blocked by padding/borders/flex containers
 
 ### Layout System
 - **Block elements**: Vertical auto layout with 0 gap
