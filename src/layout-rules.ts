@@ -154,20 +154,26 @@ function applyCSSizingOverrides(sizing: FigmaLayoutSizing, node: NodeData): Figm
   const result = { ...sizing };
   
   // Override horizontal sizing based on widthCSS
-  if (node.widthCSS) {
+  if (node.widthCSS && node.widthCSS !== 'auto') {
     if (node.widthCSS === 'fit-content' || node.widthCSS === 'max-content' || node.widthCSS === 'min-content') {
       result.layoutSizingHorizontal = 'HUG';
     } else if (node.widthCSS === '100%') {
       result.layoutSizingHorizontal = 'FILL';
+    } else {
+      // Everything else: numeric values (150px, 10rem, 50%, calc(), etc.)
+      result.layoutSizingHorizontal = undefined; // Use FIXED sizing
     }
   }
   
   // Override vertical sizing based on heightCSS
-  if (node.heightCSS) {
+  if (node.heightCSS && node.heightCSS !== 'auto') {
     if (node.heightCSS === 'fit-content' || node.heightCSS === 'max-content' || node.heightCSS === 'min-content') {
       result.layoutSizingVertical = 'HUG';
     } else if (node.heightCSS === '100%') {
       result.layoutSizingVertical = 'FILL';
+    } else {
+      // Everything else: numeric values (150px, 10rem, 50%, calc(), etc.)
+      result.layoutSizingVertical = undefined; // Use FIXED sizing
     }
   }
   
@@ -267,10 +273,24 @@ export function calculateLayoutConfig(node: NodeData): {
   // Apply CSS sizing value overrides
   const finalSizing = applyCSSizingOverrides(contextSizing, node);
   
+  // Override axis sizing modes based on explicit CSS dimensions
+  let primaryAxisSizingMode = rule.primaryAxisSizingMode;
+  let counterAxisSizingMode = rule.counterAxisSizingMode;
+  
+  if (layoutMode === 'VERTICAL') {
+    // Primary = height, Counter = width
+    if (finalSizing.layoutSizingVertical === undefined) primaryAxisSizingMode = 'FIXED';
+    if (finalSizing.layoutSizingHorizontal === undefined) counterAxisSizingMode = 'FIXED';
+  } else if (layoutMode === 'HORIZONTAL') {
+    // Primary = width, Counter = height
+    if (finalSizing.layoutSizingHorizontal === undefined) primaryAxisSizingMode = 'FIXED';
+    if (finalSizing.layoutSizingVertical === undefined) counterAxisSizingMode = 'FIXED';
+  }
+  
   return {
     layoutMode,
-    primaryAxisSizingMode: rule.primaryAxisSizingMode,
-    counterAxisSizingMode: rule.counterAxisSizingMode,
+    primaryAxisSizingMode,
+    counterAxisSizingMode,
     layoutWrap,
     itemSpacing,
     counterAxisSpacing,
