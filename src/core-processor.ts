@@ -27,6 +27,11 @@ export async function processData(rootData: NodeData): Promise<ProcessingResult>
         frame.name = "Imported Component";
         frame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
         
+        // Apply root layout rule to container frame
+        frame.layoutMode = 'VERTICAL';
+        frame.primaryAxisSizingMode = 'AUTO'; // Height hugs to content
+        frame.counterAxisSizingMode = 'FIXED'; // Width uses explicit value
+        
         // Keep on canvas for now - will optimize later
         figma.currentPage.appendChild(frame);
         

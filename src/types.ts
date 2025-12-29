@@ -135,6 +135,12 @@ export interface NodeData {
   figmaItemSpacing?: number;
   figmaCounterAxisSpacing?: number;
   
+  // Figma layout sizing (set by preprocessor)
+  figmaLayoutSizingVertical?: 'HUG' | 'FILL';
+  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL';
+  figmaLayoutAlign?: 'STRETCH';
+  figmaLayoutGrow?: number;
+  
   // Figma grid-specific spacing (set by preprocessor)
   figmaGridColumnGap?: number;
   figmaGridRowGap?: number;

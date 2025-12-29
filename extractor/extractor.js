@@ -24,6 +24,11 @@ function extractStyles(element) {
       }
     }
     
+    // For display property, return null if not explicitly set (allows semantic defaults)
+    if (property === 'display') {
+      return null;
+    }
+    
     // Default to 'auto' for width and height if no explicit value found
     if (property === 'width' || property === 'height') {
       return 'auto';
@@ -43,21 +48,35 @@ function extractStyles(element) {
     return style[property];
   }
   
-  // Get the display value, but fix browser defaults for certain elements
+  // Get semantic HTML default display values
+  function getSemanticDefault(tagName) {
+    const semanticDefaults = {
+      'BUTTON': 'inline-block',
+      'INPUT': 'inline-block',
+      'SELECT': 'inline-block',
+      'TEXTAREA': 'inline-block',
+      'IMG': 'inline-block',
+      'SPAN': 'inline',
+      'A': 'inline',
+      'STRONG': 'inline',
+      'EM': 'inline',
+      'CODE': 'inline'
+    };
+    return semanticDefaults[tagName] || 'block';
+  }
+  
+  // Get the display value using semantic defaults with explicit CSS overrides
   function getDisplayValue() {
     const explicitDisplay = getOriginalCSSValue('display');
+    const semanticDefault = getSemanticDefault(element.tagName.toUpperCase());
     
     // If display was explicitly set, use that value
     if (explicitDisplay && explicitDisplay !== 'initial' && explicitDisplay !== 'unset') {
       return explicitDisplay;
     }
     
-    // Fix browser defaults for button elements - they should be inline-block by default
-    if (element.tagName.toUpperCase() === 'BUTTON' && style.display === 'block') {
-      return 'inline-block';
-    }
-    
-    return style.display;
+    // Use semantic default when no explicit CSS found
+    return semanticDefault;
   }
   
   // Basic data structure

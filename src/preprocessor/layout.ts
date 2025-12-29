@@ -1,6 +1,7 @@
 import { NodeData } from '../types';
 import { toNumber, isPositiveNumber } from '../utils';
 import { DIMENSIONS } from '../constants';
+import { calculateLayoutConfig } from '../layout-rules';
 
 // === LAYOUT CONFLICT RESOLUTION ===
 
@@ -95,6 +96,13 @@ function getDefaultDisplayType(nodeType: string): string {
 
 function determineDisplayType(node: NodeData): string {
   const defaultDisplay = getDefaultDisplayType(node.type || '');
+  
+  // For semantic HTML elements, prefer their default display over captured CSS
+  // This handles cases where CSS resets change button display to block
+  if (node.type === 'BUTTON' && node.display === 'block') {
+    return defaultDisplay; // Use 'inline-block' for buttons
+  }
+  
   return node.display || defaultDisplay;
 }
 
@@ -131,13 +139,20 @@ export function applyLayoutDefaults(node: NodeData): void {
     if (alignments.counterAxisAlignItems) node.counterAxisAlignItems = alignments.counterAxisAlignItems;
   }
   
-  const layoutConfig = calculateFigmaLayoutConfig(node);
+  // Use centralized layout rules system
+  const layoutConfig = calculateLayoutConfig(node);
   node.figmaLayoutMode = layoutConfig.layoutMode;
   node.figmaPrimaryAxisSizingMode = layoutConfig.primaryAxisSizingMode;
   node.figmaCounterAxisSizingMode = layoutConfig.counterAxisSizingMode;
   node.figmaLayoutWrap = layoutConfig.layoutWrap;
   node.figmaItemSpacing = layoutConfig.itemSpacing;
   node.figmaCounterAxisSpacing = layoutConfig.counterAxisSpacing;
+  
+  // Set new layout sizing properties
+  node.figmaLayoutSizingVertical = layoutConfig.layoutSizingVertical;
+  node.figmaLayoutSizingHorizontal = layoutConfig.layoutSizingHorizontal;
+  node.figmaLayoutAlign = layoutConfig.layoutAlign;
+  node.figmaLayoutGrow = layoutConfig.layoutGrow;
   
   if (node.display === 'flex' && node.margin) {
     node.flexContainerWithMargin = true;
@@ -230,163 +245,6 @@ export function detectSizingConflicts(parent: NodeData, children: NodeData[]): {
   });
   
   return { hasConflicts, recommendations };
-}
-
-// === FIGMA LAYOUT CONFIGURATION ===
-
-export function calculateFigmaLayoutConfig(node: NodeData): {
-  layoutMode: 'VERTICAL' | 'HORIZONTAL' | 'NONE' | 'GRID';
-  primaryAxisSizingMode: 'AUTO' | 'FIXED';
-  counterAxisSizingMode: 'AUTO' | 'FIXED';
-  layoutWrap: 'NO_WRAP' | 'WRAP';
-  itemSpacing: number;
-  counterAxisSpacing: number;
-} {
-  const display = node.display || 'block';
-  
-  if (display === 'flex') {
-    return calculateFlexConfig(node);
-  } else if (display === 'grid') {
-    return calculateGridConfig(node);
-  } else if (display === 'inline-block') {
-    return calculateInlineBlockConfig(node);
-  } else if (display === 'block') {
-    return calculateBlockConfig(node);
-  } else {
-    return calculateDefaultConfig();
-  }
-}
-
-// === LAYOUT CONFIGURATION HELPERS ===
-
-function calculateFlexConfig(node: NodeData): {
-  layoutMode: 'VERTICAL' | 'HORIZONTAL';
-  primaryAxisSizingMode: 'AUTO' | 'FIXED';
-  counterAxisSizingMode: 'AUTO' | 'FIXED';
-  layoutWrap: 'NO_WRAP' | 'WRAP';
-  itemSpacing: number;
-  counterAxisSpacing: number;
-} {
-  const flexDirection = node.flexDirection || 'row';
-  const layoutMode = flexDirection === 'column' ? 'VERTICAL' : 'HORIZONTAL';
-  const layoutWrap = (node.flexWrap === 'wrap' || node.flexWrap === 'wrap-reverse') ? 'WRAP' : 'NO_WRAP';
-  const itemSpacing = (typeof node.gap === 'number') ? node.gap : 0;
-  const counterAxisSpacing = layoutWrap === 'WRAP' ? itemSpacing : 0;
-  
-  // Use smart sizing detection with conflict resolution
-  const primaryAxis = layoutMode === 'HORIZONTAL' ? 'horizontal' : 'vertical';
-  const counterAxis = layoutMode === 'HORIZONTAL' ? 'vertical' : 'horizontal';
-  
-  let primaryAxisSizingMode = determineSizingMode(node, primaryAxis);
-  let counterAxisSizingMode = determineSizingMode(node, counterAxis);
-  
-  // Apply conflict resolution if children need FILL
-  if (node.children) {
-    const conflicts = detectSizingConflicts(node, node.children);
-    if (conflicts.hasConflicts) {
-      primaryAxisSizingMode = 'FIXED';
-    }
-  }
-  
-  return {
-    layoutMode,
-    primaryAxisSizingMode,
-    counterAxisSizingMode,
-    layoutWrap,
-    itemSpacing,
-    counterAxisSpacing
-  };
-}
-
-function calculateGridConfig(node: NodeData): {
-  layoutMode: 'GRID';
-  primaryAxisSizingMode: 'AUTO';
-  counterAxisSizingMode: 'AUTO';
-  layoutWrap: 'NO_WRAP';
-  itemSpacing: number;
-  counterAxisSpacing: number;
-} {
-  return {
-    layoutMode: 'GRID',
-    primaryAxisSizingMode: 'AUTO',
-    counterAxisSizingMode: 'AUTO',
-    layoutWrap: 'NO_WRAP',
-    itemSpacing: node.figmaGridColumnGap || 0,
-    counterAxisSpacing: node.figmaGridRowGap || 0
-  };
-}
-
-function calculateInlineBlockConfig(node: NodeData): {
-  layoutMode: 'HORIZONTAL';
-  primaryAxisSizingMode: 'AUTO';
-  counterAxisSizingMode: 'AUTO';
-  layoutWrap: 'NO_WRAP';
-  itemSpacing: number;
-  counterAxisSpacing: number;
-} {
-  // Buttons with text and padding need auto-layout for proper centering
-  if (node.type === 'BUTTON' && node.text && hasNonZeroPadding(node.padding)) {
-    return {
-      layoutMode: 'HORIZONTAL',
-      primaryAxisSizingMode: 'AUTO',
-      counterAxisSizingMode: 'AUTO',
-      layoutWrap: 'NO_WRAP',
-      itemSpacing: 0,
-      counterAxisSpacing: 0
-    };
-  }
-  
-  return {
-    layoutMode: 'HORIZONTAL',
-    primaryAxisSizingMode: 'AUTO',
-    counterAxisSizingMode: 'AUTO',
-    layoutWrap: 'NO_WRAP',
-    itemSpacing: 0,
-    counterAxisSpacing: 0
-  };
-}
-
-function calculateBlockConfig(node: NodeData): {
-  layoutMode: 'VERTICAL';
-  primaryAxisSizingMode: 'AUTO' | 'FIXED';
-  counterAxisSizingMode: 'AUTO';
-  layoutWrap: 'NO_WRAP';
-  itemSpacing: number;
-  counterAxisSpacing: number;
-} {
-  const isInlineBlockWrapper = node.children?.length === 1 && node.children[0].display === 'inline-block';
-  
-  // Use smart sizing for vertical (primary) axis
-  const primaryAxisSizingMode = isInlineBlockWrapper 
-    ? 'AUTO' 
-    : determineSizingMode(node, 'vertical');
-  
-  return {
-    layoutMode: 'VERTICAL',
-    primaryAxisSizingMode,
-    counterAxisSizingMode: 'AUTO',
-    layoutWrap: 'NO_WRAP',
-    itemSpacing: 0,
-    counterAxisSpacing: 0
-  };
-}
-
-function calculateDefaultConfig(): {
-  layoutMode: 'NONE';
-  primaryAxisSizingMode: 'FIXED';
-  counterAxisSizingMode: 'FIXED';
-  layoutWrap: 'NO_WRAP';
-  itemSpacing: number;
-  counterAxisSpacing: number;
-} {
-  return {
-    layoutMode: 'NONE',
-    primaryAxisSizingMode: 'FIXED',
-    counterAxisSizingMode: 'FIXED',
-    layoutWrap: 'NO_WRAP',
-    itemSpacing: 0,
-    counterAxisSpacing: 0
-  };
 }
 
 // === HELPER FUNCTIONS ===

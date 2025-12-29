@@ -151,10 +151,17 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
       frame.cornerRadius = data.borderRadius;
     }
     
-    // Only set explicit dimensions when sizing mode is FIXED
-    // For AUTO (HUG) sizing, let Figma calculate dimensions based on content
-    if (data.figmaPrimaryAxisSizingMode === 'FIXED' && data.figmaCounterAxisSizingMode === 'FIXED') {
-      frame.resize(data.width as number, data.height as number);
+    // Set explicit dimensions based on sizing mode
+    // FIXED axes use explicit dimensions, AUTO axes let Figma calculate
+    console.log(`[DEBUG] Node: ${data.name}, Primary: ${data.figmaPrimaryAxisSizingMode}, Counter: ${data.figmaCounterAxisSizingMode}, Width: ${data.width}, Height: ${data.height}`);
+    
+    if (data.figmaPrimaryAxisSizingMode === 'FIXED' || data.figmaCounterAxisSizingMode === 'FIXED') {
+      const width = data.figmaCounterAxisSizingMode === 'FIXED' ? (data.width as number) : 100;
+      const height = data.figmaPrimaryAxisSizingMode === 'FIXED' ? (data.height as number) : 100;
+      console.log(`[DEBUG] Resizing ${data.name} to ${width}x${height}`);
+      frame.resize(width, height);
+    } else {
+      console.log(`[DEBUG] Skipping resize for ${data.name} - both axes are AUTO`);
     }
     
     // Opacity
@@ -368,51 +375,33 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
 }
 
 export function applyExternalLayout(frame: FrameNode | RectangleNode, data: NodeData): FrameNode | RectangleNode {
-  
-  // Only apply layout properties to frame nodes
   if (frame.type !== 'FRAME') {
     return frame;
   }
   
   const frameNode = frame as FrameNode;
+  const parent = frameNode.parent;
+  const parentHasAutoLayout = parent && parent.type === 'FRAME' && 
+    (parent as FrameNode).layoutMode !== 'NONE';
   
-  // Grid containers should stretch to fill their parent width
-  if (data.display === 'grid') {
-    frameNode.layoutAlign = 'STRETCH';
-    frameNode.layoutSizingVertical = "HUG";
-  }
-  
-  // Grid children get layoutGrow and minWidth
-  if (data.parentDisplay === 'grid' && data.figmaGridLayoutGrow) {
-    frameNode.layoutGrow = data.figmaGridLayoutGrow;
-    if (data.figmaGridMinWidth) {
-      frameNode.minWidth = data.figmaGridMinWidth;
+  if (parentHasAutoLayout) {
+    if (data.figmaLayoutSizingVertical) {
+      frameNode.layoutSizingVertical = data.figmaLayoutSizingVertical;
     }
-    frameNode.layoutSizingVertical = "HUG";
+    if (data.figmaLayoutSizingHorizontal) {
+      frameNode.layoutSizingHorizontal = data.figmaLayoutSizingHorizontal;
+    }
+    if (data.figmaLayoutAlign) {
+      frameNode.layoutAlign = data.figmaLayoutAlign;
+    }
+    if (data.figmaLayoutGrow) {
+      frameNode.layoutGrow = data.figmaLayoutGrow;
+    }
   }
   
-  // Flex containers with auto width should stretch to fill parent
-  if (data.display === "flex" && (data.widthCSS === "auto" || !data.widthCSS)) {
-    frameNode.layoutAlign = "STRETCH";
-  }
-  
-  // Block elements should stretch to fill their container if width isn't explicitly set
-  if (data.display === "block" && data.widthCSS === "auto") {
-    frameNode.layoutAlign = "STRETCH";
-  }
-    if (data.heightCSS === "auto") {
-    frameNode.layoutSizingVertical = "HUG";
-  }
-  
-  // direct flex children should stretch to fill their container
-  if (data.parentDisplay === "flex" && data.heightCSS === "auto") {
-    frameNode.layoutAlign = "STRETCH";
-    frameNode.primaryAxisSizingMode = "FIXED";
-  }
-  
-  // Flex items with flex-grow should fill available space
-  if (data.parentDisplay === "flex" && data.flexGrow && data.flexGrow > 0) {
-    frameNode.layoutGrow = data.flexGrow;
+  // minWidth works regardless of parent layout mode
+  if (data.figmaGridMinWidth) {
+    frameNode.minWidth = data.figmaGridMinWidth;
   }
   
   return frameNode;

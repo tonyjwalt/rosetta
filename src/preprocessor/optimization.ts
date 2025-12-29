@@ -1,7 +1,7 @@
 import { NodeData, BoxModel } from '../types';
 import { toNumber, isTransparent, isPositiveNumber } from '../utils';
 import { PLACEHOLDER_COLORS, TEXT } from '../constants';
-import { calculateFigmaLayoutConfig } from './layout';
+import { calculateLayoutConfig } from '../layout-rules';
 
 // === MARGIN COLLAPSE ===
 
@@ -193,13 +193,17 @@ export function normalizeNode(node: NodeData): NodeData {
       children: [nodeWithoutMargin]
     };
     
-    const layoutConfig = calculateFigmaLayoutConfig(wrapper);
+    const layoutConfig = calculateLayoutConfig(wrapper);
     wrapper.figmaLayoutMode = layoutConfig.layoutMode;
     wrapper.figmaPrimaryAxisSizingMode = layoutConfig.primaryAxisSizingMode;
     wrapper.figmaCounterAxisSizingMode = layoutConfig.counterAxisSizingMode;
     wrapper.figmaLayoutWrap = layoutConfig.layoutWrap;
     wrapper.figmaItemSpacing = layoutConfig.itemSpacing;
     wrapper.figmaCounterAxisSpacing = layoutConfig.counterAxisSpacing;
+    wrapper.figmaLayoutSizingVertical = layoutConfig.layoutSizingVertical;
+    wrapper.figmaLayoutSizingHorizontal = layoutConfig.layoutSizingHorizontal;
+    wrapper.figmaLayoutAlign = layoutConfig.layoutAlign;
+    wrapper.figmaLayoutGrow = layoutConfig.layoutGrow;
     
     return wrapper;
   }
