@@ -1,15 +1,19 @@
 # JSON to Layers Plugin Roadmap
 
-## Phase 1: Robust Layout System (HIGHEST PRIORITY)
+## Phase 1: Robust Layout System (IN PROGRESS)
 - [ ] **Layout Mode Mastery**: Perfect implementation of all CSS layout modes
-  - [ ] **Block Layout**: Proper block-level element behavior and sizing
-  - [ ] **Inline-Block Layout**: Correct inline-block flow and dimensions
-  - [ ] **Flexbox Layout**: Fix HUG vs STRETCH conflicts, perfect flex behavior
-  - [ ] **CSS Grid Layout**: Fix uneven distribution, proper minmax + 1fr handling
+  - [x] **Block Layout**: Research complete - FILL horizontal, HUG vertical, margin collapse
+  - [x] **Inline-Block Layout**: Research complete - Horizontal + Wrap + Baseline alignment
+  - [x] **Flexbox Layout**: Research complete - HUG/FILL deadlock resolution identified
+  - [x] **CSS Grid Layout**: Research complete - min-width auto trap + space distribution algorithm
 - [ ] **Layout Conflict Resolution**: 
-  - [ ] **Smart Sizing Detection**: Use FIXED when explicit dimensions, AUTO when content-based
+  - [ ] **Smart Sizing Detection**: Implement determineSizingMode() function with layout-specific rules
   - [ ] **Cross-Layout Nesting**: Proper behavior when layout modes are nested
-  - [ ] **Responsive Behavior**: Intelligent FILL vs HUG vs FIXED decisions
+  - [ ] **Responsive Behavior**: Intelligent FILL vs HUG vs FIXED decisions with conflict resolver
+- [ ] **Architecture Optimization**:
+  - [ ] **Detached Root Pattern**: Implement off-screen building for performance (root.remove() → build → appendChild())
+  - [ ] **Two-Pass Processing**: Structure phase (layoutMode) + Sizing phase (layoutSizing shorthands)
+  - [ ] **Performance Patterns**: Use layoutSizing shorthands, ban read-after-write operations
 - [ ] **Layout Testing**: Comprehensive test suite for all layout combinations
 
 ## Phase 2: HTML Node Understanding (HIGH PRIORITY)
@@ -64,6 +68,13 @@
 - [ ] **Performance Optimization**: Optimize for large JSON structures (>1000 nodes)
 
 ## Recently Completed
+- [x] **Phase 1A Research**: Complete layout system behavior analysis
+  - [x] **Block Layout Research**: Width auto = FILL, height auto = HUG, margin collapse algorithm
+  - [x] **Inline-Block Research**: Horizontal + Wrap + Baseline alignment, whitespace handling
+  - [x] **Flexbox Research**: "HUG + FILL" deadlock identification and resolution strategies
+  - [x] **CSS Grid Research**: "min-width: auto" trap analysis and space distribution algorithm
+  - [x] **Figma API Research**: Property application order, detached root pattern, performance optimization
+  - [x] **Recursive Workflow Research**: Two-pass processing strategy for parent-child dependencies
 - [x] **CSS Grid Support**: Full grid layout with minmax parsing, gap handling
   - [x] Grid container detection and layout mode configuration
   - [x] minmax() parsing for responsive grid items
@@ -151,9 +162,9 @@
 - [x] **Test infrastructure**: Create `test/fixtures/` directory for test JSON data
 
 ## Technical Debt
-- [ ] **Architecture improvements**:
+- [x] **Architecture improvements**:
   - [x] Separate post-processing logic into dedicated module
-  - [ ] Separate UI logic from core processing in main.ts
+  - [x] Separate UI logic from core processing in main.ts
   - [x] Split preprocessing pipeline into smaller, focused functions
   - [x] Add proper TypeScript interfaces for all node types
 - [x] **Code quality fixes**:

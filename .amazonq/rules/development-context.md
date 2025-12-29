@@ -9,19 +9,27 @@
 - **Pipeline**: Preprocessor → Node-Factory → Post-Processor → Ready in Figma
 
 ### Key Modules
-1. **`src/preprocessor/`**: Modular data transformation pipeline:
+1. **`src/main.ts`**: Plugin entry point routing (debug vs production modes)
+2. **`src/core-processor.ts`**: Pure data processing logic:
+   - Main processing pipeline (processData function)
+   - Recursive node creation (drawNode, processChildren)
+   - Returns structured ProcessingResult
+3. **`src/ui-controller.ts`**: UI interaction and message handling:
+   - UI display and message routing
+   - Extractor script display functionality
+   - Processing results presentation
+4. **`src/preprocessor/`**: Modular data transformation pipeline:
    - `index.ts` - Main pipeline orchestration (preprocessData function)
    - `validation.ts` - Input validation, bounds checking, circular reference detection
    - `units.ts` - CSS unit conversion (convertUnits, parseValueAndUnit)
    - `layout.ts` - Layout conflict resolution, positioning normalization, layout configuration with display-specific helpers
    - `optimization.ts` - Node optimization, margin collapse, text merging
    - `css-conversion.ts` - CSS-to-Figma property mapping (alignment, colors)
-2. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
-3. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
-4. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, data validation, and performance monitoring
-5. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties
-6. **`src/main.ts`**: Plugin entry point and orchestration
-7. **`src/error-handler.ts`**: Centralized error handling and graceful degradation
+5. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
+6. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
+7. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, data validation, and performance monitoring
+8. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties, UI messages, and processing results
+9. **`src/error-handler.ts`**: Centralized error handling and graceful degradation
 
 ## Development Standards & Patterns
 
@@ -54,6 +62,19 @@
 - **Font Cache Stats**: Use `getFontCacheStats()` to monitor cache performance
 - **Automatic Warnings**: System automatically warns about large datasets (>500 nodes), deep nesting (>50 levels), slow operations (>5s)
 - **Console Output**: Performance metrics appear in browser DevTools console when running plugin
+
+#### Layout System Architecture (Phase 1 Implementation)
+- **Detached Root Pattern**: Create root, `root.remove()`, build tree in memory, single `appendChild()` for performance
+- **Two-Pass Processing**: Structure phase (layoutMode) + Sizing phase (layoutSizing shorthands) for parent-child dependencies
+- **Smart Sizing Detection**: Layout-specific rules (Block: FILL/HUG, Flex: conflict resolution, Grid: Fill + minWidth)
+- **Conflict Resolution**: Auto-detect HUG parent + FILL child conflicts, force parent to FIXED
+- **Performance Patterns**: Use `layoutSizingHorizontal/Vertical` shorthands, ban read-after-write operations
+
+#### Layout Mode Specifications
+- **Block Layout**: `layoutMode: 'VERTICAL'`, `layoutSizingHorizontal: 'FILL'`, `layoutSizingVertical: 'HUG'`, margin collapse = max(adjacent)
+- **Inline-Block Layout**: `layoutMode: 'HORIZONTAL'`, `layoutWrap: 'WRAP'`, `counterAxisAlignItems: 'BASELINE'`, HTML gaps → itemSpacing
+- **Flexbox Layout**: HUG when adapting to children, FILL when defining structure, prevent "HUG + FILL" deadlocks
+- **CSS Grid Layout**: Use Fill + minWidth strategy, avoid CSS "min-width: auto" blowout behavior, proper space distribution algorithm
 
 #### Function Extraction (Phase 3 Complete)
 - **Gradient Parsing**: `parseLinearGradient()` and `parseRadialGradient()` use focused helpers
@@ -155,6 +176,9 @@ npm run lint     # ESLint
 ```
 json-to-layers/
 ├── src/                    # Source modules (see src/README.md for details)
+│   ├── main.ts            # Plugin entry point routing
+│   ├── core-processor.ts  # Pure data processing logic
+│   ├── ui-controller.ts   # UI interaction and message handling
 │   ├── preprocessor/       # Modular data transformation pipeline
 │   │   ├── index.ts        # Main pipeline orchestration
 │   │   ├── validation.ts   # Input validation and bounds checking
@@ -166,7 +190,7 @@ json-to-layers/
 │   ├── post-processor.ts   # Layout relationships
 │   ├── utils.ts           # Centralized utilities with focused helper functions
 │   ├── types.ts           # TypeScript interfaces
-│   └── main.ts            # Plugin orchestration
+│   └── error-handler.ts   # Centralized error handling
 ├── plugin/                # Figma plugin files
 │   ├── code.js           # Compiled JavaScript (generated)
 │   ├── ui.html           # Plugin UI

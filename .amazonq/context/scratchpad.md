@@ -1,141 +1,244 @@
 <!--
-SCRATCHPAD - Working Space for Plan Alignment
+SCRATCHPAD - Phase 1: Robust Layout System Implementation
 -->
 
-# UI Logic Separation Plan
+# PHASE 1: ROBUST LAYOUT SYSTEM 🎯
 
-## Current Problem
-`main.ts` mixes UI concerns (message handling, UI display) with core processing logic (data transformation, node creation). This violates Single Responsibility Principle and makes testing harder.
+## **CURRENT FOCUS: Layout Mode Mastery**
 
-## Proposed Solution
-Create clean separation with 3 focused modules:
+### **1. Block Layout** - NEEDS IMPLEMENTATION
+**Status**: Research complete - ready for implementation
+- [x] **Block-level sizing**: width: auto = FILL, height: auto = HUG
+- [x] **Block stacking**: Vertical flow with margin collapse (max of adjacent margins)
+- [x] **Block containers**: layoutMode: 'VERTICAL' for block context
+- [x] **Margin collapse handling**: Pre-calculate resolved spacing, use itemSpacing
+- [ ] **Implementation**: Create block layout configuration in preprocessor
 
-### 1. `src/core-processor.ts` (NEW)
-**Responsibility**: Pure data processing, no UI concerns
-**Functions to extract from main.ts**:
-- `processData(rootData: NodeData)` - Main processing pipeline
-- `drawNode(data, parentNode)` - Recursive node creation  
-- `processChildren(parentNode, parentData)` - Child processing
-- **NEW**: Return processing results/statistics instead of direct UI calls
+### **2. Inline-Block Layout** - NEEDS IMPLEMENTATION  
+**Status**: Research complete - ready for implementation
+- [x] **Inline flow**: Horizontal arrangement with layoutMode: 'HORIZONTAL' + layoutWrap: 'WRAP'
+- [x] **Block properties**: Width/height respected, no margin collapse (unlike block elements)
+- [x] **Baseline alignment**: Use counterAxisAlignItems: 'BASELINE' (Figma shortcut: B)
+- [x] **Wrapping behavior**: Elements wrap to new line when container width exceeded
+- [x] **Whitespace handling**: Convert implicit HTML gaps to explicit itemSpacing (~4px)
+- [ ] **Implementation**: Create inline-block layout configuration in preprocessor
 
-**Key**: Zero UI dependencies, pure business logic, returns results
+### **3. Flexbox Layout** - CRITICAL FIXES NEEDED
+**Status**: Research complete - root cause identified
+- [x] **"HUG + FILL" Deadlock**: Container HUG + Child FILL = child fails to grow (zero free space)
+- [x] **Container Sizing Logic**: HUG only when adapting to children, FILL when defining layout structure
+- [x] **Child Sizing Strategy**: STRETCH only if parent has defined size (FIXED/FILL)
+- [x] **Conflict Detection**: Flag HUG parent + FILL child combinations
+- [ ] **Implementation**: Create smart sizing detection function
 
-### 2. `src/ui-controller.ts` (NEW) 
-**Responsibility**: UI interaction and message handling
-**Functions to extract from main.ts**:
-- `requestData()` - Show UI and handle messages
-- Message parsing and validation
-- Error notification to user
-- **NEW**: Extractor code copy functionality
-- **NEW**: Results display after processing completion
+### **4. CSS Grid Layout** - CRITICAL FIXES NEEDED
+**Status**: Research complete - root cause identified
+- [x] **"min-width: auto" Trap**: Grid items default to content size, not 0 (causes blowout)
+- [x] **Space Distribution Algorithm**: Base sizes calculated first, then fr units get leftover space
+- [x] **Grid Item Sizing**: Effective minimum = max(defined_min, content_min_size)
+- [x] **Figma Mapping**: Use Fill + Min Width, avoid CSS "blowout" behavior
+- [ ] **Implementation**: Fix grid space calculation to use proper algorithm
 
-**Key**: Calls core-processor, handles all UI concerns, shows results
+---
 
-### 3. `src/main.ts` (SIMPLIFIED)
-**New responsibility**: Entry point routing only
-```typescript
-// @ts-ignore
-const DEBUG = process.env.NODE_ENV === 'development';
+## **LAYOUT CONFLICT RESOLUTION** 🔧
 
-if (DEBUG) {
-  processData(debugData);
-} else {
-  initializeUI();
-}
-```
+### **Smart Sizing Detection Strategy**
+**Goal**: Eliminate HUG vs STRETCH conflicts through intelligent mode selection
 
-### 4. `src/types.ts` (MINIMAL UPDATE)
-Add UI message interface:
-```typescript
-export interface UIMessage {
-  type: 'draw-json' | 'copy-extractor';
-  jsonStr?: string;
-}
+**Decision Matrix**:
+- **FIXED**: When explicit width/height provided in CSS
+- **FILL**: When flex child with flex-grow > 0 OR grid item with fr units
+- **HUG**: When content-based sizing (no explicit dimensions, no growth)
 
-export interface ProcessingResult {
-  success: boolean;
-  nodesCreated: number;
-  errors: string[];
-  warnings: string[];
-  fallbacks: string[];
-  performance?: {
-    processingTime: number;
-    fontCacheHitRate?: number;
-  };
-}
-```
+**Implementation Plan**:
+- [ ] **Sizing Mode Detector**: Function to analyze CSS properties and determine optimal Figma sizing
+- [ ] **Container-Child Coordination**: Ensure container and children have compatible sizing modes
+- [ ] **Fallback Strategy**: When conflicts detected, prefer content preservation over exact CSS match
 
-## Benefits
-- **Testability**: Core processor can be unit tested without UI
-- **Maintainability**: Clear separation of concerns
-- **Reusability**: Core processor could be used by different UIs
-- **Debugging**: Easier to isolate UI vs processing issues
+### **Cross-Layout Nesting Support**
+**Status**: Grid inside flex, flex inside grid scenarios untested
+- [ ] **Nested Layout Detection**: Identify when layout modes are nested
+- [ ] **Context Propagation**: Pass parent layout context to children
+- [ ] **Conflict Resolution**: Handle incompatible layout combinations gracefully
 
-## Files Modified
-- `src/types.ts` - Add UIMessage + ProcessingResult interfaces
-- `src/core-processor.ts` - Extract processing logic (3 functions) + return results
-- `src/ui-controller.ts` - Extract UI logic + message handler + extractor copy + results display
-- `src/main.ts` - Simplify to routing (5 lines)
-- `plugin/ui.html` - Add "Copy Extractor" button + results display area
+---
 
-## Additional Feature: Extractor Code Copy
-**UI Enhancement**: Add button to copy `extractor/extractor.js` content to clipboard
-**Implementation**:
-- Read extractor.js content at build time (embed as string)
-- Add "Copy Extractor" button in UI
-- Handle 'copy-extractor' message type
-- Use navigator.clipboard.writeText() for copy functionality
+## **IMMEDIATE ACTION PLAN** 📋
 
-**User Workflow**:
-1. Click "Copy Extractor" button
-2. Paste into browser DevTools console
-3. Run script to capture DOM data
-4. Copy generated JSON back to plugin
-5. **NEW**: View processing results after completion
+### **Phase 1A: Diagnostic & Analysis** (Current Sprint)
+1. **Examine Current Layout Logic**:
+   - [ ] Analyze `calculateFlexConfig()` in `src/preprocessor/layout.ts`
+   - [ ] Analyze `calculateGridConfig()` in `src/preprocessor/layout.ts`
+   - [ ] Review post-processor layout application logic
+   - [ ] Document current sizing mode decision logic
 
-## Additional Feature: Processing Results Display
-**UI Enhancement**: Show completion summary with statistics and feedback
-**Implementation**:
-- Core processor returns ProcessingResult instead of calling figma.notify directly
-- UI controller displays results in dedicated results area
-- Show: nodes created, errors, warnings, fallbacks used, performance metrics
-- Replace current figma.notify calls with structured result display
+2. **Create Comprehensive Test Cases**:
+   - [ ] Block layout: div with/without explicit dimensions
+   - [ ] Inline-block: spans with width/height in text flow
+   - [ ] Flex conflicts: HUG container with STRETCH children
+   - [ ] Grid distribution: minmax(300px, 1fr) with 2 equal items
+   - [ ] Nested layouts: Grid inside flex, flex inside grid
 
-**Result Categories**:
-- **Success Stats**: "✅ Created 47 nodes in 1.2s"
-- **Warnings**: "⚠️ 3 fonts fell back to system defaults"
-- **Errors**: "❌ 2 images failed to load"
-- **Performance**: "⏱️ Font cache hit rate: 85%"
+### **Phase 1B: Core Fixes** (Next Sprint)
+1. **Implement Smart Sizing Detection**:
+   - [ ] Create `determineSizingMode()` function
+   - [ ] Update flex configuration to use smart sizing
+   - [ ] Update grid configuration to use smart sizing
 
-## Questions for Alignment
-1. Does this separation make sense architecturally? **✅ YES**
-2. Should we keep the debug data handling in main.ts or move to core-processor? **KEEP IN MAIN.TS** - Debug mode bypasses UI entirely, so routing logic belongs in entry point
-3. Any concerns about the proposed module boundaries? **✅ NO**
-4. **NEW**: Should results display replace figma.notify calls or supplement them? **REPLACE** - Structured UI results are better than basic notifications
-5. **NEW**: What level of detail should we show in results (minimal vs comprehensive)? **✅ MINIMAL**
+2. **Fix Critical Layout Issues**:
+   - [ ] Resolve flex HUG vs STRETCH conflicts
+   - [ ] Fix grid space distribution algorithm
+   - [ ] Implement missing layout modes (block, inline-block)
 
-## Final Implementation Plan
-**Aligned and ready to proceed with:**
-- Debug data handling stays in main.ts (entry point routing)
-- Results display replaces figma.notify calls (better UX)
-- Minimal detail level (nodes created + error count only)
-- Clean 3-module separation with extractor copy feature
+### **Phase 1C: Validation & Testing** (Final Sprint)
+1. **Layout Testing Suite**:
+   - [ ] Comprehensive test coverage for all layout modes
+   - [ ] Cross-layout nesting test scenarios
+   - [ ] Regression tests for fixed issues
 
-**Simplified ProcessingResult for minimal approach:**
-```typescript
-export interface ProcessingResult {
-  success: boolean;
-  nodesCreated: number;
-  errorCount: number;
-  processingTime?: number;
-}
-```
+2. **Real-world Validation**:
+   - [ ] Test with complex layout combinations
+   - [ ] Validate against CSS specification behavior
+   - [ ] Performance testing with nested layouts
 
-✅ **Ready to implement!**
+---
 
-## Documentation Updates Required
-**Files to update after implementation:**
-- `README.md` - Update architecture section with new 3-module structure
-- `src/README.md` - Add core-processor.ts and ui-controller.ts module descriptions
-- `ROADMAP.md` - Mark "Separate UI logic from core processing" as completed
-- `.amazonq/rules/development-context.md` - Update file structure and module responsibilities
+## **SUCCESS CRITERIA** ✅
+
+**Phase 1 Complete When**:
+- [ ] All 4 layout modes (block, inline-block, flex, grid) work correctly
+- [ ] No HUG vs STRETCH conflicts in flex layouts
+- [ ] Grid items distribute space evenly with minmax + fr units
+- [ ] Nested layout combinations work without conflicts
+- [ ] Comprehensive test suite covers all layout scenarios
+- [ ] Smart sizing detection eliminates manual sizing mode conflicts
+
+**Next Phase**: Move to Phase 2 (HTML Node Understanding) only after Phase 1 success criteria met.
+
+---
+
+**CURRENT STATUS**: Phase 1A complete - Ready for Phase 1B with optimal workflow
+**NEXT ACTION**: Implement "Detached Root" strategy and two-pass layout processing
+
+---
+
+## **PHASE 1A COMPLETE** ✅
+
+**Research Summary**:
+- [x] **Block Layout**: Width auto = FILL, height auto = HUG, margin collapse = max(adjacent)
+- [x] **Flexbox Layout**: "HUG + FILL" deadlock identified, container must be FIXED/FILL for children to grow
+- [x] **CSS Grid Layout**: "min-width: auto" trap causes blowout, use Fill + Min Width strategy
+- [x] **Figma API**: Property order critical (layoutMode first, layoutSizing shorthands, avoid vertical wrap)
+- [x] **Recursive Workflow**: "Detached Root" strategy + two-pass processing for optimal performance
+
+**Key Implementation Strategy**:
+1. **"Detached Root" Pattern**: Create root, detach immediately, build tree in memory, attach once
+2. **Two-Pass Processing**: 
+   - Pass 1: Structure + layoutMode (top-down)
+   - Pass 2: Sizing resolution (parent-first)
+3. **Conflict Resolution**: Auto-detect HUG parent + FILL child, force parent to FIXED
+4. **Performance**: Use layoutSizing shorthands, ban read-after-write operations
+
+**Critical Architecture Changes Needed**:
+- **Node-factory**: Implement detached root pattern
+- **Post-processor**: Split into structure + sizing phases
+- **Conflict resolver**: Add HUG/FILL detection utility
+- **Error handling**: Wrap layoutSizing in try/catch with FIXED fallback
+
+**Ready for Phase 1B**: Implementation with optimal workflow and performance patterns
+
+---
+
+## **PHASE 1B: IMPLEMENTATION PLAN** 🚀
+
+**Status**: Ready to implement - All research complete
+**Goal**: Implement robust layout system with smart sizing detection
+
+### **Architecture Changes Required**
+
+#### **1. Node Factory Restructure**
+- [ ] **Implement Detached Root Pattern**:
+  ```typescript
+  const rootNode = figma.createFrame();
+  rootNode.remove(); // Detach for off-screen building
+  // Build tree in memory...
+  figma.currentPage.appendChild(rootNode); // Single attachment
+  ```
+- [ ] **Initialize with layoutMode: 'NONE'** to prevent premature layout calculations
+- [ ] **Return detached nodes** to main processing context
+
+#### **2. Post-Processor Split (Two-Pass System)**
+- [ ] **Pass 1: Structure Phase**
+  - Create nodes and set `layoutMode` immediately
+  - Process top-down (parent before children)
+  - No sizing properties yet
+- [ ] **Pass 2: Sizing Phase**
+  - Apply `layoutSizingHorizontal/Vertical` (use shorthands)
+  - Process parent-first (parent FIXED before child FILL)
+  - Apply spacing, padding, alignment
+
+#### **3. Smart Sizing Detection System**
+- [ ] **Create `determineSizingMode()` function**:
+  - Block: Always FILL horizontal, HUG vertical
+  - Flex: HUG when adapting to children, FILL when defining structure
+  - Grid: Use FILL + minWidth, avoid CSS blowout
+  - Inline-block: HUG for auto width, FIXED for explicit width
+- [ ] **Conflict Resolver Utility**:
+  ```typescript
+  if (parent.sizing === 'HUG' && child.sizing === 'FILL') {
+    parent.sizing = 'FIXED'; // Auto-resolve conflict
+  }
+  ```
+
+### **Layout Mode Implementations**
+
+#### **Block Layout**
+- [ ] **Configuration**: `layoutMode: 'VERTICAL'`, `layoutSizingHorizontal: 'FILL'`, `layoutSizingVertical: 'HUG'`
+- [ ] **Margin Collapse**: Pre-calculate `max(marginBottom, marginTop)` for `itemSpacing`
+- [ ] **Overflow Handling**: Map `overflow: hidden` to `clipsContent: true`
+
+#### **Inline-Block Layout**
+- [ ] **Configuration**: `layoutMode: 'HORIZONTAL'`, `layoutWrap: 'WRAP'`, `counterAxisAlignItems: 'BASELINE'`
+- [ ] **Whitespace Conversion**: HTML gaps → explicit `itemSpacing` (~4px)
+- [ ] **Anonymous Box Handling**: Wrap raw text in Text Layers
+
+#### **Flexbox Layout Fixes**
+- [ ] **HUG vs FILL Detection**: Prevent "HUG + FILL" deadlocks
+- [ ] **Container Sizing Logic**: Use FILL when children need to grow
+- [ ] **Cross-axis Alignment**: Handle `align-items: stretch` conflicts
+
+#### **CSS Grid Layout Fixes**
+- [ ] **Space Distribution Algorithm**: Implement proper CSS Grid algorithm
+  - Step 1: Calculate base sizes (including content minimums)
+  - Step 2: Calculate free space (container - bases - gaps)
+  - Step 3: Distribute fr units proportionally
+- [ ] **minmax() Handling**: Use `layoutGrow` + `minWidth` strategy
+- [ ] **Avoid Blowout**: Don't replicate "min-width: auto" trap
+
+### **Performance Optimizations**
+- [ ] **Use layoutSizing Shorthands**: Reduce IPC calls vs manual property setting
+- [ ] **Ban Read-After-Write**: No `node.width/height` reads during build
+- [ ] **Batch Operations**: Single canvas attachment at end
+- [ ] **Error Handling**: Wrap `layoutSizing` in try/catch with FIXED fallback
+
+### **Testing Strategy**
+- [ ] **Unit Tests**: Each layout mode configuration function
+- [ ] **Integration Tests**: HUG/FILL conflict resolution
+- [ ] **Performance Tests**: Detached root vs live building
+- [ ] **Edge Case Tests**: Margin collapse, baseline alignment, grid distribution
+
+---
+
+## **SUCCESS CRITERIA** ✅
+
+**Phase 1 Complete When**:
+- [ ] All 4 layout modes (block, inline-block, flex, grid) work correctly
+- [ ] No HUG vs STRETCH conflicts in flex layouts
+- [ ] Grid items distribute space evenly with minmax + fr units
+- [ ] Detached root pattern implemented for performance
+- [ ] Two-pass processing handles parent-child dependencies
+- [ ] Smart sizing detection eliminates manual conflicts
+- [ ] Comprehensive test suite covers all scenarios
+
+**Next Phase**: Move to Phase 2 (HTML Node Understanding) only after success criteria met.

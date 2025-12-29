@@ -12,7 +12,9 @@ json-to-layers/
 │   ├── manifest.json # Plugin manifest
 │   └── tsconfig.json # TypeScript config
 ├── src/              # Source TypeScript modules
-│   ├── main.ts       # Plugin entry point and orchestration
+│   ├── main.ts       # Plugin entry point routing
+│   ├── core-processor.ts # Pure data processing logic
+│   ├── ui-controller.ts # UI interaction and message handling
 │   ├── types.ts      # Type definitions
 │   ├── utils.ts      # Utility functions
 │   ├── error-handler.ts # Centralized error handling and reporting
@@ -51,10 +53,11 @@ json-to-layers/
 
 ## Usage
 
-1. Use the extractor script in Chrome DevTools to capture DOM data
-2. Copy the generated JSON
-3. Run the plugin in Figma and paste the JSON
-4. Click "Create Layers" to generate the Figma elements
+1. Click "Show Extractor Script" in the plugin to get the extraction code
+2. Copy the script and paste it into Chrome DevTools console
+3. Select a DOM element and run the script to capture its data
+4. Copy the generated JSON back to the plugin
+5. Click "Create Layers" to generate the Figma elements
 
 ## Development
 
@@ -73,20 +76,29 @@ json-to-layers/
 
 ### Architecture
 
-The plugin follows a clean 4-stage pipeline with comprehensive error handling:
+The plugin follows a clean 3-module architecture with comprehensive error handling:
 
-1. **Preprocessing** (`preprocessor/`) - Modular data transformation pipeline:
+1. **Entry Point** (`main.ts`) - Routes between debug and production modes
+2. **Core Processor** (`core-processor.ts`) - Pure data processing logic:
+   - Preprocessing pipeline orchestration
+   - Recursive node creation (drawNode, processChildren)
+   - Returns structured ProcessingResult
+3. **UI Controller** (`ui-controller.ts`) - User interface and message handling:
+   - UI display and interaction
+   - Message routing between UI and core processor
+   - Extractor script display functionality
+   - Processing results presentation
+4. **Preprocessing Pipeline** (`preprocessor/`) - Modular data transformation:
    - `validation.ts` - Input validation and circular reference detection
    - `units.ts` - CSS unit conversion (px, %, em, rem, vw, vh)
    - `layout.ts` - Layout conflict resolution and positioning
    - `optimization.ts` - Node optimization and margin collapse
    - `css-conversion.ts` - CSS-to-Figma property mapping
-2. **Node Creation** (`node-factory.ts`) - Creates Figma nodes with initial styling and layout
-3. **Tree Building** (`main.ts`) - Orchestrates the recursive node creation process
-4. **Post-processing** (`post-processor.ts`) - Applies layout fixes after the entire tree is built
-5. **Error Handling** (`error-handler.ts`) - Centralized error reporting and graceful degradation
+5. **Node Creation** (`node-factory.ts`) - Creates Figma nodes with initial styling
+6. **Post-processing** (`post-processor.ts`) - Layout fixes after tree construction
+7. **Error Handling** (`error-handler.ts`) - Centralized error reporting and graceful degradation
 
-This architecture ensures reliable flex container sizing, clean separation of concerns, and robust error recovery.
+This architecture ensures clean separation of concerns, testability, and robust error recovery.
 
 #### Design Principle: Smart Preprocessing, Simple Node Creation
 

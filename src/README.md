@@ -21,19 +21,44 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - `safeExecute()` - Execute functions with error handling and fallbacks
 - `retryOnce()` - Retry operations once before failing
 
-### `main.ts` - Plugin Orchestrator
-**Purpose**: Main entry point and orchestration logic
+### `main.ts` - Plugin Entry Point
+**Purpose**: Entry point routing between debug and production modes
 **Responsibilities**:
-- Plugin lifecycle management (entry point, UI handling, cleanup)
-- High-level data flow coordination
-- Debug mode switching
-- Figma API integration (viewport, notifications, plugin closing)
+- Debug vs production mode routing based on NODE_ENV
+- Debug data processing (bypasses UI)
+- UI initialization for production mode
+
+**Key Functions**:
+- Entry point routing logic only
+- Debug mode: calls processData() directly
+- Production mode: calls initializeUI()
+
+### `core-processor.ts` - Pure Data Processing
+**Purpose**: Core business logic for DOM-to-Figma conversion
+**Responsibilities**:
+- Main processing pipeline orchestration
+- Recursive node creation (drawNode, processChildren)
+- Error handling and statistics collection
+- Returns structured ProcessingResult
 
 **Key Functions**:
 - `processData()` - Main processing pipeline coordinator
 - `drawNode()` - Recursive node creation following proper Figma order of operations
 - `processChildren()` - Child node processing and positioning
-- `requestData()` - UI interaction handling
+
+### `ui-controller.ts` - UI Interaction Handler
+**Purpose**: User interface and message handling
+**Responsibilities**:
+- UI display and interaction management
+- Message routing between UI and core processor
+- Extractor script display functionality
+- Processing results presentation
+- Error notification to users
+
+**Key Functions**:
+- `initializeUI()` - Initialize UI and message handlers
+- Message handling for 'draw-json' and 'show-extractor'
+- Results display coordination
 
 ### `preprocessor/` - Modular Data Transformation Pipeline
 **Purpose**: Transforms raw DOM data into Figma-optimized structure through focused modules
@@ -99,6 +124,8 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 **Responsibilities**:
 - `NodeData` interface - Complete DOM element data structure
 - `BoxModel` interface - CSS box model (padding, margin)
+- `UIMessage` interface - UI message types for plugin communication
+- `ProcessingResult` interface - Structured processing results and statistics
 - Type safety for all data transformations
 
 ### `utils.ts` - Helper Utilities
