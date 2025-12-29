@@ -66,30 +66,35 @@ SCRATCHPAD - Phase 1: Robust Layout System Implementation
 
 ## **IMMEDIATE ACTION PLAN** 📋
 
-### **Phase 1A: Diagnostic & Analysis** (Current Sprint)
-1. **Examine Current Layout Logic**:
-   - [ ] Analyze `calculateFlexConfig()` in `src/preprocessor/layout.ts`
-   - [ ] Analyze `calculateGridConfig()` in `src/preprocessor/layout.ts`
-   - [ ] Review post-processor layout application logic
-   - [ ] Document current sizing mode decision logic
+### **Phase 1A: Diagnostic & Analysis** (COMPLETE)
+1. **Examine Current Layout Logic**: ✅
+   - [x] Analyze `calculateFlexConfig()` in `src/preprocessor/layout.ts`
+   - [x] Analyze `calculateGridConfig()` in `src/preprocessor/layout.ts`
+   - [x] Review post-processor layout application logic
+   - [x] Document current sizing mode decision logic
 
-2. **Create Comprehensive Test Cases**:
-   - [ ] Block layout: div with/without explicit dimensions
-   - [ ] Inline-block: spans with width/height in text flow
-   - [ ] Flex conflicts: HUG container with STRETCH children
-   - [ ] Grid distribution: minmax(300px, 1fr) with 2 equal items
-   - [ ] Nested layouts: Grid inside flex, flex inside grid
+2. **Architecture Analysis**: ✅
+   - [x] Current node creation flow documented
+   - [x] Layout logic issues identified
+   - [x] Implementation priority order established
 
-### **Phase 1B: Core Fixes** (Next Sprint)
-1. **Implement Smart Sizing Detection**:
+### **Phase 1B: Core Implementation** (CURRENT SPRINT)
+1. **Implement Detached Root Pattern**: 🔄 IN PROGRESS
+   - [ ] Modify `core-processor.ts` main container creation
+   - [ ] Update `drawNode()` to build in memory
+   - [ ] Single canvas attachment at end
+
+2. **Implement Smart Sizing Detection**:
    - [ ] Create `determineSizingMode()` function
+   - [ ] Add conflict resolver utility
    - [ ] Update flex configuration to use smart sizing
    - [ ] Update grid configuration to use smart sizing
 
-2. **Fix Critical Layout Issues**:
-   - [ ] Resolve flex HUG vs STRETCH conflicts
+3. **Fix Critical Layout Issues**:
+   - [ ] Implement block layout configuration
+   - [ ] Implement inline-block layout configuration
    - [ ] Fix grid space distribution algorithm
-   - [ ] Implement missing layout modes (block, inline-block)
+   - [ ] Add two-pass processing system
 
 ### **Phase 1C: Validation & Testing** (Final Sprint)
 1. **Layout Testing Suite**:
@@ -147,6 +152,66 @@ SCRATCHPAD - Phase 1: Robust Layout System Implementation
 - **Error handling**: Wrap layoutSizing in try/catch with FIXED fallback
 
 **Ready for Phase 1B**: Implementation with optimal workflow and performance patterns
+
+---
+
+## **CURRENT ARCHITECTURE ANALYSIS** 🔍
+
+**Status**: Phase 1A diagnostic complete - Current code examined
+
+### **Current Node Creation Flow**:
+1. **`core-processor.ts`**: Main entry point
+   - Creates main container frame **directly on canvas** (`figma.currentPage.appendChild(frame)`)
+   - Calls `drawNode()` recursively for each child
+   - **ISSUE**: Live building - each node added to canvas as created (performance problem)
+
+2. **`drawNode()` Pattern**: 
+   - Creates node via `node-factory.ts`
+   - Immediately appends to parent (`parentNode.appendChild(node)`)
+   - **ISSUE**: No detached root pattern
+
+3. **Layout Application**:
+   - `applyLayout()` sets layout properties during creation
+   - `applyExternalLayout()` sets parent-child relationships
+   - `postProcessLayout()` fixes issues after tree is complete
+   - **ISSUE**: Mixed old/new API usage, no two-pass system
+
+### **Current Layout Logic Status**:
+
+#### **In `preprocessor/layout.ts`:**
+- ✅ **Smart flex sizing** partially implemented (lines 158-169)
+- ❌ **Missing block/inline-block** layout configurations
+- ❌ **Grid space distribution** uses simple approach, not CSS algorithm
+- ❌ **No conflict resolution** utility
+
+#### **In `node-factory.ts`:**
+- ❌ **Live building** - nodes added to canvas immediately
+- ❌ **Mixed property setting** - some use old API (`layoutAlign`), some new (`layoutSizingHorizontal`)
+- ❌ **No two-pass system** - layout properties set during creation
+
+### **Implementation Priority Order**:
+1. **Detached Root Pattern** (highest performance impact)
+2. **Smart Sizing Detection** (fixes critical HUG/FILL conflicts)
+3. **Missing Layout Modes** (block, inline-block)
+4. **Grid Algorithm Fix** (proper space distribution)
+5. **Two-Pass System** (optimal property ordering)
+
+---
+
+## **PHASE 1B: IMPLEMENTATION TRACKING** 📋
+
+### **Current Implementation Status**:
+- [x] **Architecture Analysis**: Complete
+- [ ] **Detached Root Pattern**: Ready to implement
+- [ ] **Smart Sizing Detection**: Ready to implement  
+- [ ] **Layout Mode Fixes**: Ready to implement
+- [ ] **Two-Pass System**: Ready to implement
+
+### **Next Action**: 
+**Implement Detached Root Pattern** in `core-processor.ts`
+- Modify main container creation to use detached root
+- Update `drawNode()` to build in memory
+- Single canvas attachment at end
 
 ---
 
