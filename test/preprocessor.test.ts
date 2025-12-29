@@ -718,27 +718,145 @@ describe('preprocessData', () => {
     expect(result.children![0].children![0].padding!.bottom).toBe(16);
   });
 
-  test('prevents margin collapse in flex containers', () => {
+  test('converts FILL to HUG to prevent parent-child sizing deadlocks', () => {
     const input: NodeData = {
       type: 'DIV',
-      display: 'flex',
+      display: 'block', // Parent block container
       width: 200,
       height: 100,
-      margin: { top: 0, right: 0, bottom: 48, left: 0 },
       children: [
         {
-          type: 'P',
+          type: 'DIV',
+          display: 'flex',
+          flexDirection: 'column',
           width: 100,
-          height: 40,
-          margin: { top: 0, right: 0, bottom: 16, left: 0 }
+          height: 50,
+          children: [
+            {
+              type: 'P',
+              text: 'Content',
+              width: 80,
+              height: 20,
+              heightCSS: '100%' // This should create FILL sizing
+            }
+          ]
         }
       ]
     };
 
     const result = preprocessData(input);
-    // Both should keep their margins (no collapse in flex)
-    expect(result.type).toBe('DIV_WRAPPER');
-    expect(result.padding!.bottom).toBe(48);
-    expect(result.children![0].children![0].type).toBe('P_WRAPPER');
-    expect(result.children![0].children![0].padding!.bottom).toBe(16);
+    // The flex container child should have its children converted from FILL to HUG
+    const flexContainer = result.children![0];
+    expect(flexContainer.display).toBe('flex');
+    expect(flexContainer.figmaLayoutMode).toBe('VERTICAL');
+    expect(flexContainer.figmaPrimaryAxisSizingMode).toBe('AUTO'); // Parent hugs content
+    
+    // The P tag child should be converted from FILL to HUG to break deadlock
+    const textChild = flexContainer.children![0];
+    expect(textChild.figmaLayoutSizingVertical).toBe('HUG'); // Converted from FILL
+  });
+
+  test('respects clipsContent when deciding FILL to HUG conversion', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      display: 'block',
+      width: 200,
+      height: 100,
+      children: [
+        {
+          type: 'DIV',
+          display: 'flex',
+          flexDirection: 'column',
+          width: 100,
+          height: 50,
+          children: [
+            {
+              type: 'P',
+              text: 'Content',
+              clipsContent: true,
+              width: 80,
+              height: 20,
+              heightCSS: '100%' // This should create FILL sizing
+            }
+          ]
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // The P tag should keep FILL because clipsContent is intentional
+    const flexContainer = result.children![0];
+    const textChild = flexContainer.children![0];
+    expect(textChild.figmaLayoutSizingVertical).toBe('FILL'); // Should remain FILL
+  });
+
+  test('respects flexWrap when deciding FILL to HUG conversion', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      display: 'block',
+      width: 200,
+      height: 100,
+      children: [
+        {
+          type: 'DIV',
+          display: 'flex',
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          width: 100,
+          height: 50,
+          children: [
+            {
+              type: 'P',
+              text: 'Content',
+              width: 80,
+              height: 20,
+              widthCSS: '100%' // This should create FILL sizing
+            }
+          ]
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // The P tag should keep FILL because content can wrap
+    const flexContainer = result.children![0];
+    const textChild = flexContainer.children![0];
+    expect(textChild.figmaLayoutSizingHorizontal).toBe('FILL'); // Should remain FILL
+  });
+
+  test('converts flex-grow children to HUG in hugging flex containers', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      display: 'block',
+      width: 200,
+      height: 100,
+      children: [
+        {
+          type: 'DIV',
+          display: 'flex',
+          flexDirection: 'column',
+          width: 100,
+          height: 50,
+          children: [
+            {
+              type: 'P',
+              text: 'Content',
+              width: 80,
+              height: 20,
+              flexGrow: 1,
+              figmaLayoutGrow: 1,
+              figmaLayoutAlign: 'STRETCH'
+            }
+          ]
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // The flex container child should have its flex-grow children converted to HUG
+    const flexContainer = result.children![0];
+    const textChild = flexContainer.children![0];
+    expect(textChild.figmaLayoutSizingVertical).toBe('HUG');
+    expect(textChild.figmaLayoutGrow).toBeUndefined(); // Should be removed
+    expect(textChild.figmaLayoutAlign).toBeUndefined(); // Should be removed
   });

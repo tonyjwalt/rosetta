@@ -26,6 +26,7 @@ import { convertUnits } from './units';
 import { resolveLayoutConflicts, normalizePositioning, handleOverflow, applyLayoutDefaults } from './layout';
 import { collapseMargins, mergeAdjacentTextNodes, processPseudoElements, optimizeImages, normalizeNode, generateLayerNames, optimizeLayout } from './optimization';
 import { applyTypographyDefaults, applyBorderDefaults } from './css-conversion';
+import { validateSizingConstraints } from '../post-processor';
 
 // === MAIN FUNCTION ===
 
@@ -106,6 +107,7 @@ function optimizeDataStructure(data: NodeData): NodeData {
 
 function finalizeProcessing(data: NodeData): NodeData {
   let processed = cleanupDefaults(data);
+  validateSizingConstraints(processed); // Validate after all layout rules are applied
   processed = removeUndefinedPropertiesRecursively(processed);
   writeDebugOutput(processed);
   return processed;

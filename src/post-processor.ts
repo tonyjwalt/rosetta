@@ -4,6 +4,77 @@ import { NodeData } from './types';
 import { errorReporter, safeExecute } from './error-handler';
 
 /**
+ * Validates and fixes sizing constraints before node creation
+ * @param node - The node data to validate
+ * @param parent - The parent node data for context
+ */
+export function validateSizingConstraints(node: NodeData, parent?: NodeData): void {
+  if (parent && shouldConvertFillToHug(node, parent)) {
+    // Convert FILL to HUG to break deadlocks
+    if (parent.figmaLayoutMode === 'VERTICAL' && 
+        parent.figmaPrimaryAxisSizingMode === 'AUTO' &&
+        (node.figmaLayoutSizingVertical === 'FILL' || (node.figmaLayoutGrow && node.figmaLayoutGrow > 0))) {
+      node.figmaLayoutSizingVertical = 'HUG';
+      if (node.figmaLayoutGrow) {
+        delete node.figmaLayoutGrow;
+        delete node.figmaLayoutAlign;
+      }
+    }
+    
+    if (parent.figmaLayoutMode === 'HORIZONTAL' && 
+        parent.figmaPrimaryAxisSizingMode === 'AUTO' &&
+        (node.figmaLayoutSizingHorizontal === 'FILL' || (node.figmaLayoutGrow && node.figmaLayoutGrow > 0))) {
+      node.figmaLayoutSizingHorizontal = 'HUG';
+      if (node.figmaLayoutGrow) {
+        delete node.figmaLayoutGrow;
+        delete node.figmaLayoutAlign;
+      }
+    }
+    
+    if (parent.figmaLayoutMode === 'GRID' &&
+        parent.figmaPrimaryAxisSizingMode === 'AUTO' &&
+        (node.figmaLayoutSizingVertical === 'FILL' || (node.figmaLayoutGrow && node.figmaLayoutGrow > 0))) {
+      node.figmaLayoutSizingVertical = 'HUG';
+      if (node.figmaLayoutGrow) {
+        delete node.figmaLayoutGrow;
+        delete node.figmaLayoutAlign;
+      }
+    }
+  }
+  
+  // Recursively validate children
+  if (node.children) {
+    node.children.forEach(child => validateSizingConstraints(child, node));
+  }
+}
+
+/**
+ * Determines if a FILL sizing should be converted to HUG
+ */
+function shouldConvertFillToHug(node: NodeData, parent: NodeData): boolean {
+  // Don't convert if clipping/scrolling is intentional
+  if (node.clipsContent || node.overflow === 'scroll') return false;
+  
+  // Don't convert if content can wrap
+  if (node.flexWrap === 'wrap' || parent.figmaLayoutWrap === 'WRAP') return false;
+  
+  // Check for deadlock conditions based on actual layout properties
+  const parentIsHugging = (
+    (parent.figmaLayoutMode === 'VERTICAL' && parent.figmaPrimaryAxisSizingMode === 'AUTO') ||
+    (parent.figmaLayoutMode === 'HORIZONTAL' && parent.figmaPrimaryAxisSizingMode === 'AUTO') ||
+    (parent.figmaLayoutMode === 'GRID' && parent.figmaPrimaryAxisSizingMode === 'AUTO')
+  );
+  
+  const childIsFilling = (
+    (parent.figmaLayoutMode === 'VERTICAL' && (node.figmaLayoutSizingVertical === 'FILL' || !!(node.figmaLayoutGrow && node.figmaLayoutGrow > 0))) ||
+    (parent.figmaLayoutMode === 'HORIZONTAL' && (node.figmaLayoutSizingHorizontal === 'FILL' || !!(node.figmaLayoutGrow && node.figmaLayoutGrow > 0))) ||
+    (parent.figmaLayoutMode === 'GRID' && (node.figmaLayoutSizingVertical === 'FILL' || !!(node.figmaLayoutGrow && node.figmaLayoutGrow > 0)))
+  );
+  
+  return parentIsHugging && childIsFilling;
+}
+
+/**
  * Post-processes the created Figma nodes to fix layout issues
  * @param figmaNode - The root Figma node to process
  * @param originalData - The original JSON data for the node

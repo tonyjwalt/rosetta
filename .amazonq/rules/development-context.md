@@ -69,7 +69,7 @@
 - **Figma API Limitation Discovered**: `parentNode.appendChild(node)` fails when parent is detached; `frame.remove()` invalidates node IDs
 - **Two-Pass Processing**: Structure phase (layoutMode) + Sizing phase (layoutSizing shorthands) for parent-child dependencies
 - **Smart Sizing Detection**: Layout-specific rules (Block: FILL/HUG, Flex: conflict resolution, Grid: Fill + minWidth)
-- **Conflict Resolution**: Auto-detect HUG parent + FILL child conflicts, force parent to FIXED
+- **Sizing Conflict Resolution**: Auto-detect HUG parent + FILL/flex-grow child conflicts, convert child to HUG to force parent growth
 - **Performance Patterns**: Use `layoutSizingHorizontal/Vertical` shorthands, ban read-after-write operations
 
 #### Layout Mode Specifications
@@ -78,7 +78,13 @@
 - **Flexbox Layout**: HUG when adapting to children, FILL when defining structure, prevent "HUG + FILL" deadlocks
 - **CSS Grid Layout**: Use Fill + minWidth strategy, avoid CSS "min-width: auto" blowout behavior, proper space distribution algorithm
 
-#### Function Extraction (Phase 3 Complete)
+#### Sizing Conflict Resolution System
+- **Problem**: HUG parents + FILL/flex-grow children create circular dependencies (no space to fill)
+- **Detection**: `validateSizingConstraints()` in post-processor identifies deadlocks
+- **Solution**: Convert child from FILL/flex-grow → HUG to force parent growth
+- **Scope**: Handles both `figmaLayoutSizing*: 'FILL'` and `figmaLayoutGrow > 0` cases
+- **Smart Exceptions**: Respects `clipsContent: true` and `flexWrap: 'wrap'`
+- **Property Cleanup**: Removes conflicting `figmaLayoutGrow` and `figmaLayoutAlign` when converting
 - **Gradient Parsing**: `parseLinearGradient()` and `parseRadialGradient()` use focused helpers
 - **Font Validation**: `validateFontAvailability()` broken into cache, retry, and fallback helpers
 - **Layout Configuration**: `calculateFigmaLayoutConfig()` uses display-specific configuration functions
