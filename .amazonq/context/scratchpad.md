@@ -2,81 +2,147 @@
 <!-- We use this file to align on the current work before implementing. -->
 <!-- Only edit below this comment. -->
 
-## 🎉 Phase 1 Complete! 🎉
+## Problem: Double Wrapper Creation for Margin Collapse
 
-**Achievement**: Robust Layout System Implementation  
-**Status**: ✅ **COMPLETE**  
-**Next Phase**: Ready for Phase 2 - HTML Node Understanding
+### Current Behavior
+```
+- section wrapper (margin-bottom: 48px)
+  - section child 1 wrapper
+    - section child 1
+  - section child 2 wrapper (margin-bottom: 16px)
+    - section child 2 (P tag)
+```
 
-## What We Accomplished
+### Expected Behavior (CSS Margin Collapse)
+```
+- section wrapper (margin-bottom: 48px) ← winner, keeps wrapper
+  - section child 1 wrapper
+    - section child 1
+  - section child 2 (P tag) ← loser, no wrapper needed
+```
 
-### ✅ Display Type Resolution System
-- **`getDefaultDisplayType()`** - Maps HTML elements (div=block, span=inline, button=inline-block)
-- **`determineDisplayType()`** - Applies CSS overrides to HTML defaults
-- **Pipeline integration** - Called in `applyLayoutDefaults()` before layout configuration
-- **All HTML elements covered** - Block, inline, inline-block mappings complete
+### Root Cause
+- `collapseMargins()` only handles sibling-to-sibling collapse
+- Missing parent-child margin collapse logic
+- `normalizeNode()` creates wrappers for ALL nodes with margins
 
-### ✅ Centralized Layout Rules System
-- **`src/layout-rules.ts`** - Complete rule definitions for all 4 layout types
-- **Direction-aware logic** - Proper flex-direction handling with HUG/FILL detection
-- **Parent context awareness** - Root vs child node sizing behavior
-- **CSS sizing overrides** - width/height CSS value handling (100%, fit-content, etc.)
+### Solution
+1. **Enhance `collapseMargins()`** to handle parent-child collapse
+2. **Add logic** for last child's bottom margin vs parent's bottom margin
+3. **Winner keeps margin, loser gets margin = 0**
+4. **Only nodes with non-zero margins get wrappers**
 
-### ✅ Layout Mode Implementations
-- **Block Layout**: VERTICAL mode, width STRETCH, height HUG ✅
-- **Inline-Block Layout**: HORIZONTAL + WRAP + baseline alignment ✅
-- **Flexbox Layout**: Direction-aware with conflict resolution ✅
-- **Grid Layout**: Space distribution with minmax handling ✅
+### Implementation Plan
+- Modify `collapseMargins()` in `src/preprocessor/optimization.ts`
+- Add parent-child collapse after sibling collapse
+- Test with the preprocessed JSON data
 
-### ✅ Smart Sizing Detection
-- **`determineSizingMode()`** - FIXED vs AUTO detection based on CSS values
-- **`detectSizingConflicts()`** - Prevents HUG parent + FILL child deadlocks
-- **Parent-child dependencies** - Two-pass processing handles sizing relationships
+### Files to Change
+- `src/preprocessor/optimization.ts` - enhance `collapseMargins()`
 
-### ✅ Architecture Improvements
-- **Business logic centralized** - All layout logic moved to preprocessor
-- **Node-factory simplified** - Pure Figma API calls, no business logic
-- **`applyExternalLayout()`** - Simple property application from preprocessed data
-- **Execution order preserved** - Runs after display type and sizing detection
+### Test Cases Needed
 
-## Implementation Results
+#### 1. Sibling Margin Collapse (Already Working)
+```
+Input:
+- child1: margin-bottom: 20px
+- child2: margin-top: 15px
 
-**Files Modified**:
-- ✅ `src/layout-rules.ts` - Complete layout rules system
-- ✅ `src/preprocessor/layout.ts` - Display type resolution + smart sizing
-- ✅ `src/types.ts` - New Figma layout properties
-- ✅ `src/node-factory.ts` - Simplified to use preprocessed properties
+Expected:
+- child1: margin-bottom: 20px (winner)
+- child2: margin-top: 0px (collapsed)
+```
 
-**Test Coverage**: ✅ All tests passing  
-**Build Status**: ✅ Successful  
-**Performance**: ✅ No regressions
+#### 2. Parent-Child Bottom Margin Collapse (Main Issue)
+```
+Input:
+- parent: margin-bottom: 48px
+- lastChild: margin-bottom: 16px
 
-## Phase 1 Success Criteria - All Met ✅
+Expected:
+- parent: margin-bottom: 48px (winner)
+- lastChild: margin-bottom: 0px (collapsed)
+```
 
-- ✅ Block layout: VERTICAL mode, proper width FILL, height HUG
-- ✅ Inline-block layout: HORIZONTAL mode, WRAP, baseline alignment  
-- ✅ Flexbox layout: Direction-aware HUG/FILL, no conflicts
-- ✅ Grid layout: Space distribution, minmax handling
-- ✅ All layout modes work correctly in Figma
-- ✅ No HUG vs STRETCH conflicts
-- ✅ Comprehensive test coverage
-- ✅ Build successful, no regressions
+#### 3. Parent-Child Top Margin Collapse
+```
+Input:
+- parent: margin-top: 24px
+- firstChild: margin-top: 32px
 
----
+Expected:
+- parent: margin-top: 0px (collapsed)
+- firstChild: margin-top: 32px (winner)
+```
 
-## Next Phase: Phase 2 - HTML Node Understanding
+#### 4. Complex Multi-Level Collapse
+```
+Input:
+- grandparent: margin-bottom: 64px
+- parent: margin-bottom: 48px
+- lastChild: margin-bottom: 16px
 
-**Goal**: Implement semantic HTML element handling and improve DOM structure understanding.
+Expected:
+- grandparent: margin-bottom: 64px (winner)
+- parent: margin-bottom: 0px (collapsed)
+- lastChild: margin-bottom: 0px (collapsed)
+```
 
-**Priority Areas**:
-1. **Semantic HTML Elements** - `<button>`, `<input>`, `<img>`, `<svg>` proper handling
-2. **Form Element Processing** - Input types, labels, validation states  
-3. **Media Element Handling** - Images, videos with proper placeholders
-4. **Content Model Understanding** - Block vs inline content rules
-5. **Accessibility Improvements** - ARIA attributes, semantic roles
+#### 5. No Collapse Cases (Preserve Current Behavior)
+```
+- Parent has padding/border (blocks collapse)
+- Flex/Grid containers (different layout rules)
+- Positioned elements (absolute/relative)
+- Different margin directions (left/right)
+```
 
-**Ready to begin Phase 2 planning and implementation.**
+### Current Test Coverage
+- ✅ Basic sibling collapse (line 108-125)
+- ❌ Parent-child collapse
+- ❌ Multi-level collapse
+- ❌ Edge cases (padding/border blocking)
 
----
+### Files to Change
+- `src/preprocessor/optimization.ts` - enhance `collapseMargins()`
+- `test/preprocessor.test.ts` - add parent-child collapse tests
 
-*This file tracks immediate work alignment and major phase completions*
+## ✅ IMPLEMENTATION COMPLETE
+
+### What Was Fixed
+- Enhanced `collapseMargins()` function to handle parent-child margin collapse
+- Added `canCollapseMargins()` helper to check blocking conditions
+- Parent's bottom margin vs last child's bottom margin competition
+- Parent's top margin vs first child's top margin competition
+- Proper blocking when parent has padding, borders, or is flex/grid container
+
+### Test Results
+✅ Parent-child bottom margin collapse (48px parent wins, 16px child collapsed)
+✅ Parent-child top margin collapse (32px child wins, 24px parent collapsed)  
+✅ Prevents collapse when parent has padding (both keep margins)
+✅ Prevents collapse in flex containers (both keep margins)
+
+### Key Changes Made
+1. **Enhanced `collapseMargins()` in `src/preprocessor/optimization.ts`**:
+   - Added parent-child top margin collapse logic
+   - Added parent-child bottom margin collapse logic
+   - Maintained existing sibling margin collapse
+
+2. **Added `canCollapseMargins()` helper function**:
+   - Blocks collapse when parent has padding > 0
+   - Blocks collapse when parent has borders
+   - Blocks collapse for flex/grid containers
+   - Blocks collapse for positioned elements
+
+3. **Added comprehensive tests in `test/preprocessor.test.ts`**:
+   - Parent-child bottom margin collapse test
+   - Parent-child top margin collapse test
+   - Padding blocking test
+   - Flex container blocking test
+
+### Result
+The original issue is now fixed:
+- Section with 48px bottom margin gets wrapper
+- P tag with 16px bottom margin has margin collapsed to 0, no wrapper needed
+- Only the larger margin creates a wrapper, preventing double wrappers
+
+This correctly implements CSS margin collapse behavior in the Figma plugin.

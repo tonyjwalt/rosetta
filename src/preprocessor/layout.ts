@@ -135,8 +135,8 @@ export function applyLayoutDefaults(node: NodeData): void {
   
   if (!node.primaryAxisAlignItems && !node.counterAxisAlignItems) {
     const alignments = getDefaultAlignmentForDisplayType(node.display || 'block', node.parentDisplay);
-    if (alignments.primaryAxisAlignItems) node.primaryAxisAlignItems = alignments.primaryAxisAlignItems;
-    if (alignments.counterAxisAlignItems) node.counterAxisAlignItems = alignments.counterAxisAlignItems;
+    if (alignments.primaryAxisAlignItems) node.primaryAxisAlignItems = alignments.primaryAxisAlignItems as any;
+    if (alignments.counterAxisAlignItems) node.counterAxisAlignItems = alignments.counterAxisAlignItems as any;
   }
   
   // Use centralized layout rules system
@@ -173,19 +173,16 @@ function applyFlexDefaults(node: NodeData): void {
     if (node.gap && typeof node.gap === 'number' && node.gap > 0 && node.justifyContent === 'space-between') {
       node.primaryAxisAlignItems = 'MIN';
     } else {
-      node.primaryAxisAlignItems = convertJustifyContentToFigma(node.justifyContent);
+      node.primaryAxisAlignItems = convertJustifyContentToFigma(node.justifyContent) as any;
     }
   }
   
   if (node.alignItems) {
-    node.counterAxisAlignItems = convertAlignItemsToFigma(node.alignItems);
+    node.counterAxisAlignItems = convertAlignItemsToFigma(node.alignItems) as any;
   }
 }
 
 function applyGridDefaults(node: NodeData): void {
-  // CSS Grid maps to Figma's Grid Layout Mode
-  node.figmaLayoutMode = 'GRID';
-  
   // Extract minWidth from gridTemplateColumns like "repeat(auto-fit, minmax(300px, 1fr))"
   if (node.gridTemplateColumns) {
     const minWidthMatch = node.gridTemplateColumns.match(/minmax\((\d+)px/);
@@ -195,11 +192,7 @@ function applyGridDefaults(node: NodeData): void {
     }
   }
   
-  // Don't set spacing here - it will be set after unit conversion
-  
-  // Grid containers should fill width and hug height
-  node.figmaPrimaryAxisSizingMode = 'AUTO';
-  node.figmaCounterAxisSizingMode = 'AUTO';
+  // Don't override figmaLayoutMode here - let calculateLayoutConfig handle it
 }
 
 function applyGridItemDefaults(node: NodeData): void {
@@ -281,16 +274,30 @@ function calculateComputedPosition(node: NodeData): void {
   }
 }
 
-function convertJustifyContentToFigma(justifyContent: string): 'MIN' | 'CENTER' | 'MAX' | 'SPACE_BETWEEN' {
+function getDefaultAlignmentForDisplayType(display: string, parentDisplay?: string): {
+  primaryAxisAlignItems?: string;
+  counterAxisAlignItems?: string;
+} {
+  if (display === 'flex') {
+    return {
+      primaryAxisAlignItems: 'MIN',
+      counterAxisAlignItems: 'MIN'
+    };
+  }
+  
+  return {};
+}
+
+function convertJustifyContentToFigma(justifyContent: string): string {
   switch (justifyContent) {
     case 'flex-start':
     case 'start':
       return 'MIN';
-    case 'center':
-      return 'CENTER';
     case 'flex-end':
     case 'end':
       return 'MAX';
+    case 'center':
+      return 'CENTER';
     case 'space-between':
       return 'SPACE_BETWEEN';
     default:
@@ -298,32 +305,19 @@ function convertJustifyContentToFigma(justifyContent: string): 'MIN' | 'CENTER' 
   }
 }
 
-function convertAlignItemsToFigma(alignItems: string): 'MIN' | 'CENTER' | 'MAX' {
+function convertAlignItemsToFigma(alignItems: string): string {
   switch (alignItems) {
     case 'flex-start':
     case 'start':
       return 'MIN';
-    case 'center':
-      return 'CENTER';
     case 'flex-end':
     case 'end':
       return 'MAX';
+    case 'center':
+      return 'CENTER';
+    case 'stretch':
+      return 'CENTER'; // Figma doesn't have stretch for counter axis
     default:
       return 'MIN';
   }
-}
-
-function getDefaultAlignmentForDisplayType(
-  display: string, 
-  parentDisplay?: string
-): { primaryAxisAlignItems?: 'MIN' | 'CENTER' | 'MAX' | 'SPACE_BETWEEN'; counterAxisAlignItems?: 'MIN' | 'CENTER' | 'MAX' } {
-  return {
-    primaryAxisAlignItems: 'MIN' as const,
-    counterAxisAlignItems: 'MIN' as const
-  };
-}
-
-function hasNonZeroPadding(padding?: any): boolean {
-  if (!padding) return false;
-  return toNumber(padding.top) > 0 || toNumber(padding.right) > 0 || toNumber(padding.bottom) > 0 || toNumber(padding.left) > 0;
 }

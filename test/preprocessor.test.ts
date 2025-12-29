@@ -643,3 +643,102 @@ describe('preprocessData', () => {
     expect(preprocessData(gridItemInput).name).toBe('Grid Item');
     expect(preprocessData(gridItemInput).isGridItem).toBe(true);
   });
+  test('handles parent-child bottom margin collapse', () => {
+    const input: NodeData = {
+      type: 'SECTION',
+      width: 200,
+      height: 100,
+      margin: { top: 0, right: 0, bottom: 48, left: 0 },
+      children: [
+        {
+          type: 'P',
+          width: 100,
+          height: 40,
+          margin: { top: 0, right: 0, bottom: 16, left: 0 }
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // Parent wins with 48px, gets wrapper
+    expect(result.type).toBe('SECTION_WRAPPER');
+    expect(result.padding!.bottom).toBe(48);
+    // Child loses, margin collapsed to 0, no wrapper needed
+    expect(result.children![0].type).toBe('P');
+    expect(result.children![0].margin?.bottom).toBe(0);
+  });
+
+  test('handles parent-child top margin collapse', () => {
+    const input: NodeData = {
+      type: 'SECTION',
+      width: 200,
+      height: 100,
+      margin: { top: 24, right: 0, bottom: 0, left: 0 },
+      children: [
+        {
+          type: 'P',
+          width: 100,
+          height: 40,
+          margin: { top: 32, right: 0, bottom: 0, left: 0 }
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // Child wins with 32px, gets wrapper
+    expect(result.children![0].type).toBe('P_WRAPPER');
+    expect(result.children![0].padding!.top).toBe(32);
+    // Parent loses, margin collapsed to 0, no wrapper needed
+    expect(result.type).toBe('SECTION');
+    expect(result.margin?.top).toBe(0);
+  });
+
+  test('prevents margin collapse when parent has padding', () => {
+    const input: NodeData = {
+      type: 'SECTION',
+      width: 200,
+      height: 100,
+      padding: { top: 8, right: 0, bottom: 8, left: 0 },
+      margin: { top: 0, right: 0, bottom: 48, left: 0 },
+      children: [
+        {
+          type: 'P',
+          width: 100,
+          height: 40,
+          margin: { top: 0, right: 0, bottom: 16, left: 0 }
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // Both should keep their margins (no collapse due to padding)
+    expect(result.type).toBe('SECTION_WRAPPER');
+    expect(result.padding!.bottom).toBe(48);
+    expect(result.children![0].children![0].type).toBe('P_WRAPPER');
+    expect(result.children![0].children![0].padding!.bottom).toBe(16);
+  });
+
+  test('prevents margin collapse in flex containers', () => {
+    const input: NodeData = {
+      type: 'DIV',
+      display: 'flex',
+      width: 200,
+      height: 100,
+      margin: { top: 0, right: 0, bottom: 48, left: 0 },
+      children: [
+        {
+          type: 'P',
+          width: 100,
+          height: 40,
+          margin: { top: 0, right: 0, bottom: 16, left: 0 }
+        }
+      ]
+    };
+
+    const result = preprocessData(input);
+    // Both should keep their margins (no collapse in flex)
+    expect(result.type).toBe('DIV_WRAPPER');
+    expect(result.padding!.bottom).toBe(48);
+    expect(result.children![0].children![0].type).toBe('P_WRAPPER');
+    expect(result.children![0].children![0].padding!.bottom).toBe(16);
+  });

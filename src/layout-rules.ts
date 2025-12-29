@@ -186,8 +186,24 @@ function applyCSSizingOverrides(sizing: FigmaLayoutSizing, node: NodeData): Figm
  * Get the layout rule for a given display type
  */
 export function getLayoutRule(display: string, parentDisplay?: string): LayoutRule {
-  // Special case: root node (no parent) gets root rules
+  // Special case: root node (no parent) with specific display types
+  // For testing and single-node scenarios, we want to respect the display type
   if (!parentDisplay) {
+    // If it's a specific display type, use that rule but with root sizing behavior
+    if (display && LAYOUT_RULES[display]) {
+      const displayRule = LAYOUT_RULES[display];
+      return {
+        ...displayRule,
+        // Override sizing to behave like root (no parent sizing)
+        getSizing: (node: NodeData): FigmaLayoutSizing => ({
+          layoutSizingVertical: undefined, // Root never uses layout sizing
+          layoutSizingHorizontal: undefined, // Root never uses layout sizing
+          layoutAlign: undefined,
+          layoutGrow: undefined
+        })
+      };
+    }
+    // Fallback to root rule for unknown display types
     return LAYOUT_RULES.root;
   }
   

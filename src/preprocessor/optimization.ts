@@ -6,25 +6,26 @@ import { calculateLayoutConfig } from '../layout-rules';
 // === MARGIN COLLAPSE ===
 
 export function collapseMargins(node: NodeData): NodeData {
-  if (!node.children || node.children.length < 2) {
-    if (node.children) {
-      node.children = node.children.map(child => collapseMargins(child));
-    }
+  if (!node.children) {
     return node;
   }
   
   const processedChildren = [...node.children];
   
+  // 1. Handle sibling margin collapse
   for (let i = 0; i < processedChildren.length - 1; i++) {
     const current = processedChildren[i];
     const next = processedChildren[i + 1];
     
     if (current.margin && next.margin) {
-      const currentBottom = toNumber(current.margin.bottom);
-      const nextTop = toNumber(next.margin.top);
+      const currentBottom = toNumber(current.margin.bottom || 0);
+      const nextTop = toNumber(next.margin.top || 0);
       
       if (currentBottom > 0 && nextTop > 0) {
         const collapsedMargin = Math.max(currentBottom, nextTop);
+        
+        current.margin = { ...current.margin };
+        next.margin = { ...next.margin };
         
         if (currentBottom >= nextTop) {
           current.margin.bottom = collapsedMargin;
@@ -37,9 +38,57 @@ export function collapseMargins(node: NodeData): NodeData {
     }
   }
   
-  processedChildren.forEach(child => collapseMargins(child));
+  // 2. Handle parent-child margin collapse (only if no padding/border/flex)
+  if (processedChildren.length > 0 && node.margin && canCollapseMargins(node)) {
+    // Top margin collapse with first child
+    const firstChild = processedChildren[0];
+    if (firstChild.margin) {
+      const parentTop = toNumber(node.margin.top || 0);
+      const childTop = toNumber(firstChild.margin.top || 0);
+      
+      if (parentTop > 0 && childTop > 0) {
+        const collapsedMargin = Math.max(parentTop, childTop);
+        
+        node.margin = { ...node.margin };
+        firstChild.margin = { ...firstChild.margin };
+        
+        if (parentTop >= childTop) {
+          node.margin.top = collapsedMargin;
+          firstChild.margin.top = 0;
+        } else {
+          node.margin.top = 0;
+          firstChild.margin.top = collapsedMargin;
+        }
+      }
+    }
+    
+    // Bottom margin collapse with last child
+    const lastChild = processedChildren[processedChildren.length - 1];
+    if (lastChild.margin) {
+      const parentBottom = toNumber(node.margin.bottom || 0);
+      const childBottom = toNumber(lastChild.margin.bottom || 0);
+      
+      if (parentBottom > 0 && childBottom > 0) {
+        const collapsedMargin = Math.max(parentBottom, childBottom);
+        
+        node.margin = { ...node.margin };
+        lastChild.margin = { ...lastChild.margin };
+        
+        if (parentBottom >= childBottom) {
+          node.margin.bottom = collapsedMargin;
+          lastChild.margin.bottom = 0;
+        } else {
+          node.margin.bottom = 0;
+          lastChild.margin.bottom = collapsedMargin;
+        }
+      }
+    }
+  }
   
-  return { ...node, children: processedChildren };
+  // 3. Process children recursively
+  const recursiveChildren = processedChildren.map(child => collapseMargins(child));
+  
+  return { ...node, children: recursiveChildren };
 }
 
 // === TEXT NODE MERGING ===
@@ -392,4 +441,19 @@ function areBoxModelsEqual(box1?: BoxModel, box2?: BoxModel): boolean {
          box1.right === box2.right &&
          box1.bottom === box2.bottom &&
          box1.left === box2.left;
+}
+
+function canCollapseMargins(node: NodeData): boolean {
+  // Margin collapse is blocked by:
+  // - Padding on the parent
+  // - Border on the parent
+  // - Flex or grid containers
+  // - Positioned elements
+  
+  if (node.padding && (toNumber(node.padding.top) > 0 || toNumber(node.padding.bottom) > 0)) return false;
+  if (isPositiveNumber(node.borderWidth)) return false;
+  if (node.display === 'flex' || node.display === 'grid') return false;
+  if (node.position === 'absolute' || node.position === 'relative' || node.position === 'fixed') return false;
+  
+  return true;
 }
