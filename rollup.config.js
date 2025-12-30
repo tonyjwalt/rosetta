@@ -3,7 +3,8 @@ const replace = require('@rollup/plugin-replace');
 const { readFileSync } = require('fs');
 
 // Read sample data for debug injection
-const sampleData = readFileSync('./debug/sample-capture.json', 'utf8');
+const sampleFile = process.env.SAMPLE_FILE === 'simple' ? 'sample-capture-simple.json' : 'sample-capture.json';
+const sampleData = readFileSync(`./debug/${sampleFile}`, 'utf8');
 const isDevelopment = process.env.NODE_ENV === 'development';
 
 // Plugin to inject extractor code at build time

@@ -221,11 +221,12 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
     const parentFlexDirection = node.parentFlexDirection || 'row';
     const hasFlexGrow = node.flexGrow && node.flexGrow > 0;
     const parentAlignItems = node.parentAlignItems || 'stretch';
+    const isStretching = parentAlignItems === 'stretch' || parentAlignItems === 'normal';
     
     if (parentFlexDirection === 'column') {
       // Parent is VERTICAL: Main axis = height, Cross axis = width
       result.layoutSizingVertical = hasFlexGrow ? undefined : 'HUG';  // Main axis: HUG unless flex-grow
-      result.layoutSizingHorizontal = parentAlignItems === 'stretch' ? undefined : 'HUG'; // Cross axis: stretch by default
+      result.layoutSizingHorizontal = isStretching ? undefined : 'HUG'; // Cross axis: stretch by default
       result.layoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
       result.layoutGrow = hasFlexGrow ? node.flexGrow : undefined;
     } else {
