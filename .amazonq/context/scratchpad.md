@@ -55,9 +55,12 @@ function finalizeOutput(): FinalType { /* high-level steps */ }
   - Maintained all existing functionality while improving structure
 
 #### Medium Priority (Step-Down Organization)
-- [ ] **`node-factory.ts`** - Node creation functions
-  - Current: Good intention statement, needs step-down grouping
-  - Target: Main creators → Specialized creators → Layout application → Helpers
+- [x] **`node-factory.ts`** - Node creation functions ✅
+  - Added clear section headers with `===` for navigation
+  - Organized with step-down pattern: Main creators → Specialized creators → Layout application
+  - Moved `createFrame` to top as primary interface function
+  - Grouped related functions logically (buttons/headings/paragraphs, then images/SVG/text, then layout functions)
+  - Maintained all existing functionality while improving structure
 
 - [ ] **`preprocessor/layout.ts`** - Layout resolution functions
   - Current: Good structure, needs clearer section headers

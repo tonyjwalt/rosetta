@@ -18,87 +18,8 @@ import { NodeData } from './types';
 import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient, PerformanceLogger } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
-export async function createButtonNode(data: NodeData): Promise<FrameNode> {
-  const frame = await createFrame(data);
-  frame.name = `Button: ${data.text || data.name || 'Button'}`;
-  return frame;
-}
-
-export async function createHeadingNode(data: NodeData): Promise<FrameNode> {
-  const frame = await createFrame(data);
-  const headingLevel = data.type || 'H1';
-  frame.name = `${headingLevel}: ${data.text || data.name || 'Heading'}`;
-  return frame;
-}
-
-export async function createParagraphNode(data: NodeData): Promise<FrameNode> {
-  const frame = await createFrame(data);
-  frame.name = `Paragraph: ${data.text?.substring(0, 30) || data.name || 'Text'}${data.text && data.text.length > 30 ? '...' : ''}`;
-  return frame;
-}
-
-export async function createContainerNode(data: NodeData): Promise<FrameNode> {
-  const frame = await createFrame(data);
-  // Keep existing naming logic for containers
-  return frame;
-}
-
-export async function createImageNode(data: NodeData): Promise<RectangleNode> {
-  const rect = figma.createRectangle();
-  rect.name = data.name!; // Guaranteed by preprocessor
-  
-  // Set dimensions
-  rect.resize(data.width as number, data.height as number);
-  
-  // Create placeholder fill for image - color determined by preprocessor
-  const placeholderFill: SolidPaint = {
-    type: 'SOLID',
-    color: parseColor(data.imagePlaceholderColor!)
-  };
-  rect.fills = [placeholderFill];
-  
-  // Apply border radius - guaranteed by preprocessor
-  if (typeof data.borderRadius === 'number') {
-    rect.cornerRadius = data.borderRadius;
-  }
-  
-  // Apply opacity
-  if (data.opacity !== undefined && data.opacity < 1) {
-    rect.opacity = data.opacity;
-  }
-  
-  return rect;
-}
-
-export async function createSVGNode(data: NodeData): Promise<FrameNode> {
-  const frame = figma.createFrame();
-  frame.name = data.name!; // Guaranteed by preprocessor
-  
-  // Set dimensions
-  frame.resize(data.width as number, data.height as number);
-  
-  // Background color is already processed by preprocessor
-  const bgColor = parseColor(data.backgroundColor!);
-  frame.fills = [{ type: 'SOLID', color: bgColor }];
-  
-  // Apply border radius - guaranteed by preprocessor
-  if (typeof data.borderRadius === 'number') {
-    frame.cornerRadius = data.borderRadius;
-  }
-  
-  // Apply opacity
-  if (data.opacity !== undefined && data.opacity < 1) {
-    frame.opacity = data.opacity;
-  }
-  
-  // Add SVG indicator to name
-  frame.name = `${frame.name} (SVG)`;
-  
-  // Note: Full SVG support would require parsing the SVG content
-  // and creating appropriate vector nodes
-  
-  return frame;
-}
+// === MAIN NODE CREATORS ===
+// High-level node creation functions - the primary interface
 
 export async function createFrame(data: NodeData): Promise<FrameNode> {
   return PerformanceLogger.timeAsync('createFigmaNode', async () => {
@@ -177,6 +98,149 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     return frame;
   });
 }
+
+export async function createButtonNode(data: NodeData): Promise<FrameNode> {
+  const frame = await createFrame(data);
+  frame.name = `Button: ${data.text || data.name || 'Button'}`;
+  return frame;
+}
+
+export async function createHeadingNode(data: NodeData): Promise<FrameNode> {
+  const frame = await createFrame(data);
+  const headingLevel = data.type || 'H1';
+  frame.name = `${headingLevel}: ${data.text || data.name || 'Heading'}`;
+  return frame;
+}
+
+export async function createParagraphNode(data: NodeData): Promise<FrameNode> {
+  const frame = await createFrame(data);
+  frame.name = `Paragraph: ${data.text?.substring(0, 30) || data.name || 'Text'}${data.text && data.text.length > 30 ? '...' : ''}`;
+  return frame;
+}
+
+export async function createContainerNode(data: NodeData): Promise<FrameNode> {
+  const frame = await createFrame(data);
+  // Keep existing naming logic for containers
+  return frame;
+}
+
+// === SPECIALIZED CREATORS ===
+// Specialized node types with unique requirements
+
+export async function createImageNode(data: NodeData): Promise<RectangleNode> {
+  const rect = figma.createRectangle();
+  rect.name = data.name!; // Guaranteed by preprocessor
+  
+  // Set dimensions
+  rect.resize(data.width as number, data.height as number);
+  
+  // Create placeholder fill for image - color determined by preprocessor
+  const placeholderFill: SolidPaint = {
+    type: 'SOLID',
+    color: parseColor(data.imagePlaceholderColor!)
+  };
+  rect.fills = [placeholderFill];
+  
+  // Apply border radius - guaranteed by preprocessor
+  if (typeof data.borderRadius === 'number') {
+    rect.cornerRadius = data.borderRadius;
+  }
+  
+  // Apply opacity
+  if (data.opacity !== undefined && data.opacity < 1) {
+    rect.opacity = data.opacity;
+  }
+  
+  return rect;
+}
+
+export async function createSVGNode(data: NodeData): Promise<FrameNode> {
+  const frame = figma.createFrame();
+  frame.name = data.name!; // Guaranteed by preprocessor
+  
+  // Set dimensions
+  frame.resize(data.width as number, data.height as number);
+  
+  // Background color is already processed by preprocessor
+  const bgColor = parseColor(data.backgroundColor!);
+  frame.fills = [{ type: 'SOLID', color: bgColor }];
+  
+  // Apply border radius - guaranteed by preprocessor
+  if (typeof data.borderRadius === 'number') {
+    frame.cornerRadius = data.borderRadius;
+  }
+  
+  // Apply opacity
+  if (data.opacity !== undefined && data.opacity < 1) {
+    frame.opacity = data.opacity;
+  }
+  
+  // Add SVG indicator to name
+  frame.name = `${frame.name} (SVG)`;
+  
+  // Note: Full SVG support would require parsing the SVG content
+  // and creating appropriate vector nodes
+  
+  return frame;
+}
+
+export async function createTextNode(data: NodeData): Promise<TextNode> {
+  const textNode = figma.createText();
+  
+  try {
+    // Use improved font fallback chain from preprocessor
+    const fontFamily = data.fontFamily || 'Inter';
+    const fontWeight = data.fontWeight || '400';
+    const validFont = await validateFontAvailability(fontFamily, fontWeight);
+    
+    // Provide user feedback for font fallbacks
+    if (validFont.fallbackUsed) {
+      console.warn(`Font fallback: "${fontFamily}" → "${validFont.family}" (${validFont.style})`);
+    }
+    
+    textNode.fontName = { family: validFont.family, style: validFont.style };
+    textNode.characters = data.text || "";
+  } catch (error) {
+    // Final fallback to Inter Regular with user notification
+    console.error(`Font loading failed for "${data.fontFamily}", using Inter Regular`);
+    await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+    textNode.fontName = { family: "Inter", style: "Regular" };
+    textNode.characters = data.text || "";
+  }
+  
+  textNode.fontSize = data.fontSize as number; // Guaranteed by preprocessor
+  
+  // Letter spacing
+  if (data.letterSpacing !== undefined) {
+    textNode.letterSpacing = { value: data.letterSpacing as number, unit: "PIXELS" };
+  }
+  
+  // Line height - use preprocessed Figma format
+  if (data.lineHeightFigma) {
+    textNode.lineHeight = data.lineHeightFigma;
+  }
+  
+  // Text color - guaranteed by preprocessor
+  const textColor = parseColor(data.color!);
+  textNode.fills = [{ type: 'SOLID', color: textColor }];
+  
+  // Text alignment - use preprocessed Figma format
+  if (data.textAlignFigma) {
+    textNode.textAlignHorizontal = data.textAlignFigma;
+  }
+  textNode.textAlignVertical = "CENTER";
+  textNode.textAutoResize = "WIDTH_AND_HEIGHT";
+  
+  // Text decoration - use preprocessed Figma format
+  if (data.textDecorationFigma) {
+    textNode.textDecoration = data.textDecorationFigma;
+  }
+  
+  return textNode;
+}
+
+// === LAYOUT APPLICATION ===
+// Functions that apply layout and positioning to existing nodes
 
 export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
   // Apply preprocessed Figma layout configuration
@@ -325,61 +389,6 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   }
   
   return frame;
-}
-
-export async function createTextNode(data: NodeData): Promise<TextNode> {
-  const textNode = figma.createText();
-  
-  try {
-    // Use improved font fallback chain from preprocessor
-    const fontFamily = data.fontFamily || 'Inter';
-    const fontWeight = data.fontWeight || '400';
-    const validFont = await validateFontAvailability(fontFamily, fontWeight);
-    
-    // Provide user feedback for font fallbacks
-    if (validFont.fallbackUsed) {
-      console.warn(`Font fallback: "${fontFamily}" → "${validFont.family}" (${validFont.style})`);
-    }
-    
-    textNode.fontName = { family: validFont.family, style: validFont.style };
-    textNode.characters = data.text || "";
-  } catch (error) {
-    // Final fallback to Inter Regular with user notification
-    console.error(`Font loading failed for "${data.fontFamily}", using Inter Regular`);
-    await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-    textNode.fontName = { family: "Inter", style: "Regular" };
-    textNode.characters = data.text || "";
-  }
-  
-  textNode.fontSize = data.fontSize as number; // Guaranteed by preprocessor
-  
-  // Letter spacing
-  if (data.letterSpacing !== undefined) {
-    textNode.letterSpacing = { value: data.letterSpacing as number, unit: "PIXELS" };
-  }
-  
-  // Line height - use preprocessed Figma format
-  if (data.lineHeightFigma) {
-    textNode.lineHeight = data.lineHeightFigma;
-  }
-  
-  // Text color - guaranteed by preprocessor
-  const textColor = parseColor(data.color!);
-  textNode.fills = [{ type: 'SOLID', color: textColor }];
-  
-  // Text alignment - use preprocessed Figma format
-  if (data.textAlignFigma) {
-    textNode.textAlignHorizontal = data.textAlignFigma;
-  }
-  textNode.textAlignVertical = "CENTER";
-  textNode.textAutoResize = "WIDTH_AND_HEIGHT";
-  
-  // Text decoration - use preprocessed Figma format
-  if (data.textDecorationFigma) {
-    textNode.textDecoration = data.textDecorationFigma;
-  }
-  
-  return textNode;
 }
 
 export function applyExternalLayout(frame: FrameNode | RectangleNode, data: NodeData): FrameNode | RectangleNode {
