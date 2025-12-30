@@ -259,8 +259,8 @@ function extractStyles(element) {
       backgroundColor: beforeStyle.backgroundColor,
       width: parseFloat(beforeStyle.width) || 0,
       height: parseFloat(beforeStyle.height) || 0,
-      widthCSS: beforeStyle.width === 'auto' ? 'auto' : beforeStyle.width,
-      heightCSS: beforeStyle.height === 'auto' ? 'auto' : beforeStyle.height,
+      widthCSS: getPseudoElementCSSValue(element, 'before', 'width') || 'auto',
+      heightCSS: getPseudoElementCSSValue(element, 'before', 'height') || 'auto',
       position: beforeStyle.position,
       display: beforeStyle.display
     };
@@ -295,8 +295,8 @@ function extractStyles(element) {
       backgroundColor: afterStyle.backgroundColor,
       width: parseFloat(afterStyle.width) || 0,
       height: parseFloat(afterStyle.height) || 0,
-      widthCSS: afterStyle.width === 'auto' ? 'auto' : afterStyle.width,
-      heightCSS: afterStyle.height === 'auto' ? 'auto' : afterStyle.height,
+      widthCSS: getPseudoElementCSSValue(element, 'after', 'width') || 'auto',
+      heightCSS: getPseudoElementCSSValue(element, 'after', 'height') || 'auto',
       position: afterStyle.position,
       display: afterStyle.display
     };
