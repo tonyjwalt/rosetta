@@ -1,5 +1,20 @@
 /// <reference types="@figma/plugin-typings" />
 
+/**
+ * Core Processor - Main Processing Pipeline
+ * 
+ * DESIGN PRINCIPLE: This module orchestrates the complete transformation from
+ * JSON data to Figma nodes. It coordinates preprocessing, node creation, and
+ * post-processing while maintaining error resilience and performance tracking.
+ * 
+ * This module is responsible for:
+ * - Orchestrating the complete processing pipeline
+ * - Creating the main container frame with proper layout
+ * - Recursively processing node trees with error handling
+ * - Collecting processing statistics and error reports
+ * - Ensuring graceful degradation on failures
+ */
+
 import { NodeData, ProcessingResult } from './types';
 import { createFrame, applyLayout, addTextNode, applyExternalLayout, createImageNode, createSVGNode, createButtonNode, createHeadingNode, createParagraphNode, createContainerNode } from './node-factory';
 import { preprocessData } from './preprocessor/index';
@@ -7,126 +22,88 @@ import { postProcessLayout } from './post-processor';
 import { toNumber } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
+// === MAIN FUNCTION ===
+
 /**
- * Main function to process the root JSON data and create Figma components
+ * Main processing pipeline - transforms JSON data into Figma components
  * @param rootData - The root node data from JSON
  * @returns ProcessingResult with statistics and error info
  */
 export async function processData(rootData: NodeData): Promise<ProcessingResult> {
   const startTime = Date.now();
-  errorReporter.reset();
   
-  try {
-    // Normalize the data before processing
-    const normalizedData = preprocessData(rootData);
-    
-    // Create main container frame
-    const mainFrame = await safeExecute(
-      () => {
-        const frame = figma.createFrame();
-        frame.name = "Imported Component";
-        frame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
-        
-        // Apply root layout rule to container frame
-        frame.layoutMode = 'VERTICAL';
-        frame.primaryAxisSizingMode = 'AUTO'; // Height hugs to content
-        frame.counterAxisSizingMode = 'FIXED'; // Width uses explicit value
-        
-        // Keep on canvas for now - will optimize later
-        figma.currentPage.appendChild(frame);
-        
-        return frame;
-      },
-      'figma-api',
-      'Creating main container frame'
-    );
-    
-    if (!mainFrame) {
-      return {
-        success: false,
-        nodesCreated: 0,
-        errorCount: 1,
-        processingTime: Date.now() - startTime
-      };
-    }
-    
-    errorReporter.incrementNodesCreated();
-    
-    // Process all top-level children with error handling
-    await processChildren(mainFrame, normalizedData);
-    
-    // Post-process to fix layout issues
-    await safeExecute(
-      () => postProcessLayout(mainFrame, normalizedData),
-      'layout',
-      'Post-processing layout'
-    );
-    
-    // Focus on created component
-    figma.viewport.scrollAndZoomIntoView([mainFrame]);
-    
-    return {
-      success: true,
-      nodesCreated: errorReporter.getNodesCreated(),
-      errorCount: errorReporter.getErrorCount(),
-      processingTime: Date.now() - startTime
-    };
-    
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unknown error';
-    errorReporter.reportError('figma-api', `Processing failed: ${message}`);
-    
-    return {
-      success: false,
-      nodesCreated: errorReporter.getNodesCreated(),
-      errorCount: errorReporter.getErrorCount(),
-      processingTime: Date.now() - startTime
-    };
+  const { normalizedData, mainFrame } = await initializeProcessing(rootData);
+  if (!mainFrame) {
+    return buildProcessingResult(false, startTime);
   }
+  
+  await executeNodeCreation(mainFrame, normalizedData);
+  return await finalizeProcessing(mainFrame, normalizedData, startTime);
 }
 
-/**
- * Recursively creates Figma nodes from JSON data
- * @param data - The node data to convert
- * @param parentNode - The parent Figma node to append to
- * @returns Promise<FrameNode | RectangleNode> - The created Figma node
- */
+// === LEVEL 1: PIPELINE ORCHESTRATION ===
+
+async function initializeProcessing(rootData: NodeData): Promise<{ normalizedData: NodeData; mainFrame: FrameNode | null }> {
+  errorReporter.reset();
+  const normalizedData = preprocessData(rootData);
+  const mainFrame = await createMainContainer(normalizedData);
+  
+  return { normalizedData, mainFrame };
+}
+
+async function executeNodeCreation(mainFrame: FrameNode, normalizedData: NodeData): Promise<void> {
+  await processChildren(mainFrame, normalizedData);
+}
+
+async function finalizeProcessing(mainFrame: FrameNode, normalizedData: NodeData, startTime: number): Promise<ProcessingResult> {
+  await safeExecute(
+    () => postProcessLayout(mainFrame, normalizedData),
+    'layout',
+    'Post-processing layout'
+  );
+  
+  figma.viewport.scrollAndZoomIntoView([mainFrame]);
+  return buildProcessingResult(true, startTime);
+}
+
+// === LEVEL 2: NODE PROCESSING IMPLEMENTATION ===
+
+async function createMainContainer(normalizedData: NodeData): Promise<FrameNode | null> {
+  const mainFrame = await safeExecute(
+    () => {
+      const frame = figma.createFrame();
+      frame.name = "Imported Component";
+      frame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
+      
+      frame.layoutMode = 'VERTICAL';
+      frame.primaryAxisSizingMode = 'AUTO';
+      frame.counterAxisSizingMode = 'FIXED';
+      
+      figma.currentPage.appendChild(frame);
+      return frame;
+    },
+    'figma-api',
+    'Creating main container frame'
+  );
+  
+  if (mainFrame) {
+    errorReporter.incrementNodesCreated();
+  }
+  
+  return mainFrame;
+}
+
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode | RectangleNode | null> {
   const nodeContext = `${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}"`;
   
   const newNode = await safeExecute(async () => {
-    let node: FrameNode | RectangleNode;
+    const node = await createNodeByType(data);
     
-    // Handle different node types
-    if (data.type === 'IMAGE_RECTANGLE') {
-      node = await createImageNode(data);
-      parentNode.appendChild(node);
-      return node;
-    } else if (data.type === 'SVG_ELEMENT') {
-      node = await createSVGNode(data);
-    } else {
-      // Route based on HTML tag for semantic handling
-      if (data.type === 'BUTTON') {
-        node = await createButtonNode(data);
-      } else if (data.type && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.type) !== -1) {
-        node = await createHeadingNode(data);
-      } else if (data.type === 'P') {
-        node = await createParagraphNode(data);
-      } else {
-        // Default container (DIV or other elements)
-        node = await createContainerNode(data);
-      }
-    }
+    const styledNode = applyLayout(node as FrameNode, data);
+    const nodeWithText = await addTextNode(styledNode as FrameNode, data);
     
-    // Apply layout and styling
-    node = applyLayout(node as FrameNode, data);
-    node = await addTextNode(node as FrameNode, data);
-    
-    // Add to parent and apply external layout
-    parentNode.appendChild(node);
-    node = applyExternalLayout(node as FrameNode, data);
-    
-    return node;
+    parentNode.appendChild(nodeWithText);
+    return applyExternalLayout(nodeWithText as FrameNode, data);
   }, 'figma-api', `Creating node: ${nodeContext}`);
   
   if (!newNode) {
@@ -136,7 +113,6 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   
   errorReporter.incrementNodesCreated();
   
-  // Process children (only for frame nodes)
   if (newNode.type === 'FRAME') {
     await processChildren(newNode as FrameNode, data);
   }
@@ -144,14 +120,37 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   return newNode;
 }
 
-/**
- * Processes child nodes with error handling - continues on failures
- */
-async function processChildren(parentNode: FrameNode, parentData: NodeData) {
+async function processChildren(parentNode: FrameNode, parentData: NodeData): Promise<void> {
   if (!parentData.children) return;
   
   for (const child of parentData.children) {
     await drawNode(child, parentNode);
-    // Continue processing even if individual child fails
+  }
+}
+
+// === HELPER FUNCTIONS ===
+
+function buildProcessingResult(success: boolean, startTime: number): ProcessingResult {
+  return {
+    success,
+    nodesCreated: errorReporter.getNodesCreated(),
+    errorCount: errorReporter.getErrorCount(),
+    processingTime: Date.now() - startTime
+  };
+}
+
+async function createNodeByType(data: NodeData): Promise<FrameNode | RectangleNode> {
+  if (data.type === 'IMAGE_RECTANGLE') {
+    return await createImageNode(data);
+  } else if (data.type === 'SVG_ELEMENT') {
+    return await createSVGNode(data);
+  } else if (data.type === 'BUTTON') {
+    return await createButtonNode(data);
+  } else if (data.type && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.type) !== -1) {
+    return await createHeadingNode(data);
+  } else if (data.type === 'P') {
+    return await createParagraphNode(data);
+  } else {
+    return await createContainerNode(data);
   }
 }
