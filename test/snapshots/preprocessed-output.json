@@ -3688,8 +3688,9 @@
                               "textAlign": "start",
                               "children": [
                                 {
+                                  "nodeId": "node-65",
                                   "type": "PSEUDO_BEFORE",
-                                  "text": "\"",
+                                  "text": "\"\"",
                                   "color": "rgb(0, 122, 255)",
                                   "fontSize": 48,
                                   "fontFamily": "Inter, sans-serif",
@@ -3709,31 +3710,20 @@
                                   "y": 0,
                                   "cssTop": -10,
                                   "cssLeft": 10,
-                                  "name": "\""
-                                },
-                                {
-                                  "type": "PSEUDO_AFTER",
-                                  "text": "\"",
-                                  "color": "rgb(0, 122, 255)",
-                                  "fontSize": 48,
-                                  "fontFamily": "Inter, sans-serif",
-                                  "fontWeight": "400",
-                                  "backgroundColor": "rgba(0, 0, 0, 0)",
-                                  "width": 17.0391,
-                                  "height": 55,
-                                  "widthCSS": "17.0391px",
-                                  "heightCSS": "55px",
-                                  "display": "block",
-                                  "position": "absolute",
-                                  "isPositioned": true,
-                                  "positioningContext": "absolute",
-                                  "right": 10,
-                                  "bottom": -30,
-                                  "x": 0,
-                                  "y": 0,
-                                  "cssRight": 10,
-                                  "cssBottom": -30,
-                                  "name": "\""
+                                  "textAlign": "center",
+                                  "counterAxisAlignItems": "CENTER",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "FIXED",
+                                  "figmaCounterAxisSizingMode": "FIXED",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
+                                  "textAlignFigma": "CENTER",
+                                  "borderRadius": 0,
+                                  "name": "\"\""
                                 }
                               ],
                               "text": "This is a quote with decorative quotation marks using ::before and ::after pseudo elements.",
@@ -3811,6 +3801,7 @@
                               "textAlign": "start",
                               "children": [
                                 {
+                                  "nodeId": "node-68",
                                   "type": "PSEUDO_AFTER",
                                   "text": "3",
                                   "color": "rgb(255, 255, 255)",
@@ -3832,6 +3823,22 @@
                                   "y": 0,
                                   "cssTop": -8,
                                   "cssRight": -8,
+                                  "flexDirection": "row",
+                                  "textAlign": "center",
+                                  "primaryAxisAlignItems": "MIN",
+                                  "counterAxisAlignItems": "MIN",
+                                  "figmaLayoutMode": "HORIZONTAL",
+                                  "figmaPrimaryAxisSizingMode": "FIXED",
+                                  "figmaCounterAxisSizingMode": "FIXED",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
+                                  "textAlignFigma": "CENTER",
+                                  "borderRadius": 0,
+                                  "gap": 0,
                                   "name": "3"
                                 }
                               ],
@@ -3980,6 +3987,7 @@
                               "textAlign": "start",
                               "children": [
                                 {
+                                  "nodeId": "node-71",
                                   "type": "PSEUDO_AFTER",
                                   "text": "Hover for more info",
                                   "color": "rgb(255, 255, 255)",
@@ -4001,6 +4009,19 @@
                                   "y": 0,
                                   "cssLeft": 50,
                                   "cssBottom": 125,
+                                  "textAlign": "center",
+                                  "counterAxisAlignItems": "CENTER",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "FIXED",
+                                  "figmaCounterAxisSizingMode": "FIXED",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
+                                  "textAlignFigma": "CENTER",
+                                  "borderRadius": 0,
                                   "name": "Hover for more info"
                                 }
                               ],
@@ -4083,6 +4104,7 @@
                               "textAlign": "start",
                               "children": [
                                 {
+                                  "nodeId": "node-73",
                                   "type": "PSEUDO_AFTER",
                                   "text": " →",
                                   "color": "rgb(0, 122, 255)",
@@ -4100,6 +4122,18 @@
                                   "positioningContext": "static",
                                   "x": 0,
                                   "y": 0,
+                                  "textAlign": "center",
+                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaPrimaryAxisSizingMode": "FIXED",
+                                  "figmaCounterAxisSizingMode": "FIXED",
+                                  "figmaItemSpacing": 0,
+                                  "figmaCounterAxisSpacing": 0,
+                                  "fontFallbackChain": [
+                                    "Inter",
+                                    "Inter"
+                                  ],
+                                  "textAlignFigma": "CENTER",
+                                  "borderRadius": 0,
                                   "name": "→"
                                 }
                               ],

@@ -64,7 +64,7 @@ function finalizePositioning(figmaNode: FrameNode, originalData: NodeData): void
  * @param node - The node data to validate
  * @param parent - The parent node data for context
  */
-function validateSizingConstraints(node: NodeData, parent?: NodeData): void {
+export function validateSizingConstraints(node: NodeData, parent?: NodeData): void {
   if (parent && shouldConvertFillToHug(node, parent)) {
     // Convert FILL to HUG to break deadlocks
     if (parent.figmaLayoutMode === 'VERTICAL' && 

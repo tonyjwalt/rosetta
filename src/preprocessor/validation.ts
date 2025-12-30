@@ -1,29 +1,21 @@
+/**
+ * Input Validation - Data Integrity and Bounds Checking
+ * 
+ * DESIGN PRINCIPLE: Validate early, fail gracefully with fallbacks
+ * 
+ * This module is responsible for:
+ * - Validating input data structure and detecting circular references
+ * - Enforcing bounds on dimensions, positions, and other numeric properties
+ * - Sanitizing CSS properties with fallback values
+ * - Ensuring data integrity before node creation
+ */
+
 import { NodeData } from '../types';
 import { validateColor, validateOpacity, validateDisplay, validateBorderStyle, validateTextAlign, validateFontWeight } from '../utils';
 import { VALIDATION, DIMENSIONS, BOUNDS } from '../constants';
 import { errorReporter } from '../error-handler';
 
-// === CIRCULAR REFERENCE DETECTION ===
-
-export function detectCircularReferences(node: NodeData, visited = new Set<NodeData>(), path: string[] = []): void {
-  if (visited.has(node)) {
-    const cyclePath = [...path, getNodeIdentifier(node)].join(' -> ');
-    throw new Error(`Circular reference detected: ${cyclePath}`);
-  }
-  
-  visited.add(node);
-  const currentPath = [...path, getNodeIdentifier(node)];
-  
-  if (node.children) {
-    for (const child of node.children) {
-      detectCircularReferences(child, visited, currentPath);
-    }
-  }
-  
-  visited.delete(node);
-}
-
-// === PROPERTY VALIDATION ===
+// === MAIN VALIDATION FUNCTIONS ===
 
 export function validateProperties(node: NodeData): NodeData {
   const validated = { ...node };
@@ -73,14 +65,25 @@ export function validateBounds(node: NodeData): NodeData {
   return validated;
 }
 
-// === HELPER FUNCTIONS ===
-
-function getNodeIdentifier(node: NodeData): string {
-  if (node.name) return `"${node.name}"`;
-  if (node.text) return `Text("${node.text.substring(0, 20)}...")`;
-  if (node.type) return node.type;
-  return 'Unknown';
+export function detectCircularReferences(node: NodeData, visited = new Set<NodeData>(), path: string[] = []): void {
+  if (visited.has(node)) {
+    const cyclePath = [...path, getNodeIdentifier(node)].join(' -> ');
+    throw new Error(`Circular reference detected: ${cyclePath}`);
+  }
+  
+  visited.add(node);
+  const currentPath = [...path, getNodeIdentifier(node)];
+  
+  if (node.children) {
+    for (const child of node.children) {
+      detectCircularReferences(child, visited, currentPath);
+    }
+  }
+  
+  visited.delete(node);
 }
+
+// === BOUNDS VALIDATION ===
 
 function validateDimensions(node: NodeData): void {
   if (typeof node.width === 'number' && node.width < 0) {
@@ -124,4 +127,13 @@ function validateFontSizeBounds(node: NodeData): void {
       node.fontSize = 16;
     }
   }
+}
+
+// === HELPER FUNCTIONS ===
+
+function getNodeIdentifier(node: NodeData): string {
+  if (node.name) return `"${node.name}"`;
+  if (node.text) return `Text("${node.text.substring(0, 20)}...")`;
+  if (node.type) return node.type;
+  return 'Unknown';
 }
