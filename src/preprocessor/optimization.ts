@@ -363,6 +363,7 @@ function isTextNode(node: NodeData): boolean {
 function canMergeTextNodes(node1: NodeData, node2: NodeData): boolean {
   if (!isTextNode(node1) || !isTextNode(node2)) return false;
   if (node1.children?.length || node2.children?.length) return false;
+  if (node1.isPositioned || node2.isPositioned) return false;
   
   const textProperties = [
     'color', 'fontSize', 'fontFamily', 'fontStyle', 'fontWeight',
