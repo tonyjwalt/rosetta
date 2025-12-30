@@ -1,9 +1,20 @@
+/**
+ * Layout Conflict Resolution and Configuration
+ * 
+ * DESIGN PRINCIPLE: Resolve CSS layout conflicts and apply Figma-compatible defaults
+ * 
+ * This module handles layout conflict resolution, positioning normalization, and applies
+ * appropriate Figma layout configurations based on CSS display types. It ensures that
+ * conflicting CSS properties are resolved before node creation and that all elements
+ * receive proper Figma layout settings.
+ */
+
 import { NodeData } from '../types';
 import { toNumber, isPositiveNumber } from '../utils';
 import { DIMENSIONS } from '../constants';
 import { calculateLayoutConfig } from '../layout-rules';
 
-// === LAYOUT CONFLICT RESOLUTION ===
+// === MAIN FUNCTIONS ===
 
 export function resolveLayoutConflicts(node: NodeData): NodeData {
   const resolved = { ...node };
@@ -63,50 +74,6 @@ export function handleOverflow(node: NodeData): NodeData {
   
   return processed;
 }
-
-// === DISPLAY TYPE RESOLUTION ===
-
-function getDefaultDisplayType(nodeType: string): string {
-  switch (nodeType?.toLowerCase()) {
-    case 'div':
-    case 'p':
-    case 'h1':
-    case 'h2':
-    case 'h3':
-    case 'h4':
-    case 'h5':
-    case 'h6':
-    case 'section':
-    case 'article':
-      return 'block';
-    case 'span':
-    case 'a':
-    case 'strong':
-    case 'em':
-    case 'code':
-      return 'inline';
-    case 'button':
-    case 'input':
-    case 'img':
-      return 'inline-block';
-    default:
-      return 'block';
-  }
-}
-
-function determineDisplayType(node: NodeData): string {
-  const defaultDisplay = getDefaultDisplayType(node.type || '');
-  
-  // For semantic HTML elements, prefer their default display over captured CSS
-  // This handles cases where CSS resets change button display to block
-  if (node.type === 'BUTTON' && node.display === 'block') {
-    return defaultDisplay; // Use 'inline-block' for buttons
-  }
-  
-  return node.display || defaultDisplay;
-}
-
-// === LAYOUT DEFAULTS ===
 
 export function applyLayoutDefaults(node: NodeData): void {
   // Resolve display type before layout configuration
@@ -168,49 +135,6 @@ export function applyLayoutDefaults(node: NodeData): void {
   }
 }
 
-function applyFlexDefaults(node: NodeData): void {
-  if (node.justifyContent) {
-    if (node.gap && typeof node.gap === 'number' && node.gap > 0 && node.justifyContent === 'space-between') {
-      node.primaryAxisAlignItems = 'MIN';
-    } else {
-      node.primaryAxisAlignItems = convertJustifyContentToFigma(node.justifyContent) as any;
-    }
-  }
-  
-  if (node.alignItems) {
-    node.counterAxisAlignItems = convertAlignItemsToFigma(node.alignItems) as any;
-  }
-}
-
-function applyGridDefaults(node: NodeData): void {
-  // Extract minWidth from gridTemplateColumns like "repeat(auto-fit, minmax(300px, 1fr))"
-  if (node.gridTemplateColumns) {
-    const minWidthMatch = node.gridTemplateColumns.match(/minmax\((\d+)px/);
-    if (minWidthMatch) {
-      node.figmaGridMinWidth = parseInt(minWidthMatch[1]);
-      node.figmaGridLayoutGrow = 1; // 1fr behavior
-    }
-    
-    // Detect repeat(auto-fit, ...) pattern for post-processing
-    if (node.gridTemplateColumns.includes('repeat(auto-fit')) {
-      node.figmaGridAutoFit = true;
-    }
-  }
-  
-  // Don't override figmaLayoutMode here - let calculateLayoutConfig handle it
-}
-
-function applyGridItemDefaults(node: NodeData): void {
-  // Grid items get layoutGrow and minWidth from parent grid
-  // This will be handled in post-processor when we have parent context
-  // For now, just mark that this node is a grid item
-  if (node.gridColumn || node.gridRow || node.gridArea) {
-    node.isGridItem = true;
-  }
-}
-
-// === SMART SIZING DETECTION ===
-
 export function determineSizingMode(node: NodeData, axis: 'horizontal' | 'vertical'): 'FIXED' | 'AUTO' {
   const isHorizontal = axis === 'horizontal';
   const dimension = isHorizontal ? node.width : node.height;
@@ -252,6 +176,92 @@ export function detectSizingConflicts(parent: NodeData, children: NodeData[]): {
   });
   
   return { hasConflicts, recommendations };
+}
+
+// === LAYOUT DEFAULTS ===
+
+
+function applyFlexDefaults(node: NodeData): void {
+  if (node.justifyContent) {
+    if (node.gap && typeof node.gap === 'number' && node.gap > 0 && node.justifyContent === 'space-between') {
+      node.primaryAxisAlignItems = 'MIN';
+    } else {
+      node.primaryAxisAlignItems = convertJustifyContentToFigma(node.justifyContent) as any;
+    }
+  }
+  
+  if (node.alignItems) {
+    node.counterAxisAlignItems = convertAlignItemsToFigma(node.alignItems) as any;
+  }
+}
+
+function applyGridDefaults(node: NodeData): void {
+  // Extract minWidth from gridTemplateColumns like "repeat(auto-fit, minmax(300px, 1fr))"
+  if (node.gridTemplateColumns) {
+    const minWidthMatch = node.gridTemplateColumns.match(/minmax\((\d+)px/);
+    if (minWidthMatch) {
+      node.figmaGridMinWidth = parseInt(minWidthMatch[1]);
+      node.figmaGridLayoutGrow = 1; // 1fr behavior
+    }
+    
+    // Detect repeat(auto-fit, ...) pattern for post-processing
+    if (node.gridTemplateColumns.includes('repeat(auto-fit')) {
+      node.figmaGridAutoFit = true;
+    }
+  }
+  
+  // Don't override figmaLayoutMode here - let calculateLayoutConfig handle it
+}
+
+function applyGridItemDefaults(node: NodeData): void {
+  // Grid items get layoutGrow and minWidth from parent grid
+  // This will be handled in post-processor when we have parent context
+  // For now, just mark that this node is a grid item
+  if (node.gridColumn || node.gridRow || node.gridArea) {
+    node.isGridItem = true;
+  }
+}
+
+// === DISPLAY TYPE RESOLUTION ===
+
+function getDefaultDisplayType(nodeType: string): string {
+  switch (nodeType?.toLowerCase()) {
+    case 'div':
+    case 'p':
+    case 'h1':
+    case 'h2':
+    case 'h3':
+    case 'h4':
+    case 'h5':
+    case 'h6':
+    case 'section':
+    case 'article':
+      return 'block';
+    case 'span':
+    case 'a':
+    case 'strong':
+    case 'em':
+    case 'code':
+      return 'inline';
+    case 'button':
+    case 'input':
+    case 'img':
+      return 'inline-block';
+    default:
+      return 'block';
+  }
+}
+
+function determineDisplayType(node: NodeData): string {
+  const defaultDisplay = getDefaultDisplayType(node.type || '');
+  
+  // For semantic HTML elements, prefer their default display over captured CSS
+  // This handles cases where CSS resets change button display to block
+  if (node.type === 'BUTTON' && node.display === 'block') {
+    return defaultDisplay; // Use 'inline-block' for buttons
+  }
+  
+  return node.display || defaultDisplay;
 }
 
 // === HELPER FUNCTIONS ===
