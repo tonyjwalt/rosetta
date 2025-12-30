@@ -1,9 +1,10 @@
 {
+  "nodeId": "node-1",
   "type": "DIV",
   "x": 8,
-  "y": 8,
+  "y": -1864.5,
   "width": 855,
-  "height": 3596.1484375,
+  "height": 3381.6484375,
   "widthCSS": "auto",
   "heightCSS": "auto",
   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -20,11 +21,12 @@
   "textAlign": "start",
   "children": [
     {
+      "nodeId": "node-2",
       "type": "DIV",
       "x": 8,
-      "y": 8,
+      "y": -1864.5,
       "width": 855,
-      "height": 3596.1484375,
+      "height": 3381.6484375,
       "widthCSS": "auto",
       "heightCSS": "auto",
       "backgroundColor": "rgb(245, 245, 245)",
@@ -49,9 +51,9 @@
         {
           "type": "H1_WRAPPER",
           "x": 40,
-          "y": 61.4375,
+          "y": -1811.0625,
           "width": 791,
-          "height": 38.5,
+          "height": 37,
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "display": "block",
           "padding": {
@@ -65,11 +67,12 @@
           "heightCSS": "auto",
           "children": [
             {
+              "nodeId": "node-3",
               "type": "H1",
               "x": 0,
               "y": 0,
               "width": 791,
-              "height": 38.5,
+              "height": 37,
               "widthCSS": "auto",
               "heightCSS": "auto",
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -116,9 +119,9 @@
         {
           "type": "P_WRAPPER",
           "x": 40,
-          "y": 121.375,
+          "y": -1752.625,
           "width": 791,
-          "height": 19.5,
+          "height": 18.5,
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "display": "block",
           "padding": {
@@ -132,11 +135,12 @@
           "heightCSS": "auto",
           "children": [
             {
+              "nodeId": "node-4",
               "type": "P",
               "x": 0,
               "y": 0,
               "width": 791,
-              "height": 19.5,
+              "height": 18.5,
               "widthCSS": "auto",
               "heightCSS": "auto",
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -181,11 +185,12 @@
           "name": "Wrapper"
         },
         {
+          "nodeId": "node-5",
           "type": "DIV",
           "x": 40,
-          "y": 156.875,
+          "y": -1718.125,
           "width": 791,
-          "height": 224,
+          "height": 220,
           "widthCSS": "auto",
           "heightCSS": "auto",
           "backgroundColor": "rgb(255, 255, 255)",
@@ -212,11 +217,12 @@
           "textAlign": "start",
           "children": [
             {
+              "nodeId": "node-6",
               "type": "H3",
               "x": 65,
-              "y": 181.875,
+              "y": -1693.125,
               "width": 741,
-              "height": 24.5,
+              "height": 23,
               "widthCSS": "auto",
               "heightCSS": "auto",
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -259,9 +265,9 @@
             {
               "type": "DIV_WRAPPER",
               "x": 65,
-              "y": 238.375,
+              "y": -1638.125,
               "width": 741,
-              "height": 54,
+              "height": 52.5,
               "backgroundColor": "rgba(0, 0, 0, 0)",
               "display": "block",
               "padding": {
@@ -275,11 +281,12 @@
               "heightCSS": "auto",
               "children": [
                 {
+                  "nodeId": "node-7",
                   "type": "DIV",
                   "x": 0,
                   "y": 0,
                   "width": 741,
-                  "height": 54,
+                  "height": 52.5,
                   "widthCSS": "auto",
                   "heightCSS": "auto",
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -297,11 +304,12 @@
                   "textAlign": "start",
                   "children": [
                     {
+                      "nodeId": "node-8",
                       "type": "BUTTON",
                       "x": 65,
-                      "y": 238.375,
-                      "width": 124.3203125,
-                      "height": 54,
+                      "y": -1638.125,
+                      "width": 119.1171875,
+                      "height": 52.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgb(0, 122, 255)",
@@ -355,11 +363,12 @@
                       "name": "Small Primary"
                     },
                     {
+                      "nodeId": "node-9",
                       "type": "BUTTON",
-                      "x": 205.3203125,
-                      "y": 238.375,
-                      "width": 173.578125,
-                      "height": 54,
+                      "x": 200.1171875,
+                      "y": -1638.125,
+                      "width": 164.4609375,
+                      "height": 52.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgb(0, 122, 255)",
@@ -413,11 +422,12 @@
                       "name": "Medium Primary"
                     },
                     {
+                      "nodeId": "node-10",
                       "type": "BUTTON",
-                      "x": 394.8984375,
-                      "y": 238.375,
-                      "width": 184.53125,
-                      "height": 54,
+                      "x": 380.578125,
+                      "y": -1638.125,
+                      "width": 177.0390625,
+                      "height": 52.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgb(0, 122, 255)",
@@ -509,9 +519,9 @@
             {
               "type": "DIV_WRAPPER",
               "x": 65,
-              "y": 308.375,
+              "y": -1569.625,
               "width": 741,
-              "height": 47.5,
+              "height": 46.5,
               "backgroundColor": "rgba(0, 0, 0, 0)",
               "display": "block",
               "padding": {
@@ -525,11 +535,12 @@
               "heightCSS": "auto",
               "children": [
                 {
+                  "nodeId": "node-11",
                   "type": "DIV",
                   "x": 0,
                   "y": 0,
                   "width": 741,
-                  "height": 47.5,
+                  "height": 46.5,
                   "widthCSS": "auto",
                   "heightCSS": "auto",
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -547,11 +558,12 @@
                   "textAlign": "start",
                   "children": [
                     {
+                      "nodeId": "node-12",
                       "type": "BUTTON",
                       "x": 65,
-                      "y": 308.375,
-                      "width": 130.875,
-                      "height": 47.5,
+                      "y": -1569.625,
+                      "width": 124.4921875,
+                      "height": 46.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgb(242, 242, 247)",
@@ -605,11 +617,12 @@
                       "name": "Secondary"
                     },
                     {
+                      "nodeId": "node-13",
                       "type": "BUTTON",
-                      "x": 211.875,
-                      "y": 308.375,
-                      "width": 103.7578125,
-                      "height": 47.5,
+                      "x": 205.4921875,
+                      "y": -1569.625,
+                      "width": 100.4765625,
+                      "height": 46.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgb(255, 59, 48)",
@@ -663,11 +676,12 @@
                       "name": "Danger"
                     },
                     {
+                      "nodeId": "node-14",
                       "type": "BUTTON",
-                      "x": 331.6328125,
-                      "y": 308.375,
-                      "width": 106.4296875,
-                      "height": 47.5,
+                      "x": 321.96875,
+                      "y": -1569.625,
+                      "width": 102.6953125,
+                      "height": 46.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -724,11 +738,12 @@
                       "name": "Outline"
                     },
                     {
+                      "nodeId": "node-15",
                       "type": "BUTTON",
-                      "x": 454.0625,
-                      "y": 308.375,
-                      "width": 114.5,
-                      "height": 47.5,
+                      "x": 440.6640625,
+                      "y": -1569.625,
+                      "width": 110.2578125,
+                      "height": 46.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgb(0, 122, 255)",
@@ -843,9 +858,9 @@
         {
           "type": "DIV_WRAPPER",
           "x": 40,
-          "y": 428.875,
+          "y": -1450.125,
           "width": 791,
-          "height": 1685.59375,
+          "height": 1674.59375,
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "display": "block",
           "padding": {
@@ -859,11 +874,12 @@
           "heightCSS": "auto",
           "children": [
             {
+              "nodeId": "node-17",
               "type": "DIV",
               "x": 40,
-              "y": 428.875,
+              "y": -1450.125,
               "width": 791,
-              "height": 1685.59375,
+              "height": 1674.59375,
               "widthCSS": "auto",
               "heightCSS": "auto",
               "backgroundColor": "rgb(248, 249, 250)",
@@ -888,7 +904,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 460.875,
+                  "y": -1418.125,
                   "width": 727,
                   "height": 185.59375,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -904,6 +920,7 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-18",
                       "type": "SECTION",
                       "x": 0,
                       "y": 0,
@@ -921,7 +938,7 @@
                         {
                           "type": "H1_WRAPPER",
                           "x": 72,
-                          "y": 460.875,
+                          "y": -1418.125,
                           "width": 727,
                           "height": 48,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -937,6 +954,7 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-19",
                               "type": "H1",
                               "x": 0,
                               "y": 0,
@@ -994,7 +1012,7 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 72,
-                          "y": 524.875,
+                          "y": -1354.125,
                           "width": 727,
                           "height": 41.59375,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1010,6 +1028,7 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-20",
                               "type": "H2",
                               "x": 0,
                               "y": 0,
@@ -1066,7 +1085,7 @@
                         {
                           "type": "P_WRAPPER",
                           "x": 72,
-                          "y": 582.46875,
+                          "y": -1296.53125,
                           "width": 727,
                           "height": 24,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1082,6 +1101,7 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-21",
                               "type": "P",
                               "x": 0,
                               "y": 0,
@@ -1137,71 +1157,37 @@
                           "name": "Wrapper"
                         },
                         {
-                          "type": "P_WRAPPER",
+                          "nodeId": "node-22",
+                          "type": "P",
                           "x": 72,
-                          "y": 622.46875,
+                          "y": -1256.53125,
                           "width": 727,
                           "height": 24,
-                          "backgroundColor": "rgba(0, 0, 0, 0)",
-                          "display": "block",
-                          "padding": {
-                            "top": 0,
-                            "right": 0,
-                            "bottom": 16,
-                            "left": 0
-                          },
-                          "parentDisplay": "block",
                           "widthCSS": "auto",
                           "heightCSS": "auto",
-                          "children": [
-                            {
-                              "type": "P",
-                              "x": 0,
-                              "y": 0,
-                              "width": 727,
-                              "height": 24,
-                              "widthCSS": "auto",
-                              "heightCSS": "auto",
-                              "backgroundColor": "rgba(0, 0, 0, 0)",
-                              "borderRadius": 0,
-                              "display": "block",
-                              "position": "static",
-                              "boxSizing": "content-box",
-                              "textAlign": "start",
-                              "children": [],
-                              "text": "Text with underline decoration",
-                              "color": "rgb(102, 102, 102)",
-                              "fontSize": 16,
-                              "fontFamily": "Inter, sans-serif",
-                              "fontWeight": "400",
-                              "fontStyle": "normal",
-                              "lineHeight": "24px",
-                              "letterSpacing": 0.5,
-                              "textDecoration": "underline rgb(0, 122, 255)",
-                              "parentDisplay": "block",
-                              "figmaLayoutMode": "VERTICAL",
-                              "figmaPrimaryAxisSizingMode": "AUTO",
-                              "figmaCounterAxisSizingMode": "AUTO",
-                              "figmaItemSpacing": 0,
-                              "figmaCounterAxisSpacing": 0,
-                              "figmaLayoutSizingVertical": "HUG",
-                              "figmaLayoutSizingHorizontal": "FILL",
-                              "fontFallbackChain": [
-                                "Inter",
-                                "Inter"
-                              ],
-                              "textAlignFigma": "LEFT",
-                              "textDecorationFigma": "UNDERLINE",
-                              "lineHeightFigma": {
-                                "value": 24,
-                                "unit": "PIXELS"
-                              },
-                              "isPositioned": false,
-                              "positioningContext": "static",
-                              "clipsContent": false,
-                              "name": "Text with underline ..."
-                            }
-                          ],
+                          "backgroundColor": "rgba(0, 0, 0, 0)",
+                          "borderRadius": 0,
+                          "margin": {
+                            "top": 0,
+                            "right": 0,
+                            "bottom": 0,
+                            "left": 0
+                          },
+                          "display": "block",
+                          "position": "static",
+                          "boxSizing": "content-box",
+                          "textAlign": "start",
+                          "children": [],
+                          "text": "Text with underline decoration",
+                          "color": "rgb(102, 102, 102)",
+                          "fontSize": 16,
+                          "fontFamily": "Inter, sans-serif",
+                          "fontWeight": "400",
+                          "fontStyle": "normal",
+                          "lineHeight": "24px",
+                          "letterSpacing": 0.5,
+                          "textDecoration": "underline rgb(0, 122, 255)",
+                          "parentDisplay": "block",
                           "figmaLayoutMode": "VERTICAL",
                           "figmaPrimaryAxisSizingMode": "AUTO",
                           "figmaCounterAxisSizingMode": "AUTO",
@@ -1209,7 +1195,20 @@
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
                           "figmaLayoutSizingHorizontal": "FILL",
-                          "name": "Wrapper"
+                          "fontFallbackChain": [
+                            "Inter",
+                            "Inter"
+                          ],
+                          "textAlignFigma": "LEFT",
+                          "textDecorationFigma": "UNDERLINE",
+                          "lineHeightFigma": {
+                            "value": 24,
+                            "unit": "PIXELS"
+                          },
+                          "isPositioned": false,
+                          "positioningContext": "static",
+                          "clipsContent": false,
+                          "name": "Text with underline ..."
                         }
                       ],
                       "parentDisplay": "block",
@@ -1246,9 +1245,9 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 694.46875,
+                  "y": -1184.53125,
                   "width": 727,
-                  "height": 250.5,
+                  "height": 247.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
                   "display": "block",
                   "padding": {
@@ -1262,11 +1261,12 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-23",
                       "type": "SECTION",
                       "x": 0,
                       "y": 0,
                       "width": 727,
-                      "height": 250.5,
+                      "height": 247.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1279,9 +1279,9 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 72,
-                          "y": 694.46875,
+                          "y": -1184.53125,
                           "width": 727,
-                          "height": 83.5,
+                          "height": 82.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -1295,11 +1295,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-24",
                               "type": "DIV",
                               "x": 0,
                               "y": 0,
                               "width": 727,
-                              "height": 83.5,
+                              "height": 82.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(255, 255, 255)",
@@ -1323,11 +1324,12 @@
                               "textAlign": "start",
                               "children": [
                                 {
+                                  "nodeId": "node-25",
                                   "type": "DIV",
                                   "x": 88,
-                                  "y": 710.46875,
+                                  "y": -1168.53125,
                                   "width": 221,
-                                  "height": 51.5,
+                                  "height": 50.5,
                                   "widthCSS": "auto",
                                   "heightCSS": "auto",
                                   "backgroundColor": "rgb(227, 242, 253)",
@@ -1367,7 +1369,7 @@
                                   "figmaItemSpacing": 0,
                                   "figmaCounterAxisSpacing": 0,
                                   "figmaLayoutSizingVertical": "HUG",
-                                  "figmaLayoutGrow": 1,
+                                  "figmaLayoutSizingHorizontal": "HUG",
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1379,11 +1381,12 @@
                                   "name": "Flex Item 1"
                                 },
                                 {
+                                  "nodeId": "node-26",
                                   "type": "DIV",
                                   "x": 325,
-                                  "y": 710.46875,
+                                  "y": -1168.53125,
                                   "width": 221,
-                                  "height": 51.5,
+                                  "height": 50.5,
                                   "widthCSS": "auto",
                                   "heightCSS": "auto",
                                   "backgroundColor": "rgb(227, 242, 253)",
@@ -1423,7 +1426,7 @@
                                   "figmaItemSpacing": 0,
                                   "figmaCounterAxisSpacing": 0,
                                   "figmaLayoutSizingVertical": "HUG",
-                                  "figmaLayoutGrow": 1,
+                                  "figmaLayoutSizingHorizontal": "HUG",
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1435,11 +1438,12 @@
                                   "name": "Flex Item 2"
                                 },
                                 {
+                                  "nodeId": "node-27",
                                   "type": "DIV",
                                   "x": 562,
-                                  "y": 710.46875,
+                                  "y": -1168.53125,
                                   "width": 221,
-                                  "height": 51.5,
+                                  "height": 50.5,
                                   "widthCSS": "auto",
                                   "heightCSS": "auto",
                                   "backgroundColor": "rgb(227, 242, 253)",
@@ -1479,7 +1483,7 @@
                                   "figmaItemSpacing": 0,
                                   "figmaCounterAxisSpacing": 0,
                                   "figmaLayoutSizingVertical": "HUG",
-                                  "figmaLayoutGrow": 1,
+                                  "figmaLayoutSizingHorizontal": "HUG",
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1526,197 +1530,176 @@
                           "name": "Wrapper"
                         },
                         {
-                          "type": "DIV_WRAPPER",
+                          "nodeId": "node-28",
+                          "type": "DIV",
                           "x": 72,
-                          "y": 793.96875,
+                          "y": -1086.03125,
                           "width": 727,
-                          "height": 151,
-                          "backgroundColor": "rgba(0, 0, 0, 0)",
-                          "display": "block",
-                          "padding": {
-                            "top": 0,
-                            "right": 0,
-                            "bottom": 16,
-                            "left": 0
-                          },
-                          "parentDisplay": "block",
+                          "height": 149,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
+                          "backgroundColor": "rgb(255, 255, 255)",
+                          "borderRadius": 8,
+                          "padding": {
+                            "top": 16,
+                            "right": 16,
+                            "bottom": 16,
+                            "left": 16
+                          },
+                          "margin": {
+                            "top": 0,
+                            "right": 0,
+                            "bottom": 0,
+                            "left": 0
+                          },
+                          "display": "flex",
+                          "position": "static",
+                          "flexDirection": "column",
+                          "justifyContent": "normal",
+                          "alignItems": "stretch",
+                          "flexWrap": "nowrap",
+                          "gap": 16,
+                          "flexGrow": 0,
+                          "flexShrink": 1,
+                          "boxSizing": "content-box",
+                          "textAlign": "start",
                           "children": [
                             {
+                              "nodeId": "node-29",
                               "type": "DIV",
-                              "x": 0,
-                              "y": 0,
-                              "width": 727,
-                              "height": 151,
+                              "x": 88,
+                              "y": -1070.03125,
+                              "width": 695,
+                              "height": 50.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
-                              "backgroundColor": "rgb(255, 255, 255)",
-                              "borderRadius": 8,
+                              "backgroundColor": "rgb(227, 242, 253)",
+                              "borderRadius": 4,
                               "padding": {
                                 "top": 16,
                                 "right": 16,
                                 "bottom": 16,
                                 "left": 16
                               },
-                              "display": "flex",
+                              "margin": {
+                                "top": 0,
+                                "right": 0,
+                                "bottom": 0,
+                                "left": 0
+                              },
+                              "display": "block",
                               "position": "static",
-                              "flexDirection": "column",
-                              "justifyContent": "normal",
-                              "alignItems": "stretch",
-                              "flexWrap": "nowrap",
-                              "gap": 16,
-                              "flexGrow": 0,
+                              "flexGrow": 1,
                               "flexShrink": 1,
                               "boxSizing": "content-box",
-                              "textAlign": "start",
-                              "children": [
-                                {
-                                  "type": "DIV",
-                                  "x": 88,
-                                  "y": 809.96875,
-                                  "width": 695,
-                                  "height": 51.5,
-                                  "widthCSS": "auto",
-                                  "heightCSS": "auto",
-                                  "backgroundColor": "rgb(227, 242, 253)",
-                                  "borderRadius": 4,
-                                  "padding": {
-                                    "top": 16,
-                                    "right": 16,
-                                    "bottom": 16,
-                                    "left": 16
-                                  },
-                                  "margin": {
-                                    "top": 0,
-                                    "right": 0,
-                                    "bottom": 0,
-                                    "left": 0
-                                  },
-                                  "display": "block",
-                                  "position": "static",
-                                  "flexGrow": 1,
-                                  "flexShrink": 1,
-                                  "boxSizing": "content-box",
-                                  "textAlign": "center",
-                                  "children": [],
-                                  "text": "Vertical Item 1",
-                                  "color": "rgb(0, 0, 0)",
-                                  "fontSize": 16,
-                                  "fontFamily": "Inter, sans-serif",
-                                  "fontWeight": "400",
-                                  "fontStyle": "normal",
-                                  "parentDisplay": "flex",
-                                  "parentFlexDirection": "column",
-                                  "parentAlignItems": "stretch",
-                                  "counterAxisAlignItems": "CENTER",
-                                  "figmaLayoutMode": "VERTICAL",
-                                  "figmaPrimaryAxisSizingMode": "FIXED",
-                                  "figmaCounterAxisSizingMode": "FIXED",
-                                  "figmaItemSpacing": 0,
-                                  "figmaCounterAxisSpacing": 0,
-                                  "figmaLayoutAlign": "STRETCH",
-                                  "figmaLayoutGrow": 1,
-                                  "fontFallbackChain": [
-                                    "Inter",
-                                    "Inter"
-                                  ],
-                                  "textAlignFigma": "CENTER",
-                                  "isPositioned": false,
-                                  "positioningContext": "static",
-                                  "clipsContent": false,
-                                  "name": "Vertical Item 1"
-                                },
-                                {
-                                  "type": "DIV",
-                                  "x": 88,
-                                  "y": 877.46875,
-                                  "width": 695,
-                                  "height": 51.5,
-                                  "widthCSS": "auto",
-                                  "heightCSS": "auto",
-                                  "backgroundColor": "rgb(227, 242, 253)",
-                                  "borderRadius": 4,
-                                  "padding": {
-                                    "top": 16,
-                                    "right": 16,
-                                    "bottom": 16,
-                                    "left": 16
-                                  },
-                                  "margin": {
-                                    "top": 0,
-                                    "right": 0,
-                                    "bottom": 0,
-                                    "left": 0
-                                  },
-                                  "display": "block",
-                                  "position": "static",
-                                  "flexGrow": 1,
-                                  "flexShrink": 1,
-                                  "boxSizing": "content-box",
-                                  "textAlign": "center",
-                                  "children": [],
-                                  "text": "Vertical Item 2",
-                                  "color": "rgb(0, 0, 0)",
-                                  "fontSize": 16,
-                                  "fontFamily": "Inter, sans-serif",
-                                  "fontWeight": "400",
-                                  "fontStyle": "normal",
-                                  "parentDisplay": "flex",
-                                  "parentFlexDirection": "column",
-                                  "parentAlignItems": "stretch",
-                                  "counterAxisAlignItems": "CENTER",
-                                  "figmaLayoutMode": "VERTICAL",
-                                  "figmaPrimaryAxisSizingMode": "FIXED",
-                                  "figmaCounterAxisSizingMode": "FIXED",
-                                  "figmaItemSpacing": 0,
-                                  "figmaCounterAxisSpacing": 0,
-                                  "figmaLayoutAlign": "STRETCH",
-                                  "figmaLayoutGrow": 1,
-                                  "fontFallbackChain": [
-                                    "Inter",
-                                    "Inter"
-                                  ],
-                                  "textAlignFigma": "CENTER",
-                                  "isPositioned": false,
-                                  "positioningContext": "static",
-                                  "clipsContent": false,
-                                  "name": "Vertical Item 2"
-                                }
-                              ],
-                              "parentDisplay": "block",
-                              "fontFamily": "Inter",
-                              "fontWeight": "400",
+                              "textAlign": "center",
+                              "children": [],
+                              "text": "Vertical Item 1",
+                              "color": "rgb(0, 0, 0)",
                               "fontSize": 16,
-                              "color": "#000000",
-                              "primaryAxisAlignItems": "MIN",
+                              "fontFamily": "Inter, sans-serif",
+                              "fontWeight": "400",
+                              "fontStyle": "normal",
+                              "parentDisplay": "flex",
+                              "parentFlexDirection": "column",
+                              "parentAlignItems": "stretch",
                               "counterAxisAlignItems": "CENTER",
                               "figmaLayoutMode": "VERTICAL",
-                              "figmaPrimaryAxisSizingMode": "AUTO",
-                              "figmaCounterAxisSizingMode": "AUTO",
-                              "figmaItemSpacing": 16,
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
                               "figmaLayoutSizingVertical": "HUG",
-                              "figmaLayoutSizingHorizontal": "FILL",
-                              "flexContainerWithMargin": true,
                               "fontFallbackChain": [
+                                "Inter",
                                 "Inter"
                               ],
-                              "textAlignFigma": "LEFT",
+                              "textAlignFigma": "CENTER",
                               "isPositioned": false,
                               "positioningContext": "static",
                               "clipsContent": false,
-                              "name": "Column Container"
+                              "name": "Vertical Item 1"
+                            },
+                            {
+                              "nodeId": "node-30",
+                              "type": "DIV",
+                              "x": 88,
+                              "y": -1003.53125,
+                              "width": 695,
+                              "height": 50.5,
+                              "widthCSS": "auto",
+                              "heightCSS": "auto",
+                              "backgroundColor": "rgb(227, 242, 253)",
+                              "borderRadius": 4,
+                              "padding": {
+                                "top": 16,
+                                "right": 16,
+                                "bottom": 16,
+                                "left": 16
+                              },
+                              "margin": {
+                                "top": 0,
+                                "right": 0,
+                                "bottom": 0,
+                                "left": 0
+                              },
+                              "display": "block",
+                              "position": "static",
+                              "flexGrow": 1,
+                              "flexShrink": 1,
+                              "boxSizing": "content-box",
+                              "textAlign": "center",
+                              "children": [],
+                              "text": "Vertical Item 2",
+                              "color": "rgb(0, 0, 0)",
+                              "fontSize": 16,
+                              "fontFamily": "Inter, sans-serif",
+                              "fontWeight": "400",
+                              "fontStyle": "normal",
+                              "parentDisplay": "flex",
+                              "parentFlexDirection": "column",
+                              "parentAlignItems": "stretch",
+                              "counterAxisAlignItems": "CENTER",
+                              "figmaLayoutMode": "VERTICAL",
+                              "figmaPrimaryAxisSizingMode": "FIXED",
+                              "figmaCounterAxisSizingMode": "FIXED",
+                              "figmaItemSpacing": 0,
+                              "figmaCounterAxisSpacing": 0,
+                              "figmaLayoutSizingVertical": "HUG",
+                              "fontFallbackChain": [
+                                "Inter",
+                                "Inter"
+                              ],
+                              "textAlignFigma": "CENTER",
+                              "isPositioned": false,
+                              "positioningContext": "static",
+                              "clipsContent": false,
+                              "name": "Vertical Item 2"
                             }
                           ],
+                          "parentDisplay": "block",
+                          "fontFamily": "Inter",
+                          "fontWeight": "400",
+                          "fontSize": 16,
+                          "color": "#000000",
+                          "primaryAxisAlignItems": "MIN",
+                          "counterAxisAlignItems": "CENTER",
                           "figmaLayoutMode": "VERTICAL",
                           "figmaPrimaryAxisSizingMode": "AUTO",
                           "figmaCounterAxisSizingMode": "AUTO",
-                          "figmaItemSpacing": 0,
+                          "figmaItemSpacing": 16,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
                           "figmaLayoutSizingHorizontal": "FILL",
-                          "name": "Wrapper"
+                          "flexContainerWithMargin": true,
+                          "fontFallbackChain": [
+                            "Inter"
+                          ],
+                          "textAlignFigma": "LEFT",
+                          "isPositioned": false,
+                          "positioningContext": "static",
+                          "clipsContent": false,
+                          "name": "Column Container"
                         }
                       ],
                       "parentDisplay": "block",
@@ -1753,9 +1736,9 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 992.96875,
+                  "y": -889.03125,
                   "width": 727,
-                  "height": 55.5,
+                  "height": 54.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
                   "display": "block",
                   "padding": {
@@ -1769,11 +1752,12 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-31",
                       "type": "SECTION",
                       "x": 0,
                       "y": 0,
                       "width": 727,
-                      "height": 55.5,
+                      "height": 54.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1791,11 +1775,12 @@
                       "textAlign": "start",
                       "children": [
                         {
+                          "nodeId": "node-32",
                           "type": "DIV",
                           "x": 72,
-                          "y": 992.96875,
-                          "width": 128.875,
-                          "height": 55.5,
+                          "y": -889.03125,
+                          "width": 124.046875,
+                          "height": 54.5,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(255, 255, 255)",
@@ -1849,11 +1834,12 @@
                           "name": "Solid Border"
                         },
                         {
+                          "nodeId": "node-33",
                           "type": "DIV",
-                          "x": 216.875,
-                          "y": 992.96875,
-                          "width": 149.03125,
-                          "height": 55.5,
+                          "x": 212.046875,
+                          "y": -889.03125,
+                          "width": 143.6171875,
+                          "height": 54.5,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(255, 255, 255)",
@@ -1911,11 +1897,12 @@
                           "name": "Dashed Border"
                         },
                         {
+                          "nodeId": "node-34",
                           "type": "DIV",
-                          "x": 381.90625,
-                          "y": 992.96875,
-                          "width": 125.84375,
-                          "height": 55.5,
+                          "x": 371.6640625,
+                          "y": -889.03125,
+                          "width": 121.8359375,
+                          "height": 54.5,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(255, 255, 255)",
@@ -1967,11 +1954,12 @@
                           "name": "Box Shadow"
                         },
                         {
+                          "nodeId": "node-35",
                           "type": "DIV",
-                          "x": 523.75,
-                          "y": 992.96875,
-                          "width": 165.984375,
-                          "height": 55.5,
+                          "x": 509.5,
+                          "y": -889.03125,
+                          "width": 157.3984375,
+                          "height": 54.5,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(255, 255, 255)",
@@ -2061,7 +2049,7 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 1096.46875,
+                  "y": -786.53125,
                   "width": 727,
                   "height": 182,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2077,9 +2065,10 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-37",
                       "type": "DIV",
                       "x": 72,
-                      "y": 1096.46875,
+                      "y": -786.53125,
                       "width": 727,
                       "height": 182,
                       "widthCSS": "auto",
@@ -2104,11 +2093,12 @@
                       "textAlign": "start",
                       "children": [
                         {
+                          "nodeId": "node-38",
                           "type": "DIV",
-                          "x": 631.6796875,
-                          "y": 1116.46875,
-                          "width": 147.3203125,
-                          "height": 35.5,
+                          "x": 639.3671875,
+                          "y": -766.53125,
+                          "width": 139.6328125,
+                          "height": 34.5,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(0, 122, 255)",
@@ -2160,11 +2150,12 @@
                           "name": "Absolute Position"
                         },
                         {
+                          "nodeId": "node-39",
                           "type": "DIV",
                           "x": 88,
-                          "y": 1112.46875,
-                          "width": 140.0703125,
-                          "height": 35.5,
+                          "y": -770.53125,
+                          "width": 135.171875,
+                          "height": 34.5,
                           "widthCSS": "fit-content",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(52, 199, 89)",
@@ -2244,9 +2235,9 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 1326.46875,
+                  "y": -556.53125,
                   "width": 727,
-                  "height": 330.5,
+                  "height": 327.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
                   "display": "block",
                   "padding": {
@@ -2260,11 +2251,12 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-40",
                       "type": "SECTION",
                       "x": 0,
                       "y": 0,
                       "width": 727,
-                      "height": 330.5,
+                      "height": 327.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2277,9 +2269,9 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 88,
-                          "y": 1326.46875,
+                          "y": -556.53125,
                           "width": 695,
-                          "height": 51.5,
+                          "height": 50.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -2293,11 +2285,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-41",
                               "type": "DIV",
                               "x": 0,
                               "y": 0,
                               "width": 695,
-                              "height": 51.5,
+                              "height": 50.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(255, 149, 0)",
@@ -2350,9 +2343,9 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 72,
-                          "y": 1409.96875,
+                          "y": -474.03125,
                           "width": 727,
-                          "height": 83.5,
+                          "height": 82.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -2366,11 +2359,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-42",
                               "type": "DIV",
                               "x": 0,
                               "y": 0,
                               "width": 727,
-                              "height": 83.5,
+                              "height": 82.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(175, 82, 222)",
@@ -2421,11 +2415,12 @@
                           "name": "Wrapper"
                         },
                         {
+                          "nodeId": "node-43",
                           "type": "DIV",
                           "x": 72,
-                          "y": 1509.46875,
+                          "y": -375.53125,
                           "width": 727,
-                          "height": 147.5,
+                          "height": 146.5,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(224, 224, 224)",
@@ -2450,9 +2445,9 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 120,
-                              "y": 1557.46875,
+                              "y": -327.53125,
                               "width": 631,
-                              "height": 51.5,
+                              "height": 50.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "display": "block",
                               "padding": {
@@ -2466,11 +2461,12 @@
                               "heightCSS": "auto",
                               "children": [
                                 {
+                                  "nodeId": "node-44",
                                   "type": "DIV",
                                   "x": 0,
                                   "y": 0,
                                   "width": 631,
-                                  "height": 51.5,
+                                  "height": 50.5,
                                   "widthCSS": "auto",
                                   "heightCSS": "auto",
                                   "backgroundColor": "rgb(0, 122, 255)",
@@ -2577,9 +2573,9 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 1704.96875,
+                  "y": -181.03125,
                   "width": 727,
-                  "height": 103,
+                  "height": 101,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
                   "display": "block",
                   "padding": {
@@ -2593,11 +2589,12 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-45",
                       "type": "SECTION",
                       "x": 0,
                       "y": 0,
                       "width": 727,
-                      "height": 103,
+                      "height": 101,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2615,11 +2612,12 @@
                       "textAlign": "start",
                       "children": [
                         {
+                          "nodeId": "node-46",
                           "type": "DIV",
                           "x": 72,
-                          "y": 1704.96875,
+                          "y": -181.03125,
                           "width": 169.75,
-                          "height": 103,
+                          "height": 101,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2659,7 +2657,7 @@
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutGrow": 1,
+                          "figmaLayoutSizingHorizontal": "HUG",
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2671,11 +2669,12 @@
                           "name": "Linear Gradient"
                         },
                         {
+                          "nodeId": "node-47",
                           "type": "DIV",
                           "x": 257.75,
-                          "y": 1704.96875,
+                          "y": -181.03125,
                           "width": 169.75,
-                          "height": 103,
+                          "height": 101,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2715,7 +2714,7 @@
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutGrow": 1,
+                          "figmaLayoutSizingHorizontal": "HUG",
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2727,11 +2726,12 @@
                           "name": "Radial Gradient"
                         },
                         {
+                          "nodeId": "node-48",
                           "type": "DIV",
                           "x": 443.5,
-                          "y": 1704.96875,
+                          "y": -181.03125,
                           "width": 169.75,
-                          "height": 103,
+                          "height": 101,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2771,7 +2771,7 @@
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutGrow": 1,
+                          "figmaLayoutSizingHorizontal": "HUG",
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2783,11 +2783,12 @@
                           "name": "Conic Gradient"
                         },
                         {
+                          "nodeId": "node-49",
                           "type": "DIV",
                           "x": 629.25,
-                          "y": 1704.96875,
+                          "y": -181.03125,
                           "width": 169.75,
-                          "height": 103,
+                          "height": 101,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(255, 59, 48)",
@@ -2827,7 +2828,7 @@
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutGrow": 1,
+                          "figmaLayoutSizingHorizontal": "HUG",
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2876,9 +2877,9 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 1855.96875,
+                  "y": -32.03125,
                   "width": 727,
-                  "height": 178.5,
+                  "height": 176.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
                   "display": "block",
                   "padding": {
@@ -2892,11 +2893,12 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-51",
                       "type": "DIV",
                       "x": 72,
-                      "y": 1855.96875,
+                      "y": -32.03125,
                       "width": 727,
-                      "height": 178.5,
+                      "height": 176.5,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2918,11 +2920,12 @@
                       "textAlign": "start",
                       "children": [
                         {
+                          "nodeId": "node-52",
                           "type": "DIV",
                           "x": 72,
-                          "y": 1855.96875,
+                          "y": -32.03125,
                           "width": 347.5,
-                          "height": 178.5,
+                          "height": 176.5,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(255, 255, 255)",
@@ -2951,9 +2954,9 @@
                             {
                               "type": "H3_WRAPPER",
                               "x": 97,
-                              "y": 1880.96875,
+                              "y": -7.03125,
                               "width": 297.5,
-                              "height": 24.5,
+                              "height": 23,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "display": "block",
                               "padding": {
@@ -2967,11 +2970,12 @@
                               "heightCSS": "auto",
                               "children": [
                                 {
+                                  "nodeId": "node-53",
                                   "type": "H3",
                                   "x": 0,
                                   "y": 0,
                                   "width": 297.5,
-                                  "height": 24.5,
+                                  "height": 23,
                                   "widthCSS": "auto",
                                   "heightCSS": "auto",
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3018,7 +3022,7 @@
                             {
                               "type": "P_WRAPPER",
                               "x": 97,
-                              "y": 1921.46875,
+                              "y": 31.96875,
                               "width": 297.5,
                               "height": 24,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3034,6 +3038,7 @@
                               "heightCSS": "auto",
                               "children": [
                                 {
+                                  "nodeId": "node-54",
                                   "type": "P",
                                   "x": 0,
                                   "y": 0,
@@ -3088,11 +3093,12 @@
                               "name": "Wrapper"
                             },
                             {
+                              "nodeId": "node-55",
                               "type": "BUTTON",
                               "x": 97,
-                              "y": 1969.46875,
-                              "width": 89,
-                              "height": 40,
+                              "y": 79.96875,
+                              "width": 85.0546875,
+                              "height": 39.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(0, 122, 255)",
@@ -3151,12 +3157,11 @@
                           "color": "#000000",
                           "figmaLayoutMode": "VERTICAL",
                           "figmaPrimaryAxisSizingMode": "AUTO",
-                          "figmaCounterAxisSizingMode": "FIXED",
+                          "figmaCounterAxisSizingMode": "AUTO",
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutAlign": "STRETCH",
-                          "figmaLayoutGrow": 1,
+                          "figmaLayoutSizingHorizontal": "FILL",
                           "fontFallbackChain": [
                             "Inter"
                           ],
@@ -3167,11 +3172,12 @@
                           "name": "Background"
                         },
                         {
+                          "nodeId": "node-56",
                           "type": "DIV",
                           "x": 451.5,
-                          "y": 1855.96875,
+                          "y": -32.03125,
                           "width": 347.5,
-                          "height": 178.5,
+                          "height": 176.5,
                           "widthCSS": "auto",
                           "heightCSS": "auto",
                           "backgroundColor": "rgb(255, 255, 255)",
@@ -3200,9 +3206,9 @@
                             {
                               "type": "H3_WRAPPER",
                               "x": 476.5,
-                              "y": 1880.96875,
+                              "y": -7.03125,
                               "width": 297.5,
-                              "height": 24.5,
+                              "height": 23,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "display": "block",
                               "padding": {
@@ -3216,11 +3222,12 @@
                               "heightCSS": "auto",
                               "children": [
                                 {
+                                  "nodeId": "node-57",
                                   "type": "H3",
                                   "x": 0,
                                   "y": 0,
                                   "width": 297.5,
-                                  "height": 24.5,
+                                  "height": 23,
                                   "widthCSS": "auto",
                                   "heightCSS": "auto",
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3267,7 +3274,7 @@
                             {
                               "type": "P_WRAPPER",
                               "x": 476.5,
-                              "y": 1921.46875,
+                              "y": 31.96875,
                               "width": 297.5,
                               "height": 24,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3283,6 +3290,7 @@
                               "heightCSS": "auto",
                               "children": [
                                 {
+                                  "nodeId": "node-58",
                                   "type": "P",
                                   "x": 0,
                                   "y": 0,
@@ -3337,11 +3345,12 @@
                               "name": "Wrapper"
                             },
                             {
+                              "nodeId": "node-59",
                               "type": "BUTTON",
                               "x": 476.5,
-                              "y": 1969.46875,
-                              "width": 89,
-                              "height": 40,
+                              "y": 79.96875,
+                              "width": 85.0546875,
+                              "height": 39.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(0, 122, 255)",
@@ -3400,12 +3409,11 @@
                           "color": "#000000",
                           "figmaLayoutMode": "VERTICAL",
                           "figmaPrimaryAxisSizingMode": "AUTO",
-                          "figmaCounterAxisSizingMode": "FIXED",
+                          "figmaCounterAxisSizingMode": "AUTO",
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutAlign": "STRETCH",
-                          "figmaLayoutGrow": 1,
+                          "figmaLayoutSizingHorizontal": "FILL",
                           "fontFallbackChain": [
                             "Inter"
                           ],
@@ -3423,6 +3431,7 @@
                       "color": "#000000",
                       "figmaGridMinWidth": 300,
                       "figmaGridLayoutGrow": 1,
+                      "figmaGridAutoFit": true,
                       "figmaLayoutMode": "GRID",
                       "figmaPrimaryAxisSizingMode": "AUTO",
                       "figmaCounterAxisSizingMode": "AUTO",
@@ -3430,8 +3439,6 @@
                       "figmaCounterAxisSpacing": 0,
                       "figmaLayoutSizingVertical": "HUG",
                       "figmaLayoutSizingHorizontal": "FILL",
-                      "figmaLayoutAlign": "STRETCH",
-                      "figmaLayoutGrow": 1,
                       "fontFallbackChain": [
                         "Inter"
                       ],
@@ -3488,9 +3495,9 @@
         {
           "type": "DIV_WRAPPER",
           "x": 40,
-          "y": 2162.46875,
+          "y": 272.46875,
           "width": 791,
-          "height": 1409.6796875,
+          "height": 1212.6796875,
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "display": "block",
           "padding": {
@@ -3504,11 +3511,12 @@
           "heightCSS": "auto",
           "children": [
             {
+              "nodeId": "node-61",
               "type": "DIV",
               "x": 40,
-              "y": 2162.46875,
+              "y": 272.46875,
               "width": 791,
-              "height": 1409.6796875,
+              "height": 1212.6796875,
               "widthCSS": "auto",
               "heightCSS": "auto",
               "backgroundColor": "rgb(248, 249, 250)",
@@ -3533,9 +3541,9 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 2194.46875,
+                  "y": 304.46875,
                   "width": 727,
-                  "height": 476.828125,
+                  "height": 469.328125,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
                   "display": "block",
                   "padding": {
@@ -3549,11 +3557,12 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-62",
                       "type": "SECTION",
                       "x": 0,
                       "y": 0,
                       "width": 727,
-                      "height": 476.828125,
+                      "height": 469.328125,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgb(255, 255, 255)",
@@ -3573,9 +3582,9 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 104,
-                          "y": 2246.3828125,
+                          "y": 356.3828125,
                           "width": 663,
-                          "height": 29.5,
+                          "height": 27.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -3589,11 +3598,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-63",
                               "type": "H2",
                               "x": 0,
                               "y": 0,
                               "width": 663,
-                              "height": 29.5,
+                              "height": 27.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3640,9 +3650,9 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": 2295.796875,
+                          "y": 403.796875,
                           "width": 663,
-                          "height": 87,
+                          "height": 85,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -3656,11 +3666,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-64",
                               "type": "DIV",
                               "x": 0,
                               "y": 0,
                               "width": 663,
-                              "height": 87,
+                              "height": 85,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(255, 255, 255)",
@@ -3678,35 +3689,51 @@
                               "children": [
                                 {
                                   "type": "PSEUDO_BEFORE",
-                                  "text": "\\",
+                                  "text": "\"",
                                   "color": "rgb(0, 122, 255)",
                                   "fontSize": 48,
                                   "fontFamily": "Inter, sans-serif",
                                   "fontWeight": "400",
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
-                                  "width": 22.3594,
-                                  "height": 58,
+                                  "width": 17.0391,
+                                  "height": 55,
+                                  "widthCSS": "17.0391px",
+                                  "heightCSS": "55px",
                                   "display": "block",
                                   "position": "absolute",
+                                  "isPositioned": true,
+                                  "positioningContext": "absolute",
+                                  "top": -10,
+                                  "left": 10,
                                   "x": 0,
                                   "y": 0,
-                                  "name": "\\"
+                                  "cssTop": -10,
+                                  "cssLeft": 10,
+                                  "name": "\""
                                 },
                                 {
                                   "type": "PSEUDO_AFTER",
-                                  "text": "\\",
+                                  "text": "\"",
                                   "color": "rgb(0, 122, 255)",
                                   "fontSize": 48,
                                   "fontFamily": "Inter, sans-serif",
                                   "fontWeight": "400",
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
-                                  "width": 22.3594,
-                                  "height": 58,
+                                  "width": 17.0391,
+                                  "height": 55,
+                                  "widthCSS": "17.0391px",
+                                  "heightCSS": "55px",
                                   "display": "block",
                                   "position": "absolute",
+                                  "isPositioned": true,
+                                  "positioningContext": "absolute",
+                                  "right": 10,
+                                  "bottom": -30,
                                   "x": 0,
                                   "y": 0,
-                                  "name": "\\"
+                                  "cssRight": 10,
+                                  "cssBottom": -30,
+                                  "name": "\""
                                 }
                               ],
                               "text": "This is a quote with decorative quotation marks using ::before and ::after pseudo elements.",
@@ -3746,9 +3773,9 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 120,
-                          "y": 2414.796875,
-                          "width": 127.4375,
-                          "height": 35.5,
+                          "y": 520.796875,
+                          "width": 119.1484375,
+                          "height": 34.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -3762,11 +3789,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-67",
                               "type": "DIV",
                               "x": 0,
                               "y": 0,
-                              "width": 127.4375,
-                              "height": 35.5,
+                              "width": 119.1484375,
+                              "height": 34.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(0, 122, 255)",
@@ -3792,10 +3820,18 @@
                                   "backgroundColor": "rgb(255, 59, 48)",
                                   "width": 20,
                                   "height": 20,
+                                  "widthCSS": "20px",
+                                  "heightCSS": "20px",
                                   "display": "flex",
                                   "position": "absolute",
+                                  "isPositioned": true,
+                                  "positioningContext": "absolute",
+                                  "top": -8,
+                                  "right": -8,
                                   "x": 0,
                                   "y": 0,
+                                  "cssTop": -8,
+                                  "cssRight": -8,
                                   "name": "3"
                                 }
                               ],
@@ -3837,9 +3873,9 @@
                         {
                           "type": "H3_WRAPPER",
                           "x": 104,
-                          "y": 2498.296875,
+                          "y": 603.296875,
                           "width": 663,
-                          "height": 29.5,
+                          "height": 27.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -3853,11 +3889,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-69",
                               "type": "H3",
                               "x": 0,
                               "y": 0,
                               "width": 663,
-                              "height": 29.5,
+                              "height": 27.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3905,9 +3942,9 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 120,
-                          "y": 2581.796875,
-                          "width": 105.046875,
-                          "height": 35.5,
+                          "y": 685.296875,
+                          "width": 101.3515625,
+                          "height": 34.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -3921,11 +3958,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-70",
                               "type": "DIV",
                               "x": 0,
                               "y": 0,
-                              "width": 105.046875,
-                              "height": 35.5,
+                              "width": 101.3515625,
+                              "height": 34.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(52, 199, 89)",
@@ -3949,12 +3987,20 @@
                                   "fontFamily": "Inter, sans-serif",
                                   "fontWeight": "400",
                                   "backgroundColor": "rgb(26, 26, 26)",
-                                  "width": 110.133,
-                                  "height": 14.5,
+                                  "width": 102.703,
+                                  "height": 14,
+                                  "widthCSS": "102.703px",
+                                  "heightCSS": "14px",
                                   "display": "block",
                                   "position": "absolute",
+                                  "isPositioned": true,
+                                  "positioningContext": "absolute",
+                                  "left": 50,
+                                  "bottom": 125,
                                   "x": 0,
                                   "y": 0,
+                                  "cssLeft": 50,
+                                  "cssBottom": 125,
                                   "name": "Hover for more info"
                                 }
                               ],
@@ -3995,10 +4041,10 @@
                         },
                         {
                           "type": "A_WRAPPER",
-                          "x": 257.046875,
-                          "y": 2575.796875,
-                          "width": 137.703125,
-                          "height": 47.5,
+                          "x": 253.3515625,
+                          "y": 678.796875,
+                          "width": 133.78125,
+                          "height": 47,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -4012,11 +4058,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-72",
                               "type": "A",
                               "x": 0,
                               "y": 0,
-                              "width": 137.703125,
-                              "height": 47.5,
+                              "width": 133.78125,
+                              "height": 47,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgb(255, 255, 255)",
@@ -4045,8 +4092,12 @@
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
                                   "width": 0,
                                   "height": 0,
+                                  "widthCSS": "auto",
+                                  "heightCSS": "auto",
                                   "display": "inline",
                                   "position": "static",
+                                  "isPositioned": false,
+                                  "positioningContext": "static",
                                   "x": 0,
                                   "y": 0,
                                   "name": "→"
@@ -4122,9 +4173,9 @@
                 {
                   "type": "SECTION_WRAPPER",
                   "x": 72,
-                  "y": 2735.296875,
+                  "y": 837.796875,
                   "width": 727,
-                  "height": 740.8515625,
+                  "height": 551.3515625,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
                   "display": "block",
                   "padding": {
@@ -4138,11 +4189,12 @@
                   "heightCSS": "auto",
                   "children": [
                     {
+                      "nodeId": "node-74",
                       "type": "SECTION",
                       "x": 0,
                       "y": 0,
                       "width": 727,
-                      "height": 740.8515625,
+                      "height": 551.3515625,
                       "widthCSS": "auto",
                       "heightCSS": "auto",
                       "backgroundColor": "rgb(255, 255, 255)",
@@ -4162,9 +4214,9 @@
                         {
                           "type": "H2_WRAPPER",
                           "x": 104,
-                          "y": 2787.2109375,
+                          "y": 889.7109375,
                           "width": 663,
-                          "height": 29.5,
+                          "height": 27.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -4178,11 +4230,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-75",
                               "type": "H2",
                               "x": 0,
                               "y": 0,
                               "width": 663,
-                              "height": 29.5,
+                              "height": 27.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4229,9 +4282,9 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": 2848.7109375,
+                          "y": 949.2109375,
                           "width": 663,
-                          "height": 204,
+                          "height": 18.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -4245,11 +4298,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-77",
                               "type": "IMAGE_RECTANGLE",
                               "x": 104,
-                              "y": 2848.7109375,
-                              "width": 300,
-                              "height": 200,
+                              "y": 949.2109375,
+                              "width": 93.3671875,
+                              "height": 18.5,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4305,9 +4359,9 @@
                         {
                           "type": "BACKGROUND_IMAGE_WRAPPER",
                           "x": 104,
-                          "y": 3084.7109375,
+                          "y": 999.7109375,
                           "width": 663,
-                          "height": 191.4375,
+                          "height": 189.9375,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -4321,11 +4375,12 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-78",
                               "type": "BACKGROUND_IMAGE",
                               "x": 0,
                               "y": 0,
                               "width": 663,
-                              "height": 191.4375,
+                              "height": 189.9375,
                               "widthCSS": "auto",
                               "heightCSS": "auto",
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4346,9 +4401,9 @@
                                 {
                                   "type": "H3_WRAPPER",
                                   "x": 152,
-                                  "y": 3151.4296875,
+                                  "y": 1066.4296875,
                                   "width": 567,
-                                  "height": 22.5,
+                                  "height": 22,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
                                   "display": "block",
                                   "padding": {
@@ -4362,11 +4417,12 @@
                                   "heightCSS": "auto",
                                   "children": [
                                     {
+                                      "nodeId": "node-79",
                                       "type": "H3",
                                       "x": 0,
                                       "y": 0,
                                       "width": 567,
-                                      "height": 22.5,
+                                      "height": 22,
                                       "widthCSS": "auto",
                                       "heightCSS": "auto",
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4414,9 +4470,9 @@
                                 {
                                   "type": "P_WRAPPER",
                                   "x": 152,
-                                  "y": 3192.6484375,
+                                  "y": 1107.1484375,
                                   "width": 567,
-                                  "height": 19.5,
+                                  "height": 18.5,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
                                   "display": "block",
                                   "padding": {
@@ -4430,11 +4486,12 @@
                                   "heightCSS": "auto",
                                   "children": [
                                     {
+                                      "nodeId": "node-80",
                                       "type": "P",
                                       "x": 0,
                                       "y": 0,
                                       "width": 567,
-                                      "height": 19.5,
+                                      "height": 18.5,
                                       "widthCSS": "auto",
                                       "heightCSS": "auto",
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4516,9 +4573,9 @@
                         {
                           "type": "DIV_WRAPPER",
                           "x": 104,
-                          "y": 3308.1484375,
+                          "y": 1221.6484375,
                           "width": 663,
-                          "height": 104,
+                          "height": 103.5,
                           "backgroundColor": "rgba(0, 0, 0, 0)",
                           "display": "block",
                           "padding": {
@@ -4532,9 +4589,10 @@
                           "heightCSS": "auto",
                           "children": [
                             {
+                              "nodeId": "node-82",
                               "type": "SVG",
                               "x": 385.5,
-                              "y": 3308.1484375,
+                              "y": 1221.6484375,
                               "width": 100,
                               "height": 100,
                               "widthCSS": "auto",

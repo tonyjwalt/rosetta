@@ -82,34 +82,34 @@ function prepareDataStructure(data: NodeData): NodeData {
 }
 
 function applyDataTransformations(data: NodeData): NodeData {
-  let processed = resolveDefaults(data);
-  processed = validateProperties(processed);
-  processed = convertUnits(processed);
-  processed = validateBounds(processed);
-  processed = resolveLayoutConflicts(processed);
-  processed = normalizePositioning(processed);
-  processed = handleOverflow(processed);
+  let processed = resolveDefaults(data); // Fill missing properties with sensible defaults
+  processed = validateProperties(processed); // Validate values, fix invalid ones with fallbacks
+  processed = convertUnits(processed); // Convert CSS units (px, %, em) to pixels
+  processed = validateBounds(processed); // Ensure dimensions are within reasonable limits
+  processed = resolveLayoutConflicts(processed); // Convert CSS display modes to Figma layout properties
+  processed = normalizePositioning(processed); // Handle absolute/relative positioning
+  processed = handleOverflow(processed); // Set clipsContent based on CSS overflow
   
   return processed;
 }
 
 function optimizeDataStructure(data: NodeData): NodeData {
-  let processed = collapseMargins(data);
-  processed = mergeAdjacentTextNodes(processed);
-  processed = processPseudoElements(processed);
-  processed = optimizeImages(processed);
-  processed = normalizeNode(processed);
-  processed = generateLayerNames(processed);
-  processed = optimizeLayout(processed, true);
+  let processed = collapseMargins(data); // Merge adjacent margins using CSS collapse rules
+  processed = mergeAdjacentTextNodes(processed); // Combine consecutive text nodes
+  processed = processPseudoElements(processed); // Handle ::before and ::after elements
+  processed = optimizeImages(processed); // Generate placeholder colors for images
+  processed = normalizeNode(processed); // Clean up redundant properties
+  processed = generateLayerNames(processed); // Create meaningful Figma layer names
+  processed = optimizeLayout(processed, true); // Apply final layout optimizations
   
   return processed;
 }
 
 function finalizeProcessing(data: NodeData): NodeData {
-  let processed = cleanupDefaults(data);
-  validateSizingConstraints(processed); // Validate after all layout rules are applied
-  processed = removeUndefinedPropertiesRecursively(processed);
-  writeDebugOutput(processed);
+  let processed = cleanupDefaults(data); // Remove properties that match default values
+  validateSizingConstraints(processed); // Check for HUG/FILL conflicts, fix deadlocks
+  processed = removeUndefinedPropertiesRecursively(processed); // Strip undefined values
+  writeDebugOutput(processed); // Log final structure to console for debugging
   return processed;
 }
 

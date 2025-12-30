@@ -1,3 +1,9 @@
+// Node ID counter for traceability
+let nodeIdCounter = 0;
+function generateNodeId() {
+  return `node-${++nodeIdCounter}`;
+}
+
 function extractStyles(element) {
   const rect = element.getBoundingClientRect();
   const style = window.getComputedStyle(element);
@@ -104,6 +110,7 @@ function extractStyles(element) {
   
   // Basic data structure
   const nodeData = {
+    nodeId: generateNodeId(),
     type: element.tagName.toUpperCase(),
     x: rect.left,
     y: rect.top,
@@ -242,6 +249,7 @@ function extractStyles(element) {
   const beforeStyle = window.getComputedStyle(element, '::before');
   if (beforeStyle.content && beforeStyle.content !== 'none' && beforeStyle.content !== '""') {
     const pseudoElement = {
+      nodeId: generateNodeId(),
       type: 'PSEUDO_BEFORE',
       content: beforeStyle.content.replace(/^["']|["']$/g, ''), // Remove outer quotes only
       color: beforeStyle.color,
@@ -277,6 +285,7 @@ function extractStyles(element) {
   const afterStyle = window.getComputedStyle(element, '::after');
   if (afterStyle.content && afterStyle.content !== 'none' && afterStyle.content !== '""') {
     const pseudoElement = {
+      nodeId: generateNodeId(),
       type: 'PSEUDO_AFTER',
       content: afterStyle.content.replace(/^["']|["']$/g, ''), // Remove outer quotes only
       color: afterStyle.color,

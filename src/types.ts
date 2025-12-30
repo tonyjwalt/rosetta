@@ -6,6 +6,7 @@ export interface BoxModel {
 }
 
 export interface NodeData {
+  nodeId?: string;
   type?: string;
   name?: string;
   x?: number | string;
@@ -175,6 +176,7 @@ export interface NodeData {
 }
 
 export interface PseudoElement {
+  nodeId?: string;
   type: 'PSEUDO_BEFORE' | 'PSEUDO_AFTER';
   content: string;
   color?: string;
