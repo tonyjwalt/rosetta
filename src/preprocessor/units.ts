@@ -1,8 +1,18 @@
+/**
+ * CSS Unit Conversion - Converts CSS units to pixel values for Figma compatibility
+ * 
+ * DESIGN PRINCIPLE: Context-aware conversion with parent-relative percentage support
+ * 
+ * This module is responsible for:
+ * - Converting all CSS units (px, %, em, rem, vw, vh, pt, etc.) to pixel values
+ * - Providing context-aware percentage conversion using parent dimensions
+ * - Handling recursive conversion for nested elements
+ * - Normalizing all numeric values for Figma API compatibility
+ */
+
 import { NodeData, BoxModel } from '../types';
 import { toNumber } from '../utils';
 import { UNIT_CONVERSION, DIMENSIONS } from '../constants';
-
-// === UNIT CONVERSION INTERFACE ===
 
 export interface UnitContext {
   viewportWidth: number;
@@ -13,7 +23,7 @@ export interface UnitContext {
   parentHeight?: number;
 }
 
-// === MAIN CONVERSION FUNCTION ===
+// === MAIN CONVERSION FUNCTIONS ===
 
 export function convertUnits(node: NodeData, viewportWidth: number = 1920, viewportHeight: number = 1080, baseFontSize: number = 16, parentWidth?: number, parentHeight?: number): NodeData {
   const converted = { ...node };
@@ -38,59 +48,7 @@ export function convertUnits(node: NodeData, viewportWidth: number = 1920, viewp
   return converted;
 }
 
-// === UNIT CONVERSION FUNCTIONS ===
-
-function convertDimensionalUnits(node: NodeData, context: UnitContext): void {
-  node.width = convertToPixels(node.width, context, 'width');
-  node.height = convertToPixels(node.height, context, 'height');
-  node.x = convertToPixels(node.x, context, 'width');
-  node.y = convertToPixels(node.y, context, 'height');
-}
-
-function convertTypographyUnits(node: NodeData, context: UnitContext): void {
-  if (node.fontSize) node.fontSize = convertToPixels(node.fontSize, context);
-  if (node.letterSpacing) node.letterSpacing = convertToPixels(node.letterSpacing, context);
-}
-
-function convertBorderUnits(node: NodeData, context: UnitContext): void {
-  if (node.borderWidth) node.borderWidth = convertToPixels(node.borderWidth, context);
-  if (node.borderRadius) node.borderRadius = convertToPixels(node.borderRadius, context);
-}
-
-function convertBoxModelUnits(node: NodeData, context: UnitContext): void {
-  if (node.padding) node.padding = convertBoxModel(node.padding, context);
-  if (node.margin) node.margin = convertBoxModel(node.margin, context);
-  
-  // Convert position offsets
-  if (node.top !== undefined) node.top = convertToPixels(node.top, context, 'height');
-  if (node.right !== undefined) node.right = convertToPixels(node.right, context, 'width');
-  if (node.bottom !== undefined) node.bottom = convertToPixels(node.bottom, context, 'height');
-  if (node.left !== undefined) node.left = convertToPixels(node.left, context, 'width');
-}
-
-function convertGridUnits(node: NodeData, context: UnitContext): void {
-  if (node.gap) node.gap = convertToPixels(node.gap, context);
-  if (node.gridGap) node.gridGap = convertToPixels(node.gridGap, context);
-  if (node.gridColumnGap) node.gridColumnGap = convertToPixels(node.gridColumnGap, context);
-  if (node.gridRowGap) node.gridRowGap = convertToPixels(node.gridRowGap, context);
-}
-
-function convertChildrenUnits(node: NodeData, context: UnitContext): void {
-  if (node.children) {
-    const childContext = {
-      ...context,
-      parentWidth: toNumber(node.width),
-      parentHeight: toNumber(node.height)
-    };
-    
-    node.children = node.children.map(child => {
-      const convertedChild = convertUnits(child, context.viewportWidth, context.viewportHeight, context.baseFontSize, childContext.parentWidth, childContext.parentHeight);
-      return convertedChild;
-    });
-  }
-}
-
-// === CORE CONVERSION LOGIC ===
+// === UNIT PARSING ===
 
 export function convertToPixels(
   value: number | string | undefined,
@@ -122,6 +80,8 @@ export function parseValueAndUnit(value: string): { numValue: number | null; uni
     unit: match[2].trim().toLowerCase()
   };
 }
+
+// === CONVERSION LOGIC ===
 
 function convertUnitToPixels(
   numValue: number,
@@ -214,6 +174,56 @@ function convertAbsoluteUnits(numValue: number, unit: string): number {
 }
 
 // === HELPER FUNCTIONS ===
+
+function convertDimensionalUnits(node: NodeData, context: UnitContext): void {
+  node.width = convertToPixels(node.width, context, 'width');
+  node.height = convertToPixels(node.height, context, 'height');
+  node.x = convertToPixels(node.x, context, 'width');
+  node.y = convertToPixels(node.y, context, 'height');
+}
+
+function convertTypographyUnits(node: NodeData, context: UnitContext): void {
+  if (node.fontSize) node.fontSize = convertToPixels(node.fontSize, context);
+  if (node.letterSpacing) node.letterSpacing = convertToPixels(node.letterSpacing, context);
+}
+
+function convertBorderUnits(node: NodeData, context: UnitContext): void {
+  if (node.borderWidth) node.borderWidth = convertToPixels(node.borderWidth, context);
+  if (node.borderRadius) node.borderRadius = convertToPixels(node.borderRadius, context);
+}
+
+function convertBoxModelUnits(node: NodeData, context: UnitContext): void {
+  if (node.padding) node.padding = convertBoxModel(node.padding, context);
+  if (node.margin) node.margin = convertBoxModel(node.margin, context);
+  
+  // Convert position offsets
+  if (node.top !== undefined) node.top = convertToPixels(node.top, context, 'height');
+  if (node.right !== undefined) node.right = convertToPixels(node.right, context, 'width');
+  if (node.bottom !== undefined) node.bottom = convertToPixels(node.bottom, context, 'height');
+  if (node.left !== undefined) node.left = convertToPixels(node.left, context, 'width');
+}
+
+function convertGridUnits(node: NodeData, context: UnitContext): void {
+  if (node.gap) node.gap = convertToPixels(node.gap, context);
+  if (node.gridGap) node.gridGap = convertToPixels(node.gridGap, context);
+  if (node.gridColumnGap) node.gridColumnGap = convertToPixels(node.gridColumnGap, context);
+  if (node.gridRowGap) node.gridRowGap = convertToPixels(node.gridRowGap, context);
+}
+
+function convertChildrenUnits(node: NodeData, context: UnitContext): void {
+  if (node.children) {
+    const childContext = {
+      ...context,
+      parentWidth: toNumber(node.width),
+      parentHeight: toNumber(node.height)
+    };
+    
+    node.children = node.children.map(child => {
+      const convertedChild = convertUnits(child, context.viewportWidth, context.viewportHeight, context.baseFontSize, childContext.parentWidth, childContext.parentHeight);
+      return convertedChild;
+    });
+  }
+}
 
 function convertBoxModel(boxModel: BoxModel, context: UnitContext): BoxModel {
   return {

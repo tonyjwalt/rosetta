@@ -82,7 +82,12 @@ function finalizeOutput(): FinalType { /* high-level steps */ }
   - Moved main exported functions to top for better discoverability
   - Grouped bounds checking functions in dedicated section
   - Maintained all existing functionality while improving structure
-- [ ] **`preprocessor/units.ts`** - Unit conversion
+- [x] **`preprocessor/units.ts`** - Unit conversion ✅
+  - Added clear intention statement explaining CSS unit conversion purpose and design principle
+  - Organized with step-down pattern: Main functions → Unit parsing → Conversion logic → Helper functions
+  - Added `===` section headers for clear navigation
+  - Moved main exported functions to top for better discoverability
+  - Maintained all existing functionality while improving structure
 - [ ] **`preprocessor/css-conversion.ts`** - CSS mapping
 
 #### Skip (Collection Files)
