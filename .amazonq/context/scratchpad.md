@@ -88,7 +88,13 @@ function finalizeOutput(): FinalType { /* high-level steps */ }
   - Added `===` section headers for clear navigation
   - Moved main exported functions to top for better discoverability
   - Maintained all existing functionality while improving structure
-- [ ] **`preprocessor/css-conversion.ts`** - CSS mapping
+- [x] **`preprocessor/css-conversion.ts`** - CSS mapping ✅
+  - Added clear intention statement explaining CSS-to-Figma property mapping purpose and design principle
+  - Organized with step-down pattern: Main conversion functions → Typography defaults → Border defaults
+  - Added `===` section headers for clear navigation
+  - Moved main exported functions to top for better discoverability
+  - Grouped typography and border functions in dedicated sections
+  - Maintained all existing functionality while improving structure
 
 #### Skip (Collection Files)
 - **`utils.ts`** - Collection of utilities (current structure appropriate)

@@ -1,8 +1,20 @@
+/**
+ * CSS-to-Figma Property Mapping
+ * 
+ * DESIGN PRINCIPLE: Pure CSS-to-Figma property conversion with no side effects
+ * 
+ * This module is responsible for:
+ * - Converting CSS properties to Figma-compatible formats
+ * - Applying typography and border defaults to node data
+ * - Handling CSS unit conversions for text and styling properties
+ * - Maintaining CSS compliance for text alignment, decoration, and line height
+ */
+
 import { NodeData } from '../types';
 import { parseFontFallbackChain, isPositiveNumber } from '../utils';
 import { DASH_PATTERNS, TEXT } from '../constants';
 
-// === CSS-TO-FIGMA CONVERSIONS ===
+// === MAIN CONVERSION FUNCTIONS ===
 
 export function applyTypographyDefaults(node: NodeData): void {
   if (node.fontFamily) node.fontFallbackChain = parseFontFallbackChain(node.fontFamily);
@@ -24,33 +36,7 @@ export function applyBorderDefaults(node: NodeData): void {
   }
 }
 
-// === BORDER STYLE CONVERSION ===
-
-export function convertBorderStyleToDashPattern(borderStyle: string, borderWidth: number): number[] | undefined {
-  switch (borderStyle.toLowerCase()) {
-    case 'dashed':
-      return [
-        Math.max(DASH_PATTERNS.DASHED.DASH_MULTIPLIER * borderWidth, DASH_PATTERNS.DASHED.MIN_DASH),
-        Math.max(DASH_PATTERNS.DASHED.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DASHED.MIN_GAP)
-      ];
-    case 'dotted':
-      return [
-        Math.max(DASH_PATTERNS.DOTTED.DOT_MULTIPLIER * borderWidth, DASH_PATTERNS.DOTTED.MIN_SIZE),
-        Math.max(DASH_PATTERNS.DOTTED.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DOTTED.MIN_SIZE)
-      ];
-    case 'double':
-      return [
-        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
-        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
-        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
-        Math.max(DASH_PATTERNS.DOUBLE.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_GAP)
-      ];
-    default:
-      return undefined;
-  }
-}
-
-// === LINE HEIGHT CONVERSION ===
+// === TYPOGRAPHY DEFAULTS ===
 
 export function convertLineHeightToFigma(lineHeight: string | number, fontSize: number): { value: number; unit: 'PIXELS' | 'PERCENT' } {
   if (typeof lineHeight === 'number') {
@@ -83,8 +69,6 @@ export function convertLineHeightToFigma(lineHeight: string | number, fontSize: 
   return { value: TEXT.DEFAULT_LINE_HEIGHT, unit: 'PERCENT' };
 }
 
-// === TEXT ALIGNMENT CONVERSION ===
-
 export function convertTextAlignToFigma(textAlign: string): 'LEFT' | 'CENTER' | 'RIGHT' {
   switch (textAlign.toLowerCase()) {
     case 'left':
@@ -100,8 +84,6 @@ export function convertTextAlignToFigma(textAlign: string): 'LEFT' | 'CENTER' | 
   }
 }
 
-// === TEXT DECORATION CONVERSION ===
-
 export function convertTextDecorationToFigma(textDecoration: string): 'UNDERLINE' | 'STRIKETHROUGH' | undefined {
   const decoration = textDecoration.toLowerCase();
   
@@ -112,4 +94,30 @@ export function convertTextDecorationToFigma(textDecoration: string): 'UNDERLINE
   }
   
   return undefined;
+}
+
+// === BORDER DEFAULTS ===
+
+export function convertBorderStyleToDashPattern(borderStyle: string, borderWidth: number): number[] | undefined {
+  switch (borderStyle.toLowerCase()) {
+    case 'dashed':
+      return [
+        Math.max(DASH_PATTERNS.DASHED.DASH_MULTIPLIER * borderWidth, DASH_PATTERNS.DASHED.MIN_DASH),
+        Math.max(DASH_PATTERNS.DASHED.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DASHED.MIN_GAP)
+      ];
+    case 'dotted':
+      return [
+        Math.max(DASH_PATTERNS.DOTTED.DOT_MULTIPLIER * borderWidth, DASH_PATTERNS.DOTTED.MIN_SIZE),
+        Math.max(DASH_PATTERNS.DOTTED.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DOTTED.MIN_SIZE)
+      ];
+    case 'double':
+      return [
+        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
+        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
+        Math.max(DASH_PATTERNS.DOUBLE.LINE_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_LINE),
+        Math.max(DASH_PATTERNS.DOUBLE.GAP_MULTIPLIER * borderWidth, DASH_PATTERNS.DOUBLE.MIN_GAP)
+      ];
+    default:
+      return undefined;
+  }
 }
