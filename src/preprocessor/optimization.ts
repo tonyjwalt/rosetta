@@ -393,6 +393,7 @@ function createMergedTextNode(nodes: NodeData[]): NodeData {
 
 function createPseudoNode(pseudo: any): NodeData {
   const node: NodeData = {
+    nodeId: pseudo.nodeId,
     type: pseudo.type,
     text: pseudo.content === '\\"' ? '"' : pseudo.content,
     color: pseudo.color,

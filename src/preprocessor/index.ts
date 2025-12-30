@@ -43,11 +43,11 @@ export function preprocessData(data: NodeData): NodeData {
     const nodeCount = countNodes(data);
     const depth = calculateDepth(data);
     
-    validateInputData(data);
-    let processed = prepareDataStructure(data);
-    processed = applyDataTransformations(processed);
-    processed = optimizeDataStructure(processed);
-    processed = finalizeProcessing(processed);
+    validateInputData(data); // Check for circular references
+    let processed = prepareDataStructure(data); // Add parent context, prune invisible nodes
+    processed = applyDataTransformations(processed); // Apply defaults, validate, convert units, resolve layout
+    processed = optimizeDataStructure(processed); // Collapse margins, merge text, optimize images
+    processed = finalizeProcessing(processed); // Clean defaults, validate sizing, strip undefined
     
     // Log dataset metrics
     PerformanceLogger.logMetrics({ 
