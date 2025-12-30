@@ -28,6 +28,8 @@
 5. **`src/layout-rules.ts`**: Centralized layout rules system with complete CSS display type to Figma layout mapping
 6. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
 7. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
+   - Grid row sizing fixes for `repeat(auto-fit, minmax(...))` patterns
+   - Calculates correct row count: `Math.ceil(childrenCount / columnsCount)`
 8. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, data validation, and performance monitoring
 9. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties, UI messages, and processing results
 10. **`src/error-handler.ts`**: Centralized error handling and graceful degradation
@@ -69,6 +71,7 @@
 - **Figma API Limitation Discovered**: `parentNode.appendChild(node)` fails when parent is detached; `frame.remove()` invalidates node IDs
 - **Two-Pass Processing**: Structure phase (layoutMode) + Sizing phase (layoutSizing shorthands) for parent-child dependencies
 - **Smart Sizing Detection**: Layout-specific rules (Block: FILL/HUG, Flex: conflict resolution, Grid: Fill + minWidth)
+- **CSS Grid Auto-fit Support**: `repeat(auto-fit, minmax(300px, 1fr))` detection and automatic row sizing
 - **Sizing Conflict Resolution**: Auto-detect HUG parent + FILL/flex-grow child conflicts, convert child to HUG to force parent growth
 - **Performance Patterns**: Use `layoutSizingHorizontal/Vertical` shorthands, ban read-after-write operations
 
@@ -77,6 +80,7 @@
 - **Inline-Block Layout**: `layoutMode: 'HORIZONTAL'`, `layoutWrap: 'WRAP'`, `counterAxisAlignItems: 'BASELINE'`, HTML gaps → itemSpacing
 - **Flexbox Layout**: HUG when adapting to children, FILL when defining structure, prevent "HUG + FILL" deadlocks
 - **CSS Grid Layout**: Use Fill + minWidth strategy, avoid CSS "min-width: auto" blowout behavior, proper space distribution algorithm
+- **CSS Grid Auto-fit**: `repeat(auto-fit, minmax(300px, 1fr))` creates correct row count (2x1 vs 2x2) via post-processor
 
 #### Sizing Conflict Resolution System
 - **Problem**: HUG parents + FILL/flex-grow children create circular dependencies (no space to fill)

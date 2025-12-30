@@ -190,6 +190,11 @@ function applyGridDefaults(node: NodeData): void {
       node.figmaGridMinWidth = parseInt(minWidthMatch[1]);
       node.figmaGridLayoutGrow = 1; // 1fr behavior
     }
+    
+    // Detect repeat(auto-fit, ...) pattern for post-processing
+    if (node.gridTemplateColumns.includes('repeat(auto-fit')) {
+      node.figmaGridAutoFit = true;
+    }
   }
   
   // Don't override figmaLayoutMode here - let calculateLayoutConfig handle it

@@ -203,11 +203,18 @@ export function applyLayout(frame: FrameNode, data: NodeData): FrameNode {
 
       
       // Define column sizes for repeat(auto-fit, minmax(300px, 1fr))
-      if (data.figmaGridMinWidth) {
-        frame.gridColumnSizes = [
-          { type: 'FIXED', value: data.figmaGridMinWidth },
-          { type: 'FLEX', value: 1 }
-        ];
+      if (data.figmaGridMinWidth && data.children) {
+        // Use the actual number of children as column count
+        const columnsCount = data.children.length;
+        
+        // Create equal FLEX columns for each child - Figma infers count from array length
+        const columnSizes: GridTrackSize[] = [];
+        for (let i = 0; i < columnsCount; i++) {
+          columnSizes.push({ type: 'FLEX', value: 1 });
+        }
+        
+        // Set column sizes - this should automatically set the column count
+        frame.gridColumnSizes = columnSizes;
       }
     } else {
       // Apply Auto Layout

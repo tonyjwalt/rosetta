@@ -1,6 +1,12 @@
 # JSON to Layers Figma Plugin
 
-A Figma plugin that converts JSON data representing DOM elements into Figma layers.
+A Figma plugin that converts JSON data representing DOM elements into Figma layers with support for modern CSS layouts including Flexbox and CSS Grid.
+
+## Features
+
+- **CSS Layout Support**: Flexbox, CSS Grid (including `repeat(auto-fit, minmax(...))`), Block, and Inline-block layouts
+- **Smart Sizing**: Automatic HUG/FILL sizing with conflict resolution
+- **CSS Grid Auto-fit**: Proper 2x1 vs 2x2 grid layouts for responsive designs
 
 ## Project Structure
 
@@ -91,11 +97,11 @@ The plugin follows a clean 3-module architecture with comprehensive error handli
 4. **Preprocessing Pipeline** (`preprocessor/`) - Modular data transformation:
    - `validation.ts` - Input validation and circular reference detection
    - `units.ts` - CSS unit conversion (px, %, em, rem, vw, vh)
-   - `layout.ts` - Layout conflict resolution and positioning
+   - `layout.ts` - Layout conflict resolution and positioning, CSS Grid auto-fit detection
    - `optimization.ts` - Node optimization and margin collapse
    - `css-conversion.ts` - CSS-to-Figma property mapping
 5. **Node Creation** (`node-factory.ts`) - Creates Figma nodes with initial styling
-6. **Post-processing** (`post-processor.ts`) - Layout fixes after tree construction
+6. **Post-processing** (`post-processor.ts`) - Layout fixes after tree construction, grid row sizing
 7. **Error Handling** (`error-handler.ts`) - Centralized error reporting and graceful degradation
 
 This architecture ensures clean separation of concerns, testability, and robust error recovery.

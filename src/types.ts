@@ -88,6 +88,7 @@ export interface NodeData {
   // Figma grid layout properties (processed)
   figmaGridMinWidth?: number;
   figmaGridLayoutGrow?: number;
+  figmaGridAutoFit?: boolean;
   isGridItem?: boolean;
   
   // Box sizing and overflow

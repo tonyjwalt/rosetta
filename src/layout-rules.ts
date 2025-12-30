@@ -240,7 +240,7 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
   // Grid child sizing overrides
   if (node.parentDisplay === 'grid') {
     result.layoutSizingVertical = 'HUG';
-    result.layoutSizingHorizontal = undefined;
+    result.layoutSizingHorizontal = 'FILL';
     result.layoutAlign = 'STRETCH';             // Fill grid cell
     result.layoutGrow = node.figmaGridLayoutGrow || 1;
   }
