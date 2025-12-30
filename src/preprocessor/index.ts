@@ -78,6 +78,8 @@ function prepareDataStructure(data: NodeData): NodeData {
     processed = prunedResult;
   }
   
+  processed = processPseudoElements(processed); // Move psuedo elements to children
+  
   return processed;
 }
 
@@ -96,7 +98,6 @@ function applyDataTransformations(data: NodeData): NodeData {
 function optimizeDataStructure(data: NodeData): NodeData {
   let processed = collapseMargins(data); // Merge adjacent margins using CSS collapse rules
   processed = mergeAdjacentTextNodes(processed); // Combine consecutive text nodes
-  processed = processPseudoElements(processed); // Handle ::before and ::after elements
   processed = optimizeImages(processed); // Generate placeholder colors for images
   processed = normalizeNode(processed); // Clean up redundant properties
   processed = generateLayerNames(processed); // Create meaningful Figma layer names

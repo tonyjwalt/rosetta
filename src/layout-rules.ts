@@ -264,6 +264,7 @@ export function calculateLayoutConfig(node: NodeData): {
   layoutAlign?: 'STRETCH';
   layoutGrow?: number;
 } {
+  
   const rule = getLayoutRule(node.display || 'block', node.parentDisplay);
   const sizing = rule.getSizing(node);
   
