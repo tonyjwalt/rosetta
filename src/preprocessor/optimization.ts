@@ -1,9 +1,24 @@
+/**
+ * Data Optimization Module
+ * 
+ * DESIGN PRINCIPLE: Transform and optimize node data for efficient Figma rendering
+ * 
+ * This module is responsible for:
+ * - CSS margin collapse according to browser standards
+ * - Adjacent text node merging for cleaner layer structure
+ * - Pseudo-element processing (::before, ::after)
+ * - Image data optimization and placeholder generation
+ * - Node normalization (margin-to-padding conversion)
+ * - Layer name generation for meaningful Figma layers
+ * - Layout optimization and unnecessary wrapper removal
+ */
+
 import { NodeData, BoxModel } from '../types';
 import { toNumber, isTransparent, isPositiveNumber } from '../utils';
 import { PLACEHOLDER_COLORS, TEXT } from '../constants';
 import { calculateLayoutConfig } from '../layout-rules';
 
-// === MARGIN COLLAPSE ===
+// === MAIN OPTIMIZATION FUNCTIONS ===
 
 export function collapseMargins(node: NodeData): NodeData {
   if (!node.children) {
@@ -91,7 +106,7 @@ export function collapseMargins(node: NodeData): NodeData {
   return { ...node, children: recursiveChildren };
 }
 
-// === TEXT NODE MERGING ===
+
 
 export function mergeAdjacentTextNodes(node: NodeData): NodeData {
   if (!node.children || node.children.length < 2) {
@@ -133,7 +148,7 @@ export function mergeAdjacentTextNodes(node: NodeData): NodeData {
   return { ...node, children: mergedChildren };
 }
 
-// === PSEUDO ELEMENTS ===
+
 
 export function processPseudoElements(node: NodeData): NodeData {
   const processed = { ...node };
@@ -166,7 +181,7 @@ export function processPseudoElements(node: NodeData): NodeData {
   return processed;
 }
 
-// === IMAGE OPTIMIZATION ===
+
 
 export function optimizeImages(node: NodeData): NodeData {
   const processed = { ...node };
@@ -204,7 +219,7 @@ export function optimizeImages(node: NodeData): NodeData {
   return processed;
 }
 
-// === NODE NORMALIZATION ===
+
 
 export function normalizeNode(node: NodeData): NodeData {
   let normalizedNode = { ...node };
@@ -312,7 +327,7 @@ export function generateNodeName(node: NodeData): string {
   return node.type || 'Container';
 }
 
-// === LAYOUT OPTIMIZATION ===
+
 
 export function optimizeLayout(node: NodeData, isRoot: boolean = false): NodeData {
   if (isRoot) {

@@ -62,13 +62,18 @@ function finalizeOutput(): FinalType { /* high-level steps */ }
   - Grouped related functions logically (buttons/headings/paragraphs, then images/SVG/text, then layout functions)
   - Maintained all existing functionality while improving structure
 
-- [ ] **`preprocessor/layout.ts`** - Layout resolution functions
-  - Current: Good structure, needs clearer section headers
-  - Target: Add `===` headers, group related functions
+- [x] **`preprocessor/layout.ts`** - Layout resolution functions ✅
+  - Added clear intention statement explaining layout conflict resolution purpose
+  - Organized with step-down pattern: Main functions → Layout defaults → Display type resolution → Helper functions
+  - Added `===` section headers for clear navigation
+  - Moved main exported functions to top for visibility
+  - Maintained all existing functionality while improving structure
 
-- [ ] **`preprocessor/optimization.ts`** - Data optimization functions
-  - Current: Good structure, needs clearer section headers
-  - Target: Add `===` headers, group related functions
+- [x] **`preprocessor/optimization.ts`** - Data optimization functions ✅
+  - Added clear intention statement explaining data optimization purpose
+  - Organized with step-down pattern: Main optimization functions → Layer name generation → Helper functions
+  - Simplified section headers to avoid over-segmentation
+  - Maintained all existing functionality while improving structure
 
 #### Lower Priority (Already Well-Structured)
 - [ ] **`preprocessor/validation.ts`** - Input validation
