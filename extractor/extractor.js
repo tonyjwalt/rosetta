@@ -2,6 +2,29 @@ function extractStyles(element) {
   const rect = element.getBoundingClientRect();
   const style = window.getComputedStyle(element);
   
+  // Function to get original CSS values for pseudo-elements from stylesheets
+  function getPseudoElementCSSValue(element, pseudoType, property) {
+    // Check applied stylesheets for pseudo-element rules
+    for (let sheet of document.styleSheets) {
+      try {
+        for (let rule of sheet.cssRules || sheet.rules) {
+          if (rule.selectorText && rule.selectorText.includes(`::${pseudoType}`)) {
+            // Check if this rule applies to our element
+            const baseSelector = rule.selectorText.replace(`::${pseudoType}`, '');
+            if (element.matches(baseSelector)) {
+              if (rule.style[property]) {
+                return rule.style[property];
+              }
+            }
+          }
+        }
+      } catch (e) {
+        // Cross-origin stylesheets may throw errors
+      }
+    }
+    return null;
+  }
+  
   // Get original CSS values from inline styles or stylesheets
   function getOriginalCSSValue(property) {
     // Check inline styles first
@@ -218,9 +241,9 @@ function extractStyles(element) {
   // Check for ::before pseudo-element
   const beforeStyle = window.getComputedStyle(element, '::before');
   if (beforeStyle.content && beforeStyle.content !== 'none' && beforeStyle.content !== '""') {
-    pseudoElements.push({
+    const pseudoElement = {
       type: 'PSEUDO_BEFORE',
-      content: beforeStyle.content.replace(/["']/g, ''), // Remove quotes
+      content: beforeStyle.content.replace(/^["']|["']$/g, ''), // Remove outer quotes only
       color: beforeStyle.color,
       fontSize: parseFloat(beforeStyle.fontSize),
       fontFamily: beforeStyle.fontFamily,
@@ -228,17 +251,34 @@ function extractStyles(element) {
       backgroundColor: beforeStyle.backgroundColor,
       width: parseFloat(beforeStyle.width) || 0,
       height: parseFloat(beforeStyle.height) || 0,
+      widthCSS: beforeStyle.width === 'auto' ? 'auto' : beforeStyle.width,
+      heightCSS: beforeStyle.height === 'auto' ? 'auto' : beforeStyle.height,
       position: beforeStyle.position,
       display: beforeStyle.display
-    });
+    };
+    
+    // Only add positioning properties if they were explicitly set in CSS
+    const topValue = getPseudoElementCSSValue(element, 'before', 'top');
+    if (topValue) pseudoElement.top = parseFloat(topValue);
+    
+    const leftValue = getPseudoElementCSSValue(element, 'before', 'left');
+    if (leftValue) pseudoElement.left = parseFloat(leftValue);
+    
+    const rightValue = getPseudoElementCSSValue(element, 'before', 'right');
+    if (rightValue) pseudoElement.right = parseFloat(rightValue);
+    
+    const bottomValue = getPseudoElementCSSValue(element, 'before', 'bottom');
+    if (bottomValue) pseudoElement.bottom = parseFloat(bottomValue);
+    
+    pseudoElements.push(pseudoElement);
   }
   
   // Check for ::after pseudo-element
   const afterStyle = window.getComputedStyle(element, '::after');
   if (afterStyle.content && afterStyle.content !== 'none' && afterStyle.content !== '""') {
-    pseudoElements.push({
+    const pseudoElement = {
       type: 'PSEUDO_AFTER',
-      content: afterStyle.content.replace(/["']/g, ''), // Remove quotes
+      content: afterStyle.content.replace(/^["']|["']$/g, ''), // Remove outer quotes only
       color: afterStyle.color,
       fontSize: parseFloat(afterStyle.fontSize),
       fontFamily: afterStyle.fontFamily,
@@ -246,9 +286,26 @@ function extractStyles(element) {
       backgroundColor: afterStyle.backgroundColor,
       width: parseFloat(afterStyle.width) || 0,
       height: parseFloat(afterStyle.height) || 0,
+      widthCSS: afterStyle.width === 'auto' ? 'auto' : afterStyle.width,
+      heightCSS: afterStyle.height === 'auto' ? 'auto' : afterStyle.height,
       position: afterStyle.position,
       display: afterStyle.display
-    });
+    };
+    
+    // Only add positioning properties if they were explicitly set in CSS
+    const topValue = getPseudoElementCSSValue(element, 'after', 'top');
+    if (topValue) pseudoElement.top = parseFloat(topValue);
+    
+    const leftValue = getPseudoElementCSSValue(element, 'after', 'left');
+    if (leftValue) pseudoElement.left = parseFloat(leftValue);
+    
+    const rightValue = getPseudoElementCSSValue(element, 'after', 'right');
+    if (rightValue) pseudoElement.right = parseFloat(rightValue);
+    
+    const bottomValue = getPseudoElementCSSValue(element, 'after', 'bottom');
+    if (bottomValue) pseudoElement.bottom = parseFloat(bottomValue);
+    
+    pseudoElements.push(pseudoElement);
   }
   
   if (pseudoElements.length > 0) {

@@ -184,8 +184,14 @@ export interface PseudoElement {
   backgroundColor?: string;
   width?: number;
   height?: number;
+  widthCSS?: string;
+  heightCSS?: string;
   position?: string;
   display?: string;
+  top?: number;
+  left?: number;
+  right?: number;
+  bottom?: number;
 }
 
 export interface ImageData {

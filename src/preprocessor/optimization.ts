@@ -392,9 +392,9 @@ function createMergedTextNode(nodes: NodeData[]): NodeData {
 }
 
 function createPseudoNode(pseudo: any): NodeData {
-  return {
+  const node: NodeData = {
     type: pseudo.type,
-    text: pseudo.content,
+    text: pseudo.content === '\\"' ? '"' : pseudo.content,
     color: pseudo.color,
     fontSize: pseudo.fontSize,
     fontFamily: pseudo.fontFamily,
@@ -402,11 +402,35 @@ function createPseudoNode(pseudo: any): NodeData {
     backgroundColor: pseudo.backgroundColor,
     width: pseudo.width,
     height: pseudo.height,
+    widthCSS: pseudo.widthCSS || 'auto',
+    heightCSS: pseudo.heightCSS || 'auto',
     display: pseudo.display || 'inline',
     position: pseudo.position || 'static',
+    isPositioned: pseudo.position === 'absolute',
+    positioningContext: pseudo.position || 'static',
+    top: pseudo.top,
+    left: pseudo.left,
+    right: pseudo.right,
+    bottom: pseudo.bottom,
     x: 0,
     y: 0
   };
+  
+  // Convert positioning properties to css* format for post-processor (only if they exist)
+  if (pseudo.top !== undefined) {
+    node.cssTop = toNumber(pseudo.top);
+  }
+  if (pseudo.left !== undefined) {
+    node.cssLeft = toNumber(pseudo.left);
+  }
+  if (pseudo.right !== undefined) {
+    node.cssRight = toNumber(pseudo.right);
+  }
+  if (pseudo.bottom !== undefined) {
+    node.cssBottom = toNumber(pseudo.bottom);
+  }
+  
+  return node;
 }
 
 function canFlattenNode(node: NodeData): boolean {

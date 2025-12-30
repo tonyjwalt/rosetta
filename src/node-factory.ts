@@ -309,7 +309,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
       textNode.textAlignHorizontal = data.textAlignFigma;
     }
     textNode.textAlignVertical = "CENTER";
-    textNode.textAutoResize = "WIDTH_AND_HEIGHT";
+    textNode.textAutoResize = data.figmaLayoutSizingHorizontal === 'FILL' ? "HEIGHT" : "WIDTH_AND_HEIGHT";
     
     // Text decoration - use preprocessed Figma format
     if (data.textDecorationFigma) {
@@ -318,6 +318,12 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   }, 'figma-api', 'Applying text properties');
   
   frame.appendChild(textNode);
+  
+  // Set text node layout sizing when parent has auto-layout
+  if (frame.layoutMode !== 'NONE' && data.figmaLayoutSizingHorizontal === 'FILL') {
+    textNode.layoutSizingHorizontal = 'FILL';
+  }
+  
   return frame;
 }
 
