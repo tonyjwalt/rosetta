@@ -47,9 +47,12 @@ function finalizeOutput(): FinalType { /* high-level steps */ }
   - Current: Has right functions but lacks clear pipeline structure
   - Target: `processData()` → `validateInput()` → `prepareProcessing()` → `executeProcessing()` → `finalizeResults()`
 
-- [ ] **`post-processor.ts`** - Layout fixes pipeline
-  - Current: Has functions but could use pipeline organization
-  - Target: `postProcessLayout()` → `validateConstraints()` → `applyLayoutFixes()` → `finalizePositioning()`
+- [x] **`post-processor.ts`** - Layout fixes pipeline ✅
+  - Added clear intention statement explaining post-tree-construction fixes
+  - Implemented pipeline structure: `validateConstraints()` → `applyLayoutFixes()` → `finalizePositioning()`
+  - Organized with step-down pattern: Main → Pipeline → Implementation → Helpers
+  - Added `===` section headers for clear navigation
+  - Maintained all existing functionality while improving structure
 
 #### Medium Priority (Step-Down Organization)
 - [ ] **`node-factory.ts`** - Node creation functions

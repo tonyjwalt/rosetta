@@ -4,11 +4,67 @@ import { NodeData } from './types';
 import { errorReporter, safeExecute } from './error-handler';
 
 /**
+ * Post-Processor - Layout Fixes After Tree Construction
+ * 
+ * DESIGN PRINCIPLE: Handle layout relationships and constraints that require the full tree
+ * 
+ * This module is responsible for:
+ * - Sizing constraint validation and deadlock resolution
+ * - Grid row sizing fixes for auto-fit patterns
+ * - Flex container sizing adjustments
+ * - Absolute positioning application
+ * - Layout constraint finalization
+ */
+
+// === MAIN FUNCTION ===
+
+/**
+ * Post-processes the created Figma nodes to fix layout issues
+ * @param figmaNode - The root Figma node to process
+ * @param originalData - The original JSON data for the node
+ */
+export function postProcessLayout(figmaNode: FrameNode, originalData: NodeData): void {
+  validateConstraints(originalData);
+  applyLayoutFixes(figmaNode, originalData);
+  finalizePositioning(figmaNode, originalData);
+}
+
+// === LEVEL 1: PIPELINE ORCHESTRATION ===
+
+function validateConstraints(originalData: NodeData): void {
+  validateSizingConstraints(originalData);
+}
+
+function applyLayoutFixes(figmaNode: FrameNode, originalData: NodeData): void {
+  safeExecute(
+    () => fixFlexContainerSizing(figmaNode, originalData),
+    'layout',
+    'Fixing flex container sizing'
+  );
+  
+  safeExecute(
+    () => fixGridRowSizing(figmaNode, originalData),
+    'layout',
+    'Fixing grid row sizing'
+  );
+}
+
+function finalizePositioning(figmaNode: FrameNode, originalData: NodeData): void {
+  safeExecute(
+    () => applyAbsolutePositioning(figmaNode, originalData),
+    'layout', 
+    'Applying absolute positioning'
+  );
+}
+
+// === LEVEL 2: CORE IMPLEMENTATION ===
+
+/**
  * Validates and fixes sizing constraints before node creation
  * @param node - The node data to validate
  * @param parent - The parent node data for context
  */
-export function validateSizingConstraints(node: NodeData, parent?: NodeData): void {
+function validateSizingConstraints(node: NodeData, parent?: NodeData): void {
   if (parent && shouldConvertFillToHug(node, parent)) {
     // Convert FILL to HUG to break deadlocks
     if (parent.figmaLayoutMode === 'VERTICAL' && 
@@ -74,30 +130,7 @@ function shouldConvertFillToHug(node: NodeData, parent: NodeData): boolean {
   return parentIsHugging && childIsFilling;
 }
 
-/**
- * Post-processes the created Figma nodes to fix layout issues
- * @param figmaNode - The root Figma node to process
- * @param originalData - The original JSON data for the node
- */
-export function postProcessLayout(figmaNode: FrameNode, originalData: NodeData): void {
-  safeExecute(
-    () => fixFlexContainerSizing(figmaNode, originalData),
-    'layout',
-    'Fixing flex container sizing'
-  );
-  
-  safeExecute(
-    () => fixGridRowSizing(figmaNode, originalData),
-    'layout',
-    'Fixing grid row sizing'
-  );
-  
-  safeExecute(
-    () => applyAbsolutePositioning(figmaNode, originalData),
-    'layout', 
-    'Applying absolute positioning'
-  );
-}
+
 
 /**
  * Fixes grid row sizing for auto-fit grids after the entire tree is built
@@ -181,6 +214,8 @@ function fixFlexContainerSizing(figmaNode: FrameNode, originalData: NodeData): v
     }
   }
 }
+
+// === HELPER FUNCTIONS ===
 
 /**
  * Applies absolute positioning after all nodes are created and layout modes are established
