@@ -718,7 +718,7 @@ describe('preprocessData', () => {
     expect(result.children![0].children![0].padding!.bottom).toBe(16);
   });
 
-  test('converts FILL to HUG to prevent parent-child sizing deadlocks', () => {
+  test('sets up FILL sizing for post-processing constraint resolution', () => {
     const input: NodeData = {
       type: 'DIV',
       display: 'block', // Parent block container
@@ -745,15 +745,15 @@ describe('preprocessData', () => {
     };
 
     const result = preprocessData(input);
-    // The flex container child should have its children converted from FILL to HUG
+    // The flex container should be set up correctly
     const flexContainer = result.children![0];
     expect(flexContainer.display).toBe('flex');
     expect(flexContainer.figmaLayoutMode).toBe('VERTICAL');
     expect(flexContainer.figmaPrimaryAxisSizingMode).toBe('AUTO'); // Parent hugs content
     
-    // The P tag child should be converted from FILL to HUG to break deadlock
+    // The P tag child should have FILL sizing set up for post-processing
     const textChild = flexContainer.children![0];
-    expect(textChild.figmaLayoutSizingVertical).toBe('HUG'); // Converted from FILL
+    expect(textChild.figmaLayoutSizingVertical).toBe('FILL'); // Will be resolved by SizingConstraintsCommand
   });
 
   test('respects clipsContent when deciding FILL to HUG conversion', () => {
@@ -824,7 +824,7 @@ describe('preprocessData', () => {
     expect(textChild.figmaLayoutSizingHorizontal).toBe('FILL'); // Should remain FILL
   });
 
-  test('converts flex-grow children to HUG in hugging flex containers', () => {
+  test('sets up flex-grow properties for post-processing constraint resolution', () => {
     const input: NodeData = {
       type: 'DIV',
       display: 'block',
@@ -853,10 +853,10 @@ describe('preprocessData', () => {
     };
 
     const result = preprocessData(input);
-    // The flex container child should have its flex-grow children converted to HUG
+    // The flex container should be set up correctly
     const flexContainer = result.children![0];
     const textChild = flexContainer.children![0];
-    expect(textChild.figmaLayoutSizingVertical).toBe('HUG');
-    expect(textChild.figmaLayoutGrow).toBeUndefined(); // Should be removed
-    expect(textChild.figmaLayoutAlign).toBeUndefined(); // Should be removed
+    // Properties should be preserved for post-processing by SizingConstraintsCommand
+    expect(textChild.figmaLayoutGrow).toBe(1); // Will be resolved by SizingConstraintsCommand
+    expect(textChild.figmaLayoutAlign).toBe('STRETCH'); // Will be resolved by SizingConstraintsCommand
   });

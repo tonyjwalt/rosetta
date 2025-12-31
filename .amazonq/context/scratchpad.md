@@ -113,7 +113,10 @@ npm run test   # Existing tests should pass
 - Only contains command execution logic
 - All tests still pass
 
-#### Step 3.2: Add Command Ordering and Dependencies
+#### Step 3.2: Update Tests for New Architecture ✅
+**Status**: Successfully completed - tests updated to match command pattern architecture
+
+#### Step 3.3: Add Command Ordering and Dependencies
 **Prompt**: "Add command priority system so sizing constraints run before positioning. Add command dependency resolution."
 
 **Files to modify**:
@@ -323,4 +326,29 @@ After each phase:
 - ✅ Post-processor significantly simplified (75% code reduction)
 - ⚠️ Tests need updating for new architecture (expected)
 
-### 🔄 NEXT: Phase 3, Step 3.2 - Update Tests for New Architecture
+### ✅ COMPLETED: Phase 3, Step 3.2 - Update Tests for New Architecture (COMPLETE)
+**Status**: Successfully updated tests to match command pattern architecture
+
+#### Implementation Details ✅
+- `test/preprocessor.test.ts` - Updated 2 failing tests to expect new behavior:
+  - "sets up FILL sizing for post-processing constraint resolution" - Tests now expect FILL sizing to be preserved for SizingConstraintsCommand
+  - "sets up flex-grow properties for post-processing constraint resolution" - Tests now expect flex-grow properties to be preserved for SizingConstraintsCommand
+- `test/preprocessor-snapshot.test.ts` - Updated snapshot to match new preprocessor output structure
+- All tests now reflect the new architecture where sizing constraints are handled during post-processing via commands
+
+**Key Architecture Validation**:
+- ✅ Tests correctly expect sizing constraints to be handled during post-processing (not preprocessing)
+- ✅ Preprocessor output structure updated to reflect command pattern changes
+- ✅ All 251 tests passing - no breaking changes to existing functionality
+- ✅ Snapshot tests updated to match new preprocessor behavior
+
+**Validation**:
+- ✅ `npm run build` passes
+- ✅ `npm run test` passes (251/251 tests)
+- ✅ All command pattern tests working correctly
+- ✅ No breaking changes to existing functionality
+- ✅ Architecture successfully migrated to command pattern
+
+### 🔄 NEXT: Phase 3, Step 3.3 - Add Command Ordering and Dependencies
+
+**Note**: The command priority system is already implemented (SIZING_CONSTRAINTS=10, GRID_ROW_SIZING=20, FLEX_SIZING=30, POSITIONING=40), but this step would add more sophisticated dependency resolution if needed.

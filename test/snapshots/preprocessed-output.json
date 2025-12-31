@@ -1369,7 +1369,7 @@
                                   "figmaItemSpacing": 0,
                                   "figmaCounterAxisSpacing": 0,
                                   "figmaLayoutSizingVertical": "HUG",
-                                  "figmaLayoutSizingHorizontal": "HUG",
+                                  "figmaLayoutGrow": 1,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1426,7 +1426,7 @@
                                   "figmaItemSpacing": 0,
                                   "figmaCounterAxisSpacing": 0,
                                   "figmaLayoutSizingVertical": "HUG",
-                                  "figmaLayoutSizingHorizontal": "HUG",
+                                  "figmaLayoutGrow": 1,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1483,7 +1483,7 @@
                                   "figmaItemSpacing": 0,
                                   "figmaCounterAxisSpacing": 0,
                                   "figmaLayoutSizingVertical": "HUG",
-                                  "figmaLayoutSizingHorizontal": "HUG",
+                                  "figmaLayoutGrow": 1,
                                   "fontFallbackChain": [
                                     "Inter",
                                     "Inter"
@@ -1609,7 +1609,8 @@
                               "figmaCounterAxisSizingMode": "FIXED",
                               "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
-                              "figmaLayoutSizingVertical": "HUG",
+                              "figmaLayoutAlign": "STRETCH",
+                              "figmaLayoutGrow": 1,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -1665,7 +1666,8 @@
                               "figmaCounterAxisSizingMode": "FIXED",
                               "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
-                              "figmaLayoutSizingVertical": "HUG",
+                              "figmaLayoutAlign": "STRETCH",
+                              "figmaLayoutGrow": 1,
                               "fontFallbackChain": [
                                 "Inter",
                                 "Inter"
@@ -2657,7 +2659,7 @@
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutSizingHorizontal": "HUG",
+                          "figmaLayoutGrow": 1,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2714,7 +2716,7 @@
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutSizingHorizontal": "HUG",
+                          "figmaLayoutGrow": 1,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2771,7 +2773,7 @@
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutSizingHorizontal": "HUG",
+                          "figmaLayoutGrow": 1,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -2828,7 +2830,7 @@
                           "figmaItemSpacing": 0,
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
-                          "figmaLayoutSizingHorizontal": "HUG",
+                          "figmaLayoutGrow": 1,
                           "fontFallbackChain": [
                             "Inter",
                             "Inter"
@@ -3162,6 +3164,8 @@
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
                           "figmaLayoutSizingHorizontal": "FILL",
+                          "figmaLayoutAlign": "STRETCH",
+                          "figmaLayoutGrow": 1,
                           "fontFallbackChain": [
                             "Inter"
                           ],
@@ -3414,6 +3418,8 @@
                           "figmaCounterAxisSpacing": 0,
                           "figmaLayoutSizingVertical": "HUG",
                           "figmaLayoutSizingHorizontal": "FILL",
+                          "figmaLayoutAlign": "STRETCH",
+                          "figmaLayoutGrow": 1,
                           "fontFallbackChain": [
                             "Inter"
                           ],
@@ -3439,6 +3445,8 @@
                       "figmaCounterAxisSpacing": 0,
                       "figmaLayoutSizingVertical": "HUG",
                       "figmaLayoutSizingHorizontal": "FILL",
+                      "figmaLayoutAlign": "STRETCH",
+                      "figmaLayoutGrow": 1,
                       "fontFallbackChain": [
                         "Inter"
                       ],
