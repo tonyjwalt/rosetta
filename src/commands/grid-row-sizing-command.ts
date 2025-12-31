@@ -1,6 +1,6 @@
 /// <reference types="@figma/plugin-typings" />
 
-import { Command, CommandPriority, generateCommandId } from './index';
+import { Command, CommandPriority, CommandType, generateCommandId } from './index';
 import { NodeData } from '../types';
 
 /**
@@ -11,8 +11,9 @@ import { NodeData } from '../types';
  */
 export class GridRowSizingCommand implements Command {
   readonly id: string;
-  readonly type = 'GRID_ROW_SIZING';
+  readonly type = CommandType.GRID_ROW_SIZING;
   readonly priority = CommandPriority.GRID_ROW_SIZING;
+  readonly dependencies = [CommandType.SIZING_CONSTRAINTS] as const; // Depends on sizing constraints
 
   constructor(
     private figmaNode: FrameNode,

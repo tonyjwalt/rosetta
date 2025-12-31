@@ -1,6 +1,6 @@
 /// <reference types="@figma/plugin-typings" />
 
-import { Command, CommandPriority, generateCommandId } from './index';
+import { Command, CommandPriority, CommandType, generateCommandId } from './index';
 import { NodeData } from '../types';
 import { safeExecute } from '../error-handler';
 
@@ -12,8 +12,9 @@ import { safeExecute } from '../error-handler';
  */
 export class FlexSizingCommand implements Command {
   readonly id: string;
-  readonly type = 'FLEX_SIZING';
+  readonly type = CommandType.FLEX_SIZING;
   readonly priority = CommandPriority.FLEX_SIZING;
+  readonly dependencies = [CommandType.SIZING_CONSTRAINTS] as const; // Depends on sizing constraints
 
   constructor(
     private figmaNode: FrameNode,

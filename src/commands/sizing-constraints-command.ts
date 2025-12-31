@@ -1,6 +1,6 @@
 /// <reference types="@figma/plugin-typings" />
 
-import { Command, CommandPriority, generateCommandId } from './index';
+import { Command, CommandPriority, CommandType, generateCommandId } from './index';
 import { NodeData } from '../types';
 
 /**
@@ -14,8 +14,9 @@ import { NodeData } from '../types';
  */
 export class SizingConstraintsCommand implements Command {
   readonly id: string;
-  readonly type = 'SIZING_CONSTRAINTS';
+  readonly type = CommandType.SIZING_CONSTRAINTS;
   readonly priority = CommandPriority.SIZING_CONSTRAINTS;
+  readonly dependencies = [] as const; // No dependencies - runs first
 
   constructor(
     private figmaNode: FrameNode,

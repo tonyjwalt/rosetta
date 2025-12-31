@@ -1,6 +1,6 @@
 /// <reference types="@figma/plugin-typings" />
 
-import { Command, CommandPriority, generateCommandId } from './index';
+import { Command, CommandPriority, CommandType, generateCommandId } from './index';
 import { NodeData } from '../types';
 
 /**
@@ -11,8 +11,9 @@ import { NodeData } from '../types';
  */
 export class PositioningCommand implements Command {
   readonly id: string;
-  readonly type = 'POSITIONING';
+  readonly type = CommandType.POSITIONING;
   readonly priority = CommandPriority.POSITIONING;
+  readonly dependencies = [CommandType.SIZING_CONSTRAINTS, CommandType.GRID_ROW_SIZING, CommandType.FLEX_SIZING] as const; // Depends on all layout commands
 
   constructor(
     private figmaNode: FrameNode,

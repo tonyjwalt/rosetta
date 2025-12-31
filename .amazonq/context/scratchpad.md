@@ -349,6 +349,33 @@ After each phase:
 - ✅ No breaking changes to existing functionality
 - ✅ Architecture successfully migrated to command pattern
 
-### 🔄 NEXT: Phase 3, Step 3.3 - Add Command Ordering and Dependencies
+### ✅ COMPLETED: Phase 3, Step 3.3 - Add Command Ordering and Dependencies (COMPLETE)
+**Status**: Successfully implemented command dependency resolution system
 
-**Note**: The command priority system is already implemented (SIZING_CONSTRAINTS=10, GRID_ROW_SIZING=20, FLEX_SIZING=30, POSITIONING=40), but this step would add more sophisticated dependency resolution if needed.
+#### Implementation Details ✅
+- `src/commands/index.ts` - Added dependency resolution system with circular dependency detection
+- `src/commands/index.ts` - Added CommandType constants for easier dependency specification
+- All command files - Updated to use CommandType constants and specify dependencies:
+  - `SizingConstraintsCommand` - No dependencies (runs first)
+  - `GridRowSizingCommand` - Depends on SIZING_CONSTRAINTS
+  - `FlexSizingCommand` - Depends on SIZING_CONSTRAINTS
+  - `PositioningCommand` - Depends on all layout commands (SIZING_CONSTRAINTS, GRID_ROW_SIZING, FLEX_SIZING)
+- `test/commands.test.ts` - Added comprehensive dependency resolution tests
+
+**Key Architecture Achieved**:
+- **Sophisticated dependency resolution** - Commands can specify dependencies on other command types
+- **Circular dependency detection** - System throws errors for circular dependencies to prevent infinite loops
+- **Priority + dependency ordering** - Commands execute in dependency-resolved order, with priority as fallback
+- **Type-safe dependencies** - CommandType constants prevent typos in dependency specification
+- **Execution tracking** - System tracks which command types have been executed
+- **Backward compatibility** - Priority-based execution still works for commands without dependencies
+
+**Validation**:
+- ✅ `npm run build` passes
+- ✅ `npm run test` passes (255/255 tests)
+- ✅ Dependency resolution works correctly (dependencies execute before dependents)
+- ✅ Circular dependency detection prevents infinite loops
+- ✅ Command type tracking works correctly
+- ✅ No breaking changes to existing functionality
+
+### 🔄 NEXT: Phase 4 - Testing and Validation

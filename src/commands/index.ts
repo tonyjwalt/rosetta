@@ -29,6 +29,9 @@ export interface Command {
   /** Execution priority (lower numbers execute first) */
   readonly priority: number;
   
+  /** Command types this command depends on (must execute after) */
+  readonly dependencies?: readonly string[];
+  
   /** Execute the command */
   execute(): void | Promise<void>;
   
@@ -45,6 +48,7 @@ export interface Command {
 export class PostProcessingQueue {
   private commands: Command[] = [];
   private executionCount = 0;
+  private executedTypes = new Set<string>();
 
   /**
    * Add a command to the queue
@@ -54,13 +58,12 @@ export class PostProcessingQueue {
   }
 
   /**
-   * Execute all commands in priority order
+   * Execute all commands in dependency-resolved order
    */
   async executeAll(): Promise<void> {
-    // Sort by priority (lower numbers first)
-    const sortedCommands = [...this.commands].sort((a, b) => a.priority - b.priority);
+    const orderedCommands = this.resolveDependencies();
     
-    for (const command of sortedCommands) {
+    for (const command of orderedCommands) {
       try {
         // Check if command can execute
         if (command.canExecute && !command.canExecute()) {
@@ -71,12 +74,68 @@ export class PostProcessingQueue {
         // Execute command
         await command.execute();
         this.executionCount++;
+        this.executedTypes.add(command.type);
         
       } catch (error) {
         console.error(`Command execution failed: ${command.id}`, error);
         console.error(`Command description: ${command.getDescription()}`);
       }
     }
+  }
+
+  /**
+   * Resolve command dependencies and return execution order
+   */
+  private resolveDependencies(): Command[] {
+    // First sort by priority as fallback
+    const prioritySorted = [...this.commands].sort((a, b) => a.priority - b.priority);
+    
+    // If no dependencies, return priority-sorted list
+    if (!prioritySorted.some(cmd => cmd.dependencies?.length)) {
+      return prioritySorted;
+    }
+    
+    const resolved: Command[] = [];
+    const resolving = new Set<string>();
+    const commandsByType = new Map<string, Command[]>();
+    
+    // Group commands by type
+    for (const command of prioritySorted) {
+      if (!commandsByType.has(command.type)) {
+        commandsByType.set(command.type, []);
+      }
+      commandsByType.get(command.type)!.push(command);
+    }
+    
+    const resolveType = (type: string): void => {
+      if (resolving.has(type)) {
+        throw new Error(`Circular dependency detected involving ${type}`);
+      }
+      
+      const commands = commandsByType.get(type) || [];
+      if (commands.length === 0 || resolved.some(cmd => cmd.type === type)) {
+        return; // Already resolved or no commands of this type
+      }
+      
+      resolving.add(type);
+      
+      // Resolve dependencies first
+      const dependencies = commands[0].dependencies || [];
+      for (const depType of dependencies) {
+        resolveType(depType);
+      }
+      
+      // Add all commands of this type (sorted by priority)
+      resolved.push(...commands);
+      resolving.delete(type);
+    };
+    
+    // Resolve all command types
+    for (const type of commandsByType.keys()) {
+      resolveType(type);
+    }
+    
+    return resolved;
   }
 
   /**
@@ -96,6 +155,14 @@ export class PostProcessingQueue {
   clear(): void {
     this.commands = [];
     this.executionCount = 0;
+    this.executedTypes.clear();
+  }
+
+  /**
+   * Check if a command type has been executed
+   */
+  hasExecuted(type: string): boolean {
+    return this.executedTypes.has(type);
   }
 
   /**
@@ -105,6 +172,16 @@ export class PostProcessingQueue {
     return [...this.commands];
   }
 }
+
+/**
+ * Command types for dependency specification
+ */
+export const CommandType = {
+  SIZING_CONSTRAINTS: 'SIZING_CONSTRAINTS',
+  GRID_ROW_SIZING: 'GRID_ROW_SIZING', 
+  FLEX_SIZING: 'FLEX_SIZING',
+  POSITIONING: 'POSITIONING'
+} as const;
 
 /**
  * Command priorities - lower numbers execute first
