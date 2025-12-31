@@ -50,11 +50,8 @@ function applyLayoutFixes(figmaNode: FrameNode, originalData: NodeData): void {
 }
 
 function finalizePositioning(figmaNode: FrameNode, originalData: NodeData): void {
-  safeExecute(
-    () => applyAbsolutePositioning(figmaNode, originalData),
-    'layout', 
-    'Applying absolute positioning'
-  );
+  // Positioning is now handled by PositioningCommand during command execution
+  // This function is kept for backward compatibility but does nothing
 }
 
 // === LEVEL 2: CORE IMPLEMENTATION ===
@@ -217,113 +214,7 @@ function fixFlexContainerSizing(figmaNode: FrameNode, originalData: NodeData): v
 
 // === HELPER FUNCTIONS ===
 
-/**
- * Applies absolute positioning after all nodes are created and layout modes are established
- */
-function applyAbsolutePositioning(figmaNode: FrameNode | TextNode, originalData: NodeData): void {
-  // Skip TEXT nodes - they can't be absolutely positioned in Figma
-  if (figmaNode.type === 'TEXT') {
-    return;
-  }
 
-  // Handle absolute positioning for this node
-  if (originalData.isPositioned && originalData.positioningContext === 'absolute') {
-    const parent = figmaNode.parent;
-    
-    if (parent && 'layoutMode' in parent) {
-      // Ensure parent has a layout mode to support absolute positioning
-      if (parent.layoutMode === 'NONE') {
-        parent.layoutMode = 'VERTICAL';
-      }
-      
-      // Now we can safely set absolute positioning
-      figmaNode.layoutPositioning = 'ABSOLUTE';
-      
-      // Apply CSS positioning constraints and get constraint info
-      const constraints = applyCSSPositioning(figmaNode, originalData, parent);
-      
-      // Apply absolute positioning sizing rules
-      applyAbsolutePositioningSizing(figmaNode, constraints);
-    }
-  }
-  
-  // Recursively process children
-  if (originalData.children && figmaNode.children) {
-    // Skip text nodes that were added by addTextNode() - they don't correspond to data children
-    const layoutChildren = Array.from(figmaNode.children).filter(child => {
-      // If this node has text content, the first child is likely the text node added by addTextNode
-      if (originalData.text && child.type === 'TEXT') {
-        return false; // Skip text nodes
-      }
-      return true; // Keep layout children
-    });
-    
-    for (let i = 0; i < originalData.children.length && i < layoutChildren.length; i++) {
-      const childFigmaNode = layoutChildren[i] as FrameNode | TextNode;
-      const childData = originalData.children[i];
-      if (childFigmaNode && childData) {
-        applyAbsolutePositioning(childFigmaNode, childData);
-      }
-    }
-  }
-}
 
-/**
- * Applies CSS positioning constraints (top, right, bottom, left) to Figma nodes
- */
-function applyCSSPositioning(figmaNode: FrameNode, data: NodeData, parent: any): {
-  horizontal: 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE';
-  vertical: 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE';
-} {
-  let horizontalConstraint: 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE' = 'MIN';
-  let verticalConstraint: 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE' = 'MIN';
-  
-  // Handle top/bottom positioning - stretch if both are set
-  if (data.cssTop !== undefined && data.cssBottom !== undefined) {
-    figmaNode.y = data.cssTop as number;
-    const parentHeight = parent.height || 0;
-    figmaNode.resize(figmaNode.width, parentHeight - (data.cssTop as number) - (data.cssBottom as number));
-    verticalConstraint = 'STRETCH';
-  } else if (data.cssTop !== undefined) {
-    figmaNode.y = data.cssTop as number;
-    verticalConstraint = 'MIN';
-  } else if (data.cssBottom !== undefined) {
-    const parentHeight = parent.height || 0;
-    figmaNode.y = parentHeight - figmaNode.height - (data.cssBottom as number);
-    verticalConstraint = 'MAX';
-  }
-  
-  // Handle left/right positioning - stretch if both are set
-  if (data.cssLeft !== undefined && data.cssRight !== undefined) {
-    figmaNode.x = data.cssLeft as number;
-    const parentWidth = parent.width || 0;
-    figmaNode.resize(parentWidth - (data.cssLeft as number) - (data.cssRight as number), figmaNode.height);
-    horizontalConstraint = 'STRETCH';
-  } else if (data.cssLeft !== undefined) {
-    figmaNode.x = data.cssLeft as number;
-    horizontalConstraint = 'MIN';
-  } else if (data.cssRight !== undefined) {
-    const parentWidth = parent.width || 0;
-    figmaNode.x = parentWidth - figmaNode.width - (data.cssRight as number);
-    horizontalConstraint = 'MAX';
-  }
-  
-  figmaNode.constraints = {
-    horizontal: horizontalConstraint,
-    vertical: verticalConstraint
-  };
-  
-  return { horizontal: horizontalConstraint, vertical: verticalConstraint };
-}
 
-/**
- * Applies sizing behavior for absolutely positioned elements
- */
-function applyAbsolutePositioningSizing(
-  figmaNode: FrameNode, 
-  constraints: { horizontal: string; vertical: string }
-): void {
-  // Hug content unless constraints indicate stretching
-  figmaNode.layoutSizingHorizontal = constraints.horizontal === 'STRETCH' || constraints.horizontal === 'SCALE' ? 'FIXED' : 'HUG';
-  figmaNode.layoutSizingVertical = constraints.vertical === 'STRETCH' || constraints.vertical === 'SCALE' ? 'FIXED' : 'HUG';
-}
+

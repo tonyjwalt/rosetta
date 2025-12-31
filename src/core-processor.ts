@@ -19,10 +19,15 @@ import { NodeData, ProcessingResult } from './types';
 import { createFrame, applyLayout, addTextNode, applyExternalLayout, createImageNode, createSVGNode, createButtonNode, createHeadingNode, createParagraphNode, createContainerNode } from './node-factory';
 import { preprocessData } from './preprocessor/index';
 import { postProcessLayout } from './post-processor';
+import { PostProcessingQueue } from './commands/index';
+import { PositioningCommand } from './commands/positioning-command';
 import { toNumber } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
 // === MAIN FUNCTION ===
+
+// Global command queue for post-processing operations
+const commandQueue = new PostProcessingQueue();
 
 /**
  * Main processing pipeline - transforms JSON data into Figma components
@@ -32,6 +37,9 @@ import { errorReporter, safeExecute } from './error-handler';
 export async function processData(rootData: NodeData): Promise<ProcessingResult> {
   const startTime = Date.now();
   
+  // Clear command queue from previous runs
+  commandQueue.clear();
+  
   const { normalizedData, mainFrame } = await initializeProcessing(rootData);
   if (!mainFrame) {
     return buildProcessingResult(false, startTime);
@@ -39,6 +47,13 @@ export async function processData(rootData: NodeData): Promise<ProcessingResult>
   
   await executeNodeCreation(mainFrame, normalizedData);
   return await finalizeProcessing(mainFrame, normalizedData, startTime);
+}
+
+/**
+ * Get the global command queue for adding commands during node creation
+ */
+export function getCommandQueue(): PostProcessingQueue {
+  return commandQueue;
 }
 
 // === LEVEL 1: PIPELINE ORCHESTRATION ===
@@ -56,10 +71,18 @@ async function executeNodeCreation(mainFrame: FrameNode, normalizedData: NodeDat
 }
 
 async function finalizeProcessing(mainFrame: FrameNode, normalizedData: NodeData, startTime: number): Promise<ProcessingResult> {
+  // Execute command queue instead of old traversal-based post-processing
+  await safeExecute(
+    () => commandQueue.executeAll(),
+    'layout',
+    'Executing post-processing commands'
+  );
+  
+  // Fallback to old post-processing for operations not yet converted to commands
   await safeExecute(
     () => postProcessLayout(mainFrame, normalizedData),
     'layout',
-    'Post-processing layout'
+    'Legacy post-processing (temporary)'
   );
   
   figma.viewport.scrollAndZoomIntoView([mainFrame]);
@@ -112,6 +135,11 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   }
   
   errorReporter.incrementNodesCreated();
+  
+  // Queue positioning command if node needs absolute positioning
+  if (newNode.type === 'FRAME' && data.isPositioned && data.positioningContext === 'absolute') {
+    commandQueue.enqueue(new PositioningCommand(newNode as FrameNode, data));
+  }
   
   if (newNode.type === 'FRAME') {
     await processChildren(newNode as FrameNode, data);
