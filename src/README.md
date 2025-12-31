@@ -116,28 +116,44 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - `addTextNode()` - Creates and styles text content
 - `applyExternalLayout()` - Sets post-children layout properties
 
-### `post-processor.ts` - Layout Relationship Handler
-**Purpose**: Applies layout relationships and constraints that require the full node tree
+### `post-processor.ts` - Command Pattern Execution System
+**Purpose**: Executes queued commands in dependency order
 **Responsibilities**:
-- Absolute positioning with proper parent layout mode setup
-- Figma constraint application (MIN/MAX/CENTER/STRETCH for responsive behavior)
-- Position calculations using actual parent dimensions
-- Layout relationship fixes (layoutAlign, layoutGrow for flex children)
-- Tree-dependent corrections (flex container sizing, responsive behavior)
+- Command execution in dependency-resolved order
+- Error handling during command execution
+- Backward compatibility stub for legacy functions
+- No more tree traversal or array indexing bugs
 
 **Key Functions**:
-- `postProcessLayout()` - Main post-processing coordinator
-- `applyAbsolutePositioning()` - Sets layoutPositioning after ensuring parent context
-- `applyCSSPositioning()` - Calculates positions using parent dimensions and sets constraints
-- `fixFlexContainerSizing()` - Corrects flex container sizing after tree construction
+- `postProcessLayout()` - Execute all queued commands in dependency order
+- Legacy stub functions for backward compatibility (no operations)
 
-**Critical Timing Requirements**:
-- Must run AFTER complete node tree creation
-- Requires parent nodes to have established layout modes
-- Depends on actual parent dimensions for right/bottom positioning
-- Cannot create new nodes (only modify existing relationships)
+**Critical Architecture Change**: 
+- **Before**: Complex tree traversal with array indexing bugs
+- **After**: Simple command execution with direct node references
+- **Benefit**: Impossible to get wrong nodes, eliminates entire class of bugs
 
-### `types.ts` - Type Definitions
+### `commands/` - Command Pattern Post-Processing Operations
+**Purpose**: Modular post-processing operations with direct node references
+**Responsibilities**:
+- **`index.ts`**: Command interface, PostProcessingQueue class, dependency resolution system
+- **`positioning-command.ts`**: Absolute positioning with CSS constraint handling
+- **`grid-row-sizing-command.ts`**: Grid row sizing fixes for `repeat(auto-fit, minmax(...))`
+- **`flex-sizing-command.ts`**: Flex and grid container sizing corrections
+- **`sizing-constraints-command.ts`**: HUG/FILL conflict resolution with deadlock detection
+
+**Key Functions**:
+- `Command.execute()` - Execute command with direct node + data references
+- `PostProcessingQueue.add()` - Queue commands during node creation
+- `PostProcessingQueue.executeAll()` - Execute commands in dependency order
+- `resolveDependencies()` - Topological sort with circular dependency detection
+
+**Architecture Benefits**:
+- **Eliminates traversal bugs** - Commands capture exact node references during creation
+- **Perfect context capture** - All information available when command is queued
+- **Dependency resolution** - Commands execute in correct order automatically
+- **Extensible** - Easy to add new command types with proper dependencies
+- **Testable** - Each command isolated and unit testable
 **Purpose**: TypeScript interfaces and type definitions
 **Responsibilities**:
 - `NodeData` interface - Complete DOM element data structure
@@ -183,14 +199,16 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 ## Data Flow
 
 ```
-Raw DOM JSON → Preprocessor Modules → Node Factory → Post-Processor → Ready in Figma
-     ↓              ↓                    ↓              ↓             ↓
-1. Extract     2. Modular Pipeline    3. Create      4. Adjust     5. Complete
-   from DOM       - Validate input      & Add to     Relationships   Layout
-                  - Convert units       Figma        - Absolute
-                  - Resolve layout      - Apply      positioning
-                  - Optimize nodes      styles       - Constraints
-                  - Convert CSS         - Add text   - Layout fixes
+Raw DOM JSON → Preprocessor Modules → Node Factory + Command Queue → Command Execution → Ready in Figma
+     ↓              ↓                         ↓                      ↓                ↓
+1. Extract     2. Modular Pipeline      3. Create & Queue        4. Execute       5. Complete
+   from DOM       - Validate input         & Add to Figma         Commands         Layout
+                  - Convert units          - Apply styles         in Dependency
+                  - Resolve layout         - Add text             Order:
+                  - Optimize nodes         - Queue post-          • Sizing
+                  - Convert CSS            processing             • Grid rows
+                                          commands               • Flex sizing
+                                                                • Positioning
 
                   Error Handling (Cross-cutting):
                   - Collect issues at each stage
@@ -211,9 +229,9 @@ The `drawNode()` function follows Figma's recommended node creation sequence:
 ## Architecture: Separation of Concerns
 
 ### The Golden Rule
-> **If it requires knowledge of parent or sibling nodes, it belongs in post-processor. If it's an intrinsic property of the node itself, it belongs in node-factory.**
+> **If it requires knowledge of parent or sibling nodes, it belongs in a command. If it's an intrinsic property of the node itself, it belongs in node-factory.**
 
-### Preprocessor Modules → Node-Factory → Post-Processor Pipeline
+### Preprocessor Modules → Node-Factory + Command Queue → Command Execution Pipeline
 
 **Preprocessor Modules**: Modular data transformation and business logic
 - ✅ CSS unit conversion, layout conflict resolution, data normalization (6 focused modules)
@@ -225,15 +243,18 @@ The `drawNode()` function follows Figma's recommended node creation sequence:
 - ✅ Properties that don't depend on parent-child relationships
 - ❌ Never set layoutPositioning='ABSOLUTE' or layout relationships
 
-**Post-Processor**: Tree-dependent relationships and constraints
-- ✅ Absolute positioning, Figma constraints, layout relationships
-- ✅ Properties requiring full tree context and parent dimensions
-- ❌ Never create nodes or set intrinsic visual properties
+**Command Queue**: Tree-dependent relationships and constraints
+- ✅ Queue commands during node creation when context is perfect
+- ✅ Execute commands in dependency order: sizing → grid → flex → positioning
+- ✅ Direct node + data references eliminate traversal bugs
+- ❌ Never traverse trees or use array indexing
 
-### Critical Timing Issues
-- **Absolute Positioning**: Must ensure parent has layout mode before setting layoutPositioning
-- **Constraint Calculations**: Requires actual parent dimensions for right/bottom positioning
-- **Layout Relationships**: layoutAlign and layoutGrow depend on parent-child context
+### Critical Architecture Benefits
+- **Eliminated Traversal Bugs**: Commands capture exact node references, impossible to get wrong nodes
+- **Perfect Context Capture**: Commands queued when all information available during creation
+- **Dependency Resolution**: Commands execute in correct order automatically
+- **Simple Post-Processing**: Just execute command list, no complex tree traversal
+- **Extensible**: Easy to add new command types with proper dependencies
 
 ## Build System
 

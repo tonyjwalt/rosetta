@@ -6,7 +6,7 @@
 
 - **Build System**: Rollup bundler with TypeScript support and debug data injection
 - **Testing**: Jest with TypeScript support, 88% coverage
-- **Pipeline**: Preprocessor → Node-Factory → Post-Processor → Ready in Figma
+- **Pipeline**: Preprocessor → Node-Factory → Command Pattern Post-Processing → Ready in Figma
 
 ### Key Modules
 1. **`src/main.ts`**: Plugin entry point routing (debug vs production modes)
@@ -27,9 +27,15 @@
    - `css-conversion.ts` - CSS-to-Figma property mapping (alignment, colors)
 5. **`src/layout-rules.ts`**: Centralized layout rules system with complete CSS display type to Figma layout mapping
 6. **`src/node-factory.ts`**: Figma node creation and intrinsic properties
-7. **`src/post-processor.ts`**: Layout relationships and constraints requiring full tree
-   - Grid row sizing fixes for `repeat(auto-fit, minmax(...))` patterns
-   - Calculates correct row count: `Math.ceil(childrenCount / columnsCount)`
+7. **`src/post-processor.ts`**: Command pattern execution system
+   - Executes queued commands in dependency order
+   - No more tree traversal or array indexing bugs
+8. **`src/commands/`**: Command pattern post-processing operations:
+   - `index.ts` - Command interface, queue system, dependency resolution
+   - `positioning-command.ts` - Absolute positioning with direct node references
+   - `grid-row-sizing-command.ts` - Grid row sizing fixes for `repeat(auto-fit, minmax(...))`
+   - `flex-sizing-command.ts` - Flex container sizing corrections
+   - `sizing-constraints-command.ts` - HUG/FILL conflict resolution
 8. **`src/utils.ts`**: Centralized utility functions with focused helper functions for gradient parsing, font validation, data validation, and performance monitoring
 9. **`src/types.ts`**: TypeScript interfaces supporting `string | number` for CSS properties, UI messages, and processing results
 10. **`src/error-handler.ts`**: Centralized error handling and graceful degradation
@@ -66,13 +72,16 @@
 - **Automatic Warnings**: System automatically warns about large datasets (>500 nodes), deep nesting (>50 levels), slow operations (>5s)
 - **Console Output**: Performance metrics appear in browser DevTools console when running plugin
 
-#### Layout System Architecture (Phase 1 Implementation)
+#### Command Pattern Post-Processing Architecture (Phase 2 Implementation)
+- **Command Pattern**: Operations queued during node creation, executed during post-processing
+- **Eliminates Traversal Bugs**: Commands capture exact node + data references, impossible to get wrong nodes
+- **Dependency Resolution**: Commands execute in dependency order (SIZING_CONSTRAINTS → GRID_ROW_SIZING → FLEX_SIZING → POSITIONING)
+- **Perfect Context Capture**: Commands created when all information available during node creation
 - **Canvas-Attached Processing**: Nodes created directly on canvas for stability (detached root pattern attempted but reverted due to Figma API limitations)
 - **Figma API Limitation Discovered**: `parentNode.appendChild(node)` fails when parent is detached; `frame.remove()` invalidates node IDs
-- **Two-Pass Processing**: Structure phase (layoutMode) + Sizing phase (layoutSizing shorthands) for parent-child dependencies
 - **Smart Sizing Detection**: Layout-specific rules (Block: FILL/HUG, Flex: conflict resolution, Grid: Fill + minWidth)
-- **CSS Grid Auto-fit Support**: `repeat(auto-fit, minmax(300px, 1fr))` detection and automatic row sizing
-- **Sizing Conflict Resolution**: Auto-detect HUG parent + FILL/flex-grow child conflicts, convert child to HUG to force parent growth
+- **CSS Grid Auto-fit Support**: `repeat(auto-fit, minmax(300px, 1fr))` detection and automatic row sizing via GridRowSizingCommand
+- **Sizing Conflict Resolution**: SizingConstraintsCommand auto-detects HUG parent + FILL/flex-grow child conflicts, converts child to HUG
 - **Performance Patterns**: Use `layoutSizingHorizontal/Vertical` shorthands, ban read-after-write operations
 
 #### Layout Mode Specifications
@@ -82,21 +91,29 @@
 - **CSS Grid Layout**: Use Fill + minWidth strategy, avoid CSS "min-width: auto" blowout behavior, proper space distribution algorithm
 - **CSS Grid Auto-fit**: `repeat(auto-fit, minmax(300px, 1fr))` creates correct row count (2x1 vs 2x2) via post-processor
 
-#### Sizing Conflict Resolution System
+#### Command Pattern Sizing Conflict Resolution
 - **Problem**: HUG parents + FILL/flex-grow children create circular dependencies (no space to fill)
-- **Detection**: `validateSizingConstraints()` in post-processor identifies deadlocks
+- **Detection**: SizingConstraintsCommand identifies deadlocks using direct node + data references
 - **Solution**: Convert child from FILL/flex-grow → HUG to force parent growth
 - **Scope**: Handles both `figmaLayoutSizing*: 'FILL'` and `figmaLayoutGrow > 0` cases
 - **Smart Exceptions**: Respects `clipsContent: true` and `flexWrap: 'wrap'`
 - **Property Cleanup**: Removes conflicting `figmaLayoutGrow` and `figmaLayoutAlign` when converting
+- **No Traversal Bugs**: Commands capture exact parent-child relationships during creation
 - **Gradient Parsing**: `parseLinearGradient()` and `parseRadialGradient()` use focused helpers
 - **Font Validation**: `validateFontAvailability()` broken into cache, retry, and fallback helpers
 - **Layout Configuration**: `calculateFigmaLayoutConfig()` uses display-specific configuration functions
 - **Pattern**: Main functions read like "table of contents", helpers handle implementation details
 
+#### Adding New Post-Processing Operations
+1. Create new command class in `src/commands/` implementing Command interface
+2. Add command type to CommandType enum and specify dependencies
+3. Queue commands during node creation in `src/core-processor.ts` drawNode()
+4. Add comprehensive tests for command execution
+5. Commands automatically execute in dependency order during post-processing
+
 #### Modifying Architecture
 1. Check `src/README.md` for module responsibilities
-2. Follow the golden rule: intrinsic properties → node-factory, relationships → post-processor
+2. Follow the golden rule: intrinsic properties → node-factory, relationships → commands
 3. Update relevant module and add tests
 4. Verify with `npm run build`
 
@@ -191,7 +208,7 @@ npm run lint     # ESLint
 json-to-layers/
 ├── src/                    # Source modules (see src/README.md for details)
 │   ├── main.ts            # Plugin entry point routing
-│   ├── core-processor.ts  # Pure data processing logic
+│   ├── core-processor.ts  # Pure data processing logic with command queue
 │   ├── ui-controller.ts   # UI interaction and message handling
 │   ├── preprocessor/       # Modular data transformation pipeline
 │   │   ├── index.ts        # Main pipeline orchestration
@@ -200,9 +217,15 @@ json-to-layers/
 │   │   ├── layout.ts       # Layout conflict resolution with display-specific helpers
 │   │   ├── optimization.ts # Node optimization and merging
 │   │   └── css-conversion.ts # CSS-to-Figma property mapping
+│   ├── commands/           # Command pattern post-processing operations
+│   │   ├── index.ts        # Command interface, queue system, dependency resolution
+│   │   ├── positioning-command.ts # Absolute positioning with direct node references
+│   │   ├── grid-row-sizing-command.ts # Grid row sizing fixes
+│   │   ├── flex-sizing-command.ts # Flex container sizing corrections
+│   │   └── sizing-constraints-command.ts # HUG/FILL conflict resolution
 │   ├── layout-rules.ts     # Centralized layout rules system
 │   ├── node-factory.ts     # Figma node creation
-│   ├── post-processor.ts   # Layout relationships
+│   ├── post-processor.ts   # Command execution system
 │   ├── utils.ts           # Centralized utilities with focused helper functions
 │   ├── types.ts           # TypeScript interfaces
 │   └── error-handler.ts   # Centralized error handling
@@ -222,6 +245,7 @@ json-to-layers/
 ### Common Tasks
 - **Add new utility function**: Add to `src/utils.ts` + test in `test/utils.test.ts`
 - **Modify preprocessing logic**: Check appropriate module in `src/preprocessor/` directory
+- **Add new post-processing operation**: Create command in `src/commands/` + queue in `core-processor.ts`
 - **Fix build errors**: Check for duplicate functions, centralize in utils.ts
 - **Update types**: Modify `src/types.ts` for new CSS properties
 
