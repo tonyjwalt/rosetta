@@ -36,12 +36,7 @@ function validateConstraints(originalData: NodeData): void {
 }
 
 function applyLayoutFixes(figmaNode: FrameNode, originalData: NodeData): void {
-  safeExecute(
-    () => fixFlexContainerSizing(figmaNode, originalData),
-    'layout',
-    'Fixing flex container sizing'
-  );
-  
+  // Flex container sizing is now handled by FlexSizingCommand
   // Grid row sizing is now handled by GridRowSizingCommand
 }
 
@@ -126,55 +121,6 @@ function shouldConvertFillToHug(node: NodeData, parent: NodeData): boolean {
 
 
 
-
-/**
- * Fixes flex container sizing issues by applying correct layout properties
- * after the entire tree is built
- */
-function fixFlexContainerSizing(figmaNode: FrameNode, originalData: NodeData): void {
-  // Check if this node is a flex container with auto width that should fill
-  if (originalData.display === 'flex' && (originalData.widthCSS === 'auto' || !originalData.widthCSS)) {
-    if (figmaNode.layoutMode === 'HORIZONTAL' || figmaNode.layoutMode === 'VERTICAL') {
-      safeExecute(
-        () => {
-          figmaNode.layoutSizingHorizontal = 'FILL';
-        },
-        'layout',
-        `Setting flex container sizing for ${originalData.name || 'unnamed node'}`
-      ).then(() => {}, () => {
-        // Fallback to older API if newer one fails
-        figmaNode.layoutAlign = 'STRETCH';
-      });
-    }
-  }
-  
-  // Check if this node is a grid container that should fill width
-  if (originalData.display === 'grid') {
-    if (figmaNode.layoutMode === 'GRID') {
-      safeExecute(
-        () => {
-          figmaNode.layoutSizingHorizontal = 'FILL';
-        },
-        'layout',
-        `Setting grid container sizing for ${originalData.name || 'unnamed node'}`
-      ).then(() => {}, () => {
-        // Fallback to older API if newer one fails
-        figmaNode.layoutAlign = 'STRETCH';
-      });
-    }
-  }
-  
-  // Recursively process children
-  if (originalData.children && figmaNode.children) {
-    for (let i = 0; i < originalData.children.length; i++) {
-      const childFigmaNode = figmaNode.children[i] as FrameNode;
-      const childData = originalData.children[i];
-      if (childFigmaNode && childData) {
-        fixFlexContainerSizing(childFigmaNode, childData);
-      }
-    }
-  }
-}
 
 // === HELPER FUNCTIONS ===
 

@@ -1,0 +1,70 @@
+/// <reference types="@figma/plugin-typings" />
+
+import { Command, CommandPriority, generateCommandId } from './index';
+import { NodeData } from '../types';
+import { safeExecute } from '../error-handler';
+
+/**
+ * Command for fixing flex container sizing
+ * 
+ * This command captures the exact Figma node and data references during creation,
+ * eliminating traversal bugs when processing flex and grid container sizing.
+ */
+export class FlexSizingCommand implements Command {
+  readonly id: string;
+  readonly type = 'FLEX_SIZING';
+  readonly priority = CommandPriority.FLEX_SIZING;
+
+  constructor(
+    private figmaNode: FrameNode,
+    private nodeData: NodeData
+  ) {
+    this.id = generateCommandId(this.type);
+  }
+
+  canExecute(): boolean {
+    return !!(
+      (this.nodeData.display === 'flex' && (this.nodeData.widthCSS === 'auto' || !this.nodeData.widthCSS)) ||
+      this.nodeData.display === 'grid'
+    );
+  }
+
+  async execute(): Promise<void> {
+    // Handle flex containers with auto width that should fill
+    if (this.nodeData.display === 'flex' && (this.nodeData.widthCSS === 'auto' || !this.nodeData.widthCSS)) {
+      if (this.figmaNode.layoutMode === 'HORIZONTAL' || this.figmaNode.layoutMode === 'VERTICAL') {
+        await safeExecute(
+          () => {
+            this.figmaNode.layoutSizingHorizontal = 'FILL';
+          },
+          'layout',
+          `Setting flex container sizing for ${this.nodeData.name || 'unnamed node'}`
+        ).catch(() => {
+          // Fallback to older API if newer one fails
+          this.figmaNode.layoutAlign = 'STRETCH';
+        });
+      }
+    }
+    
+    // Handle grid containers that should fill width
+    if (this.nodeData.display === 'grid') {
+      if (this.figmaNode.layoutMode === 'GRID') {
+        await safeExecute(
+          () => {
+            this.figmaNode.layoutSizingHorizontal = 'FILL';
+          },
+          'layout',
+          `Setting grid container sizing for ${this.nodeData.name || 'unnamed node'}`
+        ).catch(() => {
+          // Fallback to older API if newer one fails
+          this.figmaNode.layoutAlign = 'STRETCH';
+        });
+      }
+    }
+  }
+
+  getDescription(): string {
+    const containerType = this.nodeData.display === 'flex' ? 'flex' : 'grid';
+    return `Fix ${containerType} container sizing for ${this.nodeData.name || 'unnamed container'}`;
+  }
+}

@@ -22,6 +22,7 @@ import { postProcessLayout } from './post-processor';
 import { PostProcessingQueue } from './commands/index';
 import { PositioningCommand } from './commands/positioning-command';
 import { GridRowSizingCommand } from './commands/grid-row-sizing-command';
+import { FlexSizingCommand } from './commands/flex-sizing-command';
 import { toNumber } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
@@ -145,6 +146,12 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   // Queue grid row sizing command if node is a grid with auto-fit
   if (newNode.type === 'FRAME' && data.figmaGridAutoFit && data.children) {
     commandQueue.enqueue(new GridRowSizingCommand(newNode as FrameNode, data));
+  }
+  
+  // Queue flex sizing command if node is a flex or grid container
+  if (newNode.type === 'FRAME' && 
+      ((data.display === 'flex' && (data.widthCSS === 'auto' || !data.widthCSS)) || data.display === 'grid')) {
+    commandQueue.enqueue(new FlexSizingCommand(newNode as FrameNode, data));
   }
   
   if (newNode.type === 'FRAME') {
