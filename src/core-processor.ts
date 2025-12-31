@@ -139,8 +139,8 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parent
   
   errorReporter.incrementNodesCreated();
   
-  // Queue sizing constraints command if we have parent context (highest priority)
-  if (newNode.type === 'FRAME' && parentData) {
+  // Queue sizing constraints command only if there's a potential deadlock scenario
+  if (newNode.type === 'FRAME' && parentData && needsSizingConstraintsValidation(data, parentData)) {
     commandQueue.enqueue(new SizingConstraintsCommand(newNode as FrameNode, data, parentData));
   }
   
@@ -202,4 +202,31 @@ async function createNodeByType(data: NodeData): Promise<FrameNode | RectangleNo
   } else {
     return await createContainerNode(data);
   }
+}
+
+/**
+ * Check if a node needs sizing constraints validation
+ * Only queue the command if there's a potential deadlock scenario
+ */
+function needsSizingConstraintsValidation(nodeData: NodeData, parentData: NodeData): boolean {
+  // Don't validate if clipping/scrolling is intentional
+  if (nodeData.clipsContent || nodeData.overflow === 'scroll') return false;
+  
+  // Don't validate if content can wrap
+  if (nodeData.flexWrap === 'wrap' || parentData.figmaLayoutWrap === 'WRAP') return false;
+  
+  // Check for deadlock conditions based on actual layout properties
+  const parentIsHugging = (
+    (parentData.figmaLayoutMode === 'VERTICAL' && parentData.figmaPrimaryAxisSizingMode === 'AUTO') ||
+    (parentData.figmaLayoutMode === 'HORIZONTAL' && parentData.figmaPrimaryAxisSizingMode === 'AUTO') ||
+    (parentData.figmaLayoutMode === 'GRID' && parentData.figmaPrimaryAxisSizingMode === 'AUTO')
+  );
+  
+  const childIsFilling = (
+    (parentData.figmaLayoutMode === 'VERTICAL' && (nodeData.figmaLayoutSizingVertical === 'FILL' || !!(nodeData.figmaLayoutGrow && nodeData.figmaLayoutGrow > 0))) ||
+    (parentData.figmaLayoutMode === 'HORIZONTAL' && (nodeData.figmaLayoutSizingHorizontal === 'FILL' || !!(nodeData.figmaLayoutGrow && nodeData.figmaLayoutGrow > 0))) ||
+    (parentData.figmaLayoutMode === 'GRID' && (nodeData.figmaLayoutSizingVertical === 'FILL' || !!(nodeData.figmaLayoutGrow && nodeData.figmaLayoutGrow > 0)))
+  );
+  
+  return parentIsHugging && childIsFilling;
 }
