@@ -24,6 +24,7 @@ json-to-layers/
 │   ├── types.ts      # Type definitions
 │   ├── utils.ts      # Utility functions
 │   ├── error-handler.ts # Centralized error handling and reporting
+│   ├── layout-rules.ts # Centralized layout rules system
 │   ├── node-factory.ts # Figma node creation
 │   ├── preprocessor/ # Data preprocessing modules
 │   │   ├── index.ts  # Main pipeline orchestration
@@ -32,7 +33,13 @@ json-to-layers/
 │   │   ├── layout.ts # Layout conflict resolution
 │   │   ├── optimization.ts # Node optimization and merging
 │   │   └── css-conversion.ts # CSS-to-Figma property mapping
-│   └── post-processor.ts # Layout fixes after tree construction
+│   ├── commands/     # Command pattern post-processing operations
+│   │   ├── index.ts  # Command interface and queue system
+│   │   ├── positioning-command.ts # Absolute positioning
+│   │   ├── grid-row-sizing-command.ts # Grid row sizing fixes
+│   │   ├── flex-sizing-command.ts # Flex container sizing
+│   │   └── sizing-constraints-command.ts # HUG/FILL conflict resolution
+│   └── post-processor.ts # Command execution system
 ├── extractor/        # DOM extraction script
 │   ├── README.md     # Extractor documentation
 │   └── extractor.js  # Browser console script
@@ -82,12 +89,13 @@ json-to-layers/
 
 ### Architecture
 
-The plugin follows a clean 3-module architecture with comprehensive error handling:
+The plugin follows a clean architecture with comprehensive error handling:
 
 1. **Entry Point** (`main.ts`) - Routes between debug and production modes
 2. **Core Processor** (`core-processor.ts`) - Pure data processing logic:
    - Preprocessing pipeline orchestration
    - Recursive node creation (drawNode, processChildren)
+   - Command queue management
    - Returns structured ProcessingResult
 3. **UI Controller** (`ui-controller.ts`) - User interface and message handling:
    - UI display and interaction
@@ -101,8 +109,13 @@ The plugin follows a clean 3-module architecture with comprehensive error handli
    - `optimization.ts` - Node optimization and margin collapse
    - `css-conversion.ts` - CSS-to-Figma property mapping
 5. **Node Creation** (`node-factory.ts`) - Creates Figma nodes with initial styling
-6. **Post-processing** (`post-processor.ts`) - Layout fixes after tree construction, grid row sizing
-7. **Error Handling** (`error-handler.ts`) - Centralized error reporting and graceful degradation
+6. **Command Pattern Post-Processing** (`commands/`) - Modular post-processing operations:
+   - `positioning-command.ts` - Absolute positioning with direct node references
+   - `grid-row-sizing-command.ts` - Grid row sizing fixes
+   - `flex-sizing-command.ts` - Flex container sizing corrections
+   - `sizing-constraints-command.ts` - HUG/FILL conflict resolution
+7. **Command Execution** (`post-processor.ts`) - Executes commands in dependency order
+8. **Error Handling** (`error-handler.ts`) - Centralized error reporting and graceful degradation
 
 This architecture ensures clean separation of concerns, testability, and robust error recovery.
 

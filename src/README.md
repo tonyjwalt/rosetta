@@ -38,6 +38,7 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 **Responsibilities**:
 - Main processing pipeline orchestration
 - Recursive node creation (drawNode, processChildren)
+- Command queue management
 - Error handling and statistics collection
 - Returns structured ProcessingResult
 
@@ -45,6 +46,7 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - `processData()` - Main processing pipeline coordinator
 - `drawNode()` - Recursive node creation following proper Figma order of operations
 - `processChildren()` - Child node processing and positioning
+- `getCommandQueue()` - Access global command queue for post-processing
 
 ### `ui-controller.ts` - UI Interaction Handler
 **Purpose**: User interface and message handling
@@ -154,6 +156,8 @@ This directory contains the modular source code for the JSON to Layers Figma plu
 - **Dependency resolution** - Commands execute in correct order automatically
 - **Extensible** - Easy to add new command types with proper dependencies
 - **Testable** - Each command isolated and unit testable
+
+### `types.ts` - Type Definitions
 **Purpose**: TypeScript interfaces and type definitions
 **Responsibilities**:
 - `NodeData` interface - Complete DOM element data structure
@@ -258,7 +262,7 @@ The `drawNode()` function follows Figma's recommended node creation sequence:
 
 ## Build System
 
-The modular source files are concatenated into a single `plugin/code.ts` file using the smart build system in `scripts/build-bundle.js`. This allows for:
+The modular source files are bundled into a single `plugin/code.js` file using Rollup bundler. This allows for:
 - Clean modular development
 - Proper dependency resolution
 - Single-file Figma plugin distribution
