@@ -18,7 +18,6 @@
 import { NodeData, ProcessingResult } from './types';
 import { createFrame, applyLayout, addTextNode, applyExternalLayout, createImageNode, createSVGNode, createButtonNode, createHeadingNode, createParagraphNode, createContainerNode } from './node-factory';
 import { preprocessData } from './preprocessor/index';
-import { postProcessLayout } from './post-processor';
 import { PostProcessingQueue } from './commands/index';
 import { PositioningCommand } from './commands/positioning-command';
 import { GridRowSizingCommand } from './commands/grid-row-sizing-command';
@@ -74,18 +73,11 @@ async function executeNodeCreation(mainFrame: FrameNode, normalizedData: NodeDat
 }
 
 async function finalizeProcessing(mainFrame: FrameNode, normalizedData: NodeData, startTime: number): Promise<ProcessingResult> {
-  // Execute command queue instead of old traversal-based post-processing
+  // Execute all post-processing commands
   await safeExecute(
     () => commandQueue.executeAll(),
     'layout',
     'Executing post-processing commands'
-  );
-  
-  // Fallback to old post-processing for operations not yet converted to commands
-  await safeExecute(
-    () => postProcessLayout(mainFrame, normalizedData),
-    'layout',
-    'Legacy post-processing (temporary)'
   );
   
   figma.viewport.scrollAndZoomIntoView([mainFrame]);
