@@ -21,6 +21,7 @@ import { preprocessData } from './preprocessor/index';
 import { postProcessLayout } from './post-processor';
 import { PostProcessingQueue } from './commands/index';
 import { PositioningCommand } from './commands/positioning-command';
+import { GridRowSizingCommand } from './commands/grid-row-sizing-command';
 import { toNumber } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
@@ -139,6 +140,11 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   // Queue positioning command if node needs absolute positioning
   if (newNode.type === 'FRAME' && data.isPositioned && data.positioningContext === 'absolute') {
     commandQueue.enqueue(new PositioningCommand(newNode as FrameNode, data));
+  }
+  
+  // Queue grid row sizing command if node is a grid with auto-fit
+  if (newNode.type === 'FRAME' && data.figmaGridAutoFit && data.children) {
+    commandQueue.enqueue(new GridRowSizingCommand(newNode as FrameNode, data));
   }
   
   if (newNode.type === 'FRAME') {

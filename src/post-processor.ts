@@ -42,11 +42,7 @@ function applyLayoutFixes(figmaNode: FrameNode, originalData: NodeData): void {
     'Fixing flex container sizing'
   );
   
-  safeExecute(
-    () => fixGridRowSizing(figmaNode, originalData),
-    'layout',
-    'Fixing grid row sizing'
-  );
+  // Grid row sizing is now handled by GridRowSizingCommand
 }
 
 function finalizePositioning(figmaNode: FrameNode, originalData: NodeData): void {
@@ -129,39 +125,7 @@ function shouldConvertFillToHug(node: NodeData, parent: NodeData): boolean {
 
 
 
-/**
- * Fixes grid row sizing for auto-fit grids after the entire tree is built
- */
-function fixGridRowSizing(figmaNode: FrameNode, originalData: NodeData): void {
-  // Check if this node needs grid row fixing
-  if (originalData.figmaGridAutoFit && originalData.children && figmaNode.layoutMode === 'GRID') {
-    const childrenCount = originalData.children.length;
-    const columnsCount = figmaNode.gridColumnSizes?.length || childrenCount;
-    const rowsNeeded = Math.ceil(childrenCount / columnsCount);
-    
-    // Set grid row count first
-    (figmaNode as any).gridRowCount = rowsNeeded;
-    
-    // Create HUG rows for the calculated number of rows
-    const rowSizes: GridTrackSize[] = [];
-    for (let i = 0; i < rowsNeeded; i++) {
-      rowSizes.push({ type: 'HUG', value: 0 });
-    }
-    
-    figmaNode.gridRowSizes = rowSizes;
-  }
-  
-  // Recursively process children
-  if (originalData.children && figmaNode.children) {
-    for (let i = 0; i < originalData.children.length; i++) {
-      const childFigmaNode = figmaNode.children[i] as FrameNode;
-      const childData = originalData.children[i];
-      if (childFigmaNode && childData) {
-        fixGridRowSizing(childFigmaNode, childData);
-      }
-    }
-  }
-}
+
 
 /**
  * Fixes flex container sizing issues by applying correct layout properties

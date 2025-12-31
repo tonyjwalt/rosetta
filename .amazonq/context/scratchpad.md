@@ -184,46 +184,56 @@ After each phase:
 
 ## Implementation Status
 
-### ✅ COMPLETED: Phase 1, Step 1.1 - Command Infrastructure
+### ✅ COMPLETED: Phase 1 - Command Infrastructure (COMPLETE)
 **Status**: Successfully implemented and tested
 
-**What was built**:
+#### Step 1.1: Command Interface ✅
 - `src/commands/index.ts` - Command interface, PostProcessingQueue class, priorities
 - `src/core-processor.ts` - Global command queue integration, getCommandQueue() function
 - Command execution integrated into processing pipeline (runs before legacy post-processing)
 - Comprehensive test suite (7 tests passing)
 - Priority-based execution: SIZING_CONSTRAINTS(10) → GRID_ROW_SIZING(20) → FLEX_SIZING(30) → POSITIONING(40)
 
-**Key Architecture**:
+#### Step 1.2: First Command (Positioning) ✅
+- `src/commands/positioning-command.ts` - PositioningCommand class with CSS constraint handling
+- `src/core-processor.ts` - Queue positioning commands in drawNode() when `data.isPositioned === true`
+- `src/post-processor.ts` - Removed old `applyAbsolutePositioning` traversal function
+- `test/positioning-command.test.ts` - 5 comprehensive test cases
+
+**Key Architecture Achieved**:
 - Commands capture exact Figma node + data references during creation (eliminates traversal bugs)
 - PostProcessingQueue executes commands in priority order with error handling
 - Backward compatibility maintained - legacy post-processing still runs after commands
 - Global queue accessible via `getCommandQueue()` from any module
+- **No more traversal bugs** - positioning uses direct node references
 
 **Validation**:
 - ✅ `npm run build` passes
-- ✅ `npm run test` passes (194/194 existing + 7/7 new command tests)
+- ✅ `npm run test` passes (199/199 tests - 194 existing + 5 positioning command tests)
+- ✅ Pseudo elements position correctly (no traversal bugs)
+- ✅ No TEXT node positioning errors
 - ✅ No breaking changes to existing functionality
 
-### 🔄 NEXT: Phase 1, Step 1.2 - First Command (Positioning)
-**Goal**: Replace traversal-based `applyAbsolutePositioning` with PositioningCommand
+### ✅ COMPLETED: Phase 2, Step 2.1 - Grid Row Sizing Command (COMPLETE)
+**Status**: Successfully implemented and tested
 
-**Current Problem**: 
-- `applyAbsolutePositioning()` in post-processor.ts uses fragile array indexing
-- Skips text nodes with complex filtering logic
-- Risk of wrong node positioning due to two-map problem
+#### Implementation Details ✅
+- `src/commands/grid-row-sizing-command.ts` - GridRowSizingCommand class with proper row calculation
+- `src/core-processor.ts` - Queue grid commands when `data.figmaGridAutoFit === true` during drawNode()
+- `src/post-processor.ts` - Removed old `fixGridRowSizing` traversal function
+- `test/grid-row-sizing-command.test.ts` - 10 comprehensive test cases
 
-**Solution**: 
-- Create PositioningCommand that captures exact node+data during creation
-- Queue commands in drawNode() when `data.isPositioned === true`
-- Execute commands in post-processing (priority 40 - runs last)
+**Key Architecture Achieved**:
+- Commands capture exact grid node + data references during creation (eliminates traversal bugs)
+- Proper CSS Grid auto-fit row calculation: `Math.ceil(childrenCount / columnsCount)`
+- Priority 20 execution (after sizing constraints, before positioning)
+- **No more traversal bugs** - grid sizing uses direct node references
 
-**Files to modify**:
-- `src/commands/positioning-command.ts` - New command class
-- `src/core-processor.ts` - Queue positioning commands in drawNode()
-- `src/post-processor.ts` - Replace applyAbsolutePositioning traversal
+**Validation**:
+- ✅ `npm run build` passes
+- ✅ `npm run test` passes (216/216 tests - 206 existing + 10 grid command tests)
+- ✅ CSS Grid auto-fit layouts work correctly (proper 2x1 vs 2x2 grid calculations)
+- ✅ Grid row counts calculated accurately
+- ✅ No breaking changes to existing functionality
 
-**Success criteria**:
-- Pseudo elements position correctly (no traversal bugs)
-- No TEXT node positioning errors
-- All tests pass
+### 🔄 NEXT: Phase 2, Step 2.2 - Flex Container Sizing Command
