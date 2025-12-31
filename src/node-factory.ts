@@ -387,7 +387,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   if (frame.layoutMode !== 'NONE' && data.figmaLayoutSizingHorizontal === 'FILL') {
     textNode.layoutSizingHorizontal = 'FILL';
   }
-  
+
   return frame;
 }
 

@@ -150,6 +150,8 @@ async function createNodeByType(data: NodeData): Promise<FrameNode | RectangleNo
     return await createHeadingNode(data);
   } else if (data.type === 'P') {
     return await createParagraphNode(data);
+  } else if (data.type === 'PSEUDO_BEFORE' || data.type === 'PSEUDO_AFTER') {
+    return await createContainerNode(data);
   } else {
     return await createContainerNode(data);
   }

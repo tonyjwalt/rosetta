@@ -221,23 +221,13 @@ function fixFlexContainerSizing(figmaNode: FrameNode, originalData: NodeData): v
  * Applies absolute positioning after all nodes are created and layout modes are established
  */
 function applyAbsolutePositioning(figmaNode: FrameNode | TextNode, originalData: NodeData): void {
-  console.log(`🔍 Processing node: ${originalData.name || originalData.type}`, {
-    isPositioned: originalData.isPositioned,
-    positioningContext: originalData.positioningContext,
-    hasText: !!originalData.text,
-    nodeType: figmaNode.type,
-    figmaNodeName: figmaNode.name
-  });
-
   // Skip TEXT nodes - they can't be absolutely positioned in Figma
   if (figmaNode.type === 'TEXT') {
-    console.log(`⚠️ Skipping TEXT node positioning: ${originalData.name || originalData.type}`);
     return;
   }
 
   // Handle absolute positioning for this node
   if (originalData.isPositioned && originalData.positioningContext === 'absolute') {
-    console.log(`📍 Applying absolute positioning to: ${originalData.name || originalData.type}`);
     const parent = figmaNode.parent;
     
     if (parent && 'layoutMode' in parent) {
@@ -259,9 +249,17 @@ function applyAbsolutePositioning(figmaNode: FrameNode | TextNode, originalData:
   
   // Recursively process children
   if (originalData.children && figmaNode.children) {
-    console.log(`👶 Processing ${originalData.children.length} children of: ${originalData.name || originalData.type}`);
-    for (let i = 0; i < originalData.children.length; i++) {
-      const childFigmaNode = figmaNode.children[i] as FrameNode | TextNode;
+    // Skip text nodes that were added by addTextNode() - they don't correspond to data children
+    const layoutChildren = Array.from(figmaNode.children).filter(child => {
+      // If this node has text content, the first child is likely the text node added by addTextNode
+      if (originalData.text && child.type === 'TEXT') {
+        return false; // Skip text nodes
+      }
+      return true; // Keep layout children
+    });
+    
+    for (let i = 0; i < originalData.children.length && i < layoutChildren.length; i++) {
+      const childFigmaNode = layoutChildren[i] as FrameNode | TextNode;
       const childData = originalData.children[i];
       if (childFigmaNode && childData) {
         applyAbsolutePositioning(childFigmaNode, childData);

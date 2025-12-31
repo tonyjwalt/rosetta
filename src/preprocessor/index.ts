@@ -48,7 +48,7 @@ export function preprocessData(data: NodeData): NodeData {
     processed = applyDataTransformations(processed); // Apply defaults, validate, convert units, resolve layout
     processed = optimizeDataStructure(processed); // Collapse margins, merge text, optimize images
     processed = finalizeProcessing(processed); // Clean defaults, validate sizing, strip undefined
-    
+
     // Log dataset metrics
     PerformanceLogger.logMetrics({ 
       operation: 'preprocessData-complete', 
