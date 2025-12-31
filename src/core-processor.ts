@@ -80,7 +80,11 @@ async function finalizeProcessing(mainFrame: FrameNode, normalizedData: NodeData
     'Executing post-processing commands'
   );
   
-  figma.viewport.scrollAndZoomIntoView([mainFrame]);
+  // Optional UI convenience - scroll to view the created frame (only in Figma UI)
+  if (figma.viewport?.scrollAndZoomIntoView) {
+    figma.viewport.scrollAndZoomIntoView([mainFrame]);
+  }
+  
   return buildProcessingResult(true, startTime);
 }
 
