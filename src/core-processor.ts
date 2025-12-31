@@ -23,6 +23,7 @@ import { PostProcessingQueue } from './commands/index';
 import { PositioningCommand } from './commands/positioning-command';
 import { GridRowSizingCommand } from './commands/grid-row-sizing-command';
 import { FlexSizingCommand } from './commands/flex-sizing-command';
+import { SizingConstraintsCommand } from './commands/sizing-constraints-command';
 import { toNumber } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
@@ -118,7 +119,7 @@ async function createMainContainer(normalizedData: NodeData): Promise<FrameNode 
   return mainFrame;
 }
 
-async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode | RectangleNode | null> {
+async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parentData?: NodeData): Promise<FrameNode | RectangleNode | null> {
   const nodeContext = `${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}"`;
   
   const newNode = await safeExecute(async () => {
@@ -137,6 +138,11 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode): Promi
   }
   
   errorReporter.incrementNodesCreated();
+  
+  // Queue sizing constraints command if we have parent context (highest priority)
+  if (newNode.type === 'FRAME' && parentData) {
+    commandQueue.enqueue(new SizingConstraintsCommand(newNode as FrameNode, data, parentData));
+  }
   
   // Queue positioning command if node needs absolute positioning
   if (newNode.type === 'FRAME' && data.isPositioned && data.positioningContext === 'absolute') {
@@ -165,7 +171,7 @@ async function processChildren(parentNode: FrameNode, parentData: NodeData): Pro
   if (!parentData.children) return;
   
   for (const child of parentData.children) {
-    await drawNode(child, parentNode);
+    await drawNode(child, parentNode, parentData);
   }
 }
 

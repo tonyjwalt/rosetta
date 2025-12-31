@@ -26,7 +26,6 @@ import { convertUnits } from './units';
 import { resolveLayoutConflicts, normalizePositioning, handleOverflow, applyLayoutDefaults } from './layout';
 import { collapseMargins, mergeAdjacentTextNodes, processPseudoElements, optimizeImages, normalizeNode, generateLayerNames, optimizeLayout } from './optimization';
 import { applyTypographyDefaults, applyBorderDefaults } from './css-conversion';
-import { validateSizingConstraints } from '../post-processor';
 
 // === MAIN FUNCTION ===
 
@@ -108,7 +107,7 @@ function optimizeDataStructure(data: NodeData): NodeData {
 
 function finalizeProcessing(data: NodeData): NodeData {
   let processed = cleanupDefaults(data); // Remove properties that match default values
-  validateSizingConstraints(processed); // Check for HUG/FILL conflicts, fix deadlocks
+  // Sizing constraints are now handled by SizingConstraintsCommand during node creation
   processed = removeUndefinedPropertiesRecursively(processed); // Strip undefined values
   writeDebugOutput(processed); // Log final structure to console for debugging
   return processed;
