@@ -7,7 +7,8 @@ const { preprocessData } = require('../src/preprocessor/index.ts');
 const fs = require('fs');
 const path = require('path');
 
-const sampleFile = process.env.SAMPLE_FILE === 'simple' ? 'sample-capture-simple.json' : 'sample-capture.json';
+// Always use current-sample.json as working file
+const sampleFile = process.env.SAMPLE_FILE === 'simple' ? 'archive/original-sample-capture-simple.json' : 'current-sample.json';
 const sampleInput = require(`../debug/${sampleFile}`);
 
 console.log(`Running preprocessor with ${sampleFile}...`);
@@ -15,14 +16,11 @@ console.log(`Running preprocessor with ${sampleFile}...`);
 // Generate current output
 const result = preprocessData(sampleInput);
 
-// Write to debug directory with timestamp
+// Always write to current-sample-processed.json (overwrite)
 const debugDir = path.join(__dirname, '..', 'debug');
-const now = new Date();
-const date = now.toISOString().split('T')[0];
-const time = now.toTimeString().split(' ')[0].replace(/:/g, '-').slice(0, 5); // HH-MM
-const suffix = process.env.SAMPLE_FILE === 'simple' ? '-simple' : '';
-const filename = `preprocessed${suffix}-${date}-${time}.json`;
+const outputFile = process.env.SAMPLE_FILE === 'simple' ? 'current-sample-simple-processed.json' : 'current-sample-processed.json';
 
-fs.writeFileSync(path.join(debugDir, filename), JSON.stringify(result, null, 2));
+fs.writeFileSync(path.join(debugDir, outputFile), JSON.stringify(result, null, 2));
 
-console.log(`✅ Debug output written to: debug/${filename}`);
+console.log(`✅ Debug output written to: debug/${outputFile}`);
+console.log('💡 To archive this sample: npm run debug:archive <descriptive-name>');

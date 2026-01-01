@@ -204,10 +204,35 @@
 
 ### Development Commands
 ```bash
-npm run build    # Build with Rollup
+# Build Commands
+npm run build    # Production build (no debug data)
+npm run build:dev # Development build (includes debug data)
 npm run watch    # Rollup watch mode
-npm run test     # Run Jest tests
 npm run lint     # ESLint
+
+# Testing Commands
+npm run test     # Run all unit tests
+npm run test:coverage # Run tests with coverage report
+npm run test:watch    # Run tests in watch mode
+
+# Granular Snapshot Testing
+npm run test:layout    # Layout snapshots (sizing, positioning, flexbox, grid)
+npm run test:visual    # Visual snapshots (colors, fonts, borders, styling)
+npm run test:structure # Structure snapshots (DOM hierarchy, text content)
+npm run test:snapshots # All snapshot types
+
+# Snapshot Updates (use with caution)
+npm run test:layout:update    # ⚠️ High scrutiny - likely regression
+npm run test:visual:update    # ✅ Expected when adding CSS properties
+npm run test:structure:update # 🔍 Moderate review needed
+npm run test:snapshots:update # Update all snapshot types
+
+# Debug Commands
+npm run debug:capture     # Capture and preprocess current debug sample
+npm run debug:preprocessor # Same as debug:capture (alias)
+npm run debug:archive <name> # Archive current files with descriptive name
+npm run debug:clean       # Clean current debug working files
+npm run debug:preprocessor:simple # Use simple debug sample
 ```
 
 ### File Structure
@@ -258,9 +283,20 @@ json-to-layers/
 
 ### Testing New Features
 ```bash
+# General Testing
 npm run test -- --watch          # Watch mode
 npm run test -- --coverage       # Coverage report
 npm run test -- utils.test.ts    # Specific test file
+
+# Granular Snapshot Testing Strategy
+npm run test:layout              # Test layout algorithm changes
+npm run test:visual              # Test visual property additions
+npm run test:structure           # Test DOM hierarchy changes
+
+# Snapshot Update Decision Matrix
+# Layout snapshots fail: 🚨 Stop and investigate - likely regression
+# Visual snapshots fail: ✅ Expected when adding CSS properties  
+# Structure snapshots fail: 🔍 Review DOM/hierarchy changes
 ```
 
 ### Debugging Build Issues

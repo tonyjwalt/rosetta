@@ -3,7 +3,7 @@ const replace = require('@rollup/plugin-replace');
 const { readFileSync } = require('fs');
 
 // Read sample data for debug injection
-const sampleFile = process.env.SAMPLE_FILE === 'simple' ? 'sample-capture-simple.json' : 'sample-capture.json';
+const sampleFile = process.env.SAMPLE_FILE === 'simple' ? 'archive/original-sample-capture-simple.json' : 'current-sample.json';
 const sampleData = readFileSync(`./debug/${sampleFile}`, 'utf8');
 const isDevelopment = process.env.NODE_ENV === 'development';
 

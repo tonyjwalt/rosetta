@@ -1,0 +1,962 @@
+{
+  "nodeId": "node-1",
+  "type": "DIV",
+  "name": "DIV",
+  "textAlign": "start",
+  "textAlignFigma": "LEFT",
+  "children": [
+    {
+      "nodeId": "node-2",
+      "type": "DIV",
+      "name": "Background",
+      "textAlign": "start",
+      "textAlignFigma": "LEFT",
+      "children": [
+        {
+          "type": "NAV_WRAPPER",
+          "name": "Wrapper",
+          "children": [
+            {
+              "nodeId": "node-3",
+              "type": "NAV",
+              "name": "Background",
+              "textAlign": "start",
+              "textAlignFigma": "LEFT",
+              "children": [
+                {
+                  "type": "A_WRAPPER",
+                  "name": "Wrapper",
+                  "children": [
+                    {
+                      "nodeId": "node-4",
+                      "type": "A",
+                      "name": "Pseudo Test",
+                      "text": "Pseudo Test",
+                      "textAlign": "start",
+                      "textAlignFigma": "LEFT",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "nodeId": "node-5",
+                  "type": "A",
+                  "name": "Full App",
+                  "text": "Full App",
+                  "textAlign": "start",
+                  "textAlignFigma": "LEFT",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodeId": "node-6",
+          "type": "DIV",
+          "name": "Background",
+          "textAlign": "start",
+          "textAlignFigma": "LEFT",
+          "children": [
+            {
+              "type": "H1_WRAPPER",
+              "name": "Wrapper",
+              "children": [
+                {
+                  "nodeId": "node-7",
+                  "type": "H1",
+                  "name": "Design System Test V...",
+                  "text": "Design System Test Views",
+                  "textAlign": "start",
+                  "textAlignFigma": "LEFT",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "P_WRAPPER",
+              "name": "Wrapper",
+              "children": [
+                {
+                  "nodeId": "node-8",
+                  "type": "P",
+                  "name": "Testing code-to-Figm...",
+                  "text": "Testing code-to-Figma workflow with various components and layouts",
+                  "textAlign": "start",
+                  "textAlignFigma": "LEFT",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "nodeId": "node-9",
+              "type": "DIV",
+              "name": "Background",
+              "textAlign": "start",
+              "textAlignFigma": "LEFT",
+              "children": [
+                {
+                  "nodeId": "node-10",
+                  "type": "H3",
+                  "name": "Button Variants",
+                  "text": "Button Variants",
+                  "textAlign": "start",
+                  "textAlignFigma": "LEFT",
+                  "children": []
+                },
+                {
+                  "type": "DIV_WRAPPER",
+                  "name": "Wrapper",
+                  "children": [
+                    {
+                      "nodeId": "node-11",
+                      "type": "DIV",
+                      "name": "Row Container",
+                      "textAlign": "start",
+                      "textAlignFigma": "LEFT",
+                      "children": [
+                        {
+                          "nodeId": "node-12",
+                          "type": "BUTTON",
+                          "name": "Small Primary",
+                          "text": "Small Primary",
+                          "textAlign": "center",
+                          "textAlignFigma": "CENTER",
+                          "children": []
+                        },
+                        {
+                          "nodeId": "node-13",
+                          "type": "BUTTON",
+                          "name": "Medium Primary",
+                          "text": "Medium Primary",
+                          "textAlign": "center",
+                          "textAlignFigma": "CENTER",
+                          "children": []
+                        },
+                        {
+                          "nodeId": "node-14",
+                          "type": "BUTTON",
+                          "name": "Large Primary",
+                          "text": "Large Primary",
+                          "textAlign": "center",
+                          "textAlignFigma": "CENTER",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "DIV_WRAPPER",
+                  "name": "Wrapper",
+                  "children": [
+                    {
+                      "nodeId": "node-15",
+                      "type": "DIV",
+                      "name": "Row Container",
+                      "textAlign": "start",
+                      "textAlignFigma": "LEFT",
+                      "children": [
+                        {
+                          "nodeId": "node-16",
+                          "type": "BUTTON",
+                          "name": "Secondary",
+                          "text": "Secondary",
+                          "textAlign": "center",
+                          "textAlignFigma": "CENTER",
+                          "children": []
+                        },
+                        {
+                          "nodeId": "node-17",
+                          "type": "BUTTON",
+                          "name": "Danger",
+                          "text": "Danger",
+                          "textAlign": "center",
+                          "textAlignFigma": "CENTER",
+                          "children": []
+                        },
+                        {
+                          "nodeId": "node-18",
+                          "type": "BUTTON",
+                          "name": "Outline",
+                          "text": "Outline",
+                          "textAlign": "center",
+                          "textAlignFigma": "CENTER",
+                          "children": []
+                        },
+                        {
+                          "nodeId": "node-19",
+                          "type": "BUTTON",
+                          "name": "Disabled",
+                          "text": "Disabled",
+                          "textAlign": "center",
+                          "textAlignFigma": "CENTER",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "DIV_WRAPPER",
+              "name": "Wrapper",
+              "children": [
+                {
+                  "nodeId": "node-21",
+                  "type": "DIV",
+                  "name": "Background",
+                  "textAlign": "start",
+                  "textAlignFigma": "LEFT",
+                  "children": [
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-22",
+                          "type": "SECTION",
+                          "name": "SECTION",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "type": "H1_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-23",
+                                  "type": "H1",
+                                  "name": "Heading 1 - Font Wei...",
+                                  "text": "Heading 1 - Font Weight 700",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "H2_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-24",
+                                  "type": "H2",
+                                  "name": "Heading 2 - Font Wei...",
+                                  "text": "Heading 2 - Font Weight 600",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "P_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-25",
+                                  "type": "P",
+                                  "name": "Paragraph text with ...",
+                                  "text": "Paragraph text with line-height 1.5 and letter-spacing 0.5px",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "nodeId": "node-26",
+                              "type": "P",
+                              "name": "Text with underline ...",
+                              "text": "Text with underline decoration",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-27",
+                          "type": "SECTION",
+                          "name": "SECTION",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "type": "DIV_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-28",
+                                  "type": "DIV",
+                                  "name": "Row Container",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-29",
+                                      "type": "DIV",
+                                      "name": "Flex Item 1",
+                                      "text": "Flex Item 1",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER",
+                                      "children": []
+                                    },
+                                    {
+                                      "nodeId": "node-30",
+                                      "type": "DIV",
+                                      "name": "Flex Item 2",
+                                      "text": "Flex Item 2",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER",
+                                      "children": []
+                                    },
+                                    {
+                                      "nodeId": "node-31",
+                                      "type": "DIV",
+                                      "name": "Flex Item 3",
+                                      "text": "Flex Item 3",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "nodeId": "node-32",
+                              "type": "DIV",
+                              "name": "Column Container",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": [
+                                {
+                                  "nodeId": "node-33",
+                                  "type": "DIV",
+                                  "name": "Vertical Item 1",
+                                  "text": "Vertical Item 1",
+                                  "textAlign": "center",
+                                  "textAlignFigma": "CENTER",
+                                  "children": []
+                                },
+                                {
+                                  "nodeId": "node-34",
+                                  "type": "DIV",
+                                  "name": "Vertical Item 2",
+                                  "text": "Vertical Item 2",
+                                  "textAlign": "center",
+                                  "textAlignFigma": "CENTER",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-35",
+                          "type": "SECTION",
+                          "name": "Row Container",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "nodeId": "node-36",
+                              "type": "DIV",
+                              "name": "Solid Border",
+                              "text": "Solid Border",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            },
+                            {
+                              "nodeId": "node-37",
+                              "type": "DIV",
+                              "name": "Dashed Border",
+                              "text": "Dashed Border",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            },
+                            {
+                              "nodeId": "node-38",
+                              "type": "DIV",
+                              "name": "Box Shadow",
+                              "text": "Box Shadow",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            },
+                            {
+                              "nodeId": "node-39",
+                              "type": "DIV",
+                              "name": "Multiple Shadows",
+                              "text": "Multiple Shadows",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-41",
+                          "type": "DIV",
+                          "name": "Background",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "nodeId": "node-42",
+                              "type": "DIV",
+                              "name": "Absolute Position",
+                              "text": "Absolute Position",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            },
+                            {
+                              "nodeId": "node-43",
+                              "type": "DIV",
+                              "name": "Relative Position",
+                              "text": "Relative Position",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-44",
+                          "type": "SECTION",
+                          "name": "SECTION",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "type": "DIV_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-45",
+                                  "type": "DIV",
+                                  "name": "Margin Test",
+                                  "text": "Margin Test",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "DIV_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-46",
+                                  "type": "DIV",
+                                  "name": "Padding Test",
+                                  "text": "Padding Test",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "nodeId": "node-47",
+                              "type": "DIV",
+                              "name": "Background",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": [
+                                {
+                                  "type": "DIV_WRAPPER",
+                                  "name": "Wrapper",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-48",
+                                      "type": "DIV",
+                                      "name": "Nested Spacing",
+                                      "text": "Nested Spacing",
+                                      "textAlign": "start",
+                                      "textAlignFigma": "LEFT",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-49",
+                          "type": "SECTION",
+                          "name": "Row Container",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "nodeId": "node-50",
+                              "type": "DIV",
+                              "name": "Linear Gradient",
+                              "text": "Linear Gradient",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            },
+                            {
+                              "nodeId": "node-51",
+                              "type": "DIV",
+                              "name": "Radial Gradient",
+                              "text": "Radial Gradient",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            },
+                            {
+                              "nodeId": "node-52",
+                              "type": "DIV",
+                              "name": "Conic Gradient",
+                              "text": "Conic Gradient",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            },
+                            {
+                              "nodeId": "node-53",
+                              "type": "DIV",
+                              "name": "Opacity 0.7",
+                              "text": "Opacity 0.7",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-55",
+                          "type": "DIV",
+                          "name": "Grid Container",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "nodeId": "node-56",
+                              "type": "DIV",
+                              "name": "Background",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": [
+                                {
+                                  "type": "H3_WRAPPER",
+                                  "name": "Wrapper",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-57",
+                                      "type": "H3",
+                                      "name": "Card Title",
+                                      "text": "Card Title",
+                                      "textAlign": "start",
+                                      "textAlignFigma": "LEFT",
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "P_WRAPPER",
+                                  "name": "Wrapper",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-58",
+                                      "type": "P",
+                                      "name": "Card content with pa...",
+                                      "text": "Card content with padding and shadow",
+                                      "textAlign": "start",
+                                      "textAlignFigma": "LEFT",
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "nodeId": "node-59",
+                                  "type": "BUTTON",
+                                  "name": "Action",
+                                  "text": "Action",
+                                  "textAlign": "center",
+                                  "textAlignFigma": "CENTER",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "nodeId": "node-60",
+                              "type": "DIV",
+                              "name": "Background",
+                              "textAlign": "start",
+                              "textAlignFigma": "LEFT",
+                              "children": [
+                                {
+                                  "type": "H3_WRAPPER",
+                                  "name": "Wrapper",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-61",
+                                      "type": "H3",
+                                      "name": "Another Card",
+                                      "text": "Another Card",
+                                      "textAlign": "start",
+                                      "textAlignFigma": "LEFT",
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "P_WRAPPER",
+                                  "name": "Wrapper",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-62",
+                                      "type": "P",
+                                      "name": "More content to test...",
+                                      "text": "More content to test layout",
+                                      "textAlign": "start",
+                                      "textAlignFigma": "LEFT",
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "nodeId": "node-63",
+                                  "type": "BUTTON",
+                                  "name": "Action",
+                                  "text": "Action",
+                                  "textAlign": "center",
+                                  "textAlignFigma": "CENTER",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "DIV_WRAPPER",
+              "name": "Wrapper",
+              "children": [
+                {
+                  "nodeId": "node-65",
+                  "type": "DIV",
+                  "name": "Column Container",
+                  "textAlign": "start",
+                  "textAlignFigma": "LEFT",
+                  "children": [
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-66",
+                          "type": "SECTION",
+                          "name": "Background",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "type": "H2_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-67",
+                                  "type": "H2",
+                                  "name": "Pseudo Elements Test",
+                                  "text": "Pseudo Elements Test",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "DIV_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-68",
+                                  "type": "DIV",
+                                  "name": "This is a quote with...",
+                                  "text": "This is a quote with decorative quotation marks using ::before and ::after pseudo elements.",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-69",
+                                      "type": "PSEUDO_BEFORE",
+                                      "name": "\"",
+                                      "text": "\"",
+                                      "content": "\\\"",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER"
+                                    },
+                                    {
+                                      "nodeId": "node-70",
+                                      "type": "PSEUDO_AFTER",
+                                      "name": "\"",
+                                      "text": "\"",
+                                      "content": "\\\"",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "DIV_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-71",
+                                  "type": "DIV",
+                                  "name": "Notifications",
+                                  "text": "Notifications",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-72",
+                                      "type": "PSEUDO_AFTER",
+                                      "name": "3",
+                                      "text": "3",
+                                      "content": "3",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "H3_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-73",
+                                  "type": "H3",
+                                  "name": "Decorated Heading",
+                                  "text": "Decorated Heading",
+                                  "textAlign": "center",
+                                  "textAlignFigma": "CENTER",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "DIV_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-74",
+                                  "type": "DIV",
+                                  "name": "Hover me",
+                                  "text": "Hover me",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-75",
+                                      "type": "PSEUDO_AFTER",
+                                      "name": "Hover for more info",
+                                      "text": "Hover for more info",
+                                      "content": "Hover for more info",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "A_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-76",
+                                  "type": "A",
+                                  "name": "Click me",
+                                  "text": "Click me",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": [
+                                    {
+                                      "nodeId": "node-77",
+                                      "type": "PSEUDO_AFTER",
+                                      "name": "→",
+                                      "text": " →",
+                                      "content": " →",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SECTION_WRAPPER",
+                      "name": "Wrapper",
+                      "children": [
+                        {
+                          "nodeId": "node-78",
+                          "type": "SECTION",
+                          "name": "Background",
+                          "textAlign": "start",
+                          "textAlignFigma": "LEFT",
+                          "children": [
+                            {
+                              "type": "H2_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-79",
+                                  "type": "H2",
+                                  "name": "Images & Graphics Te...",
+                                  "text": "Images & Graphics Test",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "DIV_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-81",
+                                  "type": "IMAGE_RECTANGLE",
+                                  "name": "Test image (https://picsum.photos/300/200)",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "BACKGROUND_IMAGE_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-82",
+                                  "type": "BACKGROUND_IMAGE",
+                                  "name": "BACKGROUND_IMAGE",
+                                  "textAlign": "start",
+                                  "textAlignFigma": "LEFT",
+                                  "children": [
+                                    {
+                                      "type": "H3_WRAPPER",
+                                      "name": "Wrapper",
+                                      "children": [
+                                        {
+                                          "nodeId": "node-83",
+                                          "type": "H3",
+                                          "name": "Background Image Box",
+                                          "text": "Background Image Box",
+                                          "textAlign": "start",
+                                          "textAlignFigma": "LEFT",
+                                          "children": []
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "P_WRAPPER",
+                                      "name": "Wrapper",
+                                      "children": [
+                                        {
+                                          "nodeId": "node-84",
+                                          "type": "P",
+                                          "name": "Content over backgro...",
+                                          "text": "Content over background image",
+                                          "textAlign": "start",
+                                          "textAlignFigma": "LEFT",
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "DIV_WRAPPER",
+                              "name": "Wrapper",
+                              "children": [
+                                {
+                                  "nodeId": "node-86",
+                                  "type": "SVG",
+                                  "name": "SVG Element",
+                                  "textAlign": "center",
+                                  "textAlignFigma": "CENTER",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

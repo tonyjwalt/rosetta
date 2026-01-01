@@ -1,1 +1,6 @@
-*.json
+# Working files (always overwritten)
+current-*.json
+
+# Archive directory is tracked
+!archive/
+archive/*.json
