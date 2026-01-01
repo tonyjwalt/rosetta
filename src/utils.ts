@@ -713,11 +713,12 @@ export function debugNode(nodeId: string, stage: string, data: any, context?: st
 export function debugNodeFlow(nodeId: string, stages: { [stage: string]: any }): void {
   if (!debugTargets.has(nodeId)) return;
   
-  console.group(`🔄 Node Flow: ${nodeId}`);
-  for (const [stage, data] of Object.entries(stages)) {
-    console.log(`${stage}:`, data);
+  console.log(`🔄 Node Flow: ${nodeId}`);
+  for (const stage in stages) {
+    if (stages.hasOwnProperty(stage)) {
+      console.log(`  ${stage}:`, stages[stage]);
+    }
   }
-  console.groupEnd();
 }
 
 /**

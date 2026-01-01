@@ -23,7 +23,7 @@ import { PositioningCommand } from './commands/positioning-command';
 import { GridRowSizingCommand } from './commands/grid-row-sizing-command';
 import { FlexSizingCommand } from './commands/flex-sizing-command';
 import { SizingConstraintsCommand } from './commands/sizing-constraints-command';
-import { toNumber } from './utils';
+import { toNumber, clearDebugTargets } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
 // === MAIN FUNCTION ===
@@ -38,6 +38,9 @@ const commandQueue = new PostProcessingQueue();
  */
 export async function processData(rootData: NodeData): Promise<ProcessingResult> {
   const startTime = Date.now();
+  
+  // Clear any previous debug targets
+  clearDebugTargets();
   
   // Clear command queue from previous runs
   commandQueue.clear();
