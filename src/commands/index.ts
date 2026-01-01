@@ -67,7 +67,7 @@ export class PostProcessingQueue {
       try {
         // Check if command can execute
         if (command.canExecute && !command.canExecute()) {
-          console.warn(`Skipping command ${command.id}: ${command.getDescription()}`);
+          // Command chose not to execute - this is normal operation
           continue;
         }
         

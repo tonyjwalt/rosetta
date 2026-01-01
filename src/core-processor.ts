@@ -121,11 +121,17 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parent
   const newNode = await safeExecute(async () => {
     const node = await createNodeByType(data);
     
-    const styledNode = applyLayout(node as FrameNode, data);
-    const nodeWithText = await addTextNode(styledNode as FrameNode, data);
-    
-    parentNode.appendChild(nodeWithText);
-    return applyExternalLayout(nodeWithText as FrameNode, data);
+    // Only apply layout functions to FrameNode, not RectangleNode
+    if (node.type === 'FRAME') {
+      const styledNode = applyLayout(node as FrameNode, data);
+      const nodeWithText = await addTextNode(styledNode as FrameNode, data);
+      
+      parentNode.appendChild(nodeWithText);
+      return applyExternalLayout(nodeWithText as FrameNode, data);
+    } else {
+      parentNode.appendChild(node);
+      return node;
+    }
   }, 'figma-api', `Creating node: ${nodeContext}`);
   
   if (!newNode) {

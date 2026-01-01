@@ -117,10 +117,10 @@ export function applyLayoutDefaults(node: NodeData): void {
     layoutWrap: 'figmaLayoutWrap',
     itemSpacing: 'figmaItemSpacing',
     counterAxisSpacing: 'figmaCounterAxisSpacing',
-    layoutSizingVertical: 'figmaLayoutSizingVertical',
-    layoutSizingHorizontal: 'figmaLayoutSizingHorizontal',
-    layoutAlign: 'figmaLayoutAlign',
-    layoutGrow: 'figmaLayoutGrow'
+    figmaLayoutSizingVertical: 'figmaLayoutSizingVertical',
+    figmaLayoutSizingHorizontal: 'figmaLayoutSizingHorizontal',
+    figmaLayoutAlign: 'figmaLayoutAlign',
+    figmaLayoutGrow: 'figmaLayoutGrow'
   };
   
   // Apply properties based on layout config (including undefined to unset)

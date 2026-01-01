@@ -264,10 +264,10 @@ export function normalizeNode(node: NodeData): NodeData {
     wrapper.figmaLayoutWrap = layoutConfig.layoutWrap;
     wrapper.figmaItemSpacing = layoutConfig.itemSpacing;
     wrapper.figmaCounterAxisSpacing = layoutConfig.counterAxisSpacing;
-    wrapper.figmaLayoutSizingVertical = layoutConfig.layoutSizingVertical;
-    wrapper.figmaLayoutSizingHorizontal = layoutConfig.layoutSizingHorizontal;
-    wrapper.figmaLayoutAlign = layoutConfig.layoutAlign;
-    wrapper.figmaLayoutGrow = layoutConfig.layoutGrow;
+    wrapper.figmaLayoutSizingVertical = layoutConfig.figmaLayoutSizingVertical;
+    wrapper.figmaLayoutSizingHorizontal = layoutConfig.figmaLayoutSizingHorizontal;
+    wrapper.figmaLayoutAlign = layoutConfig.figmaLayoutAlign;
+    wrapper.figmaLayoutGrow = layoutConfig.figmaLayoutGrow;
     
     return wrapper;
   }

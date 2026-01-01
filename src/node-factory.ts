@@ -401,12 +401,22 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
   const parentHasAutoLayout = parent && parent.type === 'FRAME' && 
     (parent as FrameNode).layoutMode !== 'NONE';
   
+  // Debug logging for node-29
+  if (data.nodeId === 'node-29') {
+    console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: applyExternalLayout called`);
+    console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: parentHasAutoLayout=${parentHasAutoLayout}`);
+    console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: figmaLayoutSizingHorizontal=${data.figmaLayoutSizingHorizontal}`);
+  }
+  
   if (parentHasAutoLayout) {
     if (data.figmaLayoutSizingVertical) {
       frameNode.layoutSizingVertical = data.figmaLayoutSizingVertical;
     }
     if (data.figmaLayoutSizingHorizontal) {
       frameNode.layoutSizingHorizontal = data.figmaLayoutSizingHorizontal;
+      if (data.nodeId === 'node-29') {
+        console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: Set layoutSizingHorizontal to ${data.figmaLayoutSizingHorizontal}`);
+      }
     }
     if (data.figmaLayoutAlign) {
       frameNode.layoutAlign = data.figmaLayoutAlign;

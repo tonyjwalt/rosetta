@@ -14,10 +14,10 @@ import { NodeData } from './types';
 // === LAYOUT SIZING TYPES ===
 
 export interface FigmaLayoutSizing {
-  layoutSizingVertical?: 'HUG' | 'FILL';
-  layoutSizingHorizontal?: 'HUG' | 'FILL';
-  layoutAlign?: 'STRETCH';
-  layoutGrow?: number;
+  figmaLayoutSizingVertical?: 'HUG' | 'FILL';
+  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL';
+  figmaLayoutAlign?: 'STRETCH';
+  figmaLayoutGrow?: number;
 }
 
 export interface LayoutRule {
@@ -40,10 +40,10 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     primaryAxisSizingMode: 'AUTO', // Height hugs to content
     counterAxisSizingMode: 'FIXED', // Width uses explicit value
     getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      layoutSizingVertical: undefined, // Root never uses layout sizing (not a child)
-      layoutSizingHorizontal: undefined, // Root never uses layout sizing (not a child)
-      layoutAlign: undefined,
-      layoutGrow: undefined
+      figmaLayoutSizingVertical: undefined, // Root never uses layout sizing (not a child)
+      figmaLayoutSizingHorizontal: undefined, // Root never uses layout sizing (not a child)
+      figmaLayoutAlign: undefined,
+      figmaLayoutGrow: undefined
     })
   },
 
@@ -60,10 +60,10 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
         ['block', 'flex', 'inline-block'].indexOf(node.parentDisplay) !== -1;
       
       return {
-        layoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
-        layoutSizingVertical: 'HUG',
-        layoutAlign: undefined,
-        layoutGrow: undefined
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
       };
     }
   },
@@ -77,10 +77,10 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     counterAxisSizingMode: 'AUTO',
     layoutWrap: 'WRAP',
     getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      layoutSizingHorizontal: 'HUG',      // Size to content width
-      layoutSizingVertical: 'HUG',        // Size to content height
-      layoutAlign: undefined,
-      layoutGrow: undefined
+      figmaLayoutSizingHorizontal: 'HUG',      // Size to content width
+      figmaLayoutSizingVertical: 'HUG',        // Size to content height
+      figmaLayoutAlign: undefined,
+      figmaLayoutGrow: undefined
     })
   },
 
@@ -98,10 +98,10 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
         ['block', 'flex', 'inline-block'].indexOf(node.parentDisplay) !== -1;
       
       return {
-          layoutSizingVertical: hasFlexGrow ? undefined : 'HUG',           // Height: Hug content (unless flex-grow)
-          layoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : 'HUG',   // Width: Fill parent width
-          layoutAlign: hasFlexGrow ? 'STRETCH' : undefined,
-          layoutGrow: hasFlexGrow ? node.flexGrow : undefined
+          figmaLayoutSizingVertical: hasFlexGrow ? undefined : 'HUG',           // Height: Hug content (unless flex-grow)
+          figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : 'HUG',   // Width: Fill parent width
+          figmaLayoutAlign: hasFlexGrow ? 'STRETCH' : undefined,
+          figmaLayoutGrow: hasFlexGrow ? node.flexGrow : undefined
         };
     }
   },
@@ -119,10 +119,10 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
         ['block', 'flex', 'inline-block'].indexOf(node.parentDisplay) !== -1;
       
       return {
-        layoutSizingVertical: 'HUG',
-        layoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
-        layoutAlign: 'STRETCH',
-        layoutGrow: node.figmaGridLayoutGrow || 1
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutAlign: 'STRETCH',
+        figmaLayoutGrow: node.figmaGridLayoutGrow || 1
       };
     }
   },
@@ -137,10 +137,10 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     primaryAxisSizingMode: 'FIXED',
     counterAxisSizingMode: 'FIXED',
     getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      layoutSizingVertical: undefined,
-      layoutSizingHorizontal: undefined,
-      layoutAlign: undefined,
-      layoutGrow: undefined
+      figmaLayoutSizingVertical: undefined,
+      figmaLayoutSizingHorizontal: undefined,
+      figmaLayoutAlign: undefined,
+      figmaLayoutGrow: undefined
     })
   }
 };
@@ -156,24 +156,24 @@ function applyCSSizingOverrides(sizing: FigmaLayoutSizing, node: NodeData): Figm
   // Override horizontal sizing based on widthCSS
   if (node.widthCSS && node.widthCSS !== 'auto') {
     if (node.widthCSS === 'fit-content' || node.widthCSS === 'max-content' || node.widthCSS === 'min-content') {
-      result.layoutSizingHorizontal = 'HUG';
+      result.figmaLayoutSizingHorizontal = 'HUG';
     } else if (node.widthCSS === '100%') {
-      result.layoutSizingHorizontal = 'FILL';
+      result.figmaLayoutSizingHorizontal = 'FILL';
     } else {
       // Everything else: numeric values (150px, 10rem, 50%, calc(), etc.)
-      result.layoutSizingHorizontal = undefined; // Use FIXED sizing
+      result.figmaLayoutSizingHorizontal = undefined; // Use FIXED sizing
     }
   }
   
   // Override vertical sizing based on heightCSS
   if (node.heightCSS && node.heightCSS !== 'auto') {
     if (node.heightCSS === 'fit-content' || node.heightCSS === 'max-content' || node.heightCSS === 'min-content') {
-      result.layoutSizingVertical = 'HUG';
+      result.figmaLayoutSizingVertical = 'HUG';
     } else if (node.heightCSS === '100%') {
-      result.layoutSizingVertical = 'FILL';
+      result.figmaLayoutSizingVertical = 'FILL';
     } else {
       // Everything else: numeric values (150px, 10rem, 50%, calc(), etc.)
-      result.layoutSizingVertical = undefined; // Use FIXED sizing
+      result.figmaLayoutSizingVertical = undefined; // Use FIXED sizing
     }
   }
   
@@ -196,10 +196,10 @@ export function getLayoutRule(display: string, parentDisplay?: string): LayoutRu
         ...displayRule,
         // Override sizing to behave like root (no parent sizing)
         getSizing: (node: NodeData): FigmaLayoutSizing => ({
-          layoutSizingVertical: undefined, // Root never uses layout sizing
-          layoutSizingHorizontal: undefined, // Root never uses layout sizing
-          layoutAlign: undefined,
-          layoutGrow: undefined
+          figmaLayoutSizingVertical: undefined, // Root never uses layout sizing
+          figmaLayoutSizingHorizontal: undefined, // Root never uses layout sizing
+          figmaLayoutAlign: undefined,
+          figmaLayoutGrow: undefined
         })
       };
     }
@@ -216,6 +216,11 @@ export function getLayoutRule(display: string, parentDisplay?: string): LayoutRu
 function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): FigmaLayoutSizing {
   const result = { ...sizing };
   
+  // Debug logging for node-29
+  if (node.nodeId === 'node-29') {
+    console.log(`[FLEX DEBUG] Node ${node.nodeId}: parentDisplay=${node.parentDisplay}, flexGrow=${node.flexGrow}`);
+  }
+  
   // Flex child sizing overrides
   if (node.parentDisplay === 'flex') {
     const parentFlexDirection = node.parentFlexDirection || 'row';
@@ -223,27 +228,37 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
     const parentAlignItems = node.parentAlignItems || 'stretch';
     const isStretching = parentAlignItems === 'stretch' || parentAlignItems === 'normal';
     
+    if (node.nodeId === 'node-29') {
+      console.log(`[FLEX DEBUG] Node ${node.nodeId}: parentFlexDirection=${parentFlexDirection}, hasFlexGrow=${hasFlexGrow}`);
+    }
+    
     if (parentFlexDirection === 'column') {
       // Parent is VERTICAL: Main axis = height, Cross axis = width
-      result.layoutSizingVertical = hasFlexGrow ? undefined : 'HUG';  // Main axis: HUG unless flex-grow
-      result.layoutSizingHorizontal = isStretching ? undefined : 'HUG'; // Cross axis: stretch by default
-      result.layoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
-      result.layoutGrow = hasFlexGrow ? node.flexGrow : undefined;
+      result.figmaLayoutSizingVertical = hasFlexGrow ? 'FILL' : 'HUG';  // Main axis: FILL when flex-grow
+      result.figmaLayoutSizingHorizontal = isStretching ? undefined : 'HUG'; // Cross axis: stretch by default
+      result.figmaLayoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
+      result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;
+      if (node.nodeId === 'node-29') {
+        console.log(`[FLEX DEBUG] Node ${node.nodeId}: COLUMN - figmaLayoutSizingVertical=${result.figmaLayoutSizingVertical}`);
+      }
     } else {
       // Parent is HORIZONTAL: Main axis = width, Cross axis = height
-      result.layoutSizingHorizontal = hasFlexGrow ? undefined : 'HUG';  // Main axis: HUG unless flex-grow
-      result.layoutSizingVertical = parentAlignItems === 'stretch' ? undefined : 'HUG'; // Cross axis: stretch by default
-      result.layoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
-      result.layoutGrow = hasFlexGrow ? node.flexGrow : undefined;
+      result.figmaLayoutSizingHorizontal = hasFlexGrow ? 'FILL' : 'HUG';  // Main axis: FILL when flex-grow
+      result.figmaLayoutSizingVertical = parentAlignItems === 'stretch' ? undefined : 'HUG'; // Cross axis: stretch by default
+      result.figmaLayoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
+      result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;
+      if (node.nodeId === 'node-29') {
+        console.log(`[FLEX DEBUG] Node ${node.nodeId}: ROW - figmaLayoutSizingHorizontal=${result.figmaLayoutSizingHorizontal}`);
+      }
     }
   }
   
   // Grid child sizing overrides
   if (node.parentDisplay === 'grid') {
-    result.layoutSizingVertical = 'HUG';
-    result.layoutSizingHorizontal = 'FILL';
-    result.layoutAlign = 'STRETCH';             // Fill grid cell
-    result.layoutGrow = node.figmaGridLayoutGrow || 1;
+    result.figmaLayoutSizingVertical = 'HUG';
+    result.figmaLayoutSizingHorizontal = 'FILL';
+    result.figmaLayoutAlign = 'STRETCH';             // Fill grid cell
+    result.figmaLayoutGrow = node.figmaGridLayoutGrow || 1;
   }
   
   return result;
@@ -259,14 +274,23 @@ export function calculateLayoutConfig(node: NodeData): {
   layoutWrap?: 'WRAP' | 'NO_WRAP';
   itemSpacing: number;
   counterAxisSpacing: number;
-  layoutSizingVertical?: 'HUG' | 'FILL';
-  layoutSizingHorizontal?: 'HUG' | 'FILL';
-  layoutAlign?: 'STRETCH';
-  layoutGrow?: number;
+  figmaLayoutSizingVertical?: 'HUG' | 'FILL';
+  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL';
+  figmaLayoutAlign?: 'STRETCH';
+  figmaLayoutGrow?: number;
 } {
+  
+  // Debug logging for node-29
+  if (node.nodeId === 'node-29') {
+    console.log(`[LAYOUT DEBUG] Node ${node.nodeId}: Starting calculateLayoutConfig`);
+  }
   
   const rule = getLayoutRule(node.display || 'block', node.parentDisplay);
   const sizing = rule.getSizing(node);
+  
+  if (node.nodeId === 'node-29') {
+    console.log(`[LAYOUT DEBUG] Node ${node.nodeId}: Initial sizing from rule:`, sizing);
+  }
   
   // Override layoutMode for flex direction
   let layoutMode = rule.layoutMode;
@@ -288,8 +312,16 @@ export function calculateLayoutConfig(node: NodeData): {
   // Apply parent context sizing overrides (flex children, grid children)
   const contextSizing = applyParentContextSizing(sizing, node);
   
+  if (node.nodeId === 'node-29') {
+    console.log(`[LAYOUT DEBUG] Node ${node.nodeId}: After parent context sizing:`, contextSizing);
+  }
+  
   // Apply CSS sizing value overrides
   const finalSizing = applyCSSizingOverrides(contextSizing, node);
+  
+  if (node.nodeId === 'node-29') {
+    console.log(`[LAYOUT DEBUG] Node ${node.nodeId}: Final sizing:`, finalSizing);
+  }
   
   // Override axis sizing modes based on explicit CSS dimensions
   let primaryAxisSizingMode = rule.primaryAxisSizingMode;
@@ -297,12 +329,12 @@ export function calculateLayoutConfig(node: NodeData): {
   
   if (layoutMode === 'VERTICAL') {
     // Primary = height, Counter = width
-    if (finalSizing.layoutSizingVertical === undefined) primaryAxisSizingMode = 'FIXED';
-    if (finalSizing.layoutSizingHorizontal === undefined) counterAxisSizingMode = 'FIXED';
+    if (finalSizing.figmaLayoutSizingVertical === undefined) primaryAxisSizingMode = 'FIXED';
+    if (finalSizing.figmaLayoutSizingHorizontal === undefined) counterAxisSizingMode = 'FIXED';
   } else if (layoutMode === 'HORIZONTAL') {
     // Primary = width, Counter = height
-    if (finalSizing.layoutSizingHorizontal === undefined) primaryAxisSizingMode = 'FIXED';
-    if (finalSizing.layoutSizingVertical === undefined) counterAxisSizingMode = 'FIXED';
+    if (finalSizing.figmaLayoutSizingHorizontal === undefined) primaryAxisSizingMode = 'FIXED';
+    if (finalSizing.figmaLayoutSizingVertical === undefined) counterAxisSizingMode = 'FIXED';
   }
   
   return {
@@ -323,15 +355,15 @@ export function calculateLayoutConfig(node: NodeData): {
  */
 export function validateLayoutConfig(config: ReturnType<typeof calculateLayoutConfig>): boolean {
   // Can't have both layoutAlign and layoutSizing* set
-  if (config.layoutAlign === 'STRETCH') {
-    if (config.layoutSizingVertical || config.layoutSizingHorizontal) {
-      console.warn('Layout conflict: layoutAlign=STRETCH conflicts with layoutSizing*');
+  if (config.figmaLayoutAlign === 'STRETCH') {
+    if (config.figmaLayoutSizingVertical || config.figmaLayoutSizingHorizontal) {
+      console.warn('Layout conflict: figmaLayoutAlign=STRETCH conflicts with figmaLayoutSizing*');
       return false;
     }
   }
   
   // layoutGrow requires parent to be flex or grid
-  if (config.layoutGrow && config.layoutGrow > 0) {
+  if (config.figmaLayoutGrow && config.figmaLayoutGrow > 0) {
     // This will be validated at runtime when parent context is available
   }
   

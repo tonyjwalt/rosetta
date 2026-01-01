@@ -112,6 +112,11 @@ export class SizingConstraintsCommand implements Command {
     // Don't convert if content can wrap
     if (this.nodeData.flexWrap === 'wrap' || this.parentData.figmaLayoutWrap === 'WRAP') return false;
     
+    // Don't convert valid flex-grow scenarios - these should work with FILL sizing
+    if (this.parentData.display === 'flex' && this.nodeData.flexGrow && this.nodeData.flexGrow > 0) {
+      return false;
+    }
+    
     // Check for deadlock conditions based on actual layout properties
     const parentIsHugging = (
       (this.parentData.figmaLayoutMode === 'VERTICAL' && this.parentData.figmaPrimaryAxisSizingMode === 'AUTO') ||
