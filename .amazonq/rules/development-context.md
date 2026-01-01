@@ -72,6 +72,13 @@
 - **Automatic Warnings**: System automatically warns about large datasets (>500 nodes), deep nesting (>50 levels), slow operations (>5s)
 - **Console Output**: Performance metrics appear in browser DevTools console when running plugin
 
+#### Debugging Utilities
+- **Targeted Node Logging**: Use `setDebugTargets('node-72')` to focus console logs on specific problematic nodes
+- **Debug Functions**: `debugNode(nodeId, stage, data)`, `debugNodeFlow(nodeId, stages)`, `debugComparison(nodeId, property, expected, actual)`
+- **Target Management**: `setDebugTargets()` (replace), `addDebugTargets()` (add), `clearDebugTargets()` (clear all)
+- **Console Output**: Only logs for targeted nodes, prevents spam from processing hundreds of nodes
+- **Usage Pattern**: Set targets → Add debug calls in processing stages → Investigate with clean console output
+
 #### Command Pattern Post-Processing Architecture (Phase 2 Implementation)
 - **Command Pattern**: Operations queued during node creation, executed during post-processing
 - **Eliminates Traversal Bugs**: Commands capture exact node + data references, impossible to get wrong nodes

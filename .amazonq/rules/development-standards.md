@@ -41,7 +41,6 @@ This document defines the coding standards and workflow for this project. Use th
 ## 🔍 Debugging Protocol
 * **Investigation Before Implementation** - Always start debugging by adding targeted console logs to understand the exact problem before making code changes
 * **Scratchpad Alignment** - Update `.amazonq/context/scratchpad.md` with issue analysis, investigation plan, and evidence before implementing fixes
-* **Node-Specific Logging** - Focus console logs on the specific problematic node(s) to trace data flow through processing stages
 * **Evidence-Based Fixes** - Collect concrete data about what's happening vs what should happen before proposing solutions
 * **Minimal Targeted Changes** - After root cause analysis, implement the smallest possible fix that addresses the core issue
 
