@@ -35,12 +35,7 @@ export class SizingConstraintsCommand implements Command {
     // Only execute if we have parent context and potential conflicts
     const shouldExecute = !!(this.parentData && this.shouldConvertFillToHug());
     
-    // Debug logging for node-33
-    if (this.nodeData.nodeId === 'node-33') {
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: canExecute=${shouldExecute}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: parentData exists=${!!this.parentData}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: shouldConvertFillToHug=${this.shouldConvertFillToHug()}`);
-    }
+
     
     return shouldExecute;
   }
@@ -120,15 +115,7 @@ export class SizingConstraintsCommand implements Command {
   private shouldConvertFillToHug(): boolean {
     if (!this.parentData) return false;
 
-    // Debug logging for node-33
-    if (this.nodeData.nodeId === 'node-33') {
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: checking shouldConvertFillToHug`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: clipsContent=${this.nodeData.clipsContent}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: overflow=${this.nodeData.overflow}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: flexWrap=${this.nodeData.flexWrap}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: parent.display=${this.parentData.display}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: flexGrow=${this.nodeData.flexGrow}`);
-    }
+
 
     // Don't convert if clipping/scrolling is intentional
     if (this.nodeData.clipsContent || this.nodeData.overflow === 'scroll') return false;
@@ -140,9 +127,7 @@ export class SizingConstraintsCommand implements Command {
     if (this.parentData.display === 'flex' && this.nodeData.flexGrow && this.nodeData.flexGrow > 0) {
       // Only convert if parent would be smaller than child's content
       const lacksSpace = this.parentLacksSpaceForChild();
-      if (this.nodeData.nodeId === 'node-33') {
-        console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: parentLacksSpaceForChild=${lacksSpace}`);
-      }
+
       return lacksSpace;
     }
     
@@ -190,17 +175,7 @@ export class SizingConstraintsCommand implements Command {
     
     const lacksSpace = childAllocatedSpace < childMinSize;
     
-    // Debug logging for node-33
-    if (this.nodeData.nodeId === 'node-33') {
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: childMinSize=${childMinSize}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: parentHeight=${parentHeight}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: availableSpace=${availableSpace}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: flexGrowChildren=${flexGrowChildren.length}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: totalFlexGrow=${totalFlexGrow}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: childFlexGrow=${childFlexGrow}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: childAllocatedSpace=${childAllocatedSpace}`);
-      console.log(`[SIZING CONSTRAINTS DEBUG] Node ${this.nodeData.nodeId}: lacksSpace=${lacksSpace}`);
-    }
+
     
     return lacksSpace;
   }

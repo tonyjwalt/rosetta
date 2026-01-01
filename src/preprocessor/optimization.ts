@@ -412,27 +412,15 @@ function createMergedTextNode(nodes: NodeData[]): NodeData {
 
 function createPseudoNode(pseudo: any): NodeData {
   const node: NodeData = {
-    nodeId: pseudo.nodeId,
-    type: pseudo.type,
+    ...pseudo,
     text: pseudo.content === '\\"' ? '"' : pseudo.content,
-    color: pseudo.color,
-    fontSize: pseudo.fontSize,
-    fontFamily: pseudo.fontFamily,
-    fontWeight: pseudo.fontWeight,
-    backgroundColor: pseudo.backgroundColor,
-    borderRadius: pseudo.borderRadius || 0,
-    width: pseudo.width,
-    height: pseudo.height,
-    widthCSS: pseudo.widthCSS || 'auto',
-    heightCSS: pseudo.heightCSS || 'auto',
     display: pseudo.display || 'inline',
     position: pseudo.position || 'static',
     isPositioned: pseudo.position === 'absolute',
     positioningContext: pseudo.position || 'static',
-    top: pseudo.top,
-    left: pseudo.left,
-    right: pseudo.right,
-    bottom: pseudo.bottom,
+    widthCSS: pseudo.widthCSS || 'auto',
+    heightCSS: pseudo.heightCSS || 'auto',
+    borderRadius: pseudo.borderRadius || 0,
     x: 0,
     y: 0
   };

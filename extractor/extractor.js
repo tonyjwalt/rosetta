@@ -266,6 +266,12 @@ function extractStyles(element) {
       display: beforeStyle.display
     };
     
+    // Add flex properties if display is flex
+    if (beforeStyle.display === 'flex' || beforeStyle.display === 'inline-flex') {
+      pseudoElement.justifyContent = getPseudoElementCSSValue(element, 'before', 'justify-content') || beforeStyle.justifyContent;
+      pseudoElement.alignItems = getPseudoElementCSSValue(element, 'before', 'align-items') || beforeStyle.alignItems;
+    }
+    
     // Only add positioning properties if they were explicitly set in CSS
     const topValue = getPseudoElementCSSValue(element, 'before', 'top');
     if (topValue) pseudoElement.top = parseFloat(topValue);
@@ -302,6 +308,12 @@ function extractStyles(element) {
       position: afterStyle.position,
       display: afterStyle.display
     };
+    
+    // Add flex properties if display is flex
+    if (afterStyle.display === 'flex' || afterStyle.display === 'inline-flex') {
+      pseudoElement.justifyContent = getPseudoElementCSSValue(element, 'after', 'justify-content') || afterStyle.justifyContent;
+      pseudoElement.alignItems = getPseudoElementCSSValue(element, 'after', 'align-items') || afterStyle.alignItems;
+    }
     
     // Only add positioning properties if they were explicitly set in CSS
     const topValue = getPseudoElementCSSValue(element, 'after', 'top');

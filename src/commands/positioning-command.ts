@@ -107,8 +107,14 @@ export class PositioningCommand implements Command {
   private applyAbsolutePositioningSizing(
     constraints: { horizontal: string; vertical: string }
   ): void {
-    // Hug content unless constraints indicate stretching
-    this.figmaNode.layoutSizingHorizontal = constraints.horizontal === 'STRETCH' || constraints.horizontal === 'SCALE' ? 'FIXED' : 'HUG';
-    this.figmaNode.layoutSizingVertical = constraints.vertical === 'STRETCH' || constraints.vertical === 'SCALE' ? 'FIXED' : 'HUG';
+    const isContentBased = (value: string | undefined) => 
+      !value || value === 'auto' || value === 'fit-content' || 
+      value === 'max-content' || value === 'min-content';
+
+    this.figmaNode.layoutSizingHorizontal = 
+      isContentBased(this.nodeData.widthCSS) ? 'HUG' : 'FIXED';
+      
+    this.figmaNode.layoutSizingVertical = 
+      isContentBased(this.nodeData.heightCSS) ? 'HUG' : 'FIXED';
   }
 }
