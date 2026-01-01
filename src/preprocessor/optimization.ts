@@ -257,6 +257,9 @@ export function normalizeNode(node: NodeData): NodeData {
       children: [nodeWithoutMargin]
     };
     
+    // Inherit overflow behavior from wrapped element
+    wrapper.clipsContent = node.clipsContent;
+    
     const layoutConfig = calculateLayoutConfig(wrapper);
     wrapper.figmaLayoutMode = layoutConfig.layoutMode;
     wrapper.figmaPrimaryAxisSizingMode = layoutConfig.primaryAxisSizingMode;
@@ -417,6 +420,7 @@ function createPseudoNode(pseudo: any): NodeData {
     fontFamily: pseudo.fontFamily,
     fontWeight: pseudo.fontWeight,
     backgroundColor: pseudo.backgroundColor,
+    borderRadius: pseudo.borderRadius || 0,
     width: pseudo.width,
     height: pseudo.height,
     widthCSS: pseudo.widthCSS || 'auto',

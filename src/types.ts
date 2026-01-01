@@ -156,6 +156,7 @@ export interface NodeData {
   
   // Text properties
   text?: string;
+  content?: string; // For pseudo-elements converted to nodes
   color?: string;
   fontSize?: number | string;
   fontFamily?: string;
@@ -184,6 +185,7 @@ export interface PseudoElement {
   fontFamily?: string;
   fontWeight?: string;
   backgroundColor?: string;
+  borderRadius?: number;
   width?: number;
   height?: number;
   widthCSS?: string;

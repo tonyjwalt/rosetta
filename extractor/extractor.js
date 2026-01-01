@@ -261,6 +261,7 @@ function extractStyles(element) {
       height: parseFloat(beforeStyle.height) || 0,
       widthCSS: getPseudoElementCSSValue(element, 'before', 'width') || 'auto',
       heightCSS: getPseudoElementCSSValue(element, 'before', 'height') || 'auto',
+      borderRadius: parseFloat(beforeStyle.borderRadius) || 0,
       position: beforeStyle.position,
       display: beforeStyle.display
     };
@@ -297,6 +298,7 @@ function extractStyles(element) {
       height: parseFloat(afterStyle.height) || 0,
       widthCSS: getPseudoElementCSSValue(element, 'after', 'width') || 'auto',
       heightCSS: getPseudoElementCSSValue(element, 'after', 'height') || 'auto',
+      borderRadius: parseFloat(afterStyle.borderRadius) || 0,
       position: afterStyle.position,
       display: afterStyle.display
     };

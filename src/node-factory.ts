@@ -375,6 +375,11 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     textNode.textAlignVertical = "CENTER";
     textNode.textAutoResize = data.figmaLayoutSizingHorizontal === 'FILL' ? "HEIGHT" : "WIDTH_AND_HEIGHT";
     
+    // Debug logging for text auto-resize
+    if (data.nodeId === 'node-33') {
+      console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: Text auto-resize set to ${data.figmaLayoutSizingHorizontal === 'FILL' ? "HEIGHT" : "WIDTH_AND_HEIGHT"}`);
+    }
+    
     // Text decoration - use preprocessed Figma format
     if (data.textDecorationFigma) {
       textNode.textDecoration = data.textDecorationFigma;
@@ -386,6 +391,9 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   // Set text node layout sizing when parent has auto-layout
   if (frame.layoutMode !== 'NONE' && data.figmaLayoutSizingHorizontal === 'FILL') {
     textNode.layoutSizingHorizontal = 'FILL';
+    if (data.nodeId === 'node-33') {
+      console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: Text node layoutSizingHorizontal set to FILL`);
+    }
   }
 
   return frame;
@@ -401,20 +409,17 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
   const parentHasAutoLayout = parent && parent.type === 'FRAME' && 
     (parent as FrameNode).layoutMode !== 'NONE';
   
-  // Debug logging for node-29
-  if (data.nodeId === 'node-29') {
-    console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: applyExternalLayout called`);
-    console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: parentHasAutoLayout=${parentHasAutoLayout}`);
-    console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: figmaLayoutSizingHorizontal=${data.figmaLayoutSizingHorizontal}`);
-  }
-  
+
   if (parentHasAutoLayout) {
     if (data.figmaLayoutSizingVertical) {
       frameNode.layoutSizingVertical = data.figmaLayoutSizingVertical;
+      if (data.nodeId === 'node-33') {
+        console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: Set layoutSizingVertical to ${data.figmaLayoutSizingVertical}`);
+      }
     }
     if (data.figmaLayoutSizingHorizontal) {
       frameNode.layoutSizingHorizontal = data.figmaLayoutSizingHorizontal;
-      if (data.nodeId === 'node-29') {
+      if (data.nodeId === 'node-33') {
         console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: Set layoutSizingHorizontal to ${data.figmaLayoutSizingHorizontal}`);
       }
     }
@@ -423,6 +428,9 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
     }
     if (data.figmaLayoutGrow) {
       frameNode.layoutGrow = data.figmaLayoutGrow;
+      if (data.nodeId === 'node-33') {
+        console.log(`[NODE FACTORY DEBUG] Node ${data.nodeId}: Set layoutGrow to ${data.figmaLayoutGrow}`);
+      }
     }
   }
   

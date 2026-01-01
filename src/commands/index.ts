@@ -187,10 +187,10 @@ export const CommandType = {
  * Command priorities - lower numbers execute first
  */
 export const CommandPriority = {
-  SIZING_CONSTRAINTS: 10,  // Must run first to resolve deadlocks
-  GRID_ROW_SIZING: 20,     // Grid structure fixes
-  FLEX_SIZING: 30,         // Flex container adjustments  
-  POSITIONING: 40          // Absolute positioning last
+  SIZING_CONSTRAINTS: 10,      // Must run first to resolve deadlocks
+  GRID_ROW_SIZING: 20,         // Grid structure fixes
+  FLEX_SIZING: 30,             // Flex container adjustments  
+  POSITIONING: 40              // Absolute positioning
 } as const;
 
 /**

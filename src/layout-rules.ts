@@ -216,8 +216,8 @@ export function getLayoutRule(display: string, parentDisplay?: string): LayoutRu
 function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): FigmaLayoutSizing {
   const result = { ...sizing };
   
-  // Debug logging for node-29
-  if (node.nodeId === 'node-29') {
+  // Debug logging for node-33 (can be removed after testing)
+  if (node.nodeId === 'node-33') {
     console.log(`[FLEX DEBUG] Node ${node.nodeId}: parentDisplay=${node.parentDisplay}, flexGrow=${node.flexGrow}`);
   }
   
@@ -228,27 +228,27 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
     const parentAlignItems = node.parentAlignItems || 'stretch';
     const isStretching = parentAlignItems === 'stretch' || parentAlignItems === 'normal';
     
-    if (node.nodeId === 'node-29') {
+    if (node.nodeId === 'node-33') {
       console.log(`[FLEX DEBUG] Node ${node.nodeId}: parentFlexDirection=${parentFlexDirection}, hasFlexGrow=${hasFlexGrow}`);
     }
     
     if (parentFlexDirection === 'column') {
       // Parent is VERTICAL: Main axis = height, Cross axis = width
-      result.figmaLayoutSizingVertical = hasFlexGrow ? 'FILL' : 'HUG';  // Main axis: FILL when flex-grow
+      result.figmaLayoutSizingVertical = 'HUG';  // Always HUG for content-driven sizing
       result.figmaLayoutSizingHorizontal = isStretching ? undefined : 'HUG'; // Cross axis: stretch by default
       result.figmaLayoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
-      result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;
-      if (node.nodeId === 'node-29') {
-        console.log(`[FLEX DEBUG] Node ${node.nodeId}: COLUMN - figmaLayoutSizingVertical=${result.figmaLayoutSizingVertical}`);
+      result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;  // Use layoutGrow for flex-grow
+      if (node.nodeId === 'node-33') {
+        console.log(`[FLEX DEBUG] Node ${node.nodeId}: COLUMN - figmaLayoutSizingVertical=${result.figmaLayoutSizingVertical}, figmaLayoutGrow=${result.figmaLayoutGrow}`);
       }
     } else {
       // Parent is HORIZONTAL: Main axis = width, Cross axis = height
-      result.figmaLayoutSizingHorizontal = hasFlexGrow ? 'FILL' : 'HUG';  // Main axis: FILL when flex-grow
+      result.figmaLayoutSizingHorizontal = 'HUG';  // Always HUG for content-driven sizing
       result.figmaLayoutSizingVertical = parentAlignItems === 'stretch' ? undefined : 'HUG'; // Cross axis: stretch by default
       result.figmaLayoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
-      result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;
-      if (node.nodeId === 'node-29') {
-        console.log(`[FLEX DEBUG] Node ${node.nodeId}: ROW - figmaLayoutSizingHorizontal=${result.figmaLayoutSizingHorizontal}`);
+      result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;  // Use layoutGrow for flex-grow
+      if (node.nodeId === 'node-33') {
+        console.log(`[FLEX DEBUG] Node ${node.nodeId}: ROW - figmaLayoutSizingHorizontal=${result.figmaLayoutSizingHorizontal}, figmaLayoutGrow=${result.figmaLayoutGrow}`);
       }
     }
   }
@@ -280,15 +280,15 @@ export function calculateLayoutConfig(node: NodeData): {
   figmaLayoutGrow?: number;
 } {
   
-  // Debug logging for node-29
-  if (node.nodeId === 'node-29') {
+  // Debug logging for node-33
+  if (node.nodeId === 'node-33') {
     console.log(`[LAYOUT DEBUG] Node ${node.nodeId}: Starting calculateLayoutConfig`);
   }
   
   const rule = getLayoutRule(node.display || 'block', node.parentDisplay);
   const sizing = rule.getSizing(node);
   
-  if (node.nodeId === 'node-29') {
+  if (node.nodeId === 'node-33') {
     console.log(`[LAYOUT DEBUG] Node ${node.nodeId}: Initial sizing from rule:`, sizing);
   }
   
@@ -312,14 +312,14 @@ export function calculateLayoutConfig(node: NodeData): {
   // Apply parent context sizing overrides (flex children, grid children)
   const contextSizing = applyParentContextSizing(sizing, node);
   
-  if (node.nodeId === 'node-29') {
+  if (node.nodeId === 'node-33') {
     console.log(`[LAYOUT DEBUG] Node ${node.nodeId}: After parent context sizing:`, contextSizing);
   }
   
   // Apply CSS sizing value overrides
   const finalSizing = applyCSSizingOverrides(contextSizing, node);
   
-  if (node.nodeId === 'node-29') {
+  if (node.nodeId === 'node-33') {
     console.log(`[LAYOUT DEBUG] Node ${node.nodeId}: Final sizing:`, finalSizing);
   }
   

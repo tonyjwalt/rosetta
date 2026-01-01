@@ -11,8 +11,8 @@ describe('CSS Sizing Overrides', () => {
     
     const config = calculateLayoutConfig(node);
     
-    expect(config.layoutSizingHorizontal).toBe('HUG');
-    expect(config.layoutSizingVertical).toBe('HUG');
+    expect(config.figmaLayoutSizingHorizontal).toBe('HUG');
+    expect(config.figmaLayoutSizingVertical).toBe('HUG');
   });
   
   test('max-content overrides to HUG', () => {
@@ -25,8 +25,8 @@ describe('CSS Sizing Overrides', () => {
     
     const config = calculateLayoutConfig(node);
     
-    expect(config.layoutSizingHorizontal).toBe('HUG');
-    expect(config.layoutSizingVertical).toBe('HUG');
+    expect(config.figmaLayoutSizingHorizontal).toBe('HUG');
+    expect(config.figmaLayoutSizingVertical).toBe('HUG');
   });
   
   test('100% overrides to FILL', () => {
@@ -39,8 +39,8 @@ describe('CSS Sizing Overrides', () => {
     
     const config = calculateLayoutConfig(node);
     
-    expect(config.layoutSizingHorizontal).toBe('FILL');
-    expect(config.layoutSizingVertical).toBe('FILL');
+    expect(config.figmaLayoutSizingHorizontal).toBe('FILL');
+    expect(config.figmaLayoutSizingVertical).toBe('FILL');
   });
   
   test('auto preserves display defaults', () => {
@@ -54,7 +54,7 @@ describe('CSS Sizing Overrides', () => {
     const config = calculateLayoutConfig(node);
     
     // Should preserve block defaults: FILL horizontal, HUG vertical
-    expect(config.layoutSizingHorizontal).toBe('FILL');
-    expect(config.layoutSizingVertical).toBe('HUG');
+    expect(config.figmaLayoutSizingHorizontal).toBe('FILL');
+    expect(config.figmaLayoutSizingVertical).toBe('HUG');
   });
 });

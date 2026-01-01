@@ -8,6 +8,10 @@ A Figma plugin that converts JSON data representing DOM elements into Figma laye
 - **Smart Sizing**: Automatic HUG/FILL sizing with conflict resolution
 - **CSS Grid Auto-fit**: Proper 2x1 vs 2x2 grid layouts for responsive designs
 
+## Known Limitations
+
+- **Flex Item Crushing**: Flex items with `flex-grow` may appear crushed (smaller than their content) in constrained containers due to Figma API layout recalculation limitations. This matches CSS `flex-shrink` behavior where items can shrink below their content size when space is insufficient. Users can manually adjust these items in Figma if needed.
+
 ## Project Structure
 
 ```

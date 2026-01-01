@@ -34,6 +34,13 @@ This document outlines known limitations of the JSON to Layers Figma plugin due 
 
 ## Layout Limitations
 
+**Flex Item Crushing:**
+- ❌ Flex items with `flex-grow` may appear crushed (smaller than their content) in constrained containers
+- **Root Cause**: Figma API limitation where auto-layout parents don't recalculate when children have minimum size constraints
+- **Technical Details**: Items get correct `layoutSizingVertical: HUG` + `layoutGrow: 1` but parent containers don't resize to accommodate content needs
+- **Matches CSS Behavior**: `flex-shrink: 1` allows items to shrink below content size when space is insufficient
+- **Workaround**: Users can manually adjust crushed items in Figma by changing sizing or adjusting parent container
+
 **CSS Grid:**
 - ❌ CSS Grid layout support (not yet implemented)
 - ✅ Flexbox layouts fully supported
