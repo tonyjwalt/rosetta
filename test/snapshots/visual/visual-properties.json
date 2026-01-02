@@ -962,7 +962,26 @@
                                   "fontFamily": "Inter, sans-serif",
                                   "fontWeight": "600",
                                   "fontStyle": "normal",
-                                  "children": []
+                                  "children": [
+                                    {
+                                      "nodeId": "node-74",
+                                      "backgroundColor": "rgb(0, 122, 255)",
+                                      "color": "rgb(0, 0, 0)",
+                                      "borderRadius": 0,
+                                      "fontSize": 24,
+                                      "fontFamily": "Inter, sans-serif",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "nodeId": "node-75",
+                                      "backgroundColor": "rgb(0, 122, 255)",
+                                      "color": "rgb(0, 0, 0)",
+                                      "borderRadius": 0,
+                                      "fontSize": 24,
+                                      "fontFamily": "Inter, sans-serif",
+                                      "fontWeight": "600"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -970,7 +989,7 @@
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "children": [
                                 {
-                                  "nodeId": "node-74",
+                                  "nodeId": "node-76",
                                   "backgroundColor": "rgb(52, 199, 89)",
                                   "color": "rgb(255, 255, 255)",
                                   "borderRadius": 4,
@@ -980,7 +999,7 @@
                                   "fontStyle": "normal",
                                   "children": [
                                     {
-                                      "nodeId": "node-75",
+                                      "nodeId": "node-77",
                                       "backgroundColor": "rgb(26, 26, 26)",
                                       "color": "rgb(255, 255, 255)",
                                       "borderRadius": 4,
@@ -996,7 +1015,7 @@
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "children": [
                                 {
-                                  "nodeId": "node-76",
+                                  "nodeId": "node-78",
                                   "backgroundColor": "rgb(255, 255, 255)",
                                   "color": "rgb(0, 122, 255)",
                                   "borderColor": "rgb(0, 122, 255)",
@@ -1009,7 +1028,7 @@
                                   "fontStyle": "normal",
                                   "children": [
                                     {
-                                      "nodeId": "node-77",
+                                      "nodeId": "node-79",
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
                                       "color": "rgb(0, 122, 255)",
                                       "borderRadius": 0,
@@ -1029,7 +1048,7 @@
                       "backgroundColor": "rgba(0, 0, 0, 0)",
                       "children": [
                         {
-                          "nodeId": "node-78",
+                          "nodeId": "node-80",
                           "backgroundColor": "rgb(255, 255, 255)",
                           "color": "#000000",
                           "borderRadius": 12,
@@ -1042,7 +1061,7 @@
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "children": [
                                 {
-                                  "nodeId": "node-79",
+                                  "nodeId": "node-81",
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
                                   "color": "rgb(0, 0, 0)",
                                   "borderRadius": 0,
@@ -1058,7 +1077,7 @@
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "children": [
                                 {
-                                  "nodeId": "node-81",
+                                  "nodeId": "node-83",
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
                                   "color": "#000000",
                                   "borderRadius": 8,
@@ -1075,7 +1094,7 @@
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "children": [
                                 {
-                                  "nodeId": "node-82",
+                                  "nodeId": "node-84",
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
                                   "color": "#000000",
                                   "borderRadius": 12,
@@ -1090,7 +1109,7 @@
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
                                       "children": [
                                         {
-                                          "nodeId": "node-83",
+                                          "nodeId": "node-85",
                                           "backgroundColor": "rgba(0, 0, 0, 0)",
                                           "color": "rgb(255, 255, 255)",
                                           "borderRadius": 0,
@@ -1107,7 +1126,7 @@
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
                                       "children": [
                                         {
-                                          "nodeId": "node-84",
+                                          "nodeId": "node-86",
                                           "backgroundColor": "rgba(0, 0, 0, 0)",
                                           "color": "rgb(255, 255, 255)",
                                           "borderRadius": 0,
@@ -1128,7 +1147,7 @@
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "children": [
                                 {
-                                  "nodeId": "node-86",
+                                  "nodeId": "node-88",
                                   "backgroundColor": "rgb(243, 243, 255)",
                                   "color": "#000000",
                                   "borderRadius": 0,

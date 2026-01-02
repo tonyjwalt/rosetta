@@ -789,7 +789,26 @@
                                   "text": "Decorated Heading",
                                   "textAlign": "center",
                                   "textAlignFigma": "CENTER",
-                                  "children": []
+                                  "children": [
+                                    {
+                                      "nodeId": "node-74",
+                                      "type": "PSEUDO_BEFORE",
+                                      "name": "Background",
+                                      "text": "",
+                                      "content": "",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER"
+                                    },
+                                    {
+                                      "nodeId": "node-75",
+                                      "type": "PSEUDO_AFTER",
+                                      "name": "Background",
+                                      "text": "",
+                                      "content": "",
+                                      "textAlign": "center",
+                                      "textAlignFigma": "CENTER"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -798,7 +817,7 @@
                               "name": "Wrapper",
                               "children": [
                                 {
-                                  "nodeId": "node-74",
+                                  "nodeId": "node-76",
                                   "type": "DIV",
                                   "name": "Hover me",
                                   "text": "Hover me",
@@ -806,7 +825,7 @@
                                   "textAlignFigma": "LEFT",
                                   "children": [
                                     {
-                                      "nodeId": "node-75",
+                                      "nodeId": "node-77",
                                       "type": "PSEUDO_AFTER",
                                       "name": "Hover for more info",
                                       "text": "Hover for more info",
@@ -823,7 +842,7 @@
                               "name": "Wrapper",
                               "children": [
                                 {
-                                  "nodeId": "node-76",
+                                  "nodeId": "node-78",
                                   "type": "A",
                                   "name": "Click me",
                                   "text": "Click me",
@@ -831,7 +850,7 @@
                                   "textAlignFigma": "LEFT",
                                   "children": [
                                     {
-                                      "nodeId": "node-77",
+                                      "nodeId": "node-79",
                                       "type": "PSEUDO_AFTER",
                                       "name": "→",
                                       "text": " →",
@@ -852,7 +871,7 @@
                       "name": "Wrapper",
                       "children": [
                         {
-                          "nodeId": "node-78",
+                          "nodeId": "node-80",
                           "type": "SECTION",
                           "name": "Background",
                           "textAlign": "start",
@@ -863,7 +882,7 @@
                               "name": "Wrapper",
                               "children": [
                                 {
-                                  "nodeId": "node-79",
+                                  "nodeId": "node-81",
                                   "type": "H2",
                                   "name": "Images & Graphics Te...",
                                   "text": "Images & Graphics Test",
@@ -878,7 +897,7 @@
                               "name": "Wrapper",
                               "children": [
                                 {
-                                  "nodeId": "node-81",
+                                  "nodeId": "node-83",
                                   "type": "IMAGE_RECTANGLE",
                                   "name": "Test image (https://picsum.photos/300/200)",
                                   "textAlign": "start",
@@ -892,7 +911,7 @@
                               "name": "Wrapper",
                               "children": [
                                 {
-                                  "nodeId": "node-82",
+                                  "nodeId": "node-84",
                                   "type": "BACKGROUND_IMAGE",
                                   "name": "BACKGROUND_IMAGE",
                                   "textAlign": "start",
@@ -903,7 +922,7 @@
                                       "name": "Wrapper",
                                       "children": [
                                         {
-                                          "nodeId": "node-83",
+                                          "nodeId": "node-85",
                                           "type": "H3",
                                           "name": "Background Image Box",
                                           "text": "Background Image Box",
@@ -918,7 +937,7 @@
                                       "name": "Wrapper",
                                       "children": [
                                         {
-                                          "nodeId": "node-84",
+                                          "nodeId": "node-86",
                                           "type": "P",
                                           "name": "Content over backgro...",
                                           "text": "Content over background image",
@@ -937,7 +956,7 @@
                               "name": "Wrapper",
                               "children": [
                                 {
-                                  "nodeId": "node-86",
+                                  "nodeId": "node-88",
                                   "type": "SVG",
                                   "name": "SVG Element",
                                   "textAlign": "center",

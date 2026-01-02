@@ -1,11 +1,34 @@
 import { NodeData, PseudoElement } from '../../src/types';
 
 /**
+ * Remove undefined properties from an object recursively
+ */
+function removeUndefinedProperties(obj: any): any {
+  if (obj === null || obj === undefined) return obj;
+  
+  if (Array.isArray(obj)) {
+    return obj.map(removeUndefinedProperties);
+  }
+  
+  if (typeof obj === 'object') {
+    const cleaned: any = {};
+    for (const key in obj) {
+      if (obj[key] !== undefined) {
+        cleaned[key] = removeUndefinedProperties(obj[key]);
+      }
+    }
+    return cleaned;
+  }
+  
+  return obj;
+}
+
+/**
  * Layout Snapshot - Captures sizing, positioning, and layout properties
  * Normalizes x/y to 0 to focus on layout logic rather than absolute positioning
  */
 export function createLayoutSnapshot(data: NodeData): any {
-  return {
+  const snapshot = {
     nodeId: data.nodeId,
     type: data.type,
     display: data.display,
@@ -48,13 +71,15 @@ export function createLayoutSnapshot(data: NodeData): any {
     
     children: data.children?.map(createLayoutSnapshot)
   };
+  
+  return removeUndefinedProperties(snapshot);
 }
 
 /**
  * Visual Snapshot - Captures colors, fonts, borders, and visual styling
  */
 export function createVisualSnapshot(data: NodeData): any {
-  return {
+  const snapshot = {
     nodeId: data.nodeId,
     
     // Background and colors
@@ -93,13 +118,15 @@ export function createVisualSnapshot(data: NodeData): any {
     
     children: data.children?.map(createVisualSnapshot)
   };
+  
+  return removeUndefinedProperties(snapshot);
 }
 
 /**
  * Structure Snapshot - Captures DOM hierarchy, text content, and pseudo-elements
  */
 export function createStructureSnapshot(data: NodeData): any {
-  return {
+  const snapshot = {
     nodeId: data.nodeId,
     type: data.type,
     name: data.name,
@@ -134,4 +161,6 @@ export function createStructureSnapshot(data: NodeData): any {
     
     children: data.children?.map(createStructureSnapshot)
   };
+  
+  return removeUndefinedProperties(snapshot);
 }

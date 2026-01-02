@@ -133,6 +133,26 @@ export function applyLayoutDefaults(node: NodeData): void {
   if (node.display === 'flex' && node.margin) {
     node.flexContainerWithMargin = true;
   }
+  
+  // Clean up undefined properties after layout configuration
+  removeUndefinedPropertiesRecursively(node);
+}
+
+/**
+ * Remove undefined properties recursively from node and all children
+ */
+function removeUndefinedPropertiesRecursively(node: NodeData): void {
+  // Remove undefined properties from this node
+  for (const key in node) {
+    if (node[key as keyof NodeData] === undefined) {
+      delete node[key as keyof NodeData];
+    }
+  }
+  
+  // Recursively clean children
+  if (node.children) {
+    node.children.forEach(child => removeUndefinedPropertiesRecursively(child));
+  }
 }
 
 export function determineSizingMode(node: NodeData, axis: 'horizontal' | 'vertical'): 'FIXED' | 'AUTO' {

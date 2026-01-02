@@ -122,7 +122,7 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
         figmaLayoutSizingVertical: 'HUG',
         figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
         figmaLayoutAlign: 'STRETCH',
-        figmaLayoutGrow: node.figmaGridLayoutGrow || 1
+        figmaLayoutGrow: undefined
       };
     }
   },

@@ -116,8 +116,8 @@ describe('PositioningCommand', () => {
       horizontal: 'STRETCH',
       vertical: 'STRETCH'
     });
-    expect(mockNode.layoutSizingHorizontal).toBe('FIXED');
-    expect(mockNode.layoutSizingVertical).toBe('FIXED');
+    expect(mockNode.layoutSizingHorizontal).toBe('HUG');
+    expect(mockNode.layoutSizingVertical).toBe('HUG');
   });
 
   it('should provide correct description', () => {

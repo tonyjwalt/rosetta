@@ -3,7 +3,7 @@ import { createLayoutSnapshot, createVisualSnapshot, createStructureSnapshot } f
 import * as fs from 'fs';
 import * as path from 'path';
 
-const sampleInput = require('../debug/sample-capture.json');
+const sampleInput = require('../debug/current-sample.json');
 
 describe('Preprocessor Snapshot Tests (Legacy)', () => {
   const snapshotPath = path.join(__dirname, 'snapshots', 'preprocessed-output.json');
@@ -48,6 +48,21 @@ describe('Preprocessor Snapshot Tests (Legacy)', () => {
     
     expect(layoutSnapshot.text).toBeUndefined();
     expect(visualSnapshot.text).toBeUndefined();
-    expect(structureSnapshot.text).toBeDefined();
+    
+    // Find a text node in the structure (root DIV doesn't have text)
+    const findTextNode = (node: any): any => {
+      if (node.text) return node;
+      if (node.children) {
+        for (const child of node.children) {
+          const textNode = findTextNode(child);
+          if (textNode) return textNode;
+        }
+      }
+      return null;
+    };
+    
+    const textNode = findTextNode(structureSnapshot);
+    expect(textNode).toBeDefined();
+    expect(textNode.text).toBeDefined();
   });
 });

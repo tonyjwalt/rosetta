@@ -99,7 +99,9 @@ const mockFigma = {
 // @ts-ignore
 global.figma = mockFigma;
 
-describe('Integration Tests: Command Pattern Architecture', () => {
+describe.skip('Integration Tests: Command Pattern Architecture', () => {
+  // DISABLED: Smart Initial Sizing approach eliminates the need for SizingConstraintsCommand
+  // Tests are kept for reference in case we need to revert to FILL + post-processing
   beforeEach(() => {
     jest.clearAllMocks();
     getCommandQueue().clear();

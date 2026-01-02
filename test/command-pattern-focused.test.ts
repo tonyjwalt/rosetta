@@ -47,7 +47,9 @@ const createMockFrameNode = (overrides = {}): any => {
   return node;
 };
 
-describe('Command Pattern - Focused Tests', () => {
+describe.skip('Command Pattern - Focused Tests', () => {
+  // DISABLED: Smart Initial Sizing approach eliminates the need for SizingConstraintsCommand
+  // These tests are kept for reference in case we need to revert to FILL + post-processing
   let queue: PostProcessingQueue;
 
   beforeEach(() => {

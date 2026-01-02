@@ -3,7 +3,7 @@ import { createStructureSnapshot } from './utils/snapshot-utils';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const sampleInput = require('../debug/sample-capture.json');
+const sampleInput = require('../debug/current-sample.json');
 
 describe('Structure Snapshot Tests', () => {
   const snapshotPath = path.join(__dirname, 'snapshots/structure', 'structure-hierarchy.json');

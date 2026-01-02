@@ -108,7 +108,7 @@ function optimizeDataStructure(data: NodeData): NodeData {
 function finalizeProcessing(data: NodeData): NodeData {
   let processed = cleanupDefaults(data); // Remove properties that match default values
   // Sizing constraints are now handled by SizingConstraintsCommand during node creation
-  processed = removeUndefinedPropertiesRecursively(processed); // Strip undefined values
+  // Note: removeUndefinedPropertiesRecursively moved to after layout configuration
   writeDebugOutput(processed); // Log final structure to console for debugging
   return processed;
 }

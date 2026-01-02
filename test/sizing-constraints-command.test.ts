@@ -14,7 +14,9 @@ import { NodeData } from '../src/types';
   }))
 } as any;
 
-describe('SizingConstraintsCommand', () => {
+describe.skip('SizingConstraintsCommand', () => {
+  // DISABLED: Smart Initial Sizing approach eliminates the need for this command
+  // Tests are kept for reference in case we need to revert to FILL + post-processing
   let mockFigmaNode: FrameNode;
   let nodeData: NodeData;
   let parentData: NodeData;

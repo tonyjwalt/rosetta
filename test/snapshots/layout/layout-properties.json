@@ -1634,7 +1634,6 @@
                           "figmaLayoutMode": "GRID",
                           "figmaLayoutSizingVertical": "HUG",
                           "figmaLayoutSizingHorizontal": "FILL",
-                          "figmaLayoutGrow": 1,
                           "figmaItemSpacing": 32,
                           "margin": {
                             "top": 0,
@@ -2171,7 +2170,30 @@
                                   "figmaItemSpacing": 0,
                                   "x": 0,
                                   "y": 0,
-                                  "children": []
+                                  "children": [
+                                    {
+                                      "nodeId": "node-74",
+                                      "type": "PSEUDO_BEFORE",
+                                      "display": "block",
+                                      "width": 50,
+                                      "height": 2,
+                                      "figmaLayoutMode": "VERTICAL",
+                                      "figmaItemSpacing": 0,
+                                      "x": 0,
+                                      "y": 0
+                                    },
+                                    {
+                                      "nodeId": "node-75",
+                                      "type": "PSEUDO_AFTER",
+                                      "display": "block",
+                                      "width": 50,
+                                      "height": 2,
+                                      "figmaLayoutMode": "VERTICAL",
+                                      "figmaItemSpacing": 0,
+                                      "x": 0,
+                                      "y": 0
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -2194,7 +2216,7 @@
                               "y": 0,
                               "children": [
                                 {
-                                  "nodeId": "node-74",
+                                  "nodeId": "node-76",
                                   "type": "DIV",
                                   "display": "inline-block",
                                   "width": 105.046875,
@@ -2213,7 +2235,7 @@
                                   "y": 0,
                                   "children": [
                                     {
-                                      "nodeId": "node-75",
+                                      "nodeId": "node-77",
                                       "type": "PSEUDO_AFTER",
                                       "display": "block",
                                       "width": 110.133,
@@ -2246,7 +2268,7 @@
                               "y": 0,
                               "children": [
                                 {
-                                  "nodeId": "node-76",
+                                  "nodeId": "node-78",
                                   "type": "A",
                                   "display": "inline-block",
                                   "width": 137.703125,
@@ -2265,7 +2287,7 @@
                                   "y": 0,
                                   "children": [
                                     {
-                                      "nodeId": "node-77",
+                                      "nodeId": "node-79",
                                       "type": "PSEUDO_AFTER",
                                       "display": "inline",
                                       "width": 0,
@@ -2303,7 +2325,7 @@
                       "y": 0,
                       "children": [
                         {
-                          "nodeId": "node-78",
+                          "nodeId": "node-80",
                           "type": "SECTION",
                           "display": "block",
                           "width": 770,
@@ -2341,7 +2363,7 @@
                               "y": 0,
                               "children": [
                                 {
-                                  "nodeId": "node-79",
+                                  "nodeId": "node-81",
                                   "type": "H2",
                                   "display": "block",
                                   "width": 706,
@@ -2375,7 +2397,7 @@
                               "y": 0,
                               "children": [
                                 {
-                                  "nodeId": "node-81",
+                                  "nodeId": "node-83",
                                   "type": "IMAGE_RECTANGLE",
                                   "display": "inline-block",
                                   "width": 300,
@@ -2416,7 +2438,7 @@
                               "y": 0,
                               "children": [
                                 {
-                                  "nodeId": "node-82",
+                                  "nodeId": "node-84",
                                   "type": "BACKGROUND_IMAGE",
                                   "display": "block",
                                   "width": 706,
@@ -2453,7 +2475,7 @@
                                       "y": 0,
                                       "children": [
                                         {
-                                          "nodeId": "node-83",
+                                          "nodeId": "node-85",
                                           "type": "H3",
                                           "display": "block",
                                           "width": 610,
@@ -2487,7 +2509,7 @@
                                       "y": 0,
                                       "children": [
                                         {
-                                          "nodeId": "node-84",
+                                          "nodeId": "node-86",
                                           "type": "P",
                                           "display": "block",
                                           "width": 610,
@@ -2525,7 +2547,7 @@
                               "y": 0,
                               "children": [
                                 {
-                                  "nodeId": "node-86",
+                                  "nodeId": "node-88",
                                   "type": "SVG",
                                   "display": "block",
                                   "width": 100,

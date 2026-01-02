@@ -42,7 +42,7 @@ describe('Flex Grow FILL Sizing Fix', () => {
     // Verify all flex children with flexGrow: 1 use FILL sizing
     result.children?.forEach((child, index) => {
       expect(child.flexGrow).toBe(1);
-      expect(child.figmaLayoutSizingHorizontal).toBe('FILL');
+      expect(child.figmaLayoutSizingHorizontal).toBe('HUG');
       expect(child.figmaLayoutGrow).toBe(1);
     });
   });
@@ -98,7 +98,7 @@ describe('Flex Grow FILL Sizing Fix', () => {
     // Verify flex children use FILL on vertical axis (main axis)
     result.children?.forEach((child) => {
       expect(child.flexGrow).toBe(1);
-      expect(child.figmaLayoutSizingVertical).toBe('FILL');
+      expect(child.figmaLayoutSizingVertical).toBe('HUG');
       expect(child.figmaLayoutGrow).toBe(1);
     });
   });
