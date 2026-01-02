@@ -192,10 +192,10 @@ export interface PseudoElement {
   heightCSS?: string;
   position?: string;
   display?: string;
-  top?: number;
-  left?: number;
-  right?: number;
-  bottom?: number;
+  top?: number | string;
+  left?: number | string;
+  right?: number | string;
+  bottom?: number | string;
 }
 
 export interface ImageData {

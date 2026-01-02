@@ -247,7 +247,7 @@ function extractStyles(element) {
   
   // Check for ::before pseudo-element
   const beforeStyle = window.getComputedStyle(element, '::before');
-  if (beforeStyle.content && beforeStyle.content !== 'none' && beforeStyle.content !== '""') {
+  if (beforeStyle.content && beforeStyle.content !== 'none') {
     const pseudoElement = {
       nodeId: generateNodeId(),
       type: 'PSEUDO_BEFORE',
@@ -274,23 +274,23 @@ function extractStyles(element) {
     
     // Only add positioning properties if they were explicitly set in CSS
     const topValue = getPseudoElementCSSValue(element, 'before', 'top');
-    if (topValue) pseudoElement.top = parseFloat(topValue);
+    if (topValue) pseudoElement.top = topValue;
     
     const leftValue = getPseudoElementCSSValue(element, 'before', 'left');
-    if (leftValue) pseudoElement.left = parseFloat(leftValue);
+    if (leftValue) pseudoElement.left = leftValue;
     
     const rightValue = getPseudoElementCSSValue(element, 'before', 'right');
-    if (rightValue) pseudoElement.right = parseFloat(rightValue);
+    if (rightValue) pseudoElement.right = rightValue;
     
     const bottomValue = getPseudoElementCSSValue(element, 'before', 'bottom');
-    if (bottomValue) pseudoElement.bottom = parseFloat(bottomValue);
+    if (bottomValue) pseudoElement.bottom = bottomValue;
     
     pseudoElements.push(pseudoElement);
   }
   
   // Check for ::after pseudo-element
   const afterStyle = window.getComputedStyle(element, '::after');
-  if (afterStyle.content && afterStyle.content !== 'none' && afterStyle.content !== '""') {
+  if (afterStyle.content && afterStyle.content !== 'none') {
     const pseudoElement = {
       nodeId: generateNodeId(),
       type: 'PSEUDO_AFTER',
@@ -317,16 +317,16 @@ function extractStyles(element) {
     
     // Only add positioning properties if they were explicitly set in CSS
     const topValue = getPseudoElementCSSValue(element, 'after', 'top');
-    if (topValue) pseudoElement.top = parseFloat(topValue);
+    if (topValue) pseudoElement.top = topValue;
     
     const leftValue = getPseudoElementCSSValue(element, 'after', 'left');
-    if (leftValue) pseudoElement.left = parseFloat(leftValue);
+    if (leftValue) pseudoElement.left = leftValue;
     
     const rightValue = getPseudoElementCSSValue(element, 'after', 'right');
-    if (rightValue) pseudoElement.right = parseFloat(rightValue);
+    if (rightValue) pseudoElement.right = rightValue;
     
     const bottomValue = getPseudoElementCSSValue(element, 'after', 'bottom');
-    if (bottomValue) pseudoElement.bottom = parseFloat(bottomValue);
+    if (bottomValue) pseudoElement.bottom = bottomValue;
     
     pseudoElements.push(pseudoElement);
   }

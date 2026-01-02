@@ -425,17 +425,21 @@ function createPseudoNode(pseudo: any): NodeData {
     y: 0
   };
   
-  // Convert positioning properties to css* format for post-processor (only if they exist)
+  // Preserve original CSS positioning values for unit conversion pipeline
   if (pseudo.top !== undefined) {
+    node.top = pseudo.top;
     node.cssTop = toNumber(pseudo.top);
   }
   if (pseudo.left !== undefined) {
+    node.left = pseudo.left;
     node.cssLeft = toNumber(pseudo.left);
   }
   if (pseudo.right !== undefined) {
+    node.right = pseudo.right;
     node.cssRight = toNumber(pseudo.right);
   }
   if (pseudo.bottom !== undefined) {
+    node.bottom = pseudo.bottom;
     node.cssBottom = toNumber(pseudo.bottom);
   }
   
