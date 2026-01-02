@@ -16,6 +16,123 @@ import { calculateLayoutConfig } from '../layout-rules';
 
 // === MAIN FUNCTIONS ===
 
+export function processInlineLayoutGrouping(node: NodeData): NodeData {
+  const processed = { ...node };
+  
+  // Skip flex/grid containers (Rule 4)
+  if (processed.display === 'flex' || processed.display === 'grid') {
+    if (processed.children) {
+      processed.children = processed.children.map(child => processInlineLayoutGrouping(child));
+    }
+    return processed;
+  }
+  
+  if (processed.children && processed.children.length > 0) {
+    const childDisplayTypes = processed.children.map(child => child.display || 'block');
+    const inlineTypes = ['inline', 'inline-block'];
+    const allInline = childDisplayTypes.every(display => inlineTypes.indexOf(display) !== -1);
+    
+    if (allInline) {
+      // Rule 1: Pure inline parent conversion
+      processed.figmaLayoutMode = 'HORIZONTAL';
+      processed.children = processed.children.map(child => processInlineLayoutGrouping(child));
+    } else {
+      // Rule 2: Mixed content inline grouping
+      processed.children = groupConsecutiveInlineChildren(processed.children);
+    }
+  }
+  
+  return processed;
+}
+
+function groupConsecutiveInlineChildren(children: NodeData[]): NodeData[] {
+  const result: NodeData[] = [];
+  const inlineTypes = ['inline', 'inline-block'];
+  let currentInlineGroup: NodeData[] = [];
+  
+  for (const child of children) {
+    const isInline = inlineTypes.indexOf(child.display || 'block') !== -1;
+    
+    if (isInline) {
+      currentInlineGroup.push(processInlineLayoutGrouping(child));
+    } else {
+      // Flush current inline group if it has 2+ items
+      if (currentInlineGroup.length >= 2) {
+        result.push(createInlineWrapper(currentInlineGroup));
+      } else if (currentInlineGroup.length === 1) {
+        result.push(currentInlineGroup[0]);
+      }
+      
+      currentInlineGroup = [];
+      result.push(processInlineLayoutGrouping(child));
+    }
+  }
+  
+  // Handle remaining inline group
+  if (currentInlineGroup.length >= 2) {
+    result.push(createInlineWrapper(currentInlineGroup));
+  } else if (currentInlineGroup.length === 1) {
+    result.push(currentInlineGroup[0]);
+  }
+  
+  return result;
+}
+
+function createInlineWrapper(inlineChildren: NodeData[]): NodeData {
+  const wrapperId = `inline-wrapper-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  
+  // Rule 3: Margin hoisting
+  const firstChild = inlineChildren[0];
+  const lastChild = inlineChildren[inlineChildren.length - 1];
+  
+  // Collect vertical margins from all children to find max values
+  let maxTopMargin = 0;
+  let maxBottomMargin = 0;
+  
+  inlineChildren.forEach(child => {
+    if (child.margin?.top) {
+      maxTopMargin = Math.max(maxTopMargin, typeof child.margin.top === 'number' ? child.margin.top : 0);
+    }
+    if (child.margin?.bottom) {
+      maxBottomMargin = Math.max(maxBottomMargin, typeof child.margin.bottom === 'number' ? child.margin.bottom : 0);
+    }
+  });
+  
+  const wrapperMargin = {
+    top: maxTopMargin,
+    right: 0,
+    bottom: maxBottomMargin,
+    left: 0
+  };
+  
+  // Clear vertical margins from all children, preserve horizontal margins
+  inlineChildren.forEach(child => {
+    if (child.margin) {
+      child.margin = {
+        ...child.margin,
+        top: 0,
+        bottom: 0
+      };
+    }
+  });
+  
+  return {
+    nodeId: wrapperId,
+    type: 'DIV_INLINE_WRAPPER',
+    name: 'Inline Wrapper',
+    display: 'block',
+    width: 0,
+    height: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0)',
+    figmaLayoutMode: 'HORIZONTAL',
+    figmaLayoutWrap: 'WRAP',
+    figmaLayoutSizingHorizontal: 'HUG',
+    figmaLayoutSizingVertical: 'HUG',
+    margin: wrapperMargin,
+    children: inlineChildren
+  };
+}
+
 export function resolveLayoutConflicts(node: NodeData): NodeData {
   const resolved = { ...node };
   
