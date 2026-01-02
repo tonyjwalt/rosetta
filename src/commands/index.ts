@@ -67,7 +67,6 @@ export class PostProcessingQueue {
       try {
         // Check if command can execute
         if (command.canExecute && !command.canExecute()) {
-          // Command chose not to execute - this is normal operation
           continue;
         }
         

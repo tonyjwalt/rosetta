@@ -267,10 +267,12 @@ export function normalizeNode(node: NodeData): NodeData {
     wrapper.figmaLayoutWrap = layoutConfig.layoutWrap;
     wrapper.figmaItemSpacing = layoutConfig.itemSpacing;
     wrapper.figmaCounterAxisSpacing = layoutConfig.counterAxisSpacing;
-    wrapper.figmaLayoutSizingVertical = layoutConfig.figmaLayoutSizingVertical;
-    wrapper.figmaLayoutSizingHorizontal = layoutConfig.figmaLayoutSizingHorizontal;
-    wrapper.figmaLayoutAlign = layoutConfig.figmaLayoutAlign;
-    wrapper.figmaLayoutGrow = layoutConfig.figmaLayoutGrow;
+    // Inherit sizing behavior from wrapped child
+    wrapper.figmaLayoutSizingVertical = nodeWithoutMargin.figmaLayoutSizingVertical || layoutConfig.figmaLayoutSizingVertical;
+    wrapper.figmaLayoutSizingHorizontal = nodeWithoutMargin.figmaLayoutSizingHorizontal || layoutConfig.figmaLayoutSizingHorizontal;
+    wrapper.figmaLayoutAlign = nodeWithoutMargin.figmaLayoutAlign || layoutConfig.figmaLayoutAlign;
+    wrapper.figmaLayoutGrow = nodeWithoutMargin.figmaLayoutGrow || layoutConfig.figmaLayoutGrow;
+    
     
     return wrapper;
   }

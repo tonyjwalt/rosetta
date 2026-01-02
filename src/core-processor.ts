@@ -130,7 +130,9 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parent
       const nodeWithText = await addTextNode(styledNode as FrameNode, data);
       
       parentNode.appendChild(nodeWithText);
-      return applyExternalLayout(nodeWithText as FrameNode, data);
+      const finalNode = applyExternalLayout(nodeWithText as FrameNode, data);
+      
+      return finalNode;
     } else {
       parentNode.appendChild(node);
       return node;

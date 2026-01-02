@@ -403,7 +403,6 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
   const parent = frameNode.parent;
   const parentHasAutoLayout = parent && parent.type === 'FRAME' && 
     (parent as FrameNode).layoutMode !== 'NONE';
-  
 
   if (parentHasAutoLayout) {
     if (data.figmaLayoutSizingVertical) {
