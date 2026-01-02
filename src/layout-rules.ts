@@ -57,7 +57,7 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     getSizing: (node: NodeData): FigmaLayoutSizing => {
       // Root node (no parent) should never use FILL sizing
       const hasAutoLayoutParent = node.parentDisplay && 
-        ['block', 'flex', 'inline-block'].indexOf(node.parentDisplay) !== -1;
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
       
       return {
         figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
@@ -95,7 +95,7 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
       const hasFlexGrow = node.flexGrow && node.flexGrow > 0;
       // Root node (no parent) should never use FILL sizing
       const hasAutoLayoutParent = node.parentDisplay && 
-        ['block', 'flex', 'inline-block'].indexOf(node.parentDisplay) !== -1;
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
       
       return {
           figmaLayoutSizingVertical: hasFlexGrow ? undefined : 'HUG',           // Height: Hug content (unless flex-grow)
@@ -104,6 +104,22 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
           figmaLayoutGrow: hasFlexGrow ? node.flexGrow : undefined
         };
     }
+  },
+
+  // INLINE LAYOUT
+  // CSS: display: inline
+  // Behavior: Flow horizontally, wrap, size to content
+  inline: {
+    layoutMode: 'HORIZONTAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    layoutWrap: 'WRAP',
+    getSizing: (node: NodeData): FigmaLayoutSizing => ({
+      figmaLayoutSizingHorizontal: 'HUG',
+      figmaLayoutSizingVertical: 'HUG',
+      figmaLayoutAlign: undefined,
+      figmaLayoutGrow: undefined
+    })
   },
 
   // CSS GRID LAYOUT
@@ -116,7 +132,7 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     getSizing: (node: NodeData): FigmaLayoutSizing => {
       // Root node (no parent) should never use FILL sizing
       const hasAutoLayoutParent = node.parentDisplay && 
-        ['block', 'flex', 'inline-block'].indexOf(node.parentDisplay) !== -1;
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
       
       return {
         figmaLayoutSizingVertical: 'HUG',
@@ -362,6 +378,7 @@ export function describeLayout(display: string, parentDisplay?: string): string 
   
   const descriptions: Record<string, string> = {
     block: 'Block: Stack vertically, fill width, hug height',
+    inline: 'Inline: Flow horizontally, wrap, size to content',
     'inline-block': 'Inline-block: Flow horizontally, size to content',
     flex: 'Flex: Direction-aware with flex-grow support',
     grid: 'Grid: Stretch to fill grid cells',
