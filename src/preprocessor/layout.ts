@@ -208,7 +208,7 @@ export function applyLayoutDefaults(node: NodeData): void {
     node.counterAxisAlignItems = "CENTER";
   }
   
-  if (node.display === 'block' && node.textAlign === 'center') {
+  if ((node.display === 'block' || node.display === 'inline-block') && node.textAlign === 'center') {
     node.counterAxisAlignItems = "CENTER";
   }
   

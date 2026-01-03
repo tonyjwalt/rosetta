@@ -2,7 +2,7 @@
   "nodeId": "node-1",
   "type": "DIV",
   "x": 8,
-  "y": -2032,
+  "y": -2772,
   "width": 930,
   "height": 3724.1484375,
   "widthCSS": "auto",
@@ -24,7 +24,7 @@
       "nodeId": "node-2",
       "type": "DIV",
       "x": 8,
-      "y": -2032,
+      "y": -2772,
       "width": 930,
       "height": 3724.1484375,
       "widthCSS": "auto",
@@ -51,7 +51,7 @@
         {
           "type": "NAV_WRAPPER",
           "x": 24,
-          "y": -2016,
+          "y": -2756,
           "width": 898,
           "height": 51.5,
           "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -91,7 +91,7 @@
                 {
                   "type": "A_WRAPPER",
                   "x": 40,
-                  "y": -2000,
+                  "y": -2740,
                   "width": 93.4296875,
                   "height": 19.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -150,6 +150,7 @@
                       "name": "Pseudo Test"
                     }
                   ],
+                  "textAlign": "start",
                   "clipsContent": false,
                   "figmaLayoutMode": "VERTICAL",
                   "figmaPrimaryAxisSizingMode": "AUTO",
@@ -164,7 +165,7 @@
                   "nodeId": "node-5",
                   "type": "A",
                   "x": 149.4296875,
-                  "y": -2000,
+                  "y": -2740,
                   "width": 61.25,
                   "height": 19.5,
                   "widthCSS": "auto",
@@ -232,6 +233,7 @@
               "name": "Background"
             }
           ],
+          "textAlign": "start",
           "clipsContent": false,
           "figmaLayoutMode": "VERTICAL",
           "figmaPrimaryAxisSizingMode": "AUTO",
@@ -246,7 +248,7 @@
           "nodeId": "node-6",
           "type": "DIV",
           "x": 24,
-          "y": -1932.5,
+          "y": -2672.5,
           "width": 898,
           "height": 3608.6484375,
           "widthCSS": "auto",
@@ -273,7 +275,7 @@
             {
               "type": "H1_WRAPPER",
               "x": 56,
-              "y": -1879.0625,
+              "y": -2619.0625,
               "width": 834,
               "height": 38.5,
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -329,6 +331,7 @@
                   "name": "Design System Test V..."
                 }
               ],
+              "textAlign": "start",
               "clipsContent": false,
               "figmaLayoutMode": "VERTICAL",
               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -342,7 +345,7 @@
             {
               "type": "P_WRAPPER",
               "x": 56,
-              "y": -1819.125,
+              "y": -2559.125,
               "width": 834,
               "height": 19.5,
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -398,6 +401,7 @@
                   "name": "Testing code-to-Figm..."
                 }
               ],
+              "textAlign": "start",
               "clipsContent": false,
               "figmaLayoutMode": "VERTICAL",
               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -412,7 +416,7 @@
               "nodeId": "node-9",
               "type": "DIV",
               "x": 56,
-              "y": -1783.625,
+              "y": -2523.625,
               "width": 834,
               "height": 224,
               "widthCSS": "auto",
@@ -444,7 +448,7 @@
                   "nodeId": "node-10",
                   "type": "H3",
                   "x": 81,
-                  "y": -1758.625,
+                  "y": -2498.625,
                   "width": 784,
                   "height": 24.5,
                   "widthCSS": "auto",
@@ -489,7 +493,7 @@
                 {
                   "type": "DIV_WRAPPER",
                   "x": 81,
-                  "y": -1702.125,
+                  "y": -2442.125,
                   "width": 784,
                   "height": 54,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -531,7 +535,7 @@
                           "nodeId": "node-12",
                           "type": "BUTTON",
                           "x": 81,
-                          "y": -1702.125,
+                          "y": -2442.125,
                           "width": 124.3203125,
                           "height": 54,
                           "widthCSS": "auto",
@@ -590,7 +594,7 @@
                           "nodeId": "node-13",
                           "type": "BUTTON",
                           "x": 221.3203125,
-                          "y": -1702.125,
+                          "y": -2442.125,
                           "width": 173.578125,
                           "height": 54,
                           "widthCSS": "auto",
@@ -649,7 +653,7 @@
                           "nodeId": "node-14",
                           "type": "BUTTON",
                           "x": 410.8984375,
-                          "y": -1702.125,
+                          "y": -2442.125,
                           "width": 184.53125,
                           "height": 54,
                           "widthCSS": "auto",
@@ -731,6 +735,7 @@
                       "name": "Row Container"
                     }
                   ],
+                  "textAlign": "start",
                   "clipsContent": false,
                   "figmaLayoutMode": "VERTICAL",
                   "figmaPrimaryAxisSizingMode": "AUTO",
@@ -744,7 +749,7 @@
                 {
                   "type": "DIV_WRAPPER",
                   "x": 81,
-                  "y": -1632.125,
+                  "y": -2372.125,
                   "width": 784,
                   "height": 47.5,
                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -786,7 +791,7 @@
                           "nodeId": "node-16",
                           "type": "BUTTON",
                           "x": 81,
-                          "y": -1632.125,
+                          "y": -2372.125,
                           "width": 130.875,
                           "height": 47.5,
                           "widthCSS": "auto",
@@ -845,7 +850,7 @@
                           "nodeId": "node-17",
                           "type": "BUTTON",
                           "x": 227.875,
-                          "y": -1632.125,
+                          "y": -2372.125,
                           "width": 103.7578125,
                           "height": 47.5,
                           "widthCSS": "auto",
@@ -904,7 +909,7 @@
                           "nodeId": "node-18",
                           "type": "BUTTON",
                           "x": 347.6328125,
-                          "y": -1632.125,
+                          "y": -2372.125,
                           "width": 106.4296875,
                           "height": 47.5,
                           "widthCSS": "auto",
@@ -966,7 +971,7 @@
                           "nodeId": "node-19",
                           "type": "BUTTON",
                           "x": 470.0625,
-                          "y": -1632.125,
+                          "y": -2372.125,
                           "width": 114.5,
                           "height": 47.5,
                           "widthCSS": "auto",
@@ -1049,6 +1054,7 @@
                       "name": "Row Container"
                     }
                   ],
+                  "textAlign": "start",
                   "clipsContent": false,
                   "figmaLayoutMode": "VERTICAL",
                   "figmaPrimaryAxisSizingMode": "AUTO",
@@ -1084,7 +1090,7 @@
             {
               "type": "DIV_WRAPPER",
               "x": 56,
-              "y": -1511.625,
+              "y": -2251.625,
               "width": 834,
               "height": 1666.09375,
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1103,7 +1109,7 @@
                   "nodeId": "node-21",
                   "type": "DIV",
                   "x": 56,
-                  "y": -1511.625,
+                  "y": -2251.625,
                   "width": 834,
                   "height": 1666.09375,
                   "widthCSS": "auto",
@@ -1130,7 +1136,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": -1479.625,
+                      "y": -2219.625,
                       "width": 770,
                       "height": 185.59375,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1164,7 +1170,7 @@
                             {
                               "type": "H1_WRAPPER",
                               "x": 88,
-                              "y": -1479.625,
+                              "y": -2219.625,
                               "width": 770,
                               "height": 48,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1226,6 +1232,7 @@
                                   "name": "Heading 1 - Font Wei..."
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -1239,7 +1246,7 @@
                             {
                               "type": "H2_WRAPPER",
                               "x": 88,
-                              "y": -1415.625,
+                              "y": -2155.625,
                               "width": 770,
                               "height": 41.59375,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1300,6 +1307,7 @@
                                   "name": "Heading 2 - Font Wei..."
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -1313,7 +1321,7 @@
                             {
                               "type": "P_WRAPPER",
                               "x": 88,
-                              "y": -1358.03125,
+                              "y": -2098.03125,
                               "width": 770,
                               "height": 24,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1375,6 +1383,7 @@
                                   "name": "Paragraph text with ..."
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -1389,7 +1398,7 @@
                               "nodeId": "node-26",
                               "type": "P",
                               "x": 88,
-                              "y": -1318.03125,
+                              "y": -2058.03125,
                               "width": 770,
                               "height": 24,
                               "widthCSS": "auto",
@@ -1462,6 +1471,7 @@
                           "name": "SECTION"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -1475,7 +1485,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": -1246.03125,
+                      "y": -1986.03125,
                       "width": 770,
                       "height": 250.5,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1509,7 +1519,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 88,
-                              "y": -1246.03125,
+                              "y": -1986.03125,
                               "width": 770,
                               "height": 83.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1557,7 +1567,7 @@
                                       "nodeId": "node-29",
                                       "type": "DIV",
                                       "x": 104,
-                                      "y": -1230.03125,
+                                      "y": -1970.03125,
                                       "width": 235.3359375,
                                       "height": 51.5,
                                       "widthCSS": "auto",
@@ -1615,7 +1625,7 @@
                                       "nodeId": "node-30",
                                       "type": "DIV",
                                       "x": 355.3359375,
-                                      "y": -1230.03125,
+                                      "y": -1970.03125,
                                       "width": 235.3359375,
                                       "height": 51.5,
                                       "widthCSS": "auto",
@@ -1673,7 +1683,7 @@
                                       "nodeId": "node-31",
                                       "type": "DIV",
                                       "x": 606.671875,
-                                      "y": -1230.03125,
+                                      "y": -1970.03125,
                                       "width": 235.3359375,
                                       "height": 51.5,
                                       "widthCSS": "auto",
@@ -1753,6 +1763,7 @@
                                   "name": "Row Container"
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -1767,7 +1778,7 @@
                               "nodeId": "node-32",
                               "type": "DIV",
                               "x": 88,
-                              "y": -1146.53125,
+                              "y": -1886.53125,
                               "width": 770,
                               "height": 151,
                               "widthCSS": "auto",
@@ -1802,7 +1813,7 @@
                                   "nodeId": "node-33",
                                   "type": "DIV",
                                   "x": 104,
-                                  "y": -1130.53125,
+                                  "y": -1870.53125,
                                   "width": 738,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1860,7 +1871,7 @@
                                   "nodeId": "node-34",
                                   "type": "DIV",
                                   "x": 104,
-                                  "y": -1063.03125,
+                                  "y": -1803.03125,
                                   "width": 738,
                                   "height": 51.5,
                                   "widthCSS": "auto",
@@ -1962,6 +1973,7 @@
                           "name": "SECTION"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -1975,7 +1987,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": -947.53125,
+                      "y": -1687.53125,
                       "width": 770,
                       "height": 55.5,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2017,7 +2029,7 @@
                               "nodeId": "node-36",
                               "type": "DIV",
                               "x": 88,
-                              "y": -947.53125,
+                              "y": -1687.53125,
                               "width": 128.875,
                               "height": 55.5,
                               "widthCSS": "auto",
@@ -2076,7 +2088,7 @@
                               "nodeId": "node-37",
                               "type": "DIV",
                               "x": 232.875,
-                              "y": -947.53125,
+                              "y": -1687.53125,
                               "width": 149.03125,
                               "height": 55.5,
                               "widthCSS": "auto",
@@ -2139,7 +2151,7 @@
                               "nodeId": "node-38",
                               "type": "DIV",
                               "x": 397.90625,
-                              "y": -947.53125,
+                              "y": -1687.53125,
                               "width": 125.84375,
                               "height": 55.5,
                               "widthCSS": "auto",
@@ -2196,7 +2208,7 @@
                               "nodeId": "node-39",
                               "type": "DIV",
                               "x": 539.75,
-                              "y": -947.53125,
+                              "y": -1687.53125,
                               "width": 165.984375,
                               "height": 55.5,
                               "widthCSS": "auto",
@@ -2276,6 +2288,7 @@
                           "name": "Row Container"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -2289,7 +2302,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": -844.03125,
+                      "y": -1584.03125,
                       "width": 770,
                       "height": 182,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2308,7 +2321,7 @@
                           "nodeId": "node-41",
                           "type": "DIV",
                           "x": 88,
-                          "y": -844.03125,
+                          "y": -1584.03125,
                           "width": 770,
                           "height": 182,
                           "widthCSS": "auto",
@@ -2336,7 +2349,7 @@
                               "nodeId": "node-42",
                               "type": "DIV",
                               "x": 690.6796875,
-                              "y": -824.03125,
+                              "y": -1564.03125,
                               "width": 147.3203125,
                               "height": 35.5,
                               "widthCSS": "auto",
@@ -2393,7 +2406,7 @@
                               "nodeId": "node-43",
                               "type": "DIV",
                               "x": 104,
-                              "y": -828.03125,
+                              "y": -1568.03125,
                               "width": 140.0703125,
                               "height": 35.5,
                               "widthCSS": "fit-content",
@@ -2463,6 +2476,7 @@
                           "name": "Background"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -2476,7 +2490,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": -614.03125,
+                      "y": -1354.03125,
                       "width": 770,
                       "height": 330.5,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2510,7 +2524,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 104,
-                              "y": -614.03125,
+                              "y": -1354.03125,
                               "width": 738,
                               "height": 51.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2572,6 +2586,7 @@
                                   "name": "Margin Test"
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -2585,7 +2600,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 88,
-                              "y": -530.53125,
+                              "y": -1270.53125,
                               "width": 770,
                               "height": 83.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2647,6 +2662,7 @@
                                   "name": "Padding Test"
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -2661,7 +2677,7 @@
                               "nodeId": "node-47",
                               "type": "DIV",
                               "x": 88,
-                              "y": -431.03125,
+                              "y": -1171.03125,
                               "width": 770,
                               "height": 147.5,
                               "widthCSS": "auto",
@@ -2688,7 +2704,7 @@
                                 {
                                   "type": "DIV_WRAPPER",
                                   "x": 136,
-                                  "y": -383.03125,
+                                  "y": -1123.03125,
                                   "width": 674,
                                   "height": 51.5,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2750,6 +2766,7 @@
                                       "name": "Nested Spacing"
                                     }
                                   ],
+                                  "textAlign": "start",
                                   "clipsContent": false,
                                   "figmaLayoutMode": "VERTICAL",
                                   "figmaPrimaryAxisSizingMode": "AUTO",
@@ -2805,6 +2822,7 @@
                           "name": "SECTION"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -2818,7 +2836,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": -235.53125,
+                      "y": -975.53125,
                       "width": 770,
                       "height": 83.5,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -2860,7 +2878,7 @@
                               "nodeId": "node-50",
                               "type": "DIV",
                               "x": 88,
-                              "y": -235.53125,
+                              "y": -975.53125,
                               "width": 180.5,
                               "height": 83.5,
                               "widthCSS": "auto",
@@ -2918,7 +2936,7 @@
                               "nodeId": "node-51",
                               "type": "DIV",
                               "x": 284.5,
-                              "y": -235.53125,
+                              "y": -975.53125,
                               "width": 180.5,
                               "height": 83.5,
                               "widthCSS": "auto",
@@ -2976,7 +2994,7 @@
                               "nodeId": "node-52",
                               "type": "DIV",
                               "x": 481,
-                              "y": -235.53125,
+                              "y": -975.53125,
                               "width": 180.5,
                               "height": 83.5,
                               "widthCSS": "auto",
@@ -3034,7 +3052,7 @@
                               "nodeId": "node-53",
                               "type": "DIV",
                               "x": 677.5,
-                              "y": -235.53125,
+                              "y": -975.53125,
                               "width": 180.5,
                               "height": 83.5,
                               "widthCSS": "auto",
@@ -3114,6 +3132,7 @@
                           "name": "Row Container"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -3127,7 +3146,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": -104.03125,
+                      "y": -844.03125,
                       "width": 770,
                       "height": 178.5,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3146,7 +3165,7 @@
                           "nodeId": "node-55",
                           "type": "DIV",
                           "x": 88,
-                          "y": -104.03125,
+                          "y": -844.03125,
                           "width": 770,
                           "height": 178.5,
                           "widthCSS": "auto",
@@ -3173,7 +3192,7 @@
                               "nodeId": "node-56",
                               "type": "DIV",
                               "x": 88,
-                              "y": -104.03125,
+                              "y": -844.03125,
                               "width": 369,
                               "height": 178.5,
                               "widthCSS": "auto",
@@ -3204,7 +3223,7 @@
                                 {
                                   "type": "H3_WRAPPER",
                                   "x": 113,
-                                  "y": -79.03125,
+                                  "y": -819.03125,
                                   "width": 319,
                                   "height": 24.5,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3260,6 +3279,7 @@
                                       "name": "Card Title"
                                     }
                                   ],
+                                  "textAlign": "start",
                                   "clipsContent": false,
                                   "figmaLayoutMode": "VERTICAL",
                                   "figmaPrimaryAxisSizingMode": "AUTO",
@@ -3273,7 +3293,7 @@
                                 {
                                   "type": "P_WRAPPER",
                                   "x": 113,
-                                  "y": -38.53125,
+                                  "y": -778.53125,
                                   "width": 319,
                                   "height": 24,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3334,6 +3354,7 @@
                                       "name": "Card content with pa..."
                                     }
                                   ],
+                                  "textAlign": "start",
                                   "clipsContent": false,
                                   "figmaLayoutMode": "VERTICAL",
                                   "figmaPrimaryAxisSizingMode": "AUTO",
@@ -3348,7 +3369,7 @@
                                   "nodeId": "node-59",
                                   "type": "BUTTON",
                                   "x": 113,
-                                  "y": 9.46875,
+                                  "y": -730.53125,
                                   "width": 89,
                                   "height": 40,
                                   "widthCSS": "auto",
@@ -3429,7 +3450,7 @@
                               "nodeId": "node-60",
                               "type": "DIV",
                               "x": 489,
-                              "y": -104.03125,
+                              "y": -844.03125,
                               "width": 369,
                               "height": 178.5,
                               "widthCSS": "auto",
@@ -3460,7 +3481,7 @@
                                 {
                                   "type": "H3_WRAPPER",
                                   "x": 514,
-                                  "y": -79.03125,
+                                  "y": -819.03125,
                                   "width": 319,
                                   "height": 24.5,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3516,6 +3537,7 @@
                                       "name": "Another Card"
                                     }
                                   ],
+                                  "textAlign": "start",
                                   "clipsContent": false,
                                   "figmaLayoutMode": "VERTICAL",
                                   "figmaPrimaryAxisSizingMode": "AUTO",
@@ -3529,7 +3551,7 @@
                                 {
                                   "type": "P_WRAPPER",
                                   "x": 514,
-                                  "y": -38.53125,
+                                  "y": -778.53125,
                                   "width": 319,
                                   "height": 24,
                                   "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3590,6 +3612,7 @@
                                       "name": "More content to test..."
                                     }
                                   ],
+                                  "textAlign": "start",
                                   "clipsContent": false,
                                   "figmaLayoutMode": "VERTICAL",
                                   "figmaPrimaryAxisSizingMode": "AUTO",
@@ -3604,7 +3627,7 @@
                                   "nodeId": "node-63",
                                   "type": "BUTTON",
                                   "x": 514,
-                                  "y": 9.46875,
+                                  "y": -730.53125,
                                   "width": 89,
                                   "height": 40,
                                   "widthCSS": "auto",
@@ -3710,6 +3733,7 @@
                           "name": "Grid Container"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -3743,6 +3767,7 @@
                   "name": "Background"
                 }
               ],
+              "textAlign": "start",
               "clipsContent": false,
               "figmaLayoutMode": "VERTICAL",
               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -3756,7 +3781,7 @@
             {
               "type": "DIV_WRAPPER",
               "x": 56,
-              "y": 202.46875,
+              "y": -537.53125,
               "width": 834,
               "height": 1441.6796875,
               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3775,7 +3800,7 @@
                   "nodeId": "node-65",
                   "type": "DIV",
                   "x": 56,
-                  "y": 202.46875,
+                  "y": -537.53125,
                   "width": 834,
                   "height": 1441.6796875,
                   "widthCSS": "auto",
@@ -3809,7 +3834,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": 234.46875,
+                      "y": -505.53125,
                       "width": 770,
                       "height": 476.828125,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3854,7 +3879,7 @@
                             {
                               "type": "H2_WRAPPER",
                               "x": 120,
-                              "y": 286.3828125,
+                              "y": -453.6171875,
                               "width": 706,
                               "height": 29.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -3910,6 +3935,7 @@
                                   "name": "Pseudo Elements Test"
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -3923,7 +3949,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 120,
-                              "y": 335.796875,
+                              "y": -404.203125,
                               "width": 706,
                               "height": 87,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4064,6 +4090,7 @@
                                   "name": "This is a quote with..."
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -4077,11 +4104,11 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 136,
-                              "y": 454.796875,
+                              "y": -285.203125,
                               "width": 127.4375,
                               "height": 35.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
-                              "display": "block",
+                              "display": "inline-block",
                               "padding": {
                                 "top": 0,
                                 "right": 16,
@@ -4185,10 +4212,12 @@
                                   "name": "Notifications"
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
-                              "figmaLayoutMode": "VERTICAL",
+                              "figmaLayoutMode": "HORIZONTAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
                               "figmaCounterAxisSizingMode": "AUTO",
+                              "figmaLayoutWrap": "WRAP",
                               "figmaItemSpacing": 0,
                               "figmaCounterAxisSpacing": 0,
                               "figmaLayoutSizingVertical": "HUG",
@@ -4198,7 +4227,7 @@
                             {
                               "type": "H3_WRAPPER",
                               "x": 120,
-                              "y": 538.296875,
+                              "y": -201.703125,
                               "width": 706,
                               "height": 29.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4334,7 +4363,9 @@
                                   "name": "Decorated Heading"
                                 }
                               ],
+                              "textAlign": "center",
                               "clipsContent": false,
+                              "counterAxisAlignItems": "CENTER",
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
                               "figmaCounterAxisSizingMode": "AUTO",
@@ -4373,11 +4404,11 @@
                                     {
                                       "type": "DIV_WRAPPER",
                                       "x": 136,
-                                      "y": 621.796875,
+                                      "y": -118.203125,
                                       "width": 105.046875,
                                       "height": 35.5,
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
-                                      "display": "block",
+                                      "display": "inline-block",
                                       "padding": {
                                         "top": 0,
                                         "right": 16,
@@ -4476,10 +4507,12 @@
                                           "name": "Hover me"
                                         }
                                       ],
+                                      "textAlign": "start",
                                       "clipsContent": false,
-                                      "figmaLayoutMode": "VERTICAL",
+                                      "figmaLayoutMode": "HORIZONTAL",
                                       "figmaPrimaryAxisSizingMode": "AUTO",
                                       "figmaCounterAxisSizingMode": "AUTO",
+                                      "figmaLayoutWrap": "WRAP",
                                       "figmaItemSpacing": 0,
                                       "figmaCounterAxisSpacing": 0,
                                       "figmaLayoutSizingVertical": "HUG",
@@ -4489,11 +4522,11 @@
                                     {
                                       "type": "A_WRAPPER",
                                       "x": 273.046875,
-                                      "y": 615.796875,
+                                      "y": -124.203125,
                                       "width": 137.703125,
                                       "height": 47.5,
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
-                                      "display": "block",
+                                      "display": "inline-block",
                                       "padding": {
                                         "top": 0,
                                         "right": 16,
@@ -4591,10 +4624,12 @@
                                           "name": "Click me"
                                         }
                                       ],
+                                      "textAlign": "start",
                                       "clipsContent": false,
-                                      "figmaLayoutMode": "VERTICAL",
+                                      "figmaLayoutMode": "HORIZONTAL",
                                       "figmaPrimaryAxisSizingMode": "AUTO",
                                       "figmaCounterAxisSizingMode": "AUTO",
+                                      "figmaLayoutWrap": "WRAP",
                                       "figmaItemSpacing": 0,
                                       "figmaCounterAxisSpacing": 0,
                                       "figmaLayoutSizingVertical": "HUG",
@@ -4641,21 +4676,22 @@
                           "name": "Background"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "FIXED",
                       "figmaCounterAxisSizingMode": "AUTO",
                       "figmaItemSpacing": 0,
                       "figmaCounterAxisSpacing": 0,
-                      "figmaLayoutSizingVertical": "HUG",
                       "figmaLayoutSizingHorizontal": "HUG",
                       "figmaLayoutAlign": "STRETCH",
+                      "figmaLayoutSizingVertical": "HUG",
                       "name": "Wrapper"
                     },
                     {
                       "type": "SECTION_WRAPPER",
                       "x": 88,
-                      "y": 807.296875,
+                      "y": 67.296875,
                       "width": 770,
                       "height": 740.8515625,
                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4700,7 +4736,7 @@
                             {
                               "type": "H2_WRAPPER",
                               "x": 120,
-                              "y": 859.2109375,
+                              "y": 119.2109375,
                               "width": 706,
                               "height": 29.5,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4756,6 +4792,7 @@
                                   "name": "Images & Graphics Te..."
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -4769,7 +4806,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 120,
-                              "y": 920.7109375,
+                              "y": 180.7109375,
                               "width": 706,
                               "height": 204,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4788,7 +4825,7 @@
                                   "nodeId": "node-83",
                                   "type": "IMAGE_RECTANGLE",
                                   "x": 120,
-                                  "y": 920.7109375,
+                                  "y": 180.7109375,
                                   "width": 300,
                                   "height": 200,
                                   "widthCSS": "auto",
@@ -4834,6 +4871,7 @@
                                   "name": "Test image (https://picsum.photos/300/200)"
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -4847,7 +4885,7 @@
                             {
                               "type": "BACKGROUND_IMAGE_WRAPPER",
                               "x": 120,
-                              "y": 1156.7109375,
+                              "y": 416.7109375,
                               "width": 706,
                               "height": 191.4375,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4889,7 +4927,7 @@
                                     {
                                       "type": "H3_WRAPPER",
                                       "x": 168,
-                                      "y": 1223.4296875,
+                                      "y": 483.4296875,
                                       "width": 610,
                                       "height": 22.5,
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -4946,6 +4984,7 @@
                                           "name": "Background Image Box"
                                         }
                                       ],
+                                      "textAlign": "start",
                                       "clipsContent": false,
                                       "figmaLayoutMode": "VERTICAL",
                                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -4959,7 +4998,7 @@
                                     {
                                       "type": "P_WRAPPER",
                                       "x": 168,
-                                      "y": 1264.6484375,
+                                      "y": 524.6484375,
                                       "width": 610,
                                       "height": 19.5,
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -5016,6 +5055,7 @@
                                           "name": "Content over backgro..."
                                         }
                                       ],
+                                      "textAlign": "start",
                                       "clipsContent": false,
                                       "figmaLayoutMode": "VERTICAL",
                                       "figmaPrimaryAxisSizingMode": "AUTO",
@@ -5051,6 +5091,7 @@
                                   "name": "BACKGROUND_IMAGE"
                                 }
                               ],
+                              "textAlign": "start",
                               "clipsContent": false,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
@@ -5064,7 +5105,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "x": 120,
-                              "y": 1380.1484375,
+                              "y": 640.1484375,
                               "width": 706,
                               "height": 104,
                               "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -5083,7 +5124,7 @@
                                   "nodeId": "node-88",
                                   "type": "SVG",
                                   "x": 423,
-                                  "y": 1380.1484375,
+                                  "y": 640.1484375,
                                   "width": 100,
                                   "height": 100,
                                   "widthCSS": "auto",
@@ -5096,7 +5137,7 @@
                                     "bottom": 0,
                                     "left": 0
                                   },
-                                  "display": "block",
+                                  "display": "inline-block",
                                   "position": "static",
                                   "boxSizing": "content-box",
                                   "textAlign": "center",
@@ -5107,13 +5148,14 @@
                                   "fontSize": 16,
                                   "color": "#000000",
                                   "counterAxisAlignItems": "CENTER",
-                                  "figmaLayoutMode": "VERTICAL",
+                                  "figmaLayoutMode": "HORIZONTAL",
                                   "figmaPrimaryAxisSizingMode": "AUTO",
                                   "figmaCounterAxisSizingMode": "AUTO",
+                                  "figmaLayoutWrap": "WRAP",
                                   "figmaItemSpacing": 0,
                                   "figmaCounterAxisSpacing": 0,
                                   "figmaLayoutSizingVertical": "HUG",
-                                  "figmaLayoutSizingHorizontal": "FILL",
+                                  "figmaLayoutSizingHorizontal": "HUG",
                                   "fontFallbackChain": [
                                     "Inter"
                                   ],
@@ -5125,7 +5167,9 @@
                                   "name": "SVG Element"
                                 }
                               ],
+                              "textAlign": "center",
                               "clipsContent": false,
+                              "counterAxisAlignItems": "CENTER",
                               "figmaLayoutMode": "VERTICAL",
                               "figmaPrimaryAxisSizingMode": "AUTO",
                               "figmaCounterAxisSizingMode": "AUTO",
@@ -5159,15 +5203,16 @@
                           "name": "Background"
                         }
                       ],
+                      "textAlign": "start",
                       "clipsContent": false,
                       "figmaLayoutMode": "VERTICAL",
                       "figmaPrimaryAxisSizingMode": "FIXED",
                       "figmaCounterAxisSizingMode": "AUTO",
                       "figmaItemSpacing": 0,
                       "figmaCounterAxisSpacing": 0,
-                      "figmaLayoutSizingVertical": "HUG",
                       "figmaLayoutSizingHorizontal": "HUG",
                       "figmaLayoutAlign": "STRETCH",
+                      "figmaLayoutSizingVertical": "HUG",
                       "name": "Wrapper"
                     }
                   ],
@@ -5196,6 +5241,7 @@
                   "name": "Column Container"
                 }
               ],
+              "textAlign": "start",
               "clipsContent": false,
               "figmaLayoutMode": "VERTICAL",
               "figmaPrimaryAxisSizingMode": "AUTO",

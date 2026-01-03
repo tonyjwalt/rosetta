@@ -17,6 +17,7 @@ import { NodeData, BoxModel } from '../types';
 import { toNumber, isTransparent, isPositiveNumber } from '../utils';
 import { PLACEHOLDER_COLORS, TEXT } from '../constants';
 import { calculateLayoutConfig } from '../layout-rules';
+import { applyLayoutDefaults } from './layout';
 
 // === MAIN OPTIMIZATION FUNCTIONS ===
 
@@ -257,8 +258,22 @@ export function normalizeNode(node: NodeData): NodeData {
       children: [nodeWithoutMargin]
     };
     
+    // Inherit appropriate display type and text alignment from wrapped element
+    if (node.display === 'inline-block') {
+      wrapper.display = 'inline-block';
+    } else if (node.display === 'flex' || node.display === 'grid' || node.display === 'table' || node.display === 'list-item') {
+      wrapper.display = 'block';
+    }
+    
+    if (node.textAlign) {
+      wrapper.textAlign = node.textAlign;
+    }
+    
     // Inherit overflow behavior from wrapped element
     wrapper.clipsContent = node.clipsContent;
+    
+    // Apply layout defaults to wrapper (including textAlign -> counterAxisAlignItems conversion)
+    applyLayoutDefaults(wrapper);
     
     const layoutConfig = calculateLayoutConfig(wrapper);
     wrapper.figmaLayoutMode = layoutConfig.layoutMode;

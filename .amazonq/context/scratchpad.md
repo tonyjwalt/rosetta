@@ -1,130 +1,283 @@
-# SVG Display Issue Analysis - Node-88
+# Center Alignment Issue - node-88
 
 ## Problem Statement
-Node-88 (SVG element) currently has `figmaLayoutSizingHorizontal: 'FILL'` in Figma, but SVG elements should behave as inline/inline-block elements by default, not block elements that fill their container.
+node-88 (SVG element) is not center-aligned within its parent container despite having `textAlign: "center"` in the original data.
 
 ## Current State Analysis
-- **Node-88 Data**: `type: "SVG"`, `display: "block"`, `width: 100`, `height: 100`
-- **Parent Context**: node-87 (DIV) with `textAlign: "center"` - SVG should be centered as inline content
-- **Issue**: SVG is being treated as block-level element (FILL width) instead of inline element (HUG content)
+From `debug/current-sample-processed.json`:
 
-## Root Cause - REVISED
-**Issue is in the extractor, not layout rules**
+**node-88 (SVG Element)**:
+- `textAlignFigma: "CENTER"` ✅ 
+- `figmaLayoutMode: "HORIZONTAL"`
+- `figmaLayoutSizingHorizontal: "HUG"`
+- `figmaLayoutSizingVertical: "HUG"`
 
-The SVG has explicit `width="100" height="100"` attributes and should be captured as `display: inline` or `inline-block`, not `display: block`.
+**Parent Container (DIV_WRAPPER)**:
+- `figmaLayoutMode: "VERTICAL"`
+- `figmaLayoutSizingHorizontal: "FILL"`
+- Missing alignment properties for centering child
 
-## Source Analysis
-```html
-<svg width="100" height="100" viewBox="0 0 100 100" class="test-svg">
+## Root Cause Identified
+
+**The Issue**: Node-87 gets wrapped by a margin wrapper during preprocessing, but the wrapper doesn't inherit the `textAlign: "center"` property. Then node-87 gets pruned as "invisible," leaving node-88 (SVG) without its centering parent.
+
+**Original Data**:
+- node-87 (DIV): `textAlign: "center"`, contains node-88 (SVG)
+- node-88 (SVG): `display: "inline-block"` (should be centered by parent)
+
+**After Processing**:
+- node-87: Wrapped by DIV_WRAPPER, then pruned as invisible
+- DIV_WRAPPER: Missing `textAlign: "center"` (not inherited)
+- node-88: Now direct child of wrapper, no centering applied
+
+## Complete Investigation Results
+
+### Wrapper Creation Logic Found
+**Location**: `src/preprocessor/optimization.ts` - `normalizeNode()` function (lines 225-270)
+
+**Current Wrapper Creation**:
+```typescript
+const wrapper: NodeData = {
+  type: `${node.type || 'DIV'}_WRAPPER`,
+  // ... other properties
+  display: 'block',  // ← Always block, should inherit from wrapped element
+  // ... missing textAlign inheritance
+};
 ```
 
-**Expected**: SVG with explicit dimensions should be `display: inline` (default) or `inline-block`
-**Actual**: Extractor captured `display: "block"`
+**Problems Identified**:
+1. **Always Block Display**: Wrapper always gets `display: 'block'` regardless of wrapped element's display type
+2. **Missing textAlign Inheritance**: Wrapper doesn't inherit `textAlign` from wrapped element
+3. **CSS Compliance Issue**: `text-align` works on both `block` and `inline-block` elements (any block container box)
 
-## Research Findings
-> "The default display style of an <svg> element when used inline within an HTML document is inline"
+### Text-Align Processing Logic Found
+**Location**: `src/preprocessor/layout.ts` - `applyLayoutDefaults()` function (lines 218-220)
 
-SVG elements with explicit width/height should behave as inline-block (fixed dimensions, flows with text).
-
-## Proposed Solution
-**Fix extractor logic for SVG elements**:
-1. SVG with explicit width/height → `display: "inline-block"` (not block)
-2. SVG without dimensions → `display: "inline"` (default)
-3. **Location**: `extractor/extractor.js` - SVG display detection
-
-## Investigation Findings
-
-**Root Cause Identified**: The `getSemanticDefault()` function in `extractor/extractor.js` (lines 68-80) does NOT include SVG in its semantic defaults mapping.
-
-```javascript
-function getSemanticDefault(tagName) {
-  const semanticDefaults = {
-    'BUTTON': 'inline-block',
-    'INPUT': 'inline-block',
-    'SELECT': 'inline-block',
-    'TEXTAREA': 'inline-block',
-    'IMG': 'inline-block',
-    'SPAN': 'inline',
-    'A': 'inline',
-    'STRONG': 'inline',
-    'EM': 'inline',
-    'CODE': 'inline'
-    // SVG is MISSING!
-  };
-  return semanticDefaults[tagName] || 'block'; // ← Falls back to 'block'
+**Current Logic**:
+```typescript
+if (node.display === 'block' && node.textAlign === 'center') {
+  node.counterAxisAlignItems = "CENTER";
 }
 ```
 
-**Issue**: SVG elements fall through to the default `'block'` return value because 'SVG' is not in the `semanticDefaults` mapping.
+**Problems Identified**:
+1. **Missing inline-block Support**: Should include `inline-block` elements since they also generate block container boxes
+2. **Correct CSS Behavior**: Both `block` and `inline-block` elements can center their children with `text-align: center`
 
-**Expected Behavior**: SVG elements should default to `'inline'` (browser default) or `'inline-block'` when they have explicit dimensions.
+## Required Fixes
 
-## ✅ IMPLEMENTATION COMPLETED
+### Fix 1: Update Text-Align Logic (src/preprocessor/layout.ts)
+**Location**: Line 218-220 in `applyLayoutDefaults()` function
 
-### Files Modified
-1. **`extractor/extractor.js`** - Updated `getSemanticDefault()` function with comprehensive HTML element display mapping
-2. **`test/svg-display-fix.test.ts`** - Added focused regression prevention tests
-
-### Changes Made
-
-#### 1. Extractor Fix
-**Updated `getSemanticDefault()` function** with comprehensive HTML element display mapping:
-- **SVG**: `'inline-block'` - Fixes Node-88 issue
-- **Block elements**: DIV, P, H1-H6, HEADER, FOOTER, SECTION, etc. (20+ elements)
-- **Inline elements**: B, I, Q, CITE, SMALL, SUB, SUP, etc. (12+ elements)
-- **Inline-block elements**: BUTTON, INPUT, IMG, SVG, etc. (6+ elements)
-- **Table elements**: TABLE, TR, TD, TH, THEAD, TBODY, etc. (7+ elements)
-- **Hidden elements**: SCRIPT, STYLE, HEAD, META, LINK (display: none)
-
-**Total**: 60+ HTML elements now have proper semantic display defaults
-
-#### 2. Test Coverage
-**Created `test/svg-display-fix.test.ts`** with 3 focused tests:
-1. **SVG displays as inline-block** - Core fix validation
-2. **Node-88 scenario works** - SVG centers properly in container
-3. **SVG display override works** - Can still be set to block if needed
-
-**All tests pass** ✅
-
-### Validation Results
-
-#### ✅ Test Results - SUCCESS!
-**Node-88 in current-sample.json and current-sample-processed.json**:
-- ✅ `"display": "inline-block"` (was `"display": "block"`)
-- ✅ `"figmaLayoutSizingHorizontal": "HUG"` (was `"figmaLayoutSizingHorizontal": "FILL"`)
-- ✅ `"textAlignFigma": "CENTER"` - SVG will center properly
-- ✅ `"figmaLayoutMode": "HORIZONTAL"` with `"figmaLayoutWrap": "WRAP"` - correct inline-block layout
-
-**Fix Confirmed**: The extractor now correctly captures SVG elements as inline-block, and the layout rules apply proper HUG sizing instead of FILL.
-
-### Success Criteria Met
-- ✅ SVG with explicit dimensions captured as `display: "inline-block"`
-- ✅ Node-88 uses HUG sizing (inline-block behavior)
-- ✅ SVG centers properly via parent's `textAlign: center` → `textAlignFigma: "CENTER"`
-- ✅ Regression prevention tests in place
-- ✅ No breaking changes to existing functionality
-
-## ✅ ISSUE RESOLVED
-**The SVG display issue has been successfully fixed!**
-
-**Root Cause**: Missing 'SVG' in extractor's semantic defaults mapping
-**Solution**: Added comprehensive HTML element display defaults including `'SVG': 'inline-block'`
-**Result**: Node-88 now correctly uses HUG sizing and will center properly in Figma
-
-**Additional Benefits**: 
-- 60+ HTML elements now have proper semantic display defaults
-- Prevents future extraction issues with inline/block element classification
-- Focused test coverage prevents regression
-
-## Commit Summary
+**Current**:
+```typescript
+if (node.display === 'block' && node.textAlign === 'center') {
+  node.counterAxisAlignItems = "CENTER";
+}
 ```
-fix: SVG elements now default to inline-block display
 
-- Updated extractor getSemanticDefault() with comprehensive HTML element mapping
-- SVG elements now captured as display: "inline-block" instead of "block"
-- Fixes Node-88 centering issue (SVG now uses HUG sizing, centers properly)
-- Added 60+ HTML elements with proper semantic display defaults
-- Added focused regression prevention tests (3 tests)
-
-Fixes: Node-88 SVG display and centering issue
+**Should Be**:
+```typescript
+if ((node.display === 'block' || node.display === 'inline-block') && node.textAlign === 'center') {
+  node.counterAxisAlignItems = "CENTER";
+}
 ```
+
+### Fix 2: Inherit Properties in Wrapper Creation (src/preprocessor/optimization.ts)
+**Location**: Lines 225-270 in `normalizeNode()` function
+
+**Add After Line 240** (after `display: 'block',`):
+```typescript
+// Inherit appropriate display type and text alignment from wrapped element
+// Only inherit simple display types that make sense for margin wrappers
+if (node.display === 'inline-block') {
+  wrapper.display = 'inline-block';
+} else if (node.display === 'flex' || node.display === 'grid' || node.display === 'table' || node.display === 'list-item') {
+  // Complex display types should be simplified for margin wrappers
+  // These elements typically behave like block-level elements in document flow
+  wrapper.display = 'block';
+} // else: keep default 'block' for other cases
+
+if (node.textAlign) {
+  wrapper.textAlign = node.textAlign;
+}
+```
+
+## Expected Result Chain
+1. **Wrapper Creation**: DIV_WRAPPER inherits `display: "block"` and `textAlign: "center"` from node-87
+2. **Layout Processing**: Updated logic applies `counterAxisAlignItems: "CENTER"` to wrapper
+3. **Final Result**: node-88 gets horizontally centered within its parent container
+
+## Success Criteria
+- DIV_WRAPPER inherits `textAlign: "center"` from wrapped node-87
+- DIV_WRAPPER gets `figmaCounterAxisAlignItems: "CENTER"` via existing logic
+- node-88 appears horizontally centered in its container
+- Inline-block elements with text-align center also work correctly
+- No regression in margin wrapper functionality
+
+## CSS Compliance Notes
+- `text-align` works on any element that generates a block container box
+- Both `block` and `inline-block` elements generate block container boxes
+- Margin wrappers for `inline-block` elements should inherit the `inline-block` display type
+- This ensures proper HUG sizing behavior (inline-block elements size to their content)
+
+## Testing Strategy & Context
+
+### Existing Test Infrastructure
+- **Test Directory**: `/test/` with comprehensive test coverage (88%)
+- **Existing Text Alignment Tests**: `test/text-alignment-mapping.test.ts` covers CSS-to-Figma text alignment conversion
+- **Existing Preprocessor Tests**: `test/preprocessor.test.ts` includes wrapper creation test (`wraps nodes with margins in wrapper`)
+- **Testing Patterns**: Uses `preprocessData()` function with NodeData input/output validation
+- **Snapshot Testing**: Granular snapshots for layout, visual, and structure changes
+
+### Current Test Gap
+Existing tests don't cover the specific bug scenario:
+- **Missing**: Wrapper `textAlign` inheritance testing
+- **Missing**: `inline-block` + `textAlign: "center"` → `counterAxisAlignItems: "CENTER"` conversion
+- **Missing**: End-to-end scenario matching node-87/node-88 case
+
+### TDD Implementation Plan
+
+#### Phase 1: Write Failing Tests (Red)
+Create `test/text-align-wrapper-inheritance.test.ts` with these test cases:
+
+1. **Wrapper textAlign Inheritance Test**:
+   ```typescript
+   test('wrapper should inherit textAlign from wrapped element', () => {
+     const input: NodeData = {
+       type: 'DIV',
+       textAlign: 'center',
+       margin: { top: 10, right: 0, bottom: 0, left: 0 },
+       width: 100,
+       height: 50
+     };
+     
+     const result = preprocessData(input);
+     expect(result.type).toBe('DIV_WRAPPER');
+     expect(result.textAlign).toBe('center'); // ← Currently fails
+   });
+   ```
+
+2. **Inline-block Text-Align Support Test**:
+   ```typescript
+   test('inline-block elements with textAlign center should get counterAxisAlignItems CENTER', () => {
+     const input: NodeData = {
+       type: 'DIV',
+       display: 'inline-block',
+       textAlign: 'center',
+       width: 100,
+       height: 50
+     };
+     
+     const result = preprocessData(input);
+     expect(result.counterAxisAlignItems).toBe('CENTER'); // ← Currently fails
+   });
+   ```
+
+3. **End-to-End Scenario Test** (node-87/node-88 case):
+   ```typescript
+   test('SVG child should be centered when parent DIV has textAlign center', () => {
+     const input: NodeData = {
+       type: 'DIV', // node-87
+       textAlign: 'center',
+       margin: { top: 10, right: 0, bottom: 0, left: 0 },
+       width: 200,
+       height: 100,
+       children: [
+         {
+           type: 'SVG', // node-88
+           display: 'inline-block',
+           width: 50,
+           height: 50
+         }
+       ]
+     };
+     
+     const result = preprocessData(input);
+     expect(result.type).toBe('DIV_WRAPPER');
+     expect(result.counterAxisAlignItems).toBe('CENTER'); // ← Currently fails
+   });
+   ```
+
+4. **No Regression Tests**:
+   - Existing wrapper functionality still works
+   - Block elements with textAlign still work
+   - Complex display types get simplified correctly
+
+#### Phase 2: Implement Fixes (Green)
+
+**Fix 1**: Update `src/preprocessor/layout.ts` line 218-220:
+```typescript
+// Current (line 218-220)
+if (node.display === 'block' && node.textAlign === 'center') {
+  node.counterAxisAlignItems = "CENTER";
+}
+
+// Fixed
+if ((node.display === 'block' || node.display === 'inline-block') && node.textAlign === 'center') {
+  node.counterAxisAlignItems = "CENTER";
+}
+```
+
+**Fix 2**: Update `src/preprocessor/optimization.ts` in `normalizeNode()` function around line 240:
+```typescript
+// Add after `display: 'block',` line
+if (node.display === 'inline-block') {
+  wrapper.display = 'inline-block';
+} else if (node.display === 'flex' || node.display === 'grid' || node.display === 'table' || node.display === 'list-item') {
+  wrapper.display = 'block';
+}
+
+if (node.textAlign) {
+  wrapper.textAlign = node.textAlign;
+}
+```
+
+#### Phase 3: Verify & Refactor
+- Run `npm run test` to ensure all tests pass
+- Run `npm run build` to verify no TypeScript errors
+- Run snapshot tests to check for regressions
+- Update snapshots if visual/layout changes are expected
+
+## Execution Plan
+
+### Step 1: Create Test File
+```bash
+# Create new test file
+touch test/text-align-wrapper-inheritance.test.ts
+```
+
+### Step 2: Write Failing Tests
+- Import `preprocessData` and `NodeData`
+- Write 4 test cases above
+- Run `npm run test text-align-wrapper-inheritance.test.ts` to confirm failures
+
+### Step 3: Implement Fixes
+- **File 1**: `src/preprocessor/layout.ts` - Update text-align logic (1 line change)
+- **File 2**: `src/preprocessor/optimization.ts` - Add property inheritance (5-8 lines)
+
+### Step 4: Validation
+```bash
+npm run test                    # All tests should pass
+npm run build                   # No TypeScript errors
+npm run test:layout            # Check layout snapshots
+npm run test:visual            # Check visual snapshots
+```
+
+### Step 5: Integration Testing
+- Test with actual debug sample data
+- Verify node-88 appears centered in Figma
+- Check no regressions in existing wrapper functionality
+
+## File Locations Summary
+- **Test File**: `test/text-align-wrapper-inheritance.test.ts` (new)
+- **Fix 1**: `src/preprocessor/layout.ts` line 218-220 (1 line change)
+- **Fix 2**: `src/preprocessor/optimization.ts` around line 240 (5-8 lines added)
+- **Validation**: Existing test suite + build verification
+
+## Success Metrics
+- All new tests pass
+- No existing test regressions
+- TypeScript build succeeds
+- node-88 appears centered in Figma UI
+- Wrapper functionality preserved for all display types

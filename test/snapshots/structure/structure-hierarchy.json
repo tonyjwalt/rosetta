@@ -15,6 +15,7 @@
         {
           "type": "NAV_WRAPPER",
           "name": "Wrapper",
+          "textAlign": "start",
           "children": [
             {
               "nodeId": "node-3",
@@ -26,6 +27,7 @@
                 {
                   "type": "A_WRAPPER",
                   "name": "Wrapper",
+                  "textAlign": "start",
                   "children": [
                     {
                       "nodeId": "node-4",
@@ -61,6 +63,7 @@
             {
               "type": "H1_WRAPPER",
               "name": "Wrapper",
+              "textAlign": "start",
               "children": [
                 {
                   "nodeId": "node-7",
@@ -76,6 +79,7 @@
             {
               "type": "P_WRAPPER",
               "name": "Wrapper",
+              "textAlign": "start",
               "children": [
                 {
                   "nodeId": "node-8",
@@ -107,6 +111,7 @@
                 {
                   "type": "DIV_WRAPPER",
                   "name": "Wrapper",
+                  "textAlign": "start",
                   "children": [
                     {
                       "nodeId": "node-11",
@@ -149,6 +154,7 @@
                 {
                   "type": "DIV_WRAPPER",
                   "name": "Wrapper",
+                  "textAlign": "start",
                   "children": [
                     {
                       "nodeId": "node-15",
@@ -202,6 +208,7 @@
             {
               "type": "DIV_WRAPPER",
               "name": "Wrapper",
+              "textAlign": "start",
               "children": [
                 {
                   "nodeId": "node-21",
@@ -213,6 +220,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-22",
@@ -224,6 +232,7 @@
                             {
                               "type": "H1_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-23",
@@ -239,6 +248,7 @@
                             {
                               "type": "H2_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-24",
@@ -254,6 +264,7 @@
                             {
                               "type": "P_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-25",
@@ -282,6 +293,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-27",
@@ -293,6 +305,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-28",
@@ -366,6 +379,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-35",
@@ -417,6 +431,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-41",
@@ -450,6 +465,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-44",
@@ -461,6 +477,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-45",
@@ -476,6 +493,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-46",
@@ -498,6 +516,7 @@
                                 {
                                   "type": "DIV_WRAPPER",
                                   "name": "Wrapper",
+                                  "textAlign": "start",
                                   "children": [
                                     {
                                       "nodeId": "node-48",
@@ -519,6 +538,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-49",
@@ -570,6 +590,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-55",
@@ -588,6 +609,7 @@
                                 {
                                   "type": "H3_WRAPPER",
                                   "name": "Wrapper",
+                                  "textAlign": "start",
                                   "children": [
                                     {
                                       "nodeId": "node-57",
@@ -603,6 +625,7 @@
                                 {
                                   "type": "P_WRAPPER",
                                   "name": "Wrapper",
+                                  "textAlign": "start",
                                   "children": [
                                     {
                                       "nodeId": "node-58",
@@ -636,6 +659,7 @@
                                 {
                                   "type": "H3_WRAPPER",
                                   "name": "Wrapper",
+                                  "textAlign": "start",
                                   "children": [
                                     {
                                       "nodeId": "node-61",
@@ -651,6 +675,7 @@
                                 {
                                   "type": "P_WRAPPER",
                                   "name": "Wrapper",
+                                  "textAlign": "start",
                                   "children": [
                                     {
                                       "nodeId": "node-62",
@@ -685,6 +710,7 @@
             {
               "type": "DIV_WRAPPER",
               "name": "Wrapper",
+              "textAlign": "start",
               "children": [
                 {
                   "nodeId": "node-65",
@@ -696,6 +722,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-66",
@@ -707,6 +734,7 @@
                             {
                               "type": "H2_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-67",
@@ -722,6 +750,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-68",
@@ -756,6 +785,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-71",
@@ -781,6 +811,7 @@
                             {
                               "type": "H3_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "center",
                               "children": [
                                 {
                                   "nodeId": "node-73",
@@ -824,6 +855,7 @@
                                     {
                                       "type": "DIV_WRAPPER",
                                       "name": "Wrapper",
+                                      "textAlign": "start",
                                       "children": [
                                         {
                                           "nodeId": "node-76",
@@ -849,6 +881,7 @@
                                     {
                                       "type": "A_WRAPPER",
                                       "name": "Wrapper",
+                                      "textAlign": "start",
                                       "children": [
                                         {
                                           "nodeId": "node-78",
@@ -882,6 +915,7 @@
                     {
                       "type": "SECTION_WRAPPER",
                       "name": "Wrapper",
+                      "textAlign": "start",
                       "children": [
                         {
                           "nodeId": "node-80",
@@ -893,6 +927,7 @@
                             {
                               "type": "H2_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-81",
@@ -908,6 +943,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-83",
@@ -922,6 +958,7 @@
                             {
                               "type": "BACKGROUND_IMAGE_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "start",
                               "children": [
                                 {
                                   "nodeId": "node-84",
@@ -933,6 +970,7 @@
                                     {
                                       "type": "H3_WRAPPER",
                                       "name": "Wrapper",
+                                      "textAlign": "start",
                                       "children": [
                                         {
                                           "nodeId": "node-85",
@@ -948,6 +986,7 @@
                                     {
                                       "type": "P_WRAPPER",
                                       "name": "Wrapper",
+                                      "textAlign": "start",
                                       "children": [
                                         {
                                           "nodeId": "node-86",
@@ -967,6 +1006,7 @@
                             {
                               "type": "DIV_WRAPPER",
                               "name": "Wrapper",
+                              "textAlign": "center",
                               "children": [
                                 {
                                   "nodeId": "node-88",
