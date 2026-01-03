@@ -15,7 +15,7 @@
  */
 
 import { NodeData } from './types';
-import { isTransparent, parseColor, getFontStyle, parseBoxShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient, PerformanceLogger } from './utils';
+import { isTransparent, parseColor, getFontStyle, parseBoxShadow, parseTextShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient, PerformanceLogger } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
 // === MAIN NODE CREATORS ===
@@ -151,6 +151,23 @@ export async function createImageNode(data: NodeData): Promise<RectangleNode> {
     rect.opacity = data.opacity;
   }
   
+  // Border/Stroke
+  if (isPositiveNumber(data.borderWidth)) {
+    const borderColor = parseColor(data.borderColor || '#000000');
+    rect.strokes = [{ type: 'SOLID', color: borderColor }];
+    rect.strokeWeight = data.borderWidth as number;
+    
+    // Apply dash pattern if processed by preprocessor
+    if (data.dashPattern) {
+      rect.dashPattern = data.dashPattern;
+    }
+  }
+  
+  // Box Shadow
+  if (data.boxShadow) {
+    rect.effects = parseBoxShadow(data.boxShadow);
+  }
+  
   return rect;
 }
 
@@ -234,6 +251,11 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   // Text decoration - use preprocessed Figma format
   if (data.textDecorationFigma) {
     textNode.textDecoration = data.textDecorationFigma;
+  }
+  
+  // Text Shadow
+  if (data.textShadow) {
+    textNode.effects = parseTextShadow(data.textShadow);
   }
   
   return textNode;
@@ -380,6 +402,11 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     // Text decoration - use preprocessed Figma format
     if (data.textDecorationFigma) {
       textNode.textDecoration = data.textDecorationFigma;
+    }
+    
+    // Text Shadow
+    if (data.textShadow) {
+      textNode.effects = parseTextShadow(data.textShadow);
     }
   }, 'figma-api', 'Applying text properties');
   

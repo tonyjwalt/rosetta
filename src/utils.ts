@@ -190,6 +190,36 @@ export function parseBoxShadow(boxShadow: string): Effect[] {
   }];
 }
 
+// Parse CSS text-shadow to Figma effects
+export function parseTextShadow(textShadow: string): Effect[] {
+  if (!textShadow || textShadow === 'none') return [];
+  
+  // Parse text-shadow: "rgba(0, 0, 0, 0.7) 2px 2px 4px"
+  const match = textShadow.match(/(rgba?\([^)]+\))\s+([\d.-]+)px\s+([\d.-]+)px\s+([\d.-]+)px/);
+  
+  if (!match) return [];
+  
+  const [, colorStr, offsetX, offsetY, blur] = match;
+  const color = parseColor(colorStr);
+  
+  // Extract alpha from rgba if present
+  let alpha = 1;
+  const alphaMatch = colorStr.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/);
+  if (alphaMatch) {
+    alpha = parseFloat(alphaMatch[1]);
+  }
+  
+  return [{
+    type: 'DROP_SHADOW',
+    color: { ...color, a: alpha },
+    offset: { x: parseFloat(offsetX), y: parseFloat(offsetY) },
+    radius: parseFloat(blur),
+    spread: 0, // text-shadow doesn't have spread
+    visible: true,
+    blendMode: 'NORMAL'
+  }];
+}
+
 /**
  * Checks if a value is a positive number (after conversion if it's a string)
  */

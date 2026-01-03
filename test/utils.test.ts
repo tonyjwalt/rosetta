@@ -1,4 +1,4 @@
-import { parseColor, isTransparent, getFontStyle, parseBoxShadow, validateFontAvailability } from '../src/utils';
+import { parseColor, isTransparent, getFontStyle, parseBoxShadow, parseTextShadow, validateFontAvailability } from '../src/utils';
 
 // Mock figma API for testing
 const mockFigma = {
@@ -122,6 +122,99 @@ describe('parseBoxShadow', () => {
     expect(parseBoxShadow('invalid')).toEqual([]);
     expect(parseBoxShadow('')).toEqual([]);
     expect(parseBoxShadow('none')).toEqual([]);
+  });
+});
+
+describe('parseTextShadow', () => {
+  test('parses basic text shadow with rgba', () => {
+    const result = parseTextShadow('rgba(0, 0, 0, 0.7) 2px 2px 4px');
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual({
+      type: 'DROP_SHADOW',
+      color: { r: 0, g: 0, b: 0, a: 0.7 },
+      offset: { x: 2, y: 2 },
+      radius: 4,
+      spread: 0,
+      visible: true,
+      blendMode: 'NORMAL'
+    });
+  });
+
+  test('parses text shadow with rgb (no alpha)', () => {
+    const result = parseTextShadow('rgb(128, 128, 128) 1px 3px 5px');
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual({
+      type: 'DROP_SHADOW',
+      color: { r: 128/255, g: 128/255, b: 128/255, a: 1 },
+      offset: { x: 1, y: 3 },
+      radius: 5,
+      spread: 0,
+      visible: true,
+      blendMode: 'NORMAL'
+    });
+  });
+
+  test('parses text shadow with negative offsets', () => {
+    const result = parseTextShadow('rgba(255, 0, 0, 0.5) -2px -1px 3px');
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual({
+      type: 'DROP_SHADOW',
+      color: { r: 1, g: 0, b: 0, a: 0.5 },
+      offset: { x: -2, y: -1 },
+      radius: 3,
+      spread: 0,
+      visible: true,
+      blendMode: 'NORMAL'
+    });
+  });
+
+  test('parses text shadow with zero blur', () => {
+    const result = parseTextShadow('rgba(0, 0, 0, 1) 1px 1px 0px');
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual({
+      type: 'DROP_SHADOW',
+      color: { r: 0, g: 0, b: 0, a: 1 },
+      offset: { x: 1, y: 1 },
+      radius: 0,
+      spread: 0,
+      visible: true,
+      blendMode: 'NORMAL'
+    });
+  });
+
+  test('returns empty array for invalid text shadow', () => {
+    expect(parseTextShadow('invalid')).toEqual([]);
+    expect(parseTextShadow('')).toEqual([]);
+    expect(parseTextShadow('none')).toEqual([]);
+    expect(parseTextShadow('rgba(0, 0, 0) missing-values')).toEqual([]);
+  });
+
+  test('handles decimal values', () => {
+    const result = parseTextShadow('rgba(0, 0, 0, 0.3) 1.5px 2.7px 4.2px');
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual({
+      type: 'DROP_SHADOW',
+      color: { r: 0, g: 0, b: 0, a: 0.3 },
+      offset: { x: 1.5, y: 2.7 },
+      radius: 4.2,
+      spread: 0,
+      visible: true,
+      blendMode: 'NORMAL'
+    });
+  });
+
+  test('handles alpha value of 0', () => {
+    const result = parseTextShadow('rgba(255, 255, 255, 0) 1px 1px 2px');
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual({
+      type: 'DROP_SHADOW',
+      color: { r: 1, g: 1, b: 1, a: 0 },
+      offset: { x: 1, y: 1 },
+      radius: 2,
+      spread: 0,
+      visible: true,
+      blendMode: 'NORMAL'
+    });
   });
 });
 
