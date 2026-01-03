@@ -203,6 +203,10 @@ export function handleOverflow(node: NodeData): NodeData {
 export function applyLayoutDefaults(node: NodeData): void {
   // Resolve display type before layout configuration
   node.display = determineDisplayType(node);
+  
+  // Apply display-specific modifications BEFORE layout configuration
+  applyDisplaySpecificModifications(node);
+  
   if (node.type === 'BUTTON') {
     node.primaryAxisAlignItems = "CENTER";
     node.counterAxisAlignItems = "CENTER";
@@ -321,6 +325,32 @@ export function detectSizingConflicts(parent: NodeData, children: NodeData[]): {
   });
   
   return { hasConflicts, recommendations };
+}
+
+// === DISPLAY-SPECIFIC MODIFICATIONS ===
+
+/**
+ * Apply display-specific modifications (text, alignment) before layout configuration
+ */
+function applyDisplaySpecificModifications(node: NodeData): void {
+  switch (node.display) {
+    case 'table':
+      node.text = 'Unsupported: display: table';
+      break;
+    case 'table-cell':
+      node.text = 'Unsupported: display: table-cell';
+      break;
+    case 'table-row':
+      node.text = 'Unsupported: display: table-row';
+      break;
+    case 'list-item':
+      const bullet = node.type === 'ol' ? '1. ' : '• ';
+      node.text = bullet + (node.text || '');
+      break;
+    case 'table-caption':
+      node.textAlign = 'center';
+      break;
+  }
 }
 
 // === LAYOUT DEFAULTS ===

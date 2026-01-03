@@ -44,6 +44,21 @@ This document defines the coding standards and workflow for this project. Use th
 * **Evidence-Based Fixes** - Collect concrete data about what's happening vs what should happen before proposing solutions
 * **Minimal Targeted Changes** - After root cause analysis, implement the smallest possible fix that addresses the core issue
 
+## 📝 Scratchpad Protocol
+
+### Phase Completion Workflow
+* **STOP after each phase** - Update `.amazonq/context/scratchpad.md` before ending session
+* **Document completion status** - What was finished, what's pending
+* **Note deviations** - Any changes from original plan
+* **Provide handoff context** - Clear next steps for subsequent chat sessions
+* **Commit changes** - Ensure scratchpad updates are saved
+
+### Scratchpad as Handoff Document
+* Serves as context bridge between chat sessions
+* Maintains project continuity when switching between different AI sessions
+* Prevents loss of context and rework
+* Documents decision rationale and implementation progress
+
 ---
 
 ## 📖 Code Literacy & Structure

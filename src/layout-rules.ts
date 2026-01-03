@@ -143,6 +143,144 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     }
   },
 
+  // === NEW DISPLAY TYPES ===
+  
+  // GREY BOX PLACEHOLDERS
+  table: {
+    layoutMode: 'NONE',
+    primaryAxisSizingMode: 'FIXED',
+    counterAxisSizingMode: 'FIXED',
+    getSizing: (node: NodeData): FigmaLayoutSizing => ({
+      figmaLayoutSizingVertical: undefined,
+      figmaLayoutSizingHorizontal: undefined,
+      figmaLayoutAlign: undefined,
+      figmaLayoutGrow: undefined
+    })
+  },
+
+  'table-cell': {
+    layoutMode: 'NONE',
+    primaryAxisSizingMode: 'FIXED',
+    counterAxisSizingMode: 'FIXED',
+    getSizing: (node: NodeData): FigmaLayoutSizing => ({
+      figmaLayoutSizingVertical: undefined,
+      figmaLayoutSizingHorizontal: undefined,
+      figmaLayoutAlign: undefined,
+      figmaLayoutGrow: undefined
+    })
+  },
+
+  'table-row': {
+    layoutMode: 'NONE',
+    primaryAxisSizingMode: 'FIXED',
+    counterAxisSizingMode: 'FIXED',
+    getSizing: (node: NodeData): FigmaLayoutSizing => ({
+      figmaLayoutSizingVertical: undefined,
+      figmaLayoutSizingHorizontal: undefined,
+      figmaLayoutAlign: undefined,
+      figmaLayoutGrow: undefined
+    })
+  },
+
+  // SMART FALLBACKS
+  'list-item': {
+    layoutMode: 'VERTICAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    getSizing: (node: NodeData): FigmaLayoutSizing => {
+      const hasAutoLayoutParent = node.parentDisplay && 
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
+      
+      return {
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
+      };
+    }
+  },
+
+  'inline-table': {
+    layoutMode: 'HORIZONTAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    layoutWrap: 'WRAP',
+    getSizing: (node: NodeData): FigmaLayoutSizing => ({
+      figmaLayoutSizingHorizontal: 'HUG',
+      figmaLayoutSizingVertical: 'HUG',
+      figmaLayoutAlign: undefined,
+      figmaLayoutGrow: undefined
+    })
+  },
+
+  'table-caption': {
+    layoutMode: 'VERTICAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    getSizing: (node: NodeData): FigmaLayoutSizing => {
+      const hasAutoLayoutParent = node.parentDisplay && 
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
+      
+      return {
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
+      };
+    }
+  },
+
+  'table-header-group': {
+    layoutMode: 'VERTICAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    getSizing: (node: NodeData): FigmaLayoutSizing => {
+      const hasAutoLayoutParent = node.parentDisplay && 
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
+      
+      return {
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
+      };
+    }
+  },
+
+  'table-footer-group': {
+    layoutMode: 'VERTICAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    getSizing: (node: NodeData): FigmaLayoutSizing => {
+      const hasAutoLayoutParent = node.parentDisplay && 
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
+      
+      return {
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
+      };
+    }
+  },
+
+  'table-row-group': {
+    layoutMode: 'VERTICAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    getSizing: (node: NodeData): FigmaLayoutSizing => {
+      const hasAutoLayoutParent = node.parentDisplay && 
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
+      
+      return {
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
+      };
+    }
+  },
+
 
 
   // DEFAULT/FALLBACK LAYOUT
@@ -201,7 +339,14 @@ function applyCSSizingOverrides(sizing: FigmaLayoutSizing, node: NodeData): Figm
 /**
  * Get the layout rule for a given display type
  */
-export function getLayoutRule(display: string, parentDisplay?: string): LayoutRule {
+export function getLayoutRule(display: string, parentDisplay?: string, nodeId?: string): LayoutRule {
+  // Check if display type is supported (do this first for all cases)
+  if (display && !LAYOUT_RULES[display]) {
+    // Log unknown display type with element context
+    const elementInfo = nodeId ? ` (element: ${nodeId})` : '';
+    console.warn(`Unsupported display type: ${display}${elementInfo}`);
+  }
+  
   // Special case: root node (no parent) with specific display types
   // For testing and single-node scenarios, we want to respect the display type
   if (!parentDisplay) {
@@ -289,7 +434,7 @@ export function calculateLayoutConfig(node: NodeData): {
   
 
   
-  const rule = getLayoutRule(node.display || 'block', node.parentDisplay);
+  const rule = getLayoutRule(node.display || 'block', node.parentDisplay, node.nodeId);
   const sizing = rule.getSizing(node);
   
 
