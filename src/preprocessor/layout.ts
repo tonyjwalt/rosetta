@@ -14,6 +14,14 @@ import { toNumber, isPositiveNumber } from '../utils';
 import { DIMENSIONS } from '../constants';
 import { calculateLayoutConfig } from '../layout-rules';
 
+// Counter for deterministic inline wrapper IDs
+let inlineWrapperCounter = 0;
+
+// Reset counter for testing
+export function resetInlineWrapperCounter(): void {
+  inlineWrapperCounter = 0;
+}
+
 // === MAIN FUNCTIONS ===
 
 export function processInlineLayoutGrouping(node: NodeData): NodeData {
@@ -79,7 +87,7 @@ function groupConsecutiveInlineChildren(children: NodeData[]): NodeData[] {
 }
 
 function createInlineWrapper(inlineChildren: NodeData[]): NodeData {
-  const wrapperId = `inline-wrapper-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  const wrapperId = `inline-wrapper-${++inlineWrapperCounter}`;
   
   // Rule 3: Margin hoisting
   const firstChild = inlineChildren[0];

@@ -989,52 +989,63 @@
                               "backgroundColor": "rgba(0, 0, 0, 0)",
                               "children": [
                                 {
-                                  "nodeId": "node-76",
-                                  "backgroundColor": "rgb(52, 199, 89)",
-                                  "color": "rgb(255, 255, 255)",
-                                  "borderRadius": 4,
-                                  "fontSize": 16,
-                                  "fontFamily": "Inter, sans-serif",
-                                  "fontWeight": "400",
-                                  "fontStyle": "normal",
+                                  "nodeId": "inline-wrapper-1",
+                                  "backgroundColor": "rgba(0, 0, 0, 0)",
                                   "children": [
                                     {
-                                      "nodeId": "node-77",
-                                      "backgroundColor": "rgb(26, 26, 26)",
-                                      "color": "rgb(255, 255, 255)",
-                                      "borderRadius": 4,
-                                      "fontSize": 12,
-                                      "fontFamily": "Inter, sans-serif",
-                                      "fontWeight": "400"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "backgroundColor": "rgba(0, 0, 0, 0)",
-                              "children": [
-                                {
-                                  "nodeId": "node-78",
-                                  "backgroundColor": "rgb(255, 255, 255)",
-                                  "color": "rgb(0, 122, 255)",
-                                  "borderColor": "rgb(0, 122, 255)",
-                                  "borderStyle": "solid",
-                                  "borderWidth": 2,
-                                  "borderRadius": 6,
-                                  "fontSize": 16,
-                                  "fontFamily": "Inter, sans-serif",
-                                  "fontWeight": "400",
-                                  "fontStyle": "normal",
-                                  "children": [
-                                    {
-                                      "nodeId": "node-79",
                                       "backgroundColor": "rgba(0, 0, 0, 0)",
-                                      "color": "rgb(0, 122, 255)",
-                                      "borderRadius": 0,
-                                      "fontSize": 16,
-                                      "fontFamily": "Inter, sans-serif",
-                                      "fontWeight": "400"
+                                      "children": [
+                                        {
+                                          "nodeId": "node-76",
+                                          "backgroundColor": "rgb(52, 199, 89)",
+                                          "color": "rgb(255, 255, 255)",
+                                          "borderRadius": 4,
+                                          "fontSize": 16,
+                                          "fontFamily": "Inter, sans-serif",
+                                          "fontWeight": "400",
+                                          "fontStyle": "normal",
+                                          "children": [
+                                            {
+                                              "nodeId": "node-77",
+                                              "backgroundColor": "rgb(26, 26, 26)",
+                                              "color": "rgb(255, 255, 255)",
+                                              "borderRadius": 4,
+                                              "fontSize": 12,
+                                              "fontFamily": "Inter, sans-serif",
+                                              "fontWeight": "400"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "backgroundColor": "rgba(0, 0, 0, 0)",
+                                      "children": [
+                                        {
+                                          "nodeId": "node-78",
+                                          "backgroundColor": "rgb(255, 255, 255)",
+                                          "color": "rgb(0, 122, 255)",
+                                          "borderColor": "rgb(0, 122, 255)",
+                                          "borderStyle": "solid",
+                                          "borderWidth": 2,
+                                          "borderRadius": 6,
+                                          "fontSize": 16,
+                                          "fontFamily": "Inter, sans-serif",
+                                          "fontWeight": "400",
+                                          "fontStyle": "normal",
+                                          "children": [
+                                            {
+                                              "nodeId": "node-79",
+                                              "backgroundColor": "rgba(0, 0, 0, 0)",
+                                              "color": "rgb(0, 122, 255)",
+                                              "borderRadius": 0,
+                                              "fontSize": 16,
+                                              "fontFamily": "Inter, sans-serif",
+                                              "fontWeight": "400"
+                                            }
+                                          ]
+                                        }
+                                      ]
                                     }
                                   ]
                                 }

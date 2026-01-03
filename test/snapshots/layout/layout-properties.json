@@ -64,7 +64,7 @@
               "display": "block",
               "width": 898,
               "height": 51.5,
-              "figmaLayoutMode": "VERTICAL",
+              "figmaLayoutMode": "HORIZONTAL",
               "figmaLayoutSizingVertical": "HUG",
               "figmaLayoutSizingHorizontal": "FILL",
               "figmaItemSpacing": 0,
@@ -84,7 +84,7 @@
                   "height": 19.5,
                   "figmaLayoutMode": "VERTICAL",
                   "figmaLayoutSizingVertical": "HUG",
-                  "figmaLayoutSizingHorizontal": "FILL",
+                  "figmaLayoutSizingHorizontal": "HUG",
                   "figmaItemSpacing": 0,
                   "padding": {
                     "top": 0,
@@ -101,7 +101,9 @@
                       "display": "inline",
                       "width": 93.4296875,
                       "height": 19.5,
-                      "figmaLayoutMode": "NONE",
+                      "figmaLayoutMode": "HORIZONTAL",
+                      "figmaLayoutSizingVertical": "HUG",
+                      "figmaLayoutSizingHorizontal": "HUG",
                       "figmaItemSpacing": 0,
                       "x": 0,
                       "y": 0,
@@ -115,7 +117,9 @@
                   "display": "inline",
                   "width": 61.25,
                   "height": 19.5,
-                  "figmaLayoutMode": "NONE",
+                  "figmaLayoutMode": "HORIZONTAL",
+                  "figmaLayoutSizingVertical": "HUG",
+                  "figmaLayoutSizingHorizontal": "HUG",
                   "figmaItemSpacing": 0,
                   "margin": {
                     "top": 0,
@@ -1956,6 +1960,7 @@
                       "flexGrow": 0,
                       "flexShrink": 1,
                       "figmaLayoutMode": "VERTICAL",
+                      "figmaLayoutSizingVertical": "HUG",
                       "figmaLayoutSizingHorizontal": "HUG",
                       "figmaItemSpacing": 0,
                       "padding": {
@@ -2091,7 +2096,7 @@
                               "height": 35.5,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaLayoutSizingVertical": "HUG",
-                              "figmaLayoutSizingHorizontal": "FILL",
+                              "figmaLayoutSizingHorizontal": "HUG",
                               "figmaItemSpacing": 0,
                               "padding": {
                                 "top": 0,
@@ -2198,104 +2203,138 @@
                               ]
                             },
                             {
-                              "type": "DIV_WRAPPER",
+                              "type": "DIV_INLINE_WRAPPER_WRAPPER",
                               "display": "block",
-                              "width": 105.046875,
-                              "height": 35.5,
+                              "width": 0,
+                              "height": 0,
                               "figmaLayoutMode": "VERTICAL",
                               "figmaLayoutSizingVertical": "HUG",
-                              "figmaLayoutSizingHorizontal": "FILL",
+                              "figmaLayoutSizingHorizontal": "HUG",
                               "figmaItemSpacing": 0,
                               "padding": {
                                 "top": 0,
-                                "right": 16,
+                                "right": 0,
                                 "bottom": 16,
-                                "left": 16
+                                "left": 0
                               },
                               "x": 0,
                               "y": 0,
                               "children": [
                                 {
-                                  "nodeId": "node-76",
-                                  "type": "DIV",
-                                  "display": "inline-block",
-                                  "width": 105.046875,
-                                  "height": 35.5,
+                                  "nodeId": "inline-wrapper-1",
+                                  "type": "DIV_INLINE_WRAPPER",
+                                  "display": "block",
+                                  "width": 0,
+                                  "height": 0,
                                   "figmaLayoutMode": "HORIZONTAL",
                                   "figmaLayoutSizingVertical": "HUG",
                                   "figmaLayoutSizingHorizontal": "HUG",
-                                  "figmaItemSpacing": 0,
-                                  "padding": {
-                                    "top": 8,
-                                    "right": 16,
-                                    "bottom": 8,
-                                    "left": 16
-                                  },
                                   "x": 0,
                                   "y": 0,
                                   "children": [
                                     {
-                                      "nodeId": "node-77",
-                                      "type": "PSEUDO_AFTER",
+                                      "type": "DIV_WRAPPER",
                                       "display": "block",
-                                      "width": 110.133,
-                                      "height": 14.5,
+                                      "width": 105.046875,
+                                      "height": 35.5,
                                       "figmaLayoutMode": "VERTICAL",
+                                      "figmaLayoutSizingVertical": "HUG",
+                                      "figmaLayoutSizingHorizontal": "HUG",
                                       "figmaItemSpacing": 0,
+                                      "padding": {
+                                        "top": 0,
+                                        "right": 16,
+                                        "bottom": 0,
+                                        "left": 16
+                                      },
                                       "x": 0,
-                                      "y": 0
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "A_WRAPPER",
-                              "display": "block",
-                              "width": 137.703125,
-                              "height": 47.5,
-                              "figmaLayoutMode": "VERTICAL",
-                              "figmaLayoutSizingVertical": "HUG",
-                              "figmaLayoutSizingHorizontal": "FILL",
-                              "figmaItemSpacing": 0,
-                              "padding": {
-                                "top": 0,
-                                "right": 16,
-                                "bottom": 16,
-                                "left": 16
-                              },
-                              "x": 0,
-                              "y": 0,
-                              "children": [
-                                {
-                                  "nodeId": "node-78",
-                                  "type": "A",
-                                  "display": "inline-block",
-                                  "width": 137.703125,
-                                  "height": 47.5,
-                                  "figmaLayoutMode": "HORIZONTAL",
-                                  "figmaLayoutSizingVertical": "HUG",
-                                  "figmaLayoutSizingHorizontal": "HUG",
-                                  "figmaItemSpacing": 0,
-                                  "padding": {
-                                    "top": 12,
-                                    "right": 24,
-                                    "bottom": 12,
-                                    "left": 24
-                                  },
-                                  "x": 0,
-                                  "y": 0,
-                                  "children": [
+                                      "y": 0,
+                                      "children": [
+                                        {
+                                          "nodeId": "node-76",
+                                          "type": "DIV",
+                                          "display": "inline-block",
+                                          "width": 105.046875,
+                                          "height": 35.5,
+                                          "figmaLayoutMode": "HORIZONTAL",
+                                          "figmaLayoutSizingVertical": "HUG",
+                                          "figmaLayoutSizingHorizontal": "HUG",
+                                          "figmaItemSpacing": 0,
+                                          "padding": {
+                                            "top": 8,
+                                            "right": 16,
+                                            "bottom": 8,
+                                            "left": 16
+                                          },
+                                          "x": 0,
+                                          "y": 0,
+                                          "children": [
+                                            {
+                                              "nodeId": "node-77",
+                                              "type": "PSEUDO_AFTER",
+                                              "display": "block",
+                                              "width": 110.133,
+                                              "height": 14.5,
+                                              "figmaLayoutMode": "VERTICAL",
+                                              "figmaItemSpacing": 0,
+                                              "x": 0,
+                                              "y": 0
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
                                     {
-                                      "nodeId": "node-79",
-                                      "type": "PSEUDO_AFTER",
-                                      "display": "inline",
-                                      "width": 0,
-                                      "height": 0,
+                                      "type": "A_WRAPPER",
+                                      "display": "block",
+                                      "width": 137.703125,
+                                      "height": 47.5,
                                       "figmaLayoutMode": "VERTICAL",
+                                      "figmaLayoutSizingVertical": "HUG",
+                                      "figmaLayoutSizingHorizontal": "HUG",
                                       "figmaItemSpacing": 0,
+                                      "padding": {
+                                        "top": 0,
+                                        "right": 16,
+                                        "bottom": 0,
+                                        "left": 16
+                                      },
                                       "x": 0,
-                                      "y": 0
+                                      "y": 0,
+                                      "children": [
+                                        {
+                                          "nodeId": "node-78",
+                                          "type": "A",
+                                          "display": "inline-block",
+                                          "width": 137.703125,
+                                          "height": 47.5,
+                                          "figmaLayoutMode": "HORIZONTAL",
+                                          "figmaLayoutSizingVertical": "HUG",
+                                          "figmaLayoutSizingHorizontal": "HUG",
+                                          "figmaItemSpacing": 0,
+                                          "padding": {
+                                            "top": 12,
+                                            "right": 24,
+                                            "bottom": 12,
+                                            "left": 24
+                                          },
+                                          "x": 0,
+                                          "y": 0,
+                                          "children": [
+                                            {
+                                              "nodeId": "node-79",
+                                              "type": "PSEUDO_AFTER",
+                                              "display": "inline",
+                                              "width": 0,
+                                              "height": 0,
+                                              "figmaLayoutMode": "HORIZONTAL",
+                                              "figmaItemSpacing": 0,
+                                              "x": 0,
+                                              "y": 0
+                                            }
+                                          ]
+                                        }
+                                      ]
                                     }
                                   ]
                                 }
@@ -2313,6 +2352,7 @@
                       "flexGrow": 0,
                       "flexShrink": 1,
                       "figmaLayoutMode": "VERTICAL",
+                      "figmaLayoutSizingVertical": "HUG",
                       "figmaLayoutSizingHorizontal": "HUG",
                       "figmaItemSpacing": 0,
                       "padding": {

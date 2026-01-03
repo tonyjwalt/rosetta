@@ -80,6 +80,7 @@ function extractStyles(element) {
   // Get semantic HTML default display values
   function getSemanticDefault(tagName) {
     const semanticDefaults = {
+      // Original elements
       'BUTTON': 'inline-block',
       'INPUT': 'inline-block',
       'SELECT': 'inline-block',
@@ -89,7 +90,65 @@ function extractStyles(element) {
       'A': 'inline',
       'STRONG': 'inline',
       'EM': 'inline',
-      'CODE': 'inline'
+      'CODE': 'inline',
+      
+      // Added elements organized by display type
+      // inline-block
+      'SVG': 'inline-block',
+
+      // block
+      'DIV': 'block',
+      'P': 'block',
+      'H1': 'block',
+      'H2': 'block',
+      'H3': 'block',
+      'H4': 'block',
+      'H5': 'block',
+      'H6': 'block',
+      'HEADER': 'block',
+      'FOOTER': 'block',
+      'SECTION': 'block',
+      'ARTICLE': 'block',
+      'NAV': 'block',
+      'MAIN': 'block',
+      'ASIDE': 'block',
+      'UL': 'block',
+      'OL': 'block',
+      'DL': 'block',
+      'FORM': 'block',
+      'ADDRESS': 'block',
+      'BLOCKQUOTE': 'block',
+      'FIGURE': 'block',
+
+      // inline
+      'B': 'inline',
+      'I': 'inline',
+      'Q': 'inline',
+      'CITE': 'inline',
+      'SAMP': 'inline',
+      'KBD': 'inline',
+      'SMALL': 'inline',
+      'SUB': 'inline',
+      'SUP': 'inline',
+      'U': 'inline',
+
+      // other display types
+      'LI': 'list-item',
+      'TABLE': 'table',
+      'THEAD': 'table-header-group',
+      'TBODY': 'table-row-group',
+      'TFOOT': 'table-footer-group',
+      'TR': 'table-row',
+      'TH': 'table-cell',
+      'TD': 'table-cell',
+      'CAPTION': 'table-caption',
+
+      // none (elements typically not rendered)
+      'SCRIPT': 'none',
+      'STYLE': 'none',
+      'HEAD': 'none',
+      'META': 'none',
+      'LINK': 'none'
     };
     return semanticDefaults[tagName] || 'block';
   }

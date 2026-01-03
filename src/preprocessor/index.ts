@@ -23,7 +23,7 @@ import { DIMENSIONS } from '../constants';
 // Import specialized modules
 import { detectCircularReferences, validateProperties, validateBounds } from './validation';
 import { convertUnits } from './units';
-import { resolveLayoutConflicts, normalizePositioning, handleOverflow, applyLayoutDefaults } from './layout';
+import { resolveLayoutConflicts, normalizePositioning, handleOverflow, applyLayoutDefaults, processInlineLayoutGrouping, resetInlineWrapperCounter } from './layout';
 import { collapseMargins, mergeAdjacentTextNodes, processPseudoElements, optimizeImages, normalizeNode, generateLayerNames, optimizeLayout } from './optimization';
 import { applyTypographyDefaults, applyBorderDefaults } from './css-conversion';
 
@@ -37,6 +37,9 @@ import { applyTypographyDefaults, applyBorderDefaults } from './css-conversion';
 export function preprocessData(data: NodeData): NodeData {
   return PerformanceLogger.time('preprocessData', () => {
     console.log('Starting preprocessing...');
+    
+    // Reset counter for deterministic inline wrapper IDs
+    resetInlineWrapperCounter();
     
     // Count nodes for performance metrics
     const nodeCount = countNodes(data);
@@ -88,6 +91,7 @@ function applyDataTransformations(data: NodeData): NodeData {
   processed = convertUnits(processed); // Convert CSS units (px, %, em) to pixels
   processed = validateBounds(processed); // Ensure dimensions are within reasonable limits
   processed = resolveLayoutConflicts(processed); // Convert CSS display modes to Figma layout properties
+  processed = processInlineLayoutGrouping(processed); // Group consecutive inline children in horizontal wrappers
   processed = normalizePositioning(processed); // Handle absolute/relative positioning
   processed = handleOverflow(processed); // Set clipsContent based on CSS overflow
   

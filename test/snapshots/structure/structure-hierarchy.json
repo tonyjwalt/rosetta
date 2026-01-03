@@ -813,50 +813,63 @@
                               ]
                             },
                             {
-                              "type": "DIV_WRAPPER",
+                              "type": "DIV_INLINE_WRAPPER_WRAPPER",
                               "name": "Wrapper",
                               "children": [
                                 {
-                                  "nodeId": "node-76",
-                                  "type": "DIV",
-                                  "name": "Hover me",
-                                  "text": "Hover me",
-                                  "textAlign": "start",
-                                  "textAlignFigma": "LEFT",
+                                  "nodeId": "inline-wrapper-1",
+                                  "type": "DIV_INLINE_WRAPPER",
+                                  "name": "Inline Wrapper",
                                   "children": [
                                     {
-                                      "nodeId": "node-77",
-                                      "type": "PSEUDO_AFTER",
-                                      "name": "Hover for more info",
-                                      "text": "Hover for more info",
-                                      "content": "Hover for more info",
-                                      "textAlign": "center",
-                                      "textAlignFigma": "CENTER"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "A_WRAPPER",
-                              "name": "Wrapper",
-                              "children": [
-                                {
-                                  "nodeId": "node-78",
-                                  "type": "A",
-                                  "name": "Click me",
-                                  "text": "Click me",
-                                  "textAlign": "start",
-                                  "textAlignFigma": "LEFT",
-                                  "children": [
+                                      "type": "DIV_WRAPPER",
+                                      "name": "Wrapper",
+                                      "children": [
+                                        {
+                                          "nodeId": "node-76",
+                                          "type": "DIV",
+                                          "name": "Hover me",
+                                          "text": "Hover me",
+                                          "textAlign": "start",
+                                          "textAlignFigma": "LEFT",
+                                          "children": [
+                                            {
+                                              "nodeId": "node-77",
+                                              "type": "PSEUDO_AFTER",
+                                              "name": "Hover for more info",
+                                              "text": "Hover for more info",
+                                              "content": "Hover for more info",
+                                              "textAlign": "center",
+                                              "textAlignFigma": "CENTER"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
                                     {
-                                      "nodeId": "node-79",
-                                      "type": "PSEUDO_AFTER",
-                                      "name": "→",
-                                      "text": " →",
-                                      "content": " →",
-                                      "textAlign": "center",
-                                      "textAlignFigma": "CENTER"
+                                      "type": "A_WRAPPER",
+                                      "name": "Wrapper",
+                                      "children": [
+                                        {
+                                          "nodeId": "node-78",
+                                          "type": "A",
+                                          "name": "Click me",
+                                          "text": "Click me",
+                                          "textAlign": "start",
+                                          "textAlignFigma": "LEFT",
+                                          "children": [
+                                            {
+                                              "nodeId": "node-79",
+                                              "type": "PSEUDO_AFTER",
+                                              "name": "→",
+                                              "text": " →",
+                                              "content": " →",
+                                              "textAlign": "center",
+                                              "textAlignFigma": "CENTER"
+                                            }
+                                          ]
+                                        }
+                                      ]
                                     }
                                   ]
                                 }
