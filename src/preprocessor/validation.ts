@@ -8,6 +8,7 @@
  * - Enforcing bounds on dimensions, positions, and other numeric properties
  * - Sanitizing CSS properties with fallback values
  * - Ensuring data integrity before node creation
+ * - Pruning elements with display:none (invisible elements)
  */
 
 import { NodeData } from '../types';

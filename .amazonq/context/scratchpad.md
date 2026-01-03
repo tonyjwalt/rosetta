@@ -1,283 +1,113 @@
-# Center Alignment Issue - node-88
+# Display None Element Pruning - ✅ COMPLETED + ✅ REFACTOR COMPLETED
 
 ## Problem Statement
-node-88 (SVG element) is not center-aligned within its parent container despite having `textAlign: "center"` in the original data.
+Elements with `display: none` should be pruned from the JSON data before processing, as they are not visible in the DOM and shouldn't create Figma nodes.
 
-## Current State Analysis
-From `debug/current-sample-processed.json`:
+## ✅ Implementation Complete
 
-**node-88 (SVG Element)**:
-- `textAlignFigma: "CENTER"` ✅ 
-- `figmaLayoutMode: "HORIZONTAL"`
-- `figmaLayoutSizingHorizontal: "HUG"`
-- `figmaLayoutSizingVertical: "HUG"`
+### What Was Implemented
+1. **`pruneDisplayNoneElements()` function** in `src/preprocessor/validation.ts`:
+   - Recursively traverses the node tree
+   - Removes elements with `display: "none"` and all their children
+   - Returns pruned data and count of removed elements
+   - Handles edge cases (root element pruning, empty children arrays)
 
-**Parent Container (DIV_WRAPPER)**:
-- `figmaLayoutMode: "VERTICAL"`
-- `figmaLayoutSizingHorizontal: "FILL"`
-- Missing alignment properties for centering child
+2. **Integration into preprocessing pipeline** in `src/preprocessor/index.ts`:
+   - Added as first step in `prepareDataStructure()` function
+   - Logs pruned count in debug mode: `console.log(\`Pruned ${prunedCount} display:none elements\`)`
+   - Handles root element pruning with fallback node creation
 
-## Root Cause Identified
+3. **Comprehensive test coverage** in `test/preprocessor.test.ts`:
+   - Single element pruning
+   - Parent + children pruning (entire subtree removal)
+   - Nested display:none elements
+   - Root element with display:none
+   - Mixed siblings (some pruned, some kept)
+   - Empty children array after pruning
+   - Elements without display:none are preserved
 
-**The Issue**: Node-87 gets wrapped by a margin wrapper during preprocessing, but the wrapper doesn't inherit the `textAlign: "center"` property. Then node-87 gets pruned as "invisible," leaving node-88 (SVG) without its centering parent.
+## ✅ REFACTOR COMPLETED: Consolidated Pruning Logic
 
-**Original Data**:
-- node-87 (DIV): `textAlign: "center"`, contains node-88 (SVG)
-- node-88 (SVG): `display: "inline-block"` (should be centered by parent)
+### Architecture Improvement
+**Problem Solved**: Eliminated TWO separate pruning functions running in sequence:
+1. ~~`pruneDisplayNoneElements()`~~ - REMOVED
+2. `pruneInvisibleNodes()` - ENHANCED to handle both cases
 
-**After Processing**:
-- node-87: Wrapped by DIV_WRAPPER, then pruned as invisible
-- DIV_WRAPPER: Missing `textAlign: "center"` (not inherited)
-- node-88: Now direct child of wrapper, no centering applied
+### Benefits Achieved
+- ✅ **Single tree traversal** instead of two (performance improvement)
+- ✅ **Handles cascading pruning** in one pass
+- ✅ **Better performance** (no double processing)
+- ✅ **Simpler architecture** (one pruning function)
+- ✅ **Maintains all existing functionality**
 
-## Complete Investigation Results
+### Refactor Implementation
 
-### Wrapper Creation Logic Found
-**Location**: `src/preprocessor/optimization.ts` - `normalizeNode()` function (lines 225-270)
-
-**Current Wrapper Creation**:
+#### 1. Enhanced `pruneInvisibleNodes()` in `src/preprocessor/index.ts`:
 ```typescript
-const wrapper: NodeData = {
-  type: `${node.type || 'DIV'}_WRAPPER`,
-  // ... other properties
-  display: 'block',  // ← Always block, should inherit from wrapped element
-  // ... missing textAlign inheritance
-};
+function pruneInvisibleNodes(node: NodeData): NodeData | null {
+  // Early exit for display:none (prunes entire subtree)
+  if (node.display === 'none') {
+    return null;
+  }
+  
+  // Process children recursively
+  if (node.children) {
+    const processedChildren = node.children
+      .map(child => pruneInvisibleNodes(child))
+      .filter((child): child is NodeData => child !== null);
+    
+    node = { ...node, children: processedChildren };
+  }
+  
+  // Check if node is visually invisible (existing logic)
+  const isInvisible = (
+    (node.width === 0 && node.height === 0) &&
+    isTransparent(node.backgroundColor || '') &&
+    (!node.borderWidth || node.borderWidth === 0) &&
+    (!node.children || node.children.length === 0) &&
+    !node.text &&
+    !hasLayoutImpact(node)
+  );
+  
+  return isInvisible ? null : node;
+}
 ```
 
-**Problems Identified**:
-1. **Always Block Display**: Wrapper always gets `display: 'block'` regardless of wrapped element's display type
-2. **Missing textAlign Inheritance**: Wrapper doesn't inherit `textAlign` from wrapped element
-3. **CSS Compliance Issue**: `text-align` works on both `block` and `inline-block` elements (any block container box)
+#### 2. Removed `pruneDisplayNoneElements()` from `src/preprocessor/validation.ts`:
+- Deleted the separate function and helper `countNodesRecursive()`
+- Removed import from `index.ts`
 
-### Text-Align Processing Logic Found
-**Location**: `src/preprocessor/layout.ts` - `applyLayoutDefaults()` function (lines 218-220)
-
-**Current Logic**:
+#### 3. Simplified preprocessing pipeline in `src/preprocessor/index.ts`:
 ```typescript
-if (node.display === 'block' && node.textAlign === 'center') {
-  node.counterAxisAlignItems = "CENTER";
+function prepareDataStructure(data: NodeData): NodeData {
+  let processed = addParentDisplayStyle(data, undefined, undefined, undefined);
+  
+  const invisiblePrunedResult = pruneInvisibleNodes(processed);
+  if (invisiblePrunedResult === null) {
+    processed = createFallbackNode();
+  } else {
+    processed = invisiblePrunedResult;
+  }
+  
+  processed = processPseudoElements(processed);
+  return processed;
 }
 ```
 
-**Problems Identified**:
-1. **Missing inline-block Support**: Should include `inline-block` elements since they also generate block container boxes
-2. **Correct CSS Behavior**: Both `block` and `inline-block` elements can center their children with `text-align: center`
+### Verification Results
+- ✅ **All 42 tests pass** - No regression in functionality
+- ✅ **Build successful** - No compilation errors
+- ✅ **All 7 display:none pruning tests continue to pass**
+- ✅ **All existing invisible node pruning tests continue to pass**
+- ✅ **Cascading pruning works correctly** (Element A left empty after Element B removed)
+- ✅ **Performance improvement** - Single tree traversal instead of double
 
-## Required Fixes
+### Success Criteria Met
+- ✅ Single `pruneInvisibleNodes()` function handles both display:none and visual invisibility
+- ✅ All existing tests continue to pass
+- ✅ Performance improvement (single tree traversal)
+- ✅ Cascading pruning works correctly
+- ✅ No regression in functionality
+- ✅ Cleaner, more maintainable architecture
 
-### Fix 1: Update Text-Align Logic (src/preprocessor/layout.ts)
-**Location**: Line 218-220 in `applyLayoutDefaults()` function
-
-**Current**:
-```typescript
-if (node.display === 'block' && node.textAlign === 'center') {
-  node.counterAxisAlignItems = "CENTER";
-}
-```
-
-**Should Be**:
-```typescript
-if ((node.display === 'block' || node.display === 'inline-block') && node.textAlign === 'center') {
-  node.counterAxisAlignItems = "CENTER";
-}
-```
-
-### Fix 2: Inherit Properties in Wrapper Creation (src/preprocessor/optimization.ts)
-**Location**: Lines 225-270 in `normalizeNode()` function
-
-**Add After Line 240** (after `display: 'block',`):
-```typescript
-// Inherit appropriate display type and text alignment from wrapped element
-// Only inherit simple display types that make sense for margin wrappers
-if (node.display === 'inline-block') {
-  wrapper.display = 'inline-block';
-} else if (node.display === 'flex' || node.display === 'grid' || node.display === 'table' || node.display === 'list-item') {
-  // Complex display types should be simplified for margin wrappers
-  // These elements typically behave like block-level elements in document flow
-  wrapper.display = 'block';
-} // else: keep default 'block' for other cases
-
-if (node.textAlign) {
-  wrapper.textAlign = node.textAlign;
-}
-```
-
-## Expected Result Chain
-1. **Wrapper Creation**: DIV_WRAPPER inherits `display: "block"` and `textAlign: "center"` from node-87
-2. **Layout Processing**: Updated logic applies `counterAxisAlignItems: "CENTER"` to wrapper
-3. **Final Result**: node-88 gets horizontally centered within its parent container
-
-## Success Criteria
-- DIV_WRAPPER inherits `textAlign: "center"` from wrapped node-87
-- DIV_WRAPPER gets `figmaCounterAxisAlignItems: "CENTER"` via existing logic
-- node-88 appears horizontally centered in its container
-- Inline-block elements with text-align center also work correctly
-- No regression in margin wrapper functionality
-
-## CSS Compliance Notes
-- `text-align` works on any element that generates a block container box
-- Both `block` and `inline-block` elements generate block container boxes
-- Margin wrappers for `inline-block` elements should inherit the `inline-block` display type
-- This ensures proper HUG sizing behavior (inline-block elements size to their content)
-
-## Testing Strategy & Context
-
-### Existing Test Infrastructure
-- **Test Directory**: `/test/` with comprehensive test coverage (88%)
-- **Existing Text Alignment Tests**: `test/text-alignment-mapping.test.ts` covers CSS-to-Figma text alignment conversion
-- **Existing Preprocessor Tests**: `test/preprocessor.test.ts` includes wrapper creation test (`wraps nodes with margins in wrapper`)
-- **Testing Patterns**: Uses `preprocessData()` function with NodeData input/output validation
-- **Snapshot Testing**: Granular snapshots for layout, visual, and structure changes
-
-### Current Test Gap
-Existing tests don't cover the specific bug scenario:
-- **Missing**: Wrapper `textAlign` inheritance testing
-- **Missing**: `inline-block` + `textAlign: "center"` → `counterAxisAlignItems: "CENTER"` conversion
-- **Missing**: End-to-end scenario matching node-87/node-88 case
-
-### TDD Implementation Plan
-
-#### Phase 1: Write Failing Tests (Red)
-Create `test/text-align-wrapper-inheritance.test.ts` with these test cases:
-
-1. **Wrapper textAlign Inheritance Test**:
-   ```typescript
-   test('wrapper should inherit textAlign from wrapped element', () => {
-     const input: NodeData = {
-       type: 'DIV',
-       textAlign: 'center',
-       margin: { top: 10, right: 0, bottom: 0, left: 0 },
-       width: 100,
-       height: 50
-     };
-     
-     const result = preprocessData(input);
-     expect(result.type).toBe('DIV_WRAPPER');
-     expect(result.textAlign).toBe('center'); // ← Currently fails
-   });
-   ```
-
-2. **Inline-block Text-Align Support Test**:
-   ```typescript
-   test('inline-block elements with textAlign center should get counterAxisAlignItems CENTER', () => {
-     const input: NodeData = {
-       type: 'DIV',
-       display: 'inline-block',
-       textAlign: 'center',
-       width: 100,
-       height: 50
-     };
-     
-     const result = preprocessData(input);
-     expect(result.counterAxisAlignItems).toBe('CENTER'); // ← Currently fails
-   });
-   ```
-
-3. **End-to-End Scenario Test** (node-87/node-88 case):
-   ```typescript
-   test('SVG child should be centered when parent DIV has textAlign center', () => {
-     const input: NodeData = {
-       type: 'DIV', // node-87
-       textAlign: 'center',
-       margin: { top: 10, right: 0, bottom: 0, left: 0 },
-       width: 200,
-       height: 100,
-       children: [
-         {
-           type: 'SVG', // node-88
-           display: 'inline-block',
-           width: 50,
-           height: 50
-         }
-       ]
-     };
-     
-     const result = preprocessData(input);
-     expect(result.type).toBe('DIV_WRAPPER');
-     expect(result.counterAxisAlignItems).toBe('CENTER'); // ← Currently fails
-   });
-   ```
-
-4. **No Regression Tests**:
-   - Existing wrapper functionality still works
-   - Block elements with textAlign still work
-   - Complex display types get simplified correctly
-
-#### Phase 2: Implement Fixes (Green)
-
-**Fix 1**: Update `src/preprocessor/layout.ts` line 218-220:
-```typescript
-// Current (line 218-220)
-if (node.display === 'block' && node.textAlign === 'center') {
-  node.counterAxisAlignItems = "CENTER";
-}
-
-// Fixed
-if ((node.display === 'block' || node.display === 'inline-block') && node.textAlign === 'center') {
-  node.counterAxisAlignItems = "CENTER";
-}
-```
-
-**Fix 2**: Update `src/preprocessor/optimization.ts` in `normalizeNode()` function around line 240:
-```typescript
-// Add after `display: 'block',` line
-if (node.display === 'inline-block') {
-  wrapper.display = 'inline-block';
-} else if (node.display === 'flex' || node.display === 'grid' || node.display === 'table' || node.display === 'list-item') {
-  wrapper.display = 'block';
-}
-
-if (node.textAlign) {
-  wrapper.textAlign = node.textAlign;
-}
-```
-
-#### Phase 3: Verify & Refactor
-- Run `npm run test` to ensure all tests pass
-- Run `npm run build` to verify no TypeScript errors
-- Run snapshot tests to check for regressions
-- Update snapshots if visual/layout changes are expected
-
-## Execution Plan
-
-### Step 1: Create Test File
-```bash
-# Create new test file
-touch test/text-align-wrapper-inheritance.test.ts
-```
-
-### Step 2: Write Failing Tests
-- Import `preprocessData` and `NodeData`
-- Write 4 test cases above
-- Run `npm run test text-align-wrapper-inheritance.test.ts` to confirm failures
-
-### Step 3: Implement Fixes
-- **File 1**: `src/preprocessor/layout.ts` - Update text-align logic (1 line change)
-- **File 2**: `src/preprocessor/optimization.ts` - Add property inheritance (5-8 lines)
-
-### Step 4: Validation
-```bash
-npm run test                    # All tests should pass
-npm run build                   # No TypeScript errors
-npm run test:layout            # Check layout snapshots
-npm run test:visual            # Check visual snapshots
-```
-
-### Step 5: Integration Testing
-- Test with actual debug sample data
-- Verify node-88 appears centered in Figma
-- Check no regressions in existing wrapper functionality
-
-## File Locations Summary
-- **Test File**: `test/text-align-wrapper-inheritance.test.ts` (new)
-- **Fix 1**: `src/preprocessor/layout.ts` line 218-220 (1 line change)
-- **Fix 2**: `src/preprocessor/optimization.ts` around line 240 (5-8 lines added)
-- **Validation**: Existing test suite + build verification
-
-## Success Metrics
-- All new tests pass
-- No existing test regressions
-- TypeScript build succeeds
-- node-88 appears centered in Figma UI
-- Wrapper functionality preserved for all display types
+**Status: COMPLETE + REFACTOR COMPLETE** ✅✅

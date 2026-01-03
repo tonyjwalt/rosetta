@@ -73,11 +73,11 @@ function validateInputData(data: NodeData): void {
 function prepareDataStructure(data: NodeData): NodeData {
   let processed = addParentDisplayStyle(data, undefined, undefined, undefined);
   
-  const prunedResult = pruneInvisibleNodes(processed);
-  if (prunedResult === null) {
+  const invisiblePrunedResult = pruneInvisibleNodes(processed);
+  if (invisiblePrunedResult === null) {
     processed = createFallbackNode();
   } else {
-    processed = prunedResult;
+    processed = invisiblePrunedResult;
   }
   
   processed = processPseudoElements(processed); // Move psuedo elements to children
@@ -178,6 +178,12 @@ function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGri
 }
 
 function pruneInvisibleNodes(node: NodeData): NodeData | null {
+  // Early exit for display:none (prunes entire subtree)
+  if (node.display === 'none') {
+    return null;
+  }
+  
+  // Process children recursively
   if (node.children) {
     const processedChildren = node.children
       .map(child => pruneInvisibleNodes(child))
@@ -186,6 +192,7 @@ function pruneInvisibleNodes(node: NodeData): NodeData | null {
     node = { ...node, children: processedChildren };
   }
   
+  // Check if node is visually invisible (existing logic)
   const isInvisible = (
     (node.width === 0 && node.height === 0) &&
     isTransparent(node.backgroundColor || '') &&

@@ -860,3 +860,213 @@ describe('preprocessData', () => {
     expect(textChild.figmaLayoutGrow).toBe(1); // Will be resolved by SizingConstraintsCommand
     expect(textChild.figmaLayoutAlign).toBe('STRETCH'); // Will be resolved by SizingConstraintsCommand
   });
+
+  describe('display:none pruning', () => {
+    test('prunes single element with display:none', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        width: 200,
+        height: 100,
+        children: [
+          {
+            type: 'DIV',
+            display: 'none',
+            width: 100,
+            height: 50,
+            text: 'Hidden content'
+          },
+          {
+            type: 'P',
+            width: 100,
+            height: 30,
+            text: 'Visible content'
+          }
+        ]
+      };
+
+      const result = preprocessData(input);
+      expect(result.children).toHaveLength(1);
+      expect(result.children![0].text).toBe('Visible content');
+    });
+
+    test('prunes element with display:none and all its children', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        width: 200,
+        height: 100,
+        children: [
+          {
+            type: 'DIV',
+            display: 'none',
+            width: 100,
+            height: 50,
+            children: [
+              {
+                type: 'P',
+                text: 'Hidden child',
+                width: 80,
+                height: 20
+              },
+              {
+                type: 'SPAN',
+                text: 'Another hidden child',
+                width: 60,
+                height: 15
+              }
+            ]
+          },
+          {
+            type: 'P',
+            width: 100,
+            height: 30,
+            text: 'Visible content'
+          }
+        ]
+      };
+
+      const result = preprocessData(input);
+      expect(result.children).toHaveLength(1);
+      expect(result.children![0].text).toBe('Visible content');
+    });
+
+    test('handles nested display:none elements', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        width: 200,
+        height: 100,
+        children: [
+          {
+            type: 'DIV',
+            width: 100,
+            height: 50,
+            children: [
+              {
+                type: 'P',
+                display: 'none',
+                text: 'Nested hidden',
+                width: 80,
+                height: 20
+              },
+              {
+                type: 'SPAN',
+                text: 'Nested visible',
+                width: 60,
+                height: 15
+              }
+            ]
+          }
+        ]
+      };
+
+      const result = preprocessData(input);
+      expect(result.children).toHaveLength(1);
+      // The SPAN child should be flattened up due to optimization
+      expect(result.children![0].text).toBe('Nested visible');
+    });
+
+    test('handles root element with display:none', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        display: 'none',
+        width: 200,
+        height: 100,
+        text: 'Hidden root'
+      };
+
+      const result = preprocessData(input);
+      // Root element should be pruned, but we need to return something
+      // This is an edge case - the function should handle it gracefully
+      expect(result).toBeDefined();
+    });
+
+    test('preserves elements without display:none', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        width: 200,
+        height: 100,
+        children: [
+          {
+            type: 'DIV',
+            display: 'block',
+            width: 100,
+            height: 50,
+            text: 'Block content'
+          },
+          {
+            type: 'P',
+            display: 'flex',
+            width: 100,
+            height: 30,
+            text: 'Flex content'
+          },
+          {
+            type: 'SPAN',
+            // No display property
+            width: 80,
+            height: 20,
+            text: 'Default content'
+          }
+        ]
+      };
+
+      const result = preprocessData(input);
+      expect(result.children).toHaveLength(3);
+      expect(result.children![0].text).toBe('Block content');
+      expect(result.children![1].text).toBe('Flex content');
+      expect(result.children![2].text).toBe('Default content');
+    });
+
+    test('handles mixed siblings with some display:none', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        width: 200,
+        height: 100,
+        children: [
+          {
+            type: 'P',
+            text: 'First visible',
+            width: 100,
+            height: 20
+          },
+          {
+            type: 'DIV',
+            display: 'none',
+            width: 100,
+            height: 30,
+            text: 'Hidden middle'
+          },
+          {
+            type: 'SPAN',
+            text: 'Last visible',
+            width: 80,
+            height: 15
+          }
+        ]
+      };
+
+      const result = preprocessData(input);
+      expect(result.children).toHaveLength(2);
+      expect(result.children![0].text).toBe('First visible');
+      expect(result.children![1].text).toBe('Last visible');
+    });
+
+    test('handles empty children array after pruning', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        width: 200,
+        height: 100,
+        children: [
+          {
+            type: 'DIV',
+            display: 'none',
+            width: 100,
+            height: 50,
+            text: 'Only child is hidden'
+          }
+        ]
+      };
+
+      const result = preprocessData(input);
+      expect(result.children).toHaveLength(0);
+    });
+  });
