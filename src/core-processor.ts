@@ -126,24 +126,7 @@ async function createMainContainer(normalizedData: NodeData): Promise<FrameNode 
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parentData?: NodeData): Promise<FrameNode | RectangleNode | null> {
   const nodeContext = `${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}"`;
   
-  const newNode = await safeExecute(async () => {
-    const node = await createNodeByType(data);
-    
-    // Only apply layout functions to FrameNode, not RectangleNode
-    if (node.type === 'FRAME') {
-      const styledNode = applyLayout(node as FrameNode, data);
-      const nodeWithText = await addTextNode(styledNode as FrameNode, data);
-      
-      parentNode.appendChild(nodeWithText);
-      const finalNode = applyExternalLayout(nodeWithText as FrameNode, data);
-      
-      return finalNode;
-    } else {
-      parentNode.appendChild(node);
-      return node;
-    }
-  }, 'figma-api', `Creating node: ${nodeContext}`);
-  
+  const newNode = await createAndAttachNode(data, parentNode, nodeContext);
   if (!newNode) {
     errorReporter.reportSkip('figma-api', `Failed to create node: ${nodeContext}`);
     return null;
@@ -151,26 +134,7 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parent
   
   errorReporter.incrementNodesCreated();
   
-  // Queue sizing constraints command only if there's a potential deadlock scenario
-  if (newNode.type === 'FRAME' && parentData && needsSizingConstraintsValidation(data, parentData)) {
-    commandQueue.enqueue(new SizingConstraintsCommand(newNode as FrameNode, data, parentData));
-  }
-  
-  // Queue positioning command if node needs absolute positioning
-  if (newNode.type === 'FRAME' && data.isPositioned && data.positioningContext === 'absolute') {
-    commandQueue.enqueue(new PositioningCommand(newNode as FrameNode, data));
-  }
-  
-  // Queue grid row sizing command if node is a grid with auto-fit
-  if (newNode.type === 'FRAME' && data.figmaGridAutoFit && data.children) {
-    commandQueue.enqueue(new GridRowSizingCommand(newNode as FrameNode, data));
-  }
-  
-  // Queue flex sizing command if node is a flex or grid container
-  if (newNode.type === 'FRAME' && 
-      ((data.display === 'flex' && (data.widthCSS === 'auto' || !data.widthCSS)) || data.display === 'grid')) {
-    commandQueue.enqueue(new FlexSizingCommand(newNode as FrameNode, data));
-  }
+  queuePostProcessingCommands(newNode, data, parentData);
   
   if (newNode.type === 'FRAME') {
     await processChildren(newNode as FrameNode, data);
@@ -185,6 +149,71 @@ async function processChildren(parentNode: FrameNode, parentData: NodeData): Pro
   for (const child of parentData.children) {
     await drawNode(child, parentNode, parentData);
   }
+}
+
+// === LEVEL 3: NODE CREATION HELPERS ===
+
+async function createAndAttachNode(data: NodeData, parentNode: FrameNode | PageNode, nodeContext: string): Promise<FrameNode | RectangleNode | null> {
+  return await safeExecute(async () => {
+    const node = await createNodeByType(data);
+    
+    if (node.type === 'FRAME') {
+      return createAndAttachFrameNode(node as FrameNode, data, parentNode);
+    } else {
+      parentNode.appendChild(node);
+      return node;
+    }
+  }, 'figma-api', `Creating node: ${nodeContext}`);
+}
+
+async function createAndAttachFrameNode(node: FrameNode, data: NodeData, parentNode: FrameNode | PageNode): Promise<FrameNode> {
+  const styledNode = applyLayout(node, data);
+  const nodeWithText = await addTextNode(styledNode, data);
+  
+  parentNode.appendChild(nodeWithText);
+  const finalNode = applyExternalLayout(nodeWithText, data);
+  
+  // Since we know this is a FrameNode, we can safely cast
+  return finalNode as FrameNode;
+}
+
+function queuePostProcessingCommands(node: FrameNode | RectangleNode, data: NodeData, parentData?: NodeData): void {
+  if (node.type !== 'FRAME') return;
+  
+  const frameNode = node as FrameNode;
+  
+  queueSizingConstraintsCommand(frameNode, data, parentData);
+  queuePositioningCommand(frameNode, data);
+  queueGridRowSizingCommand(frameNode, data);
+  queueFlexSizingCommand(frameNode, data);
+}
+
+function queueSizingConstraintsCommand(node: FrameNode, data: NodeData, parentData?: NodeData): void {
+  if (parentData && needsSizingConstraintsValidation(data, parentData)) {
+    commandQueue.enqueue(new SizingConstraintsCommand(node, data, parentData));
+  }
+}
+
+function queuePositioningCommand(node: FrameNode, data: NodeData): void {
+  if (data.isPositioned && data.positioningContext === 'absolute') {
+    commandQueue.enqueue(new PositioningCommand(node, data));
+  }
+}
+
+function queueGridRowSizingCommand(node: FrameNode, data: NodeData): void {
+  if (data.figmaGridAutoFit && data.children) {
+    commandQueue.enqueue(new GridRowSizingCommand(node, data));
+  }
+}
+
+function queueFlexSizingCommand(node: FrameNode, data: NodeData): void {
+  if (shouldQueueFlexSizing(data)) {
+    commandQueue.enqueue(new FlexSizingCommand(node, data));
+  }
+}
+
+function shouldQueueFlexSizing(data: NodeData): boolean {
+  return (data.display === 'flex' && (data.widthCSS === 'auto' || !data.widthCSS)) || data.display === 'grid';
 }
 
 // === HELPER FUNCTIONS ===
@@ -206,10 +235,11 @@ function processDryRun(rootData: NodeData, startTime: number): ProcessingResult 
 function createMockNodeTree(data: NodeData): any {
   const mockNode = {
     id: `mock-${Date.now()}-${Math.random()}`,
-    type: data.tagName || 'FRAME',
-    name: data.textContent?.slice(0, 20) || 'Mock Node',
+    type: data.type || 'FRAME',
+    name: data.text?.slice(0, 20) || data.name || 'Mock Node',
     layoutMode: data.figmaLayoutMode,
-    layoutSizing: data.figmaLayoutSizing,
+    layoutSizingVertical: data.figmaLayoutSizingVertical,
+    layoutSizingHorizontal: data.figmaLayoutSizingHorizontal,
     display: data.display,
     children: data.children ? data.children.map(createMockNodeTree) : []
   };
@@ -259,24 +289,41 @@ async function createNodeByType(data: NodeData): Promise<FrameNode | RectangleNo
  * Only queue the command if there's a potential deadlock scenario
  */
 function needsSizingConstraintsValidation(nodeData: NodeData, parentData: NodeData): boolean {
-  // Don't validate if clipping/scrolling is intentional
-  if (nodeData.clipsContent || nodeData.overflow === 'scroll') return false;
+  if (hasIntentionalClipping(nodeData)) return false;
+  if (canContentWrap(nodeData, parentData)) return false;
   
-  // Don't validate if content can wrap
-  if (nodeData.flexWrap === 'wrap' || parentData.figmaLayoutWrap === 'WRAP') return false;
+  return hasDeadlockCondition(nodeData, parentData);
+}
+
+function hasIntentionalClipping(nodeData: NodeData): boolean {
+  return !!(nodeData.clipsContent || nodeData.overflow === 'scroll');
+}
+
+function canContentWrap(nodeData: NodeData, parentData: NodeData): boolean {
+  return !!(nodeData.flexWrap === 'wrap' || parentData.figmaLayoutWrap === 'WRAP');
+}
+
+function hasDeadlockCondition(nodeData: NodeData, parentData: NodeData): boolean {
+  const parentIsHugging = isParentHugging(parentData);
+  const childIsFilling = isChildFilling(nodeData, parentData);
   
-  // Check for deadlock conditions based on actual layout properties
-  const parentIsHugging = (
+  return parentIsHugging && childIsFilling;
+}
+
+function isParentHugging(parentData: NodeData): boolean {
+  return (
     (parentData.figmaLayoutMode === 'VERTICAL' && parentData.figmaPrimaryAxisSizingMode === 'AUTO') ||
     (parentData.figmaLayoutMode === 'HORIZONTAL' && parentData.figmaPrimaryAxisSizingMode === 'AUTO') ||
     (parentData.figmaLayoutMode === 'GRID' && parentData.figmaPrimaryAxisSizingMode === 'AUTO')
   );
+}
+
+function isChildFilling(nodeData: NodeData, parentData: NodeData): boolean {
+  const hasFlexGrow = !!(nodeData.figmaLayoutGrow && nodeData.figmaLayoutGrow > 0);
   
-  const childIsFilling = (
-    (parentData.figmaLayoutMode === 'VERTICAL' && (nodeData.figmaLayoutSizingVertical === 'FILL' || !!(nodeData.figmaLayoutGrow && nodeData.figmaLayoutGrow > 0))) ||
-    (parentData.figmaLayoutMode === 'HORIZONTAL' && (nodeData.figmaLayoutSizingHorizontal === 'FILL' || !!(nodeData.figmaLayoutGrow && nodeData.figmaLayoutGrow > 0))) ||
-    (parentData.figmaLayoutMode === 'GRID' && (nodeData.figmaLayoutSizingVertical === 'FILL' || !!(nodeData.figmaLayoutGrow && nodeData.figmaLayoutGrow > 0)))
+  return (
+    (parentData.figmaLayoutMode === 'VERTICAL' && (nodeData.figmaLayoutSizingVertical === 'FILL' || hasFlexGrow)) ||
+    (parentData.figmaLayoutMode === 'HORIZONTAL' && (nodeData.figmaLayoutSizingHorizontal === 'FILL' || hasFlexGrow)) ||
+    (parentData.figmaLayoutMode === 'GRID' && (nodeData.figmaLayoutSizingVertical === 'FILL' || hasFlexGrow))
   );
-  
-  return parentIsHugging && childIsFilling;
 }
