@@ -310,7 +310,7 @@ function extractStyles(element) {
     const pseudoElement = {
       nodeId: generateNodeId(),
       type: 'PSEUDO_BEFORE',
-      content: beforeStyle.content.replace(/^[\"']|[\"']$/g, ''), // Remove outer quotes only
+      content: beforeStyle.content.replace(/^["']|["']$/g, ''), // Remove outer quotes only
       color: beforeStyle.color,
       fontSize: parseFloat(beforeStyle.fontSize),
       fontFamily: beforeStyle.fontFamily,
@@ -353,7 +353,7 @@ function extractStyles(element) {
     const pseudoElement = {
       nodeId: generateNodeId(),
       type: 'PSEUDO_AFTER',
-      content: afterStyle.content.replace(/^[\"']|[\"']$/g, ''), // Remove outer quotes only
+      content: afterStyle.content.replace(/^["']|["']$/g, ''), // Remove outer quotes only
       color: afterStyle.color,
       fontSize: parseFloat(afterStyle.fontSize),
       fontFamily: afterStyle.fontFamily,
@@ -401,6 +401,11 @@ function extractStyles(element) {
 
   return nodeData;
 }
+
+// Copy to clipboard
+const data = extractStyles($0); // $0 is the currently selected element in DevTools
+copy(JSON.stringify(data));
+console.log("✅ Design data copied to clipboard! Ready to paste into Figma plugin.");
 
 // Export for use in React app
 window.extractStyles = extractStyles;

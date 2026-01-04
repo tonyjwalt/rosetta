@@ -40,6 +40,16 @@ const commandQueue = new PostProcessingQueue();
 export async function processData(rootData: NodeData, dryRun = false): Promise<ProcessingResult> {
   const startTime = Date.now();
   
+  // DEBUG: Log initial data structure
+  console.log('🔍 [DEBUG] Processing started with root data:', {
+    nodeId: rootData.nodeId,
+    type: rootData.type,
+    display: rootData.display,
+    childrenCount: rootData.children?.length || 0,
+    coordinates: { x: rootData.x, y: rootData.y },
+    dimensions: { width: rootData.width, height: rootData.height }
+  });
+  
   // Clear any previous debug targets
   clearDebugTargets();
   
@@ -52,8 +62,15 @@ export async function processData(rootData: NodeData, dryRun = false): Promise<P
   
   const { normalizedData, mainFrame } = await initializeProcessing(rootData);
   if (!mainFrame) {
+    console.error('❌ [DEBUG] Failed to create main frame');
     return buildProcessingResult(false, startTime);
   }
+  
+  console.log('✅ [DEBUG] Main frame created successfully:', {
+    frameId: mainFrame.id,
+    frameName: mainFrame.name,
+    frameSize: { width: mainFrame.width, height: mainFrame.height }
+  });
   
   await executeNodeCreation(mainFrame, normalizedData);
   return await finalizeProcessing(mainFrame, normalizedData, startTime);
@@ -69,31 +86,61 @@ export function getCommandQueue(): PostProcessingQueue {
 // === LEVEL 1: PIPELINE ORCHESTRATION ===
 
 async function initializeProcessing(rootData: NodeData): Promise<{ normalizedData: NodeData; mainFrame: FrameNode | null }> {
+  console.log('🔄 [DEBUG] Starting preprocessing...');
   errorReporter.reset();
   const normalizedData = preprocessData(rootData);
+  
+  console.log('✅ [DEBUG] Preprocessing completed:', {
+    originalNodeId: rootData.nodeId,
+    normalizedNodeId: normalizedData.nodeId,
+    childrenCount: normalizedData.children?.length || 0,
+    figmaLayoutMode: normalizedData.figmaLayoutMode,
+    figmaLayoutSizing: {
+      horizontal: normalizedData.figmaLayoutSizingHorizontal,
+      vertical: normalizedData.figmaLayoutSizingVertical
+    }
+  });
+  
+  console.log('🏠 [DEBUG] Creating main container...');
   const mainFrame = await createMainContainer(normalizedData);
   
   return { normalizedData, mainFrame };
 }
 
 async function executeNodeCreation(mainFrame: FrameNode, normalizedData: NodeData): Promise<void> {
+  console.log('🎨 [DEBUG] Starting node creation for children:', normalizedData.children?.length || 0);
   await processChildren(mainFrame, normalizedData);
+  console.log('✅ [DEBUG] Node creation completed');
 }
 
 async function finalizeProcessing(mainFrame: FrameNode, normalizedData: NodeData, startTime: number): Promise<ProcessingResult> {
+  console.log('🔄 [DEBUG] Starting post-processing commands...');
+  
   // Execute all post-processing commands
   await safeExecute(
-    () => commandQueue.executeAll(),
+    () => {
+      console.log(`📝 [DEBUG] Executing ${commandQueue.size()} queued commands`);
+      return commandQueue.executeAll();
+    },
     'layout',
     'Executing post-processing commands'
   );
+  
+  console.log('✅ [DEBUG] Post-processing completed');
   
   // Optional UI convenience - scroll to view the created frame (only in Figma UI)
   if (figma.viewport?.scrollAndZoomIntoView) {
     figma.viewport.scrollAndZoomIntoView([mainFrame]);
   }
   
-  return buildProcessingResult(true, startTime);
+  const result = buildProcessingResult(true, startTime);
+  console.log('🎉 [DEBUG] Processing completed successfully:', {
+    nodesCreated: result.nodesCreated,
+    errorCount: result.errorCount,
+    processingTime: result.processingTime
+  });
+  
+  return result;
 }
 
 // === LEVEL 2: NODE PROCESSING IMPLEMENTATION ===
@@ -126,11 +173,19 @@ async function createMainContainer(normalizedData: NodeData): Promise<FrameNode 
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parentData?: NodeData): Promise<FrameNode | RectangleNode | null> {
   const nodeContext = `${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}"`;
   
+  console.log(`🔨 [DEBUG] Creating node: ${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}" {nodeId: "${data.nodeId}", type: "${data.type}", display: '${data.display}', x: ${data.x}, y: ${data.y}, width: ${data.width}, height: ${data.height}}`);
+  
   const newNode = await createAndAttachNode(data, parentNode, nodeContext);
   if (!newNode) {
+    console.error(`❌ [DEBUG] Failed to create node: ${nodeContext}`);
     errorReporter.reportSkip('figma-api', `Failed to create node: ${nodeContext}`);
     return null;
   }
+  
+  console.log(`✅ [DEBUG] Node created successfully: ${nodeContext}`, {
+    figmaNodeId: newNode.id,
+    figmaNodeType: newNode.type
+  });
   
   errorReporter.incrementNodesCreated();
   

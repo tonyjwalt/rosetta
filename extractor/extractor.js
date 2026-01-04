@@ -406,3 +406,6 @@ function extractStyles(element) {
 const data = extractStyles($0); // $0 is the currently selected element in DevTools
 copy(JSON.stringify(data));
 console.log("✅ Design data copied to clipboard! Ready to paste into Figma plugin.");
+
+// Export for use in React app
+window.extractStyles = extractStyles;

@@ -138,6 +138,13 @@ export class PostProcessingQueue {
   }
 
   /**
+   * Get the number of commands in the queue
+   */
+  size(): number {
+    return this.commands.length;
+  }
+
+  /**
    * Get queue statistics
    */
   getStats(): { total: number; executed: number; pending: number } {

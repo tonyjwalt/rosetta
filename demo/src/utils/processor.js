@@ -139,37 +139,35 @@ export async function runFullPipeline(htmlElement) {
 }
 
 /**
- * Extract data from HTML element using extractor logic
+ * Extract data from HTML element using comprehensive extractor
  */
 function extractDataFromElement(element) {
   try {
-    // Get computed styles from the actual element
-    const computedStyle = window.getComputedStyle(element);
-    const rect = element.getBoundingClientRect();
-    
-    // Extract display property correctly
-    const display = computedStyle.display;
-    
-    console.log('Extracting element:', {
-      tagName: element.tagName,
-      computedDisplay: display,
-      inlineStyle: element.style.display
-    });
-    
-    return {
-      tagName: element.tagName.toLowerCase(),
-      textContent: element.textContent?.trim() || '',
-      display: display, // Use computed style display
-      width: rect.width,
-      height: rect.height,
-      backgroundColor: computedStyle.backgroundColor,
-      color: computedStyle.color,
-      fontSize: computedStyle.fontSize,
-      fontFamily: computedStyle.fontFamily,
-      children: Array.from(element.children).map(child => 
-        extractDataFromElement(child)
-      ).filter(Boolean)
-    };
+    // Use the comprehensive extractor loaded via script tag
+    if (typeof window.extractStyles === 'function') {
+      console.log('Using comprehensive extractor for element:', element.tagName);
+      return window.extractStyles(element);
+    } else {
+      console.warn('Comprehensive extractor not available, falling back to minimal extraction');
+      // Fallback to minimal extraction if comprehensive extractor not loaded
+      const computedStyle = window.getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      
+      return {
+        tagName: element.tagName.toLowerCase(),
+        textContent: element.textContent?.trim() || '',
+        display: computedStyle.display,
+        width: rect.width,
+        height: rect.height,
+        backgroundColor: computedStyle.backgroundColor,
+        color: computedStyle.color,
+        fontSize: computedStyle.fontSize,
+        fontFamily: computedStyle.fontFamily,
+        children: Array.from(element.children).map(child => 
+          extractDataFromElement(child)
+        ).filter(Boolean)
+      };
+    }
   } catch (error) {
     console.warn('Element extraction failed:', error);
     return null;
