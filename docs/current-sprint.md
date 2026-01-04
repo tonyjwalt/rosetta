@@ -9,7 +9,7 @@
 - [x] **Node-Specific Behaviors**: 
   - [x] **Default Styling**: Each HTML element gets appropriate default styles
   - [x] **Layout Defaults**: Proper display values (block, inline, inline-block)
-  - [ ] **Semantic Layer Naming**: Intelligent names based on HTML semantics
+  - [x] **Semantic Layer Naming**: Intelligent names based on HTML semantics
   - [ ] **Accessibility Preservation**: Maintain semantic meaning in Figma structure
 
 ## Implementation Steps
@@ -40,18 +40,18 @@
    - ✅ Implement list item prefixes and indentation
    - ✅ Apply form element styling
 
-### Step 3: Semantic Layer Naming (30 min)
-1. **Intelligent Naming System**
-   - Generate meaningful layer names from HTML semantics
-   - Use element type + content/attributes for naming
-   - Handle duplicate names with smart numbering
-   - Preserve accessibility information in layer names
+### Step 3: Semantic Layer Naming (30 min) ✅ COMPLETED
+1. **Intelligent Naming System** ✅
+   - ✅ Generate meaningful layer names from HTML semantics
+   - ✅ Use element type + content/attributes for naming
+   - ✅ Handle duplicate names with smart numbering
+   - ✅ Preserve accessibility information in layer names
 
-2. **Naming Patterns**
-   - Headers: "Heading 1: Page Title", "Heading 2: Section"
-   - Navigation: "Navigation Menu", "Breadcrumb Navigation"
-   - Content: "Article: Title", "Paragraph", "Code Block"
-   - Interactive: "Button: Submit", "Input: Email", "Form: Contact"
+2. **Naming Patterns** ✅
+   - ✅ Headers: "Heading 1: Page Title", "Heading 2: Section"
+   - ✅ Navigation: "Navigation: Main Menu"
+   - ✅ Content: "Article: Blog Post Title", "Paragraph"
+   - ✅ Interactive: "Button: Submit Form", "Input: Enter email"
 
 ### Step 4: Accessibility Preservation (45 min)
 1. **Semantic Structure Maintenance**
@@ -69,8 +69,11 @@
 ## Files to Create/Modify
 - **✅ Created**: `src/semantic-processor.ts` - HTML semantic understanding system
 - **✅ Created**: `src/html-defaults.ts` - Browser default stylesheet mapping
-- **Create**: `src/semantic-naming.ts` - Intelligent layer naming system
+- **✅ Created**: `src/semantic-naming.ts` - Intelligent layer naming system
 - **✅ Created**: `test/semantic-elements.test.ts` - Comprehensive semantic processing tests
 - **✅ Created**: `test/html-defaults.test.ts` - HTML default styling tests
+- **✅ Created**: `test/semantic-naming.test.ts` - Semantic naming tests
+- **Create**: `src/accessibility-processor.ts` - Accessibility preservation system
+- **Create**: `test/accessibility-processor.test.ts` - Accessibility preservation tests
 - **Modify**: `src/preprocessor/index.ts` - Integrate semantic processing pipeline
-- **✅ Modified**: `src/types.ts` - Add semantic element interfaces
+- **✅ Modified**: `src/types.ts` - Add semantic element interfaces and accessibility properties

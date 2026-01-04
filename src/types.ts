@@ -154,6 +154,17 @@ export interface NodeData {
   // Font processing (set by preprocessor)
   fontFallbackChain?: string[];
   
+  // Accessibility properties
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  alt?: string;
+  title?: string;
+  
+  // Form properties
+  placeholder?: string;
+  value?: string;
+  
   // Text properties
   text?: string;
   content?: string; // For pseudo-elements converted to nodes

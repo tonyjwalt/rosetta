@@ -1,65 +1,108 @@
-# Phase 2 Step 2: Default Styling System - COMPLETED ✅
+# Phase 2 Step 4: Accessibility Preservation System
 
-## 🎯 **Task Completed**
-Implemented browser default stylesheet mapping for HTML elements. Applied CSS user agent defaults to create proper visual hierarchy and spacing.
+## 🎯 **Immediate Task**
+Implement accessibility preservation system that maintains semantic meaning and ARIA attributes in Figma layer structure. Preserve heading hierarchy, form relationships, and accessibility metadata.
 
-## 📋 **Step 2 Results (COMPLETED)**
+## 📋 **Current Step (Step 4 of 4 - FINAL)**
 
-### **What Was Built (45 min)**
-1. **Browser Default Styles** ✅
-   - ✅ Implemented CSS user agent stylesheet defaults
-   - ✅ Element-specific margin, padding, display values
-   - ✅ Typography defaults (font-size, font-weight, line-height)
-   - ✅ List styling (bullets, numbering, indentation)
+### **What We're Building Now (45 min)**
+1. **Semantic Structure Maintenance**
+   - Preserve heading hierarchy in Figma layer structure
+   - Maintain form relationships (labels, inputs, fieldsets)
+   - Keep navigation structure intact
+   - Preserve content flow and reading order
 
-2. **Figma Property Mapping** ✅
-   - ✅ Map HTML defaults to Figma node properties
-   - ✅ Handle semantic styling (headings, emphasis, code)
-   - ✅ Implement list item prefixes and indentation
-   - ✅ Apply form element styling
+2. **Accessibility Metadata Preservation**
+   - Extract and preserve ARIA attributes (role, label, describedby)
+   - Maintain alt text for images in layer descriptions
+   - Preserve form labels and descriptions
+   - Keep semantic relationships visible in Figma
 
-## 🧪 **TDD Results**
+## 🧪 **TDD for Step 4**
 
-### **Red Phase - COMPLETED** ✅
-- ✅ Created failing tests for HTML default styling
-- ✅ 15 initial tests all failed as expected
+### **Red Phase - Write Failing Tests**
+```javascript
+// test/accessibility-processor.test.ts
+describe('Accessibility Preservation', () => {
+  test('preserves ARIA attributes in node metadata', () => {
+    const nodeData = { 'aria-label': 'Close dialog', role: 'button' };
+    const result = preserveAccessibilityMetadata(nodeData);
+    expect(result.accessibilityMetadata).toEqual({
+      'aria-label': 'Close dialog',
+      role: 'button'
+    });
+  });
+  
+  test('maintains heading hierarchy structure', () => {
+    const nodes = [{ type: 'H1' }, { type: 'H2' }, { type: 'H3' }];
+    const result = preserveHeadingHierarchy(nodes);
+    expect(result[0].headingLevel).toBe(1);
+    expect(result[1].headingLevel).toBe(2);
+  });
+  
+  test('preserves form label relationships', () => {
+    const label = { type: 'LABEL', for: 'email-input' };
+    const input = { type: 'INPUT', id: 'email-input' };
+    const result = preserveFormRelationships([label, input]);
+    expect(result.relationships).toContain({ type: 'label-for', from: 'LABEL', to: 'INPUT' });
+  });
+});
+```
 
-### **Green Phase - COMPLETED** ✅
-- ✅ Implemented browser default stylesheet mapping
-- ✅ All 15 tests now pass
-- ✅ Added 3 integration tests for `applyElementDefaults`
-- ✅ Total: 18 tests passing
+## 📁 **Files to Create in Step 4**
+- **Create**: `src/accessibility-processor.ts` - Accessibility preservation system
+- **Create**: `test/accessibility-processor.test.ts` - Accessibility preservation tests
+- **Modify**: `src/types.ts` - Add accessibility metadata interfaces
+- **Modify**: `src/semantic-processor.ts` - Integrate accessibility preservation
 
-## 📁 **Files Created in Step 2**
-- ✅ **Created**: `src/html-defaults.ts` - Browser default stylesheet mapping (120+ elements)
-- ✅ **Created**: `test/html-defaults.test.ts` - Default styling tests (18 tests)
-- ✅ **Modified**: `src/semantic-processor.ts` - Added `applyElementDefaults` function
-
-## 🎯 **Step 2 Success Criteria - ALL MET** ✅
-- ✅ CSS user agent stylesheet defaults implemented
-- ✅ Element-specific typography, spacing, and display values
-- ✅ Proper heading hierarchy (h1-h6) with size/weight progression
-- ✅ List styling with bullets, numbering, and indentation
-- ✅ Form element default styling
-- ✅ Tests passing for default style application (18/18 tests)
-- ✅ No regressions in existing functionality (442 total tests passing)
+## 🎯 **Step 4 Success Criteria**
+- [ ] ARIA attributes extracted and preserved in node metadata
+- [ ] Heading hierarchy maintained in Figma layer structure
+- [ ] Form relationships preserved (labels, inputs, fieldsets)
+- [ ] Navigation structure kept intact
+- [ ] Alt text for images preserved in layer descriptions
+- [ ] Semantic relationships visible in Figma
+- [ ] Tests passing for accessibility preservation functionality
+- [ ] No regressions in existing functionality
 
 ## 📊 **Current Status**
-**✅ STEP 2 COMPLETED** - Default Styling System
+**🎯 STEP 4 READY TO START** - Accessibility Preservation System
 
-**Implementation Details:**
-- ✅ 26+ HTML elements with browser-accurate defaults
-- ✅ Heading hierarchy: h1 (32px) → h6 (10.72px) with proper margins
-- ✅ Content elements: p, blockquote with 1em margins
-- ✅ List elements: ul/ol with 40px left padding, li with list-item display
-- ✅ Form elements: button, input with proper padding and borders
-- ✅ Inline elements: strong (bold), em (italic), code (monospace)
-- ✅ Integration function preserves existing properties, applies only missing defaults
+**Previous Steps Completed:**
+- ✅ Step 1: Semantic Element Recognition (26 elements, 4 categories, 23 tests)
+- ✅ Step 2: Default Styling System (26+ elements, browser defaults, 18 tests)
+- ✅ Step 3: Semantic Layer Naming System (intelligent naming, 13 tests)
 
-**Next Steps:**
-- **Step 3**: Layer Naming System (semantic names based on element types)
-- **Step 4**: Accessibility Enhancements (ARIA attributes, semantic roles)
+**Next Action:** Create failing tests for accessibility preservation, then implement preservation system.
+
+## 🔧 **Implementation Strategy**
+
+### **Core Functions to Build**
+- `preserveAccessibilityMetadata(nodeData)` - Extract and store ARIA attributes
+- `preserveHeadingHierarchy(nodes)` - Maintain heading structure
+- `preserveFormRelationships(nodes)` - Keep form label/input connections
+- `preserveNavigationStructure(nodes)` - Maintain nav hierarchy
+- `applyAccessibilityPreservation(nodeData, tagName)` - Integration function
+
+### **Accessibility Attributes to Preserve**
+- **ARIA Attributes**: `role`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-hidden`
+- **Form Attributes**: `for` (labels), `id`, `name`, `required`, `disabled`
+- **Image Attributes**: `alt`, `title`, `longdesc`
+- **Interactive Attributes**: `tabindex`, `disabled`, `readonly`
+
+### **Metadata Storage Strategy**
+- Add `accessibilityMetadata` field to NodeData interface
+- Store preserved attributes as key-value pairs
+- Maintain relationships between related elements
+- Include semantic context information
+
+### **Following Development Standards**
+- **TDD Approach**: Write failing tests first, implement minimal code
+- **Centralized Utilities**: Add shared functions to `src/utils.ts` if needed
+- **Function Extraction**: Break complex logic into focused helpers
+- **Type Safety**: Use helper functions for attribute validation
+- **Build Verification**: Run `npm run build` after changes
 
 ---
 
-**Context for Next Chat:** Step 2 (Default Styling System) is complete with 18 passing tests and no regressions. Ready to proceed to Step 3 (Layer Naming System) which will create semantic layer names based on element types and content.
+**Context for Next Chat:** Step 4 focuses on preserving accessibility information and semantic relationships in Figma layers. This is the final step of Phase 2 HTML Semantic Understanding.

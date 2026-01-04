@@ -1,5 +1,6 @@
 import { SemanticElementInfo, ElementDefinition, NodeData } from './types';
 import { getElementDefaults } from './html-defaults';
+import { generateSemanticName, handleDuplicateNames } from './semantic-naming';
 
 // HTML5 Element Registry
 const ELEMENT_REGISTRY: Record<string, ElementDefinition> = {
@@ -108,4 +109,33 @@ export function applyElementDefaults(nodeData: NodeData, tagName: string): NodeD
   });
   
   return result;
+}
+
+/**
+ * Applies semantic layer naming to a node based on its HTML tag and content
+ */
+export function applySemanticNaming(nodeData: NodeData, tagName: string): NodeData {
+  const result = { ...nodeData };
+  
+  // Generate semantic name if no name is already set
+  if (!result.name) {
+    result.name = generateSemanticName(tagName.toLowerCase(), nodeData);
+  }
+  
+  return result;
+}
+
+/**
+ * Processes semantic naming for a collection of nodes, handling duplicates
+ */
+export function processSemanticNaming(nodes: NodeData[]): NodeData[] {
+  // Extract names and generate unique names
+  const names = nodes.map(node => node.name || 'Unnamed');
+  const uniqueNames = handleDuplicateNames(names);
+  
+  // Apply unique names back to nodes
+  return nodes.map((node, index) => ({
+    ...node,
+    name: uniqueNames[index]
+  }));
 }
