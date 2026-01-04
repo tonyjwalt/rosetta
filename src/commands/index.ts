@@ -1,6 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { NodeData } from '../types';
+import { debugNode } from '../utils';
 
 /**
  * Command Pattern Infrastructure for Post-Processing
@@ -70,6 +71,9 @@ export class PostProcessingQueue {
           continue;
         }
         
+        // Debug command execution for targeted nodes
+        this.debugCommandExecution(command);
+        
         // Execute command
         await command.execute();
         this.executionCount++;
@@ -79,6 +83,22 @@ export class PostProcessingQueue {
         console.error(`Command execution failed: ${command.id}`, error);
         console.error(`Command description: ${command.getDescription()}`);
       }
+    }
+  }
+
+  /**
+   * Debug command execution for targeted nodes
+   */
+  private debugCommandExecution(command: Command): void {
+    // Extract node ID from command description or ID
+    const nodeIdMatch = command.getDescription().match(/node-\d+/) || command.id.match(/node-\d+/);
+    if (nodeIdMatch) {
+      const nodeId = nodeIdMatch[0];
+      debugNode(nodeId, 'command-execution', {
+        commandType: command.type,
+        commandId: command.id,
+        description: command.getDescription()
+      });
     }
   }
 

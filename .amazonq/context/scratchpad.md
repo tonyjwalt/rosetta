@@ -1,100 +1,59 @@
-# Demo Extract Button Consolidation - Scratchpad
+# Node-85 Height Investigation - Scratchpad
 
-## 📋 Project Overview
-**Goal**: Consolidate individual extract buttons in the demo so each section has a single extract button that captures the entire section.
+## 🎯 Current Focus
+**Target**: node-85 (INPUT element)
+**Problem**: Height shows as 100px instead of expected 42.5px. Vertical sizing of Hug is correct. the final height shouldn't be 100.
+**Goal**: Track height through every step of processing
 
-## 🎯 Current Status: IMPLEMENTATION COMPLETE ✅
+## 📊 Height Tracking Log
 
-### Requirements Analysis
-- **What**: Replace multiple individual extract buttons per section with one section-level extract button
-- **Where**: Demo application extract buttons
-- **Scope**: Button consolidation only - no other file modifications
-
-### Investigation Results ✅
-- [x] **Demo Structure**: Found showcase components in `demo/src/components/semantic-showcase/`
-- [x] **Extract Button Pattern**: Each `<section className="showcase-section">` has multiple individual extract buttons
-- [x] **Current Logic**: `handleExtract(elementId)` targets specific DOM elements by ID
-- [x] **Extraction Function**: Uses `extractElementData()` from `utils/processor.js`
-
-## 📝 Findings & Proposed Solution
-
-### Current Implementation Analysis
-**Files with Multiple Extract Buttons:**
-- `FlexShowcase.jsx` - 6 sections, 11 individual extract buttons
-- `ButtonShowcase.jsx` - 6 sections, 6 individual extract buttons  
-- `FormShowcase.jsx`, `ListShowcase.jsx`, `TableShowcase.jsx` (likely similar pattern)
-
-**Current Pattern:**
-```jsx
-<section className="showcase-section">
-  <h3>Section Title</h3>
-  <div id="element-1">Content 1</div>
-  <div id="element-2">Content 2</div>
-  <button onClick={() => handleExtract('element-1')}>Extract Element 1</button>
-  <button onClick={() => handleExtract('element-2')}>Extract Element 2</button>
-</section>
+### Current Debug Output
+```
+Processing node: node-85 (INPUT "Background")
+🔍 [node-85] apply-external-layout-before: {currentWidth: 100, currentHeight: 100, verticalSizing: 'HUG', horizontalSizing: 'FILL'}
+🔍 [node-85] apply-vertical-sizing: {sizing: 'HUG', heightAfter: 100}
+🔍 [node-85] apply-horizontal-sizing: {sizing: 'FILL', widthAfter: 1113}
+🔍 [node-85] apply-external-layout-after: {finalWidth: 1113, finalHeight: 100}
 ```
 
-### Proposed Solution
-**New Pattern:**
-```jsx
-<section className="showcase-section" id="section-basic-flex">
-  <h3>Section Title</h3>
-  <div>Content 1</div>
-  <div>Content 2</div>
-  <button onClick={() => handleExtract('section-basic-flex')}>Extract Section</button>
-</section>
-```
+### Key Finding
+**Missing Step**: No `node-factory-resize` debug output
+**Implication**: The initial `frame.resize(1111, 42.5)` never happens
+**Root Cause**: Resize condition not met for node-85
 
-**Changes Required:**
-1. Add unique `id` to each `<section>` element
-2. Replace multiple extract buttons with single section-level button
-3. Update button text and `handleExtract` calls to target section ID
-4. No changes to extraction logic - `extractElementData()` works on any DOM element
+### Height Journey
+1. **Node Creation**: Starts at Figma default 100px height
+2. **Missing Resize**: Should resize to 42.5px but condition fails
+3. **HUG Application**: Applies HUG to existing 100px height
+4. **Final Result**: Stays at 100px
 
-### Implementation Plan (Awaiting Approval)
-**Phase 2: Modify Showcase Components**
-1. Update `FlexShowcase.jsx` - consolidate 11 buttons to 6 section buttons
-2. Update `ButtonShowcase.jsx` - consolidate 6 buttons to 6 section buttons
-3. Update remaining showcase components following same pattern
-4. Test section-level extraction functionality
+## 🔍 Debug Logging Added
 
-## ✅ Implementation Summary
+### ✅ Preprocessor Output (`src/preprocessor/index.ts`)
+- **Added**: `preprocessor-output` debug stage
+- **Tracks**: Dimensions and sizing modes after preprocessing
+- **Purpose**: See what dimensions are calculated before node-factory
 
-### Files Modified
-1. **FlexShowcase.jsx** - Consolidated 11 individual buttons → 6 section buttons
-2. **ButtonShowcase.jsx** - Consolidated 6 individual buttons → 6 section buttons  
-3. **FormShowcase.jsx** - Consolidated 5 individual buttons → 5 section buttons
-4. **ListShowcase.jsx** - Consolidated 6 individual buttons → 6 section buttons
-5. **TableShowcase.jsx** - Standardized existing section buttons (5 sections)
+### ✅ Core Processor Input/Output (`src/core-processor.ts`)
+- **Added**: `core-processor-input` debug stage (before node-factory)
+- **Added**: `core-processor-output` debug stage (after node-factory)
+- **Tracks**: Node data dimensions and actual Figma node dimensions
+- **Purpose**: See what gets passed to node-factory vs what gets created
 
-### Changes Applied
-- Added unique `id` to each `<section className="showcase-section">` element
-- Replaced multiple extract buttons per section with single section-level button
-- Updated button text to "Extract Section" for consistency
-- Updated `handleExtract` calls to target section IDs instead of individual element IDs
-- Maintained all existing content and styling
+### ✅ Command Execution (`src/commands/index.ts`)
+- **Added**: `command-execution` debug stage
+- **Tracks**: Which commands execute for targeted nodes
+- **Purpose**: See if any sizing constraint commands affect node-85
 
-### Total Consolidation
-- **Before**: 33 individual extract buttons across 5 showcase components
-- **After**: 28 section-level extract buttons (one per section)
-- **Reduction**: 5 fewer buttons with much cleaner UX
-
-## 🔍 Next Steps
-1. **User Testing** - Test section-level extraction functionality in demo
-2. **Validation** - Confirm extracted JSON captures entire sections correctly
-3. **Feedback** - Gather user feedback on improved extraction workflow
-
-## 📊 Progress Tracking
-- [x] Phase 1: Investigation & Analysis ✅
-- [x] Phase 2: Implementation ✅
-- [x] Phase 3: Testing & Validation (Ready for user testing)
-
-## 🚨 Constraints & Considerations
-- **No other file modifications** - Only adjust extract buttons as requested
-- **Maintain existing functionality** - Section extraction should work as well as individual extraction
-- **Follow development standards** - Use SDD workflow, get approval before implementation
+## 📋 Expected Debug Flow
+1. `preprocessor-output` - Dimensions after preprocessing
+2. `core-processor-input` - Data passed to node-factory
+3. `sizing-mode-check` - Resize condition evaluation (existing)
+4. `node-factory-resize` - Initial resize (if condition met)
+5. `apply-external-layout-*` - Sizing application (existing)
+6. `core-processor-output` - Final node dimensions
+7. `command-execution` - Post-processing commands
 
 ---
-*Last Updated: Implementation complete - ready for testing*
-*Next Session: User testing and validation*
+*Status: Debug logging added to track complete height journey*
+*Next: Run plugin to see full debug output for node-85*

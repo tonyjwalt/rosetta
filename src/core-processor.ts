@@ -23,7 +23,7 @@ import { PositioningCommand } from './commands/positioning-command';
 import { GridRowSizingCommand } from './commands/grid-row-sizing-command';
 import { FlexSizingCommand } from './commands/flex-sizing-command';
 import { SizingConstraintsCommand } from './commands/sizing-constraints-command';
-import { toNumber, clearDebugTargets } from './utils';
+import { toNumber, clearDebugTargets, setDebugTargets, debugNode } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
 // === MAIN FUNCTION ===
@@ -40,18 +40,11 @@ const commandQueue = new PostProcessingQueue();
 export async function processData(rootData: NodeData, dryRun = false): Promise<ProcessingResult> {
   const startTime = Date.now();
   
-  // DEBUG: Log initial data structure
-  console.log('🔍 [DEBUG] Processing started with root data:', {
-    nodeId: rootData.nodeId,
-    type: rootData.type,
-    display: rootData.display,
-    childrenCount: rootData.children?.length || 0,
-    coordinates: { x: rootData.x, y: rootData.y },
-    dimensions: { width: rootData.width, height: rootData.height }
-  });
   
-  // Clear any previous debug targets
+  // Clear any previous debug targets and set up node-85 debugging
   clearDebugTargets();
+  setDebugTargets('node-85');
+  // Note: Set debug targets manually after seeing node IDs in console
   
   // Clear command queue from previous runs
   commandQueue.clear();
@@ -66,11 +59,6 @@ export async function processData(rootData: NodeData, dryRun = false): Promise<P
     return buildProcessingResult(false, startTime);
   }
   
-  console.log('✅ [DEBUG] Main frame created successfully:', {
-    frameId: mainFrame.id,
-    frameName: mainFrame.name,
-    frameSize: { width: mainFrame.width, height: mainFrame.height }
-  });
   
   await executeNodeCreation(mainFrame, normalizedData);
   return await finalizeProcessing(mainFrame, normalizedData, startTime);
@@ -86,47 +74,30 @@ export function getCommandQueue(): PostProcessingQueue {
 // === LEVEL 1: PIPELINE ORCHESTRATION ===
 
 async function initializeProcessing(rootData: NodeData): Promise<{ normalizedData: NodeData; mainFrame: FrameNode | null }> {
-  console.log('🔄 [DEBUG] Starting preprocessing...');
-  errorReporter.reset();
+    errorReporter.reset();
   const normalizedData = preprocessData(rootData);
   
-  console.log('✅ [DEBUG] Preprocessing completed:', {
-    originalNodeId: rootData.nodeId,
-    normalizedNodeId: normalizedData.nodeId,
-    childrenCount: normalizedData.children?.length || 0,
-    figmaLayoutMode: normalizedData.figmaLayoutMode,
-    figmaLayoutSizing: {
-      horizontal: normalizedData.figmaLayoutSizingHorizontal,
-      vertical: normalizedData.figmaLayoutSizingVertical
-    }
-  });
   
-  console.log('🏠 [DEBUG] Creating main container...');
-  const mainFrame = await createMainContainer(normalizedData);
+    const mainFrame = await createMainContainer(normalizedData);
   
   return { normalizedData, mainFrame };
 }
 
 async function executeNodeCreation(mainFrame: FrameNode, normalizedData: NodeData): Promise<void> {
-  console.log('🎨 [DEBUG] Starting node creation for children:', normalizedData.children?.length || 0);
-  await processChildren(mainFrame, normalizedData);
-  console.log('✅ [DEBUG] Node creation completed');
-}
+    await processChildren(mainFrame, normalizedData);
+  }
 
 async function finalizeProcessing(mainFrame: FrameNode, normalizedData: NodeData, startTime: number): Promise<ProcessingResult> {
-  console.log('🔄 [DEBUG] Starting post-processing commands...');
   
   // Execute all post-processing commands
   await safeExecute(
     () => {
-      console.log(`📝 [DEBUG] Executing ${commandQueue.size()} queued commands`);
-      return commandQueue.executeAll();
+            return commandQueue.executeAll();
     },
     'layout',
     'Executing post-processing commands'
   );
   
-  console.log('✅ [DEBUG] Post-processing completed');
   
   // Optional UI convenience - scroll to view the created frame (only in Figma UI)
   if (figma.viewport?.scrollAndZoomIntoView) {
@@ -134,11 +105,6 @@ async function finalizeProcessing(mainFrame: FrameNode, normalizedData: NodeData
   }
   
   const result = buildProcessingResult(true, startTime);
-  console.log('🎉 [DEBUG] Processing completed successfully:', {
-    nodesCreated: result.nodesCreated,
-    errorCount: result.errorCount,
-    processingTime: result.processingTime
-  });
   
   return result;
 }
@@ -173,7 +139,20 @@ async function createMainContainer(normalizedData: NodeData): Promise<FrameNode 
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parentData?: NodeData): Promise<FrameNode | RectangleNode | null> {
   const nodeContext = `${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}"`;
   
-  console.log(`🔨 [DEBUG] Creating node: ${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}" {nodeId: "${data.nodeId}", type: "${data.type}", display: '${data.display}', x: ${data.x}, y: ${data.y}, width: ${data.width}, height: ${data.height}}`);
+  // Log all node IDs to help identify the correct target
+  console.log(`Processing node: ${data.nodeId} (${nodeContext})`);
+  
+  // Debug node data before factory call
+  if (data.nodeId) {
+    debugNode(data.nodeId, 'core-processor-input', {
+      width: data.width,
+      height: data.height,
+      figmaLayoutSizingVertical: data.figmaLayoutSizingVertical,
+      figmaLayoutSizingHorizontal: data.figmaLayoutSizingHorizontal,
+      figmaPrimaryAxisSizingMode: data.figmaPrimaryAxisSizingMode,
+      figmaCounterAxisSizingMode: data.figmaCounterAxisSizingMode
+    });
+  }
   
   const newNode = await createAndAttachNode(data, parentNode, nodeContext);
   if (!newNode) {
@@ -182,10 +161,16 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parent
     return null;
   }
   
-  console.log(`✅ [DEBUG] Node created successfully: ${nodeContext}`, {
-    figmaNodeId: newNode.id,
-    figmaNodeType: newNode.type
-  });
+  // Debug node dimensions after factory call
+  if (data.nodeId && newNode.type === 'FRAME') {
+    const frameNode = newNode as FrameNode;
+    debugNode(data.nodeId, 'core-processor-output', {
+      actualWidth: frameNode.width,
+      actualHeight: frameNode.height,
+      layoutSizingVertical: frameNode.layoutSizingVertical,
+      layoutSizingHorizontal: frameNode.layoutSizingHorizontal
+    });
+  }
   
   errorReporter.incrementNodesCreated();
   

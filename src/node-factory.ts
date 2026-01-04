@@ -15,7 +15,7 @@
  */
 
 import { NodeData } from './types';
-import { isTransparent, parseColor, getFontStyle, parseBoxShadow, parseTextShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient, PerformanceLogger } from './utils';
+import { isTransparent, parseColor, getFontStyle, parseBoxShadow, parseTextShadow, isPositiveNumber, toNumber, validateFontAvailability, parseLinearGradient, parseRadialGradient, PerformanceLogger, debugNode } from './utils';
 import { errorReporter, safeExecute } from './error-handler';
 
 // === MAIN NODE CREATORS ===
@@ -26,6 +26,11 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     const frame = figma.createFrame();
     frame.name = data.name!; // Guaranteed by preprocessor
     frame.fills = [];
+        
+    // Set dimensions directly during creation
+    const width = data.width !== undefined ? toNumber(data.width) : 100;
+    const height = data.height !== undefined ? toNumber(data.height) : 100;
+    frame.resize(width, height);
     
     // Background
     if (!isTransparent(data.backgroundColor!)) {
@@ -70,14 +75,6 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     // Apply border radius - guaranteed by preprocessor
     if (typeof data.borderRadius === 'number') {
       frame.cornerRadius = data.borderRadius;
-    }
-    
-    // Set explicit dimensions based on sizing mode
-    // FIXED axes use explicit dimensions, AUTO axes let Figma calculate
-    if (data.figmaPrimaryAxisSizingMode === 'FIXED' || data.figmaCounterAxisSizingMode === 'FIXED') {
-      const width = data.figmaCounterAxisSizingMode === 'FIXED' ? (data.width as number) : 100;
-      const height = data.figmaPrimaryAxisSizingMode === 'FIXED' ? (data.height as number) : 100;
-      frame.resize(width, height);
     }
     
     // Opacity
@@ -432,21 +429,38 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
     (parent as FrameNode).layoutMode !== 'NONE';
 
   if (parentHasAutoLayout) {
+    debugNode(data.nodeId || 'unknown', 'apply-external-layout-before', { 
+      currentWidth: frameNode.width, 
+      currentHeight: frameNode.height,
+      verticalSizing: data.figmaLayoutSizingVertical,
+      horizontalSizing: data.figmaLayoutSizingHorizontal
+    });
+    
     if (data.figmaLayoutSizingVertical) {
       frameNode.layoutSizingVertical = data.figmaLayoutSizingVertical;
-
+      debugNode(data.nodeId || 'unknown', 'apply-vertical-sizing', { 
+        sizing: data.figmaLayoutSizingVertical,
+        heightAfter: frameNode.height
+      });
     }
     if (data.figmaLayoutSizingHorizontal) {
       frameNode.layoutSizingHorizontal = data.figmaLayoutSizingHorizontal;
-
+      debugNode(data.nodeId || 'unknown', 'apply-horizontal-sizing', { 
+        sizing: data.figmaLayoutSizingHorizontal,
+        widthAfter: frameNode.width
+      });
     }
     if (data.figmaLayoutAlign) {
       frameNode.layoutAlign = data.figmaLayoutAlign;
     }
     if (data.figmaLayoutGrow) {
       frameNode.layoutGrow = data.figmaLayoutGrow;
-
     }
+    
+    debugNode(data.nodeId || 'unknown', 'apply-external-layout-after', { 
+      finalWidth: frameNode.width, 
+      finalHeight: frameNode.height
+    });
   }
   
   // minWidth works regardless of parent layout mode

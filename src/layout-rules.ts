@@ -391,7 +391,7 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
     if (parentFlexDirection === 'column') {
       // Parent is VERTICAL: Main axis = height, Cross axis = width
       result.figmaLayoutSizingVertical = 'HUG';  // Always HUG for content-driven sizing
-      result.figmaLayoutSizingHorizontal = isStretching ? undefined : 'HUG'; // Cross axis: stretch by default
+      result.figmaLayoutSizingHorizontal = isStretching ? 'FILL' : 'HUG'; // Cross axis: stretch by default
       result.figmaLayoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
       result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;  // Use layoutGrow for flex-grow
 

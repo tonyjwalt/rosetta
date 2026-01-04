@@ -17,7 +17,7 @@
  */
 
 import { NodeData, BoxModel } from '../types';
-import { isTransparent, isPositiveNumber, toNumber, PerformanceLogger, needsNeutralWrapper, createNeutralWrapper } from '../utils';
+import { isTransparent, isPositiveNumber, toNumber, PerformanceLogger, needsNeutralWrapper, createNeutralWrapper, debugNode } from '../utils';
 import { DIMENSIONS } from '../constants';
 
 // Import specialized modules
@@ -309,15 +309,29 @@ function isZeroBoxModel(boxModel: BoxModel): boolean {
 }
 
 function writeDebugOutput(data: NodeData): void {
-  try {
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    console.log('=== PREPROCESSED DATA DEBUG ===');
-    console.log(`Timestamp: ${timestamp}`);
-    console.log('Copy this JSON to a file for review:');
-    console.log(JSON.stringify(data, null, 2));
-    console.log('=== END DEBUG DATA ===');
-  } catch (error) {
-    console.warn('Failed to write debug output:', error);
+  // Debug output disabled to reduce console noise
+  // To re-enable, uncomment the lines below:
+  // console.log('=== PREPROCESSED DATA DEBUG ===');
+  // console.log(JSON.stringify(data, null, 2));
+  // console.log('=== END DEBUG DATA ===');
+  
+  // Debug specific nodes after preprocessing
+  debugPreprocessorOutput(data);
+}
+
+function debugPreprocessorOutput(node: NodeData): void {
+  if (node.nodeId) {
+    debugNode(node.nodeId, 'preprocessor-output', {
+      width: node.width,
+      height: node.height,
+      display: node.display,
+      figmaLayoutSizingVertical: node.figmaLayoutSizingVertical,
+      figmaLayoutSizingHorizontal: node.figmaLayoutSizingHorizontal
+    });
+  }
+  
+  if (node.children) {
+    node.children.forEach(child => debugPreprocessorOutput(child));
   }
 }
 
