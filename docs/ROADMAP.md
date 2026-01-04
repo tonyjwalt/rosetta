@@ -2,20 +2,6 @@
 
 ## Current Sprint (2-4 weeks)
 
-### Phase 2: HTML Semantic Understanding
-- [ ] **Semantic Element Support**: Proper handling of all HTML5 elements
-  - [ ] **Structural**: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`
-  - [ ] **Content**: `<p>`, `<h1-h6>`, `<ul>`, `<ol>`, `<li>`, `<blockquote>`, `<pre>`, `<code>`
-  - [ ] **Interactive**: `<button>`, `<input>`, `<select>`, `<textarea>`, `<form>`, `<label>`
-  - [ ] **Media**: `<img>`, `<video>`, `<audio>`, `<canvas>`, `<svg>`, `<picture>`
-- [ ] **Node-Specific Behaviors**: 
-  - [ ] **Default Styling**: Each HTML element gets appropriate default styles
-  - [ ] **Layout Defaults**: Proper display values (block, inline, inline-block)
-  - [ ] **Semantic Layer Naming**: Intelligent names based on HTML semantics
-  - [ ] **Accessibility Preservation**: Maintain semantic meaning in Figma structure
-
-## Next Phase (2-4 weeks)
-
 ### Phase 3: Component & Token System
 - [ ] **Pattern Detection**: Automatic identification of repeated elements
   - [ ] **Structural Fingerprinting**: DOM hierarchy + CSS classes analysis
@@ -33,8 +19,7 @@
   - [ ] **Spacing System Identification**: Consistent spacing patterns
   - [ ] **Token Application**: Apply extracted tokens to component properties
 
-
-## Future Phases (2+ months)
+## Next Phase (2-4 weeks)
 
 ### Phase 4: React/Storybook Integration
 - [ ] **Input Abstraction Layer**: Separate HTML scraping from generic node processing
@@ -44,6 +29,8 @@
   - [ ] Storybook story parsing for component variations
 - [ ] **Component Mapping**: React component names → Figma component names
 - [ ] **Story Variation Handling**: Multiple component states from Storybook
+
+## Future Phases (2+ months)
 
 ### Phase 5: Performance Optimization (Future)
 - [ ] **Performance Analysis**: Use PerformanceLogger data to identify bottlenecks

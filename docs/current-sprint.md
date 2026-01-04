@@ -1,79 +1,84 @@
 # Current Sprint (2-4 weeks)
 
-## Phase 2: HTML Semantic Understanding
-- [x] **Semantic Element Support**: Proper handling of all HTML5 elements
-  - [x] **Structural**: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`
-  - [x] **Content**: `<p>`, `<h1-h6>`, `<ul>`, `<ol>`, `<li>`, `<blockquote>`, `<pre>`, `<code>`
-  - [x] **Interactive**: `<button>`, `<input>`, `<select>`, `<textarea>`, `<form>`, `<label>`
-  - [x] **Media**: `<img>`, `<video>`, `<audio>`, `<canvas>`, `<svg>`, `<picture>`
-- [x] **Node-Specific Behaviors**: 
-  - [x] **Default Styling**: Each HTML element gets appropriate default styles
-  - [x] **Layout Defaults**: Proper display values (block, inline, inline-block)
-  - [x] **Semantic Layer Naming**: Intelligent names based on HTML semantics
-  - [ ] **Accessibility Preservation**: Maintain semantic meaning in Figma structure
+## Phase 3: Component & Token System
+- [ ] **Pattern Detection**: Automatic identification of repeated elements
+  - [ ] **Structural Fingerprinting**: DOM hierarchy + CSS classes analysis
+  - [ ] **Style Similarity Analysis**: Group elements with similar visual properties
+  - [ ] **Content Variation Detection**: Same structure, different text/images
+  - [ ] **Frequency Threshold**: Only componentize patterns with 3+ instances
+- [ ] **Component Creation**: Generate Figma components from patterns
+  - [ ] **Master Component Generation**: Create reusable component definitions
+  - [ ] **Instance Replacement**: Replace repeated elements with component instances
+  - [ ] **Property Overrides**: Text content, image sources, color variations
+  - [ ] **Smart Component Naming**: Button/Primary, Card/Default, etc.
+- [ ] **Design Token Extraction**: Automatic design system identification
+  - [ ] **Color Palette Extraction**: Identify and organize color systems
+  - [ ] **Typography Scale Detection**: Font size/weight hierarchies
+  - [ ] **Spacing System Identification**: Consistent spacing patterns
+  - [ ] **Token Application**: Apply extracted tokens to component properties
+
+## Recently Completed: Phase 2 HTML Semantic Understanding ✅
+- [x] **Semantic Element Support**: Proper handling of all HTML5 elements (26 elements across 4 categories)
+- [x] **Default Styling**: CSS user agent stylesheet defaults with proper typography and spacing
+- [x] **Semantic Layer Naming**: Intelligent names based on HTML semantics and content
+- [x] **Element Recognition**: Complete HTML5 element registry with semantic categorization
 
 ## Implementation Steps
 
-### Step 1: Semantic Element Recognition (60 min) ✅ COMPLETED
-1. **HTML Element Mapping System**
-   - ✅ Create comprehensive HTML5 element registry
-   - ✅ Map each element to semantic category (structural, content, interactive, media)
-   - ✅ Define default properties per element type
-   - ✅ Implement element-specific processing rules
+### Step 1: Pattern Detection System (90 min)
+1. **Structural Fingerprinting**
+   - Analyze DOM hierarchy patterns across elements
+   - Create fingerprints based on tag structure + CSS classes
+   - Identify repeated structural patterns
+   - Filter patterns by frequency threshold (3+ instances)
 
-2. **Element Categories Implementation**
-   - ✅ **Structural Elements**: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`
-   - ✅ **Content Elements**: `<p>`, `<h1-h6>`, `<ul>`, `<ol>`, `<li>`, `<blockquote>`, `<pre>`, `<code>`
-   - ✅ **Interactive Elements**: `<button>`, `<input>`, `<select>`, `<textarea>`, `<form>`, `<label>`
-   - ✅ **Media Elements**: `<img>`, `<video>`, `<audio>`, `<canvas>`, `<svg>`, `<picture>`
+2. **Style Similarity Analysis**
+   - Group elements with similar visual properties
+   - Compare computed styles (colors, typography, spacing)
+   - Detect style variations within patterns
+   - Create style similarity scores
 
-### Step 2: Default Styling System (45 min) ✅ COMPLETED
-1. **Browser Default Styles** ✅
-   - ✅ Implement CSS user agent stylesheet defaults
-   - ✅ Element-specific margin, padding, display values
-   - ✅ Typography defaults (font-size, font-weight, line-height)
-   - ✅ List styling (bullets, numbering, indentation)
+### Step 2: Component Generation (75 min)
+1. **Master Component Creation**
+   - Generate Figma component definitions from patterns
+   - Create component variants for style variations
+   - Establish component naming conventions
+   - Set up component property overrides
 
-2. **Figma Property Mapping** ✅
-   - ✅ Map HTML defaults to Figma node properties
-   - ✅ Handle semantic styling (headings, emphasis, code)
-   - ✅ Implement list item prefixes and indentation
-   - ✅ Apply form element styling
+2. **Instance Replacement**
+   - Replace repeated elements with component instances
+   - Apply property overrides for content variations
+   - Maintain original positioning and relationships
+   - Preserve unique styling where appropriate
 
-### Step 3: Semantic Layer Naming (30 min) ✅ COMPLETED
-1. **Intelligent Naming System** ✅
-   - ✅ Generate meaningful layer names from HTML semantics
-   - ✅ Use element type + content/attributes for naming
-   - ✅ Handle duplicate names with smart numbering
-   - ✅ Preserve accessibility information in layer names
+### Step 3: Design Token Extraction (60 min)
+1. **Token System Identification**
+   - Extract color palettes from used colors
+   - Identify typography scale patterns
+   - Detect consistent spacing systems
+   - Create token naming conventions
 
-2. **Naming Patterns** ✅
-   - ✅ Headers: "Heading 1: Page Title", "Heading 2: Section"
-   - ✅ Navigation: "Navigation: Main Menu"
-   - ✅ Content: "Article: Blog Post Title", "Paragraph"
-   - ✅ Interactive: "Button: Submit Form", "Input: Enter email"
-
-### Step 4: Accessibility Preservation (45 min)
-1. **Semantic Structure Maintenance**
-   - Preserve heading hierarchy in Figma layer structure
-   - Maintain form relationships (labels, inputs, fieldsets)
-   - Keep navigation structure intact
-   - Preserve content flow and reading order
-
-2. **Accessibility Metadata**
-   - Extract and preserve ARIA attributes
-   - Maintain alt text for images
-   - Preserve form labels and descriptions
-   - Keep semantic relationships visible in Figma
+2. **Token Application**
+   - Apply extracted tokens to component properties
+   - Create Figma variable collections
+   - Link components to design tokens
+   - Generate token documentation
 
 ## Files to Create/Modify
-- **✅ Created**: `src/semantic-processor.ts` - HTML semantic understanding system
-- **✅ Created**: `src/html-defaults.ts` - Browser default stylesheet mapping
-- **✅ Created**: `src/semantic-naming.ts` - Intelligent layer naming system
-- **✅ Created**: `test/semantic-elements.test.ts` - Comprehensive semantic processing tests
+- **Create**: `src/pattern-detector.ts` - Pattern detection and analysis system
+- **Create**: `src/component-generator.ts` - Figma component creation system
+- **Create**: `src/token-extractor.ts` - Design token identification and extraction
+- **Create**: `test/pattern-detection.test.ts` - Pattern detection tests
+- **Create**: `test/component-generation.test.ts` - Component generation tests
+- **Create**: `test/token-extraction.test.ts` - Token extraction tests
+- **Modify**: `src/core-processor.ts` - Integrate component and token systems
+- **Modify**: `src/types.ts` - Add component and token interfaces
+
+## Recently Completed Files (Phase 2)
+- **✅ Created**: `src/semantic-processor.ts` - HTML semantic understanding system (26 elements, 4 categories)
+- **✅ Created**: `src/html-defaults.ts` - Browser default stylesheet mapping (typography, spacing, display)
+- **✅ Created**: `src/semantic-naming.ts` - Intelligent layer naming system (semantic + content-based)
+- **✅ Created**: `test/semantic-elements.test.ts` - 23 comprehensive semantic processing tests
 - **✅ Created**: `test/html-defaults.test.ts` - HTML default styling tests
 - **✅ Created**: `test/semantic-naming.test.ts` - Semantic naming tests
-- **Create**: `src/accessibility-processor.ts` - Accessibility preservation system
-- **Create**: `test/accessibility-processor.test.ts` - Accessibility preservation tests
-- **Modify**: `src/preprocessor/index.ts` - Integrate semantic processing pipeline
-- **✅ Modified**: `src/types.ts` - Add semantic element interfaces and accessibility properties
+- **✅ Modified**: `src/types.ts` - Added semantic element interfaces and properties

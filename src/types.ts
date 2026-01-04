@@ -158,8 +158,23 @@ export interface NodeData {
   'aria-label'?: string;
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
+  'aria-expanded'?: string;
+  'aria-hidden'?: string;
+  role?: string;
   alt?: string;
   title?: string;
+  longdesc?: string;
+  for?: string;
+  id?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readonly?: boolean;
+  tabindex?: number;
+  
+  // Accessibility metadata (processed)
+  accessibilityMetadata?: AccessibilityMetadata;
+  headingLevel?: number;
+  semanticRole?: string;
   
   // Form properties
   placeholder?: string;
@@ -251,4 +266,21 @@ export interface ElementDefinition {
   category: SemanticCategory;
   elementType: string;
   defaultProperties?: Partial<NodeData>;
+}
+
+// Accessibility Preservation Types
+export interface AccessibilityMetadata {
+  [key: string]: string | number | boolean;
+}
+
+export interface AccessibilityRelationship {
+  type: 'label-for' | 'aria-labelledby' | 'aria-describedby';
+  from: number; // Index in nodes array
+  to: number;   // Index in nodes array
+  attribute: string;
+  value: string;
+}
+
+export interface AccessibilityPreservationResult {
+  relationships: AccessibilityRelationship[];
 }

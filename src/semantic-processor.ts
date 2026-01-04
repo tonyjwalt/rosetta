@@ -1,6 +1,7 @@
 import { SemanticElementInfo, ElementDefinition, NodeData } from './types';
 import { getElementDefaults } from './html-defaults';
 import { generateSemanticName, handleDuplicateNames } from './semantic-naming';
+import { applyAccessibilityPreservation } from './accessibility-processor';
 
 // HTML5 Element Registry
 const ELEMENT_REGISTRY: Record<string, ElementDefinition> = {
@@ -123,6 +124,13 @@ export function applySemanticNaming(nodeData: NodeData, tagName: string): NodeDa
   }
   
   return result;
+}
+
+/**
+ * Applies accessibility preservation to a node based on its HTML tag
+ */
+export function applySemanticAccessibility(nodeData: NodeData, tagName: string): NodeData {
+  return applyAccessibilityPreservation(nodeData, tagName);
 }
 
 /**
