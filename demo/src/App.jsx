@@ -1,11 +1,12 @@
-import React from 'react'
-import TableDemo from './components/TableDemo'
-import ListDemo from './components/ListDemo'
-import TableGroupDemo from './components/TableGroupDemo'
-import InlineTableDemo from './components/InlineTableDemo'
+import React, { useState } from 'react'
+import FeatureSelector from './components/FeatureSelector'
+import { FEATURE_SETS } from './config/feature-sets'
+import { ACTIVE_FEATURE_SET } from './config/current-config'
+import { COMPONENT_REGISTRY } from './utils/component-registry'
 import './styles.css'
 
 function App() {
+  const [currentFeatureSet, setCurrentFeatureSet] = useState(ACTIVE_FEATURE_SET);
   const extractJSON = () => {
     const demoContainer = document.getElementById('demo-container')
     if (window.extractStyles && demoContainer) {
@@ -34,11 +35,13 @@ function App() {
         </button>
       </header>
 
+      <FeatureSelector onFeatureSetChange={setCurrentFeatureSet} />
+
       <div id="demo-container" className="demo-container">
-        <TableDemo />
-        <ListDemo />
-        <TableGroupDemo />
-        <InlineTableDemo />
+        {FEATURE_SETS[currentFeatureSet]?.components.map(componentName => {
+          const Component = COMPONENT_REGISTRY[componentName];
+          return Component ? <Component key={componentName} /> : null;
+        })}
       </div>
 
       <footer>

@@ -1,315 +1,186 @@
-# React Demo App - Phase 1A Display Types Validation
+# Configuration System - Phase 2A
 
-## Task Understanding
-Create a minimal React demo application to showcase and validate the 9 newly implemented CSS display types from Phase 1A.
+## 🎯 **Task Understanding**
+Implement a configurable feature set system for the existing Phase 1A demo app, enabling easy switching between different CSS feature demonstrations.
 
-## Immediate Objective
-Build a simple demo to validate Phase 1A implementation:
-- Visual examples of all 9 new display types
-- Basic extractor integration
-- Manual testing workflow
-- Validate plugin behavior with real HTML
+## 📋 **Spec-Driven Development (SDD)**
 
-## Minimal Demo Structure
-```
-json-to-layers/
-├── demo/                    # Simple demo app
-│   ├── package.json         # Vite + React setup
-│   ├── index.html          # Entry point
-│   ├── src/
-│   │   ├── App.jsx         # Main demo component
-│   │   ├── components/
-│   │   │   ├── TableDemo.jsx      # table, table-row, table-cell
-│   │   │   ├── ListDemo.jsx       # list-item examples
-│   │   │   ├── TableGroupDemo.jsx # table-*-group examples
-│   │   │   └── InlineTableDemo.jsx # inline-table, table-caption
-│   │   └── styles.css      # CSS to force display types
-│   └── extractor.js        # Copy of extractor script
-```
+### **Pre-conditions**
+- ✅ Phase 1A demo app exists in `demo/` directory
+- ✅ Basic React + Vite setup functional
+- ✅ Display type components working (TableDemo, ListDemo, etc.)
+- ✅ Manual extraction workflow validated
 
-## Components to Build
+### **Post-conditions**
+- 🎯 Configurable feature set system implemented
+- 🎯 UI can switch between different feature sets
+- 🎯 Existing Phase 1A demo works within new system
+- 🎯 Dynamic component loading operational
 
-### 1. TableDemo.jsx - Grey Box Placeholders
-- `display: table` container
-- `display: table-row` rows  
-- `display: table-cell` cells
-- Should generate "Unsupported: display: table" placeholders in plugin
+### **Invariants**
+- Existing Phase 1A demo components remain functional
+- No breaking changes to current manual workflow
+- Performance remains acceptable for development use
+- All existing extraction functionality preserved
 
-### 2. ListDemo.jsx - Smart Fallbacks
-- `<ul>` with `display: list-item` → bullet ("• ")
-- `<ol>` with `display: list-item` → number ("1. ")
-- Test pseudo-bullet generation
+## 🏠 **Execution Plan - Phase 2A Only**
 
-### 3. TableGroupDemo.jsx - Block Fallbacks
-- `display: table-header-group`
-- `display: table-footer-group`
-- `display: table-row-group`
-- Should fallback to block layout
-
-### 4. InlineTableDemo.jsx - Inline Fallbacks
-- `display: inline-table` → should use inline-block layout
-- `display: table-caption` → should use block + center alignment
-
-## Setup Steps
-1. Create demo directory: `mkdir demo && cd demo`
-2. Initialize Vite React: `npm create vite@latest . -- --template react`
-3. Install dependencies: `npm install`
-4. Copy extractor script from main project
-5. Build 4 demo components
-6. Add extraction button and basic styling
-
-## Demo Features
-- **Visual Examples**: All 9 display types rendered in browser
-- **Extract Button**: One-click JSON generation
-- **Console Output**: Show new logging functionality
-- **Copy JSON**: Easy copy-paste to Figma plugin
-- **Instructions**: Simple usage guide
-
-## Validation Workflow
-1. Run demo: `npm run dev`
-2. View display type examples in browser
-3. Click "Extract JSON" button
-4. Copy generated JSON
-5. Paste into Figma plugin
-6. Verify behaviors:
-   - Grey box placeholders for table types
-   - Bullet/number prefixes for list-item
-   - Proper layout modes for fallbacks
-   - Console logging for unsupported types
-
-## Success Criteria
-- [ ] Demo app runs locally
-- [ ] All 9 display types visually represented
-- [ ] Extractor generates valid JSON
-- [ ] JSON works with Figma plugin
-- [ ] Grey box placeholders appear correctly
-- [ ] Smart fallbacks work as expected
-- [ ] Console shows logging for unknown types
-
-## Implementation Time
-**Estimated: 1-2 hours** for complete minimal demo
-
-## Current Status
-**CRITICAL ISSUE DISCOVERED** ❌
-
-### Demo App Successfully Created ✅
-- ✅ Vite + React demo app running at localhost
-- ✅ All 9 display types visually represented
-- ✅ Extractor integration working
-- ✅ JSON generation and Figma plugin integration successful
-
-### ❌ **MAJOR FINDING: Phase 1A Code Not Actually Implemented in Plugin**
-
-**Console logs from Figma plugin reveal the core issue:**
-```
-[JSON-to-Layers FALLBACK] Invalid display "table" → using "block"
-[JSON-to-Layers FALLBACK] Invalid display "table-row" → using "block"  
-[JSON-to-Layers FALLBACK] Invalid display "table-cell" → using "block"
-[JSON-to-Layers FALLBACK] Invalid display "list-item" → using "block"
-[JSON-to-Layers FALLBACK] Invalid display "table-header-group" → using "block"
-[JSON-to-Layers FALLBACK] Invalid display "table-row-group" → using "block"
-[JSON-to-Layers FALLBACK] Invalid display "table-footer-group" → using "block"
-[JSON-to-Layers FALLBACK] Invalid display "inline-table" → using "block"
-[JSON-to-Layers FALLBACK] Invalid display "table-caption" → using "block"
-```
-
-### 🔍 **Root Cause Analysis:**
-1. **Demo validation was conceptual only** - We validated the *design* but never implemented the actual plugin code
-2. **All 9 display types falling back to old logic** - Plugin still treats them as "Invalid display"
-3. **No grey box placeholders generated** - Old fallback system just converts to "block"
-4. **No smart prefixes for list-item** - Treated as unknown display type
-5. **Plugin codebase unchanged** - Phase 1A logic never added to actual plugin files
-
-### 🎯 **What Actually Needs Implementation:**
-
-#### In Plugin Codebase (`src/` directory):
-1. **Layout Rules** (`src/layout-rules.ts`):
-   - Add 9 new display types to layout mapping
-   - Define fallback strategies for each type
-
-2. **Preprocessor** (`src/preprocessor/layout.ts`):
-   - Add display type validation for new types
-   - Implement grey box placeholder logic for table types
-   - Add smart fallback mapping (table-groups → block, inline-table → inline-block)
-
-3. **Node Factory** (`src/node-factory.ts`):
-   - Add grey box creation logic with "Unsupported: display: X" text
-   - Handle list-item bullet/number prefix generation
-
-4. **CSS Conversion** (`src/preprocessor/css-conversion.ts`):
-   - Map new display types to appropriate Figma layout modes
-   - Handle table-caption center alignment
-
-### 📋 **Immediate Action Items for Next Chat:**
-
-1. **Implement Phase 1A in Plugin Code:**
-   ```
-   Files to modify:
-   - src/layout-rules.ts (add 9 display type mappings)
-   - src/preprocessor/layout.ts (add fallback logic)
-   - src/node-factory.ts (add grey box + text generation)
-   - src/preprocessor/css-conversion.ts (add layout mode mapping)
+### **Step 1: Configuration Infrastructure (30 min)**
+1. **Create `src/config/feature-sets.js`**
+   ```javascript
+   export const FEATURE_SETS = {
+     'display-types-phase1a': {
+       name: 'Display Types (Phase 1A)',
+       description: '9 newly implemented display types',
+       components: ['TableDemo', 'ListDemo', 'TableGroupDemo', 'InlineTableDemo']
+     }
+   };
    ```
 
-2. **Specific Implementation Requirements:**
-   - `table`, `table-row`, `table-cell` → Grey rectangle + "Unsupported: display: X" text
-   - `table-header-group`, `table-row-group`, `table-footer-group` → Block layout fallback
-   - `inline-table` → Inline-block layout fallback  
-   - `table-caption` → Block layout + center text alignment
-   - `list-item` → Block layout + bullet/number text prefix ("• " for ul, "1. "/"2. " for ol)
+2. **Create `src/config/current-config.js`**
+   ```javascript
+   export const ACTIVE_FEATURE_SET = 'display-types-phase1a';
+   ```
 
-3. **Testing Strategy:**
-   - Use existing demo app for validation
-   - Verify console logs show new behavior instead of "Invalid display" fallbacks
-   - Confirm grey boxes appear with correct text
-   - Validate smart fallbacks work as designed
+### **Step 2: Component Refactoring (30 min)**
+1. **Create directory structure**
+   - `src/components/display-types/` (move existing components)
+   - `src/components/FeatureSelector.jsx` (new UI component)
 
-### 🚨 **Status Update:**
-- **Demo App**: ✅ Complete and functional
-- **Phase 1A Plugin Implementation**: ❌ **NOT IMPLEMENTED** - This is the actual work needed
-- **Validation Framework**: ✅ Ready for testing once implementation is complete
+2. **Move existing components**
+   - Move TableDemo.jsx, ListDemo.jsx, etc. to display-types/
+   - Update import paths in App.jsx
 
-**Next Chat Objective**: Implement the actual Phase 1A display type handling in the plugin codebase using the validated design from the demo app.
+### **Step 3: Dynamic Loading System (30 min)**
+1. **Create component registry**
+   ```javascript
+   // src/utils/component-registry.js
+   import TableDemo from '../components/display-types/TableDemo';
+   // ... other imports
+   
+   export const COMPONENT_REGISTRY = {
+     TableDemo,
+     ListDemo,
+     // ...
+   };
+   ```
 
-### Validation Results - Demo Concept Works, Plugin Implementation Missing:
+2. **Implement FeatureSelector component**
+   - Dropdown to select active feature set
+   - Dynamic component rendering based on selection
 
-#### 1. Table Display Types (Grey Box Placeholders) ❌
-- **Demo**: Shows grey boxes with "Unsupported: display: table" text ✅
-- **Plugin**: Shows "Invalid display" fallback to block ❌
-- **Status**: Concept validated, implementation needed
+### **Step 4: App.jsx Integration (30 min)**
+1. **Update main App component**
+   - Add FeatureSelector to UI
+   - Implement dynamic component rendering
+   - Maintain existing extraction functionality
 
-#### 2. List Item Display Type (Smart Fallbacks) ❌
-- **Demo**: Shows bullet prefixes ("• ") ✅
-- **Plugin**: Shows "Invalid display" fallback to block ❌
-- **Status**: Concept validated, implementation needed
+## 🧪 **Test-Driven Development (TDD)**
 
-#### 3. Table Group Display Types (Block Fallbacks) ❌
-- **Demo**: Shows proper block layout with vertical stacking ✅
-- **Plugin**: Shows "Invalid display" fallback to block ❌
-- **Status**: Concept validated, implementation needed
-
-#### 4. Inline Table Display Types (Inline Fallbacks) ❌
-- **Demo**: Shows inline-block and block+center behaviors ✅
-- **Plugin**: Shows "Invalid display" fallback to block ❌
-- **Status**: Concept validated, implementation needed
-
-### Phase 1A Implementation Status: **NOT IMPLEMENTED** ❌
-
-**CRITICAL**: The console logs prove that Phase 1A logic does NOT exist in the plugin:
-1. `table` → ❌ Shows "Invalid display" fallback instead of grey box placeholder
-2. `table-row` → ❌ Shows "Invalid display" fallback instead of grey box placeholder
-3. `table-cell` → ❌ Shows "Invalid display" fallback instead of grey box placeholder
-4. `table-header-group` → ❌ Shows "Invalid display" fallback instead of block fallback
-5. `table-row-group` → ❌ Shows "Invalid display" fallback instead of block fallback
-6. `table-footer-group` → ❌ Shows "Invalid display" fallback instead of block fallback
-7. `table-caption` → ❌ Shows "Invalid display" fallback instead of block + center alignment
-8. `inline-table` → ❌ Shows "Invalid display" fallback instead of inline-block fallback
-9. `list-item` → ❌ Shows "Invalid display" fallback instead of smart bullet/number prefixes
-
-**What we validated**: The *design concept* works in the demo app
-**What's missing**: The actual plugin code to implement these behaviors
-
-### Minor Enhancement Needed:
-- **List numbering**: `<ol>` items should show "1. ", "2. ", "3. " instead of "• "
-- This is a small refinement to the smart fallback logic
-
-### Demo App Files Created:
-```
-json-to-layers/demo/
-├── package.json
-├── vite.config.js
-├── index.html
-├── src/
-│   ├── main.jsx
-│   ├── App.jsx
-│   ├── styles.css
-│   └── components/
-│       ├── TableDemo.jsx
-│       ├── ListDemo.jsx
-│       ├── TableGroupDemo.jsx
-│       └── InlineTableDemo.jsx
-└── public/
-    └── extractor.js
+### **Red Phase - Write Failing Tests**
+```javascript
+// tests/configuration-system.test.js
+describe('Configuration System', () => {
+  test('should load display-types-phase1a feature set', () => {
+    const featureSet = loadFeatureSet('display-types-phase1a');
+    expect(featureSet.components).toContain('TableDemo');
+  });
+  
+  test('should render components dynamically', () => {
+    const component = renderFeatureComponent('TableDemo');
+    expect(component).toBeDefined();
+  });
+});
 ```
 
-**Next Steps**: **Phase 1A plugin implementation is REQUIRED** - The demo validated the design works, but the actual plugin code needs to be written to handle the 9 new display types.
+### **Green Phase - Minimal Implementation**
+1. Basic configuration loading
+2. Simple dynamic component rendering
+3. Feature selector UI component
+4. App.jsx integration
+
+### **Refactor Phase - Clean Up**
+1. Extract configuration helpers
+2. Improve component organization
+3. Follow stepdown rule for functions
+
+## 🤝 **Collaboration Protocol**
+
+### **Execution Plan Approval Required**
+Before implementing, confirm:
+- Configuration system structure (feature-sets.js format)
+- Component organization approach (display-types/ directory)
+- Dynamic loading strategy (component registry vs imports)
+- UI design for FeatureSelector component
+
+### **Implementation Approach**
+1. **Discuss before implementing** - Review file organization approach
+2. **No surprise changes** - Explain component moves before making them
+3. **Ask for clarification** - When dynamic loading details are unclear
+4. **Provide execution plans** - Outline what files will be changed and why
+
+## 🔍 **Debugging Protocol**
+
+### **Investigation Before Implementation**
+- Test component imports work correctly after moving files
+- Validate configuration loading before building UI
+- Check dynamic component rendering with simple test cases
+
+### **Evidence-Based Implementation**
+- Verify existing demo still works after refactoring
+- Test component registry approach with one component first
+- Confirm UI updates don't break extraction workflow
+
+## 📋 **Scratchpad Protocol**
+
+### **Phase 2A Completion Workflow**
+- **STOP after Phase 2A** - Update scratchpad with configuration system status
+- **Document deviations** - Any changes from original execution plan
+- **Provide handoff context** - Clear status for Phase 2B planning
+- **Commit changes** - Ensure configuration system is saved
+
+## 🎯 **Success Criteria - Phase 2A Only**
+
+### **Phase 2A Complete When:**
+- [x] Feature sets configuration system functional
+- [x] UI can switch between different feature sets (even with just one set)
+- [x] Existing Phase 1A demo works within new system
+- [x] Dynamic component loading operational
+- [x] All existing functionality preserved
+- [x] Code is organized and follows stepdown rule
+
+## 📊 **Current Status**
+**✅ PHASE 2A COMPLETE** - Configuration system fully operational, all success criteria met.
+
+## 🚀 **Implementation Summary**
+
+### **Files Created:**
+- `demo/src/config/feature-sets.js` - Feature set definitions
+- `demo/src/config/current-config.js` - Active feature set selection
+- `demo/src/components/FeatureSelector.jsx` - UI component for switching
+- `demo/src/utils/component-registry.js` - Dynamic component loading
+
+### **Files Modified:**
+- `demo/src/App.jsx` - Integrated configuration system with dynamic rendering
+
+### **Directory Structure:**
+- Moved existing components to `demo/src/components/display-types/`
+- Created organized config and utils directories
+
+### **Verification Results:**
+- ✅ Feature selector displays with "Display Types (Phase 1A)" option
+- ✅ All 4 demo components render identically to Phase 1A
+- ✅ Extract JSON functionality preserved and working
+- ✅ Dynamic component loading operational
+- ✅ No breaking changes to existing workflow
+
+## 🚀 **Next Steps for Phase 2B**
+1. **E2E Testing Implementation** - Add automated testing for configuration system
+2. **Additional Feature Sets** - Create new feature sets for testing switching
+3. **Validation System** - Add configuration validation and error handling
 
 ---
 
-## 🔍 **Research Findings - Current Plugin State**
+**✅ PHASE 2A COMPLETE** - Configuration system operational, ready for Phase 2B planning.
 
-### ✅ **Good News: Layout Rules Already Implemented**
-The `src/layout-rules.ts` file **ALREADY CONTAINS** all 9 new display types with proper layout configurations:
-- ✅ `table`, `table-row`, `table-cell` → `layoutMode: 'NONE'` (grey box placeholders)
-- ✅ `list-item` → `layoutMode: 'VERTICAL'` (block fallback)
-- ✅ `inline-table` → `layoutMode: 'HORIZONTAL'` with `layoutWrap: 'WRAP'` (inline-block fallback)
-- ✅ `table-caption`, `table-header-group`, `table-row-group`, `table-footer-group` → `layoutMode: 'VERTICAL'` (block fallback)
-
-### ❌ **Root Cause: Display Validation Blocking New Types**
-The issue is in `src/utils.ts` `validateDisplay()` function:
-```typescript
-const validDisplays = ['block', 'flex', 'inline', 'inline-block', 'grid', 'none'];
-```
-**Missing all 9 new display types!** This causes them to be rejected as "Invalid display" before reaching the layout rules.
-
-### ✅ **Display-Specific Text Modifications Already Implemented**
-The `src/preprocessor/layout.ts` `applyDisplaySpecificModifications()` function **ALREADY CONTAINS**:
-- ✅ `table` → `node.text = 'Unsupported: display: table'`
-- ✅ `table-cell` → `node.text = 'Unsupported: display: table-cell'`
-- ✅ `table-row` → `node.text = 'Unsupported: display: table-row'`
-- ✅ `list-item` → `node.text = bullet + (node.text || '')` with bullet logic
-- ✅ `table-caption` → `node.textAlign = 'center'`
-
-### 🎯 **Minimal Fix Required**
-Only **ONE LINE** needs to be changed in `src/utils.ts`:
-```typescript
-// Current (line ~280):
-const validDisplays = ['block', 'flex', 'inline', 'inline-block', 'grid', 'none'];
-
-// Fix:
-const validDisplays = [
-  'block', 'flex', 'inline', 'inline-block', 'grid', 'none',
-  'table', 'table-row', 'table-cell', 'list-item', 'inline-table',
-  'table-caption', 'table-header-group', 'table-row-group', 'table-footer-group'
-];
-```
-
-## ✅ **PHASE 1A COMPLETE - SUCCESS!** 🎉
-
-### 🎯 **Final Status**
-- **Layout Rules**: ✅ **ALREADY IMPLEMENTED**
-- **Display-Specific Modifications**: ✅ **ALREADY IMPLEMENTED**  
-- **Display Validation**: ✅ **FIXED** - Added 9 new display types to validation whitelist
-- **Node Factory**: ✅ **NO CHANGES NEEDED** (uses layout rules automatically)
-- **Build Status**: ✅ **SUCCESS** - Plugin compiled successfully
-- **Visual Testing**: ✅ **CONFIRMED WORKING** - All 9 display types render correctly
-
-### 🔧 **Implementation Summary**
-**Single Line Fix Applied**: Updated `src/utils.ts` validateDisplay() function:
-```typescript
-const validDisplays = [
-  'block', 'flex', 'inline', 'inline-block', 'grid', 'none',
-  'table', 'table-row', 'table-cell', 'list-item', 'inline-table',
-  'table-caption', 'table-header-group', 'table-row-group', 'table-footer-group'
-];
-```
-
-### ✅ **Verified Working Behaviors**
-1. **Grey Box Placeholders**: `table`, `table-row`, `table-cell` → Grey rectangles with "Unsupported: display: X" text
-2. **Smart List Prefixes**: `list-item` → Bullet prefixes ("• ") added to text content
-3. **Block Layout Fallbacks**: `table-header-group`, `table-row-group`, `table-footer-group` → Proper vertical block layout
-4. **Inline Layout Fallbacks**: `inline-table` → Horizontal inline-block layout, `table-caption` → Block + center alignment
-
-### 🚀 **Impact**
-This minimal fix unlocked all existing Phase 1A logic that was already implemented in the codebase:
-- Complex layout rules system working perfectly
-- Display-specific text modifications functioning
-- Proper fallback behaviors implemented
-- Visual styling appropriate for each display type
-
-**Total Implementation Time**: < 5 minutes (single line change)
-**Total Validation Time**: < 10 minutes (demo app testing)
-
----
-
-**WORK COMPLETE** - Phase 1A display type handling now fully functional! 🚀
+**Handoff Context:** Infrastructure is in place for multiple feature sets. Current system works with single feature set, ready to add more feature sets and testing in Phase 2B.
