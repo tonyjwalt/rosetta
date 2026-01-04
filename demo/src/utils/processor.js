@@ -1,10 +1,12 @@
 // Plugin Module Integration for E2E Testing
 // Imports actual plugin modules and provides pipeline execution
 
-// Plugin Module Integration for E2E Testing
-// Mock implementation for demonstration (build system integration pending)
+import { installFigmaMocks } from './figma-mocks.js';
 
-// Mock plugin modules for demonstration
+// Install Figma mocks for demo environment
+installFigmaMocks();
+
+// Mock plugin modules for fallback
 const mockPluginModules = {
   preprocessData: (data) => {
     // Mock preprocessing - adds Figma layout properties
@@ -46,13 +48,30 @@ const mockPluginModules = {
       },
       preprocessed
     };
-  }
+  },
+  isReal: false
 };
 
 async function loadPluginModules() {
-  // TODO: Implement actual plugin module imports when build system is configured
-  // For now, return mock modules to demonstrate E2E testing concept
-  return mockPluginModules;
+  try {
+    // Attempt to import real plugin modules
+    console.log('Attempting to load real plugin modules...');
+    
+    const { preprocessData } = await import('@plugin/preprocessor/index.ts');
+    const { processData } = await import('@plugin/core-processor.ts');
+    
+    console.log('✅ Real plugin modules loaded successfully');
+    
+    return {
+      preprocessData,
+      processData,
+      isReal: true
+    };
+    
+  } catch (error) {
+    console.warn('⚠️ Real plugin unavailable, using mock:', error.message);
+    return mockPluginModules;
+  }
 }
 
 /**
@@ -61,6 +80,8 @@ async function loadPluginModules() {
  * @returns Pipeline results with all stages
  */
 export async function runFullPipeline(htmlElement) {
+  const startTime = performance.now();
+  
   try {
     if (!htmlElement) {
       return {
@@ -78,10 +99,14 @@ export async function runFullPipeline(htmlElement) {
       };
     }
 
-    // Step 2: Load plugin modules
+    // Step 2: Load plugin modules (real or mock)
     const modules = await loadPluginModules();
     if (!modules.preprocessData) {
-      return modules; // Return error state
+      return {
+        success: false,
+        error: 'Plugin modules unavailable',
+        isRealPlugin: false
+      };
     }
 
     // Step 3: Run preprocessing
@@ -89,20 +114,26 @@ export async function runFullPipeline(htmlElement) {
 
     // Step 4: Run processing in dry-run mode
     const processed = await modules.processData(extractedJSON, true);
+    
+    const endTime = performance.now();
+    const totalTime = endTime - startTime;
 
     return {
       success: true,
+      isRealPlugin: modules.isReal,
       extractedJSON,
       preprocessed,
-      processed: processed.preprocessed,
+      processed: processed.preprocessed || preprocessed,
       nodes: processed.mockNodes ? [processed.mockNodes] : [],
-      processingTime: processed.processingTime
+      processingTime: totalTime,
+      pluginProcessingTime: processed.processingTime
     };
 
   } catch (error) {
     return {
       success: false,
-      error: error.message || 'Pipeline execution failed'
+      error: error.message || 'Pipeline execution failed',
+      isRealPlugin: false
     };
   }
 }

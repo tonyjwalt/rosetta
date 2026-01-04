@@ -210,7 +210,7 @@ export class TestRunner {
     const behaviors = {
       'TableDemo': {
         display: 'table',
-        layoutMode: 'VERTICAL' // Tables fallback to vertical layout in mock
+        layoutMode: 'NONE' // Real plugin: Tables are grey box placeholders with NONE layout
       },
       'FlexDemo': {
         display: 'flex',

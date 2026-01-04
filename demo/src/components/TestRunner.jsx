@@ -1,11 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TestRunner } from '../utils/test-runner.js';
 import { getCurrentConfig } from '../config/current-config.js';
+import { loadPluginModules } from '../utils/processor.js';
 
 export function TestRunnerComponent() {
   const [isRunning, setIsRunning] = useState(false);
   const [results, setResults] = useState(null);
   const [error, setError] = useState(null);
+  const [pluginMode, setPluginMode] = useState(null);
+
+  // Check plugin mode on component mount
+  useEffect(() => {
+    const checkPluginMode = async () => {
+      try {
+        const modules = await loadPluginModules();
+        setPluginMode(modules.isReal ? 'real' : 'mock');
+      } catch (err) {
+        setPluginMode('error');
+      }
+    };
+    checkPluginMode();
+  }, []);
 
   const runTests = async () => {
     setIsRunning(true);
@@ -55,6 +70,14 @@ export function TestRunnerComponent() {
       <div className="test-runner-header">
         <h3>🧪 Automated E2E Testing</h3>
         <p>Test components through the full HTML → JSON → Processing pipeline</p>
+        
+        {/* Plugin Mode Indicator */}
+        <div className={`plugin-mode-indicator ${pluginMode}`}>
+          {pluginMode === 'real' && '🔗 Real Plugin Mode'}
+          {pluginMode === 'mock' && '🎭 Mock Plugin Mode'}
+          {pluginMode === 'error' && '⚠️ Plugin Error'}
+          {pluginMode === null && '⏳ Checking Plugin...'}
+        </div>
       </div>
 
       <div className="test-runner-controls">
@@ -167,9 +190,36 @@ export function TestRunnerComponent() {
         }
         
         .test-runner-header p {
-          margin: 0 0 16px 0;
+          margin: 0 0 8px 0;
           color: #666;
           font-size: 14px;
+        }
+        
+        .plugin-mode-indicator {
+          display: inline-block;
+          padding: 4px 8px;
+          border-radius: 4px;
+          font-size: 12px;
+          font-weight: bold;
+          margin-bottom: 16px;
+        }
+        
+        .plugin-mode-indicator.real {
+          background: #d4edda;
+          color: #155724;
+          border: 1px solid #c3e6cb;
+        }
+        
+        .plugin-mode-indicator.mock {
+          background: #fff3cd;
+          color: #856404;
+          border: 1px solid #ffeaa7;
+        }
+        
+        .plugin-mode-indicator.error {
+          background: #f8d7da;
+          color: #721c24;
+          border: 1px solid #f5c6cb;
         }
         
         .test-runner-controls {

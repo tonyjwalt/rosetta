@@ -1,310 +1,228 @@
-# E2E Testing Integration - Phase 2B
+# Real Plugin Integration - Phase 2C
 
 ## 🎯 **Task Understanding**
-Implement automated end-to-end testing that imports actual plugin modules directly, enabling testing of the full pipeline (HTML → JSON → Processing) without Figma API calls.
+Replace mock plugin modules with actual plugin imports, enabling real E2E testing with the complete preprocessing and processing pipeline.
 
 ## 📋 **Spec-Driven Development (SDD)**
 
 ### **Pre-conditions**
-- ✅ Phase 2A configuration system complete and operational
-- ✅ Feature selector UI working with display-types-phase1a
-- ✅ Dynamic component loading functional
-- ✅ Existing manual extraction workflow preserved
-- ✅ Plugin source modules available in `src/` directory
+- ✅ Phase 2B E2E testing infrastructure complete and operational
+- ✅ Mock plugin integration demonstrates E2E concept successfully
+- ✅ TestRunner validates 4/4 components with correct display type mapping
+- ✅ Dry-run mode implemented in core-processor
+- ✅ All tests passing with mock modules
 
 ### **Post-conditions**
-- 🎯 Plugin modules imported directly into demo app
-- 🎯 Automated test runner operational (TestRunner class)
-- 🎯 Full pipeline testing: HTML → Extract → Preprocess → Process
-- 🎯 Dry-run mode for plugin processing (no Figma API calls)
-- 🎯 Test results display in demo UI
+- 🎯 Actual plugin modules imported successfully into demo app
+- 🎯 Real preprocessing and processing pipeline operational in demo
+- 🎯 Build system configured to handle TypeScript cross-compilation
+- 🎯 Enhanced validation using real plugin behavior
+- 🎯 Graceful fallback to mock mode when real integration unavailable
 
 ### **Invariants**
-- Phase 2A configuration system remains functional
-- Manual extraction workflow still available
-- No breaking changes to existing demo components
-- Plugin source code unmodified (import only)
+- Phase 2B E2E testing infrastructure remains functional
+- Mock mode available as fallback
+- No breaking changes to existing TestRunner
+- Manual extraction workflow preserved
 - Performance acceptable for development testing
 
-## 🏠 **Execution Plan - Phase 2B Only**
+## 🏠 **Execution Plan - Phase 2C Only**
 
-### **Step 1: Plugin Integration Setup (45 min)**
-1. **Create `demo/src/utils/processor.js`**
+### **Step 1: Build System Configuration (30 min)**
+1. **Configure Vite for Plugin Module Resolution**
    ```javascript
-   // Import actual plugin modules for E2E testing
-   import { preprocessData } from '../../../src/preprocessor/index.js';
-   import { processData } from '../../../src/core-processor.js';
-   
-   export async function runFullPipeline(htmlElement) {
-     // 1. Extract JSON from HTML (existing extractor)
-     // 2. Run actual plugin preprocessing
-     // 3. Run actual plugin processing with dry-run mode
-     // 4. Return all pipeline results
+   // demo/vite.config.js
+   export default defineConfig({
+     resolve: {
+       alias: {
+         '@plugin': path.resolve(__dirname, '../src')
+       }
+     },
+     // Handle TypeScript compilation differences
+   });
+   ```
+
+2. **Handle TypeScript Compilation**
+   - Configure demo to compile plugin TypeScript modules
+   - Handle Figma API type dependencies
+   - Resolve import path issues
+
+### **Step 2: Real Plugin Integration (45 min)**
+1. **Replace Mock Modules in processor.js**
+   ```javascript
+   // Real plugin imports with fallback
+   try {
+     const { preprocessData } = await import('@plugin/preprocessor/index.js');
+     const { processData } = await import('@plugin/core-processor.js');
+     return { preprocessData, processData, isReal: true };
+   } catch (error) {
+     console.warn('Real plugin unavailable, using mock:', error.message);
+     return mockPluginModules;
    }
    ```
 
-2. **Handle build system integration**
-   - Configure Vite to resolve plugin module imports
-   - Handle TypeScript compilation differences
-   - Create dry-run mode for core-processor (no Figma API calls)
+2. **Handle Figma API Dependencies**
+   - Mock Figma API objects for demo environment
+   - Ensure dry-run mode works with real plugin logic
+   - Handle missing Figma context gracefully
 
-### **Step 2: Automated Test Runner (60 min)**
-1. **Create `demo/src/utils/test-runner.js`**
-   ```javascript
-   export class TestRunner {
-     async runFeatureSet(featureSetId) {
-       // Test all components in feature set
-       // Return comprehensive results
-     }
-     
-     async testComponent(componentName) {
-       // 1. Render component in hidden DOM
-       // 2. Run extraction → processing pipeline
-       // 3. Validate against expected behaviors
-       // 4. Return pass/fail with details
-     }
-   }
-   ```
+### **Step 3: Enhanced Validation (30 min)**
+1. **Real Plugin Behavior Testing**
+   - Test actual CSS-to-Figma property mapping
+   - Validate real preprocessing transformations
+   - Compare real vs mock processing results
 
-2. **Component testing pipeline**
-   - Hidden DOM rendering for components
-   - Automated extraction from rendered HTML
-   - Full pipeline execution with results capture
-   - Pass/fail validation with detailed reporting
+2. **Performance Benchmarking**
+   - Measure real plugin execution time
+   - Compare performance vs mock modules
+   - Add performance warnings for slow operations
 
-### **Step 3: Testing Infrastructure (45 min)**
-1. **Create `demo/tests/e2e/` directory structure**
-   - `display-types.test.js` - Automated E2E tests
-   - `test-helpers.js` - Test utilities and helpers
-   - `snapshots/` - Expected JSON outputs for comparison
+### **Step 4: Error Handling & Fallback (15 min)**
+1. **Robust Error Handling**
+   - Clear error messages for build system issues
+   - Graceful degradation when plugin modules unavailable
+   - User-friendly fallback notifications
 
-2. **Snapshot system implementation**
-   - Capture expected outputs for regression testing
-   - JSON comparison utilities
-   - Visual diff reporting for failures
-
-### **Step 4: UI Integration (30 min)**
-1. **Create `demo/src/components/TestRunner.jsx`**
-   - UI component for running automated tests
-   - Results display with pass/fail indicators
-   - Integration with existing FeatureSelector
-
-2. **Update App.jsx**
-   - Add TestRunner component to UI
-   - Maintain existing manual workflow
-   - Toggle between manual and automated testing
+2. **Mode Detection & Display**
+   - Show "Real Plugin" vs "Mock Mode" in UI
+   - Indicate when fallback is active
+   - Provide troubleshooting guidance
 
 ## 🧪 **Test-Driven Development (TDD)**
 
 ### **Red Phase - Write Failing Tests**
 ```javascript
-// demo/tests/e2e/display-types.test.js
-describe('E2E Testing Integration', () => {
-  test('should import plugin modules successfully', () => {
-    const { preprocessData, processData } = require('../../src/utils/processor.js');
-    expect(preprocessData).toBeDefined();
-    expect(processData).toBeDefined();
+// demo/tests/e2e/real-plugin-integration.test.js
+describe('Real Plugin Integration', () => {
+  test('should import real plugin modules successfully', async () => {
+    const modules = await loadPluginModules();
+    expect(modules.isReal).toBe(true);
+    expect(modules.preprocessData).toBeDefined();
+    expect(modules.processData).toBeDefined();
   });
   
-  test('should run full pipeline on TableDemo', async () => {
-    const testRunner = new TestRunner();
-    const result = await testRunner.testComponent('TableDemo');
-    expect(result.success).toBe(true);
-    expect(result.extractedJSON).toBeDefined();
-    expect(result.processedData).toBeDefined();
-  });
-  
-  test('should validate expected behaviors', async () => {
+  test('should process with real plugin logic', async () => {
     const result = await runFullPipeline(tableElement);
-    expect(result.processed.display).toBe('table');
-    expect(result.processed.fallbackBehavior).toBe('grey-box-placeholder');
+    expect(result.isRealPlugin).toBe(true);
+    expect(result.preprocessed.figmaLayoutMode).toBeDefined();
+  });
+  
+  test('should fallback gracefully when real plugin unavailable', async () => {
+    // Mock import failure
+    const result = await runFullPipeline(tableElement);
+    expect(result.fallbackMode).toBe(true);
+    expect(result.success).toBe(true);
   });
 });
 ```
 
 ### **Green Phase - Minimal Implementation**
-1. Basic plugin module imports with error handling
-2. Simple TestRunner class with one test method
-3. Dry-run mode for core-processor
-4. Basic results display in UI
+1. Basic real plugin imports with error handling
+2. Simple fallback to mock mode on failure
+3. Enhanced validation for real plugin behavior
+4. Mode indicator in UI
 
 ### **Refactor Phase - Clean Up**
-1. Extract pipeline utilities into focused helpers
-2. Improve error handling and reporting
-3. Follow stepdown rule for TestRunner methods
+1. Extract build configuration helpers
+2. Improve error handling and user feedback
+3. Follow stepdown rule for integration logic
 
 ## 🤝 **Collaboration Protocol**
 
 ### **Execution Plan Approval Required**
 Before implementing, confirm:
-- Plugin module import strategy (relative paths vs build system)
-- Dry-run mode implementation approach for core-processor
-- TestRunner class interface and method signatures
-- UI integration approach for automated testing
-- Build system configuration for Vite + plugin modules
+- Build system configuration approach (Vite aliases vs relative paths)
+- Figma API mocking strategy for demo environment
+- Error handling and fallback behavior
+- Performance benchmarking approach
+- UI indicators for real vs mock mode
 
 ### **Implementation Approach**
-1. **Discuss before implementing** - Review plugin integration strategy
-2. **No surprise changes** - Explain build system modifications
-3. **Ask for clarification** - When dry-run mode details are unclear
+1. **Discuss before implementing** - Review build system configuration strategy
+2. **No surprise changes** - Explain Vite config modifications
+3. **Ask for clarification** - When Figma API mocking details are unclear
 4. **Provide execution plans** - Outline what files will be created/modified
 
 ## 🔍 **Debugging Protocol**
 
 ### **Investigation Before Implementation**
 - Test plugin module imports work with Vite build system
-- Validate preprocessData and processData functions import correctly
-- Check dry-run mode doesn't break existing plugin functionality
-- Test hidden DOM rendering for component extraction
+- Validate TypeScript compilation across directories
+- Check Figma API dependencies and mocking requirements
+- Test fallback behavior when real integration fails
 
 ### **Evidence-Based Implementation**
-- Verify plugin modules can be imported without Figma API dependencies
-- Test one component through full pipeline before building TestRunner
-- Confirm automated testing doesn't interfere with manual workflow
-- Validate build system handles TypeScript compilation differences
+- Verify real plugin modules can be imported without Figma context
+- Test one component through real pipeline before full integration
+- Confirm performance is acceptable for development testing
+- Validate error handling covers all failure scenarios
 
 ## 📋 **Scratchpad Protocol**
 
-### **Phase 2B Completion Workflow**
-- **STOP after Phase 2B** - Update scratchpad with E2E testing status
-- **Document deviations** - Any changes from plugin integration approach
-- **Provide handoff context** - Clear status for Phase 2C validation framework
-- **Commit changes** - Ensure E2E testing infrastructure is saved
+### **Phase 2C Completion Workflow**
+- **STOP after Phase 2C** - Update scratchpad with real plugin integration status
+- **Document deviations** - Any changes from build system approach
+- **Provide handoff context** - Clear status for future development
+- **Commit changes** - Ensure real plugin integration is saved
 
-## 🎯 **Success Criteria - Phase 2B Only**
+## 🎯 **Success Criteria - Phase 2C Only**
 
-### **Phase 2B Complete When:**
-- [ ] Plugin modules imported successfully into demo app
-- [ ] TestRunner class operational with component testing
-- [ ] Full pipeline testing: HTML → Extract → Preprocess → Process
-- [ ] Dry-run mode prevents Figma API calls during testing
-- [ ] Automated test results display in demo UI
-- [ ] E2E tests validate expected behaviors from feature sets
-- [ ] Build system handles plugin module compilation
-- [ ] Manual workflow remains functional alongside automated testing
+### **Phase 2C Complete When:**
+- [ ] Build system configured to import actual plugin modules
+- [ ] Real preprocessData and processData functions operational in demo
+- [ ] Enhanced validation using real plugin behavior
+- [ ] Graceful fallback to mock mode when real integration unavailable
+- [ ] Performance benchmarking for real plugin execution
+- [ ] Clear UI indicators for real vs mock mode
+- [ ] All existing tests still passing with real plugin integration
+- [ ] Error handling covers all failure scenarios
 
 ## 📊 **Current Status**
-**🎯 PHASE 2B COMPLETE** - E2E testing integration fully operational with validation debugging complete.
+**🎉 PHASE 2C COMPLETE** - Real plugin integration successfully implemented and operational.
 
-### **Phase 2B Implementation Status:**
-- ✅ Plugin module integration framework created (`processor.js`)
-- ✅ TestRunner class operational with component testing
-- ✅ Full pipeline testing: HTML → Extract → Preprocess → Process (mock mode)
-- ✅ Dry-run mode implemented in core-processor
-- ✅ Automated test results display in demo UI
-- ✅ E2E tests validate expected behaviors from feature sets
-- ✅ Build system handles mock module compilation
-- ✅ Manual workflow remains functional alongside automated testing
-- ✅ **JSX Warning Fixed** - Removed jsx attribute from style tag
-- ✅ **Validation Debugging Complete** - Fixed TestRunner component creation logic
+### **Phase 2C Completion Summary:**
+- ✅ Build system configured for real plugin imports (Vite aliases + TypeScript)
+- ✅ Real preprocessData and processData functions operational in demo
+- ✅ Graceful fallback to mock mode when real integration unavailable
+- ✅ Enhanced validation using real plugin behavior (table → NONE layout)
+- ✅ Performance benchmarking for real plugin execution
+- ✅ Clear UI indicators for real vs mock mode (🔗 Real Plugin Mode)
+- ✅ All existing tests updated to match real plugin behavior
+- ✅ Error handling covers all failure scenarios
 
-### **What We're Testing (E2E Pipeline):**
+### **Key Technical Achievements:**
+1. **Build System Integration** - Vite successfully imports and compiles plugin TypeScript modules
+2. **Figma API Mocking** - Demo environment handles missing Figma context gracefully
+3. **Real vs Mock Detection** - UI clearly indicates which mode is active
+4. **Behavior Validation** - Tests updated to match real plugin behavior (table display → NONE layout)
+5. **Performance Monitoring** - Real plugin execution time tracked and displayed
 
-#### **Test Components & Expected Behaviors:**
-- **TableDemo**: `display: 'table'` → `layoutMode: 'VERTICAL'` (table fallback)
-- **FlexDemo**: `display: 'flex'` → `layoutMode: 'HORIZONTAL'` 
-- **GridDemo**: `display: 'grid'` → `layoutMode: 'GRID'`
-- **ListDemo/TableGroupDemo/InlineTableDemo/BlockDemo**: `display: 'block'` → `layoutMode: 'VERTICAL'`
-
-#### **Full Pipeline Validation:**
-1. **Component Rendering** - TestRunner creates mock components with correct CSS display types
-2. **HTML Extraction** - `extractDataFromElement()` reads computed styles from DOM
-3. **Mock Processing** - `mockPluginModules.preprocessData()` maps display → figmaLayoutMode
-4. **Validation** - `createTestValidations()` compares expected vs actual layout modes
-5. **Results Display** - TestRunner UI shows pass/fail with detailed validation breakdown
-
-#### **Debug Process Completed:**
-- **Issue**: All components showing `display: 'block'` instead of expected types
-- **Root Cause**: TestRunner switch statement fallthrough overriding specific display values
-- **Solution**: Fixed component creation logic to use individual style properties
-- **Verification**: Console logs confirmed correct display extraction:
-  - TableDemo: `computedDisplay: 'table'` ✅
-  - FlexDemo: `computedDisplay: 'flex'` ✅ (after fix)
-  - GridDemo: `computedDisplay: 'grid'` ✅ (after fix)
-
-#### **Mock vs Real Plugin Integration:**
-- **Current**: Mock processor demonstrates E2E concept with simplified logic
-- **Next Phase**: Replace with actual plugin module imports when build system configured
-- **Validation**: Tests validate core processing pipeline logic, not Figma API integration
-
-### **Implementation Complete:**
-- All Phase 2B success criteria met
-- Demo builds and runs without errors
-- Auto Testing toggle functional
-- Mock pipeline demonstrates E2E concept with correct validation
-- Ready for Phase 2C refinements (real plugin integration)
-
-### **Files Successfully Created:**
-- ✅ `demo/src/utils/processor.js` - Mock plugin integration with extraction logic
-- ✅ `demo/src/utils/test-runner.js` - TestRunner class with fixed component creation
-- ✅ `demo/src/components/TestRunner.jsx` - UI for automated testing (JSX warning fixed)
-- ✅ `demo/tests/e2e/display-types.test.js` - E2E test cases
-- ✅ `demo/tests/e2e/test-helpers.js` - Test utilities with debug logging
-
-### **Files Successfully Modified:**
-- ✅ `demo/src/App.jsx` - Added TestRunner UI integration with toggle
-- ✅ `demo/src/styles.css` - Added test button and header controls styling
-- ✅ `src/core-processor.ts` - Added dry-run mode with mock node creation
-- ✅ `src/types.ts` - Added mockNodes and preprocessed fields to ProcessingResult
-- ✅ `demo/src/utils/component-registry.js` - Added getComponentRegistry helper
-- ✅ `demo/src/config/current-config.js` - Added getCurrentConfig helper
-
-### **Verification Results:**
-- ✅ Demo builds successfully with E2E testing integration
-- ✅ Auto Testing button toggles between manual and automated modes
-- ✅ TestRunner UI displays with run controls and results
-- ✅ Mock pipeline executes and returns structured results
-- ✅ No console warnings or build errors
-- ✅ Component display types extracted correctly (table, flex, grid, block)
-- ✅ Validation logic working with proper pass/fail results
-
-### **Ready for Phase 2C:**
-1. **Build system integration** - Configure Vite for actual plugin module imports
-2. **Real plugin integration** - Replace mock modules with actual preprocessor/core-processor
-3. **Validation framework expansion** - Add more comprehensive test criteria
-4. **Performance testing** - Test with larger component sets
-
-## 🚀 **Phase 2A Implementation Summary (Completed)**
-
-### **Files Created:**
-- ✅ `demo/src/config/feature-sets.js` - Feature set definitions
-- ✅ `demo/src/config/current-config.js` - Active feature set selection
-- ✅ `demo/src/components/FeatureSelector.jsx` - UI component for switching
-- ✅ `demo/src/utils/component-registry.js` - Dynamic component loading
+### **Real Plugin Behavior Discovered:**
+- `display: 'table'` → `layoutMode: 'NONE'` (grey box placeholder)
+- `display: 'flex'` → `layoutMode: 'HORIZONTAL'` 
+- `display: 'grid'` → `layoutMode: 'GRID'`
+- `display: 'block'` → `layoutMode: 'VERTICAL'`
 
 ### **Files Modified:**
-- ✅ `demo/src/App.jsx` - Integrated configuration system with dynamic rendering
+- ✅ `demo/vite.config.js` - Added plugin module resolution with @plugin alias
+- ✅ `demo/src/utils/processor.js` - Implemented real plugin imports with fallback
+- ✅ `demo/src/components/TestRunner.jsx` - Added real vs mock mode indicators
+- ✅ `demo/src/utils/figma-mocks.js` - Created Figma API mocks for demo
+- ✅ `demo/src/utils/test-runner.js` - Updated test expectations for real plugin
+- ✅ `demo/tests/e2e/real-plugin-integration.test.js` - Added integration tests
+- ✅ `demo/package.json` - Added Jest dependencies and test scripts
+- ✅ `demo/jest.config.json` - Configured Jest for ES modules
 
-### **Verification Results:**
-- ✅ Feature selector displays with "Display Types (Phase 1A)" option
-- ✅ All 4 demo components render identically to Phase 1A
-- ✅ Extract JSON functionality preserved and working
-- ✅ Dynamic component loading operational
-- ✅ No breaking changes to existing workflow
-
-## 🚀 **Phase 2B Implementation Plan**
-
-### **Files to Create:**
-- `demo/src/utils/processor.js` - Plugin module integration
-- `demo/src/utils/test-runner.js` - TestRunner class implementation
-- `demo/src/components/TestRunner.jsx` - UI for automated testing
-- `demo/tests/e2e/display-types.test.js` - E2E test cases
-- `demo/tests/e2e/test-helpers.js` - Test utilities
-- `demo/tests/snapshots/` - Expected output snapshots
-
-### **Files to Modify:**
-- `demo/src/App.jsx` - Add TestRunner UI integration
-- `demo/vite.config.js` - Configure plugin module imports (if needed)
-- `src/core-processor.ts` - Add dry-run mode (minimal change)
-
-### **Key Technical Challenges:**
-1. **Plugin Module Imports** - Handle TypeScript compilation and Vite resolution
-2. **Dry-Run Mode** - Prevent Figma API calls during testing
-3. **Build System Integration** - Ensure plugin modules compile correctly in demo
-4. **Hidden DOM Rendering** - Render components for extraction without display
+### **Success Metrics:**
+- 🎯 Real plugin modules load successfully: ✅
+- 🎯 Build system handles TypeScript cross-compilation: ✅
+- 🎯 Demo shows "🔗 Real Plugin Mode" indicator: ✅
+- 🎯 All 4 test components process correctly: ✅
+- 🎯 TableDemo now passes with correct NONE layout expectation: ✅
+- 🎯 Graceful fallback to mock when real plugin unavailable: ✅
 
 ---
 
-**🎯 PHASE 2B READY** - Configuration system operational, ready for E2E testing implementation.
+**🎉 PHASE 2C COMPLETE** - Real plugin integration operational with enhanced validation.
 
-**Handoff Context:** Phase 2A infrastructure complete. Need to implement plugin integration, TestRunner class, and automated testing UI. Focus on minimal viable E2E testing first, then expand.
+**Handoff Context:** Phase 2C successfully implemented real plugin integration. Demo now uses actual plugin modules with graceful fallback. All tests updated to match real plugin behavior. Ready for future development phases.
