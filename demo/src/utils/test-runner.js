@@ -155,7 +155,9 @@ export class TestRunner {
         break;
         
       case 'FlexDemo':
-        container.style.cssText = 'display: flex; flex-direction: row; gap: 16px;';
+        container.style.display = 'flex';
+        container.style.flexDirection = 'row';
+        container.style.gap = '16px';
         container.innerHTML = `
           <div style="flex: 1; background: #f0f0f0; padding: 16px;">Flex Item 1</div>
           <div style="flex: 1; background: #e0e0e0; padding: 16px;">Flex Item 2</div>
@@ -163,7 +165,9 @@ export class TestRunner {
         break;
         
       case 'GridDemo':
-        container.style.cssText = 'display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;';
+        container.style.display = 'grid';
+        container.style.gridTemplateColumns = 'repeat(2, 1fr)';
+        container.style.gap = '16px';
         container.innerHTML = `
           <div style="background: #f0f0f0; padding: 16px;">Grid Item 1</div>
           <div style="background: #e0e0e0; padding: 16px;">Grid Item 2</div>
@@ -172,16 +176,17 @@ export class TestRunner {
         `;
         break;
         
+      case 'ListDemo':
+      case 'TableGroupDemo':
+      case 'InlineTableDemo':
       case 'BlockDemo':
-        container.style.cssText = 'display: block;';
+      default:
+        container.style.display = 'block';
         container.innerHTML = `
           <div style="margin-bottom: 16px; padding: 16px; background: #f0f0f0;">Block Element 1</div>
           <div style="margin-bottom: 16px; padding: 16px; background: #e0e0e0;">Block Element 2</div>
         `;
         break;
-        
-      default:
-        container.innerHTML = `<div>Mock ${componentName}</div>`;
     }
   }
 

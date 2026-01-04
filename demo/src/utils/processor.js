@@ -112,19 +112,23 @@ export async function runFullPipeline(htmlElement) {
  */
 function extractDataFromElement(element) {
   try {
-    // Create a temporary container and clone the element
-    const container = document.createElement('div');
-    const clonedElement = element.cloneNode(true);
-    container.appendChild(clonedElement);
-    
-    // Use extractor script logic (simplified version)
+    // Get computed styles from the actual element
     const computedStyle = window.getComputedStyle(element);
     const rect = element.getBoundingClientRect();
+    
+    // Extract display property correctly
+    const display = computedStyle.display;
+    
+    console.log('Extracting element:', {
+      tagName: element.tagName,
+      computedDisplay: display,
+      inlineStyle: element.style.display
+    });
     
     return {
       tagName: element.tagName.toLowerCase(),
       textContent: element.textContent?.trim() || '',
-      display: computedStyle.display,
+      display: display, // Use computed style display
       width: rect.width,
       height: rect.height,
       backgroundColor: computedStyle.backgroundColor,
