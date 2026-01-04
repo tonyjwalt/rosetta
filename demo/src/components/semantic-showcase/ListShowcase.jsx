@@ -18,7 +18,7 @@ const ListShowcase = () => {
       <p>Testing semantic list recognition, default styling, and layout modes.</p>
 
       {/* Unordered Lists */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="unordered-lists-section">
         <h3>Unordered Lists</h3>
         <div id="unordered-lists">
           <ul className="list-basic">
@@ -32,13 +32,13 @@ const ListShowcase = () => {
             <li>Custom bullet item 3</li>
           </ul>
         </div>
-        <button onClick={() => handleExtract('unordered-lists')} className="extract-btn">
-          Extract Unordered Lists
+        <button onClick={() => handleExtract('unordered-lists-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Ordered Lists */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="ordered-lists-section">
         <h3>Ordered Lists</h3>
         <div id="ordered-lists">
           <ol className="list-decimal">
@@ -57,13 +57,13 @@ const ListShowcase = () => {
             <li>Alpha item c</li>
           </ol>
         </div>
-        <button onClick={() => handleExtract('ordered-lists')} className="extract-btn">
-          Extract Ordered Lists
+        <button onClick={() => handleExtract('ordered-lists-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Definition Lists */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="definition-lists-section">
         <h3>Definition Lists</h3>
         <div id="definition-lists">
           <dl className="definition-list">
@@ -75,13 +75,13 @@ const ListShowcase = () => {
             <dd>Programming language for web interactivity</dd>
           </dl>
         </div>
-        <button onClick={() => handleExtract('definition-lists')} className="extract-btn">
-          Extract Definition Lists
+        <button onClick={() => handleExtract('definition-lists-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Navigation Lists */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="navigation-lists-section">
         <h3>Navigation Lists</h3>
         <div id="navigation-lists">
           <nav>
@@ -100,13 +100,13 @@ const ListShowcase = () => {
             </ul>
           </nav>
         </div>
-        <button onClick={() => handleExtract('navigation-lists')} className="extract-btn">
-          Extract Navigation Lists
+        <button onClick={() => handleExtract('navigation-lists-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Nested Lists */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="nested-lists-section">
         <h3>Nested Lists</h3>
         <div id="nested-lists">
           <ul className="list-nested">
@@ -135,13 +135,13 @@ const ListShowcase = () => {
             </li>
           </ul>
         </div>
-        <button onClick={() => handleExtract('nested-lists')} className="extract-btn">
-          Extract Nested Lists
+        <button onClick={() => handleExtract('nested-lists-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* List with ARIA */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="accessible-lists-section">
         <h3>Accessible Lists</h3>
         <div id="accessible-lists">
           <ul className="list-accessible" role="list" aria-label="Task list">
@@ -159,8 +159,8 @@ const ListShowcase = () => {
             </li>
           </ul>
         </div>
-        <button onClick={() => handleExtract('accessible-lists')} className="extract-btn">
-          Extract Accessible Lists
+        <button onClick={() => handleExtract('accessible-lists-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
     </div>

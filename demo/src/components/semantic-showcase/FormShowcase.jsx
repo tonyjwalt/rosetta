@@ -18,7 +18,7 @@ const FormShowcase = () => {
       <p>Testing semantic form elements, accessibility relationships, and form validation states.</p>
 
       {/* Basic Input Fields */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="input-fields-section">
         <h3>Input Fields</h3>
         <div className="form-group" id="input-fields">
           <div className="field-group">
@@ -34,13 +34,13 @@ const FormShowcase = () => {
             <input type="password" id="password-input" name="password" required />
           </div>
         </div>
-        <button onClick={() => handleExtract('input-fields')} className="extract-btn">
-          Extract Input Fields
+        <button onClick={() => handleExtract('input-fields-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Form Controls */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="form-controls-section">
         <h3>Form Controls</h3>
         <div className="form-group" id="form-controls">
           <fieldset className="checkbox-group">
@@ -77,13 +77,13 @@ const FormShowcase = () => {
             </select>
           </div>
         </div>
-        <button onClick={() => handleExtract('form-controls')} className="extract-btn">
-          Extract Form Controls
+        <button onClick={() => handleExtract('form-controls-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Form Validation States */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="validation-states-section">
         <h3>Validation States</h3>
         <div className="form-group" id="validation-states">
           <div className="field-group field-success">
@@ -122,26 +122,26 @@ const FormShowcase = () => {
             <div id="warning-help" className="field-help warning">⚠ Password should be at least 8 characters</div>
           </div>
         </div>
-        <button onClick={() => handleExtract('validation-states')} className="extract-btn">
-          Extract Validation States
+        <button onClick={() => handleExtract('validation-states-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Form Actions */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="form-actions-section">
         <h3>Form Actions</h3>
         <div className="form-actions" id="form-actions">
           <button type="submit" className="btn btn-primary">Submit Form</button>
           <button type="reset" className="btn btn-secondary">Reset</button>
           <button type="button" className="btn btn-outline">Cancel</button>
         </div>
-        <button onClick={() => handleExtract('form-actions')} className="extract-btn">
-          Extract Form Actions
+        <button onClick={() => handleExtract('form-actions-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Complete Form Example */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="complete-form-section">
         <h3>Complete Form</h3>
         <form className="complete-form" id="complete-form">
           <fieldset>
@@ -179,8 +179,8 @@ const FormShowcase = () => {
             </div>
           </fieldset>
         </form>
-        <button onClick={() => handleExtract('complete-form')} className="extract-btn">
-          Extract Complete Form
+        <button onClick={() => handleExtract('complete-form-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
     </div>

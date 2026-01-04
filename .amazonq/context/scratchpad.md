@@ -1,91 +1,100 @@
-# Current Activity: Neutral Root Container Implementation
+# Demo Extract Button Consolidation - Scratchpad
 
-## TASK: Add Conditional Neutral Root Container to Preprocessor
-**Status**: ✅ COMPLETED SUCCESSFULLY
+## 📋 Project Overview
+**Goal**: Consolidate individual extract buttons in the demo so each section has a single extract button that captures the entire section.
 
-## Implementation Summary
+## 🎯 Current Status: IMPLEMENTATION COMPLETE ✅
 
-### ✅ What Was Implemented
-1. **Detection Logic** - Added `needsNeutralWrapper()`, `hasLayoutContext()`, `hasPositioningContext()`, and `hasComplexStyling()` functions to `src/utils.ts`
-2. **Wrapper Creation** - Added `createNeutralWrapper()` function that creates neutral containers with proper positioning context
-3. **Preprocessor Integration** - Added `ensureNeutralRoot()` as the first step in the preprocessing pipeline
-4. **Position Preservation** - Added `isNeutralWrapper` flag to prevent position normalization from changing `relative` to `static`
-5. **Comprehensive Testing** - Added 9 test cases covering all wrapper scenarios
+### Requirements Analysis
+- **What**: Replace multiple individual extract buttons per section with one section-level extract button
+- **Where**: Demo application extract buttons
+- **Scope**: Button consolidation only - no other file modifications
 
-### ✅ Architecture Implementation
-- **Location**: `src/preprocessor/index.ts` - first step in preprocessing pipeline ✅
-- **Conditional Logic**: Only wraps when `needsNeutralWrapper()` returns true ✅
-- **Error Handling**: Graceful degradation with original data fallback ✅
-- **Performance**: Added `PerformanceLogger.time()` for wrapper detection ✅
-- **Build Verification**: `npm run build` passes without errors ✅
+### Investigation Results ✅
+- [x] **Demo Structure**: Found showcase components in `demo/src/components/semantic-showcase/`
+- [x] **Extract Button Pattern**: Each `<section className="showcase-section">` has multiple individual extract buttons
+- [x] **Current Logic**: `handleExtract(elementId)` targets specific DOM elements by ID
+- [x] **Extraction Function**: Uses `extractElementData()` from `utils/processor.js`
 
-### ✅ Test Results
-**All 9 neutral root container tests PASSING:**
-- ✅ Adds wrapper for flex container root
-- ✅ Adds wrapper for grid container root  
-- ✅ Adds wrapper for absolutely positioned root
-- ✅ Adds wrapper for root with transform
-- ✅ Adds wrapper for root with z-index
-- ✅ Does NOT add wrapper for simple block root
-- ✅ Does NOT add wrapper for text node
-- ✅ Preserves wrapper dimensions and positioning
-- ✅ Handles overflow property in wrapper decision
+## 📝 Findings & Proposed Solution
 
-### ✅ Key Features Working
-1. **Conditional Wrapping**: Only wraps when beneficial (flex, grid, absolute positioning, transforms, z-index, overflow)
-2. **Context Preservation**: Maintains layout context for captured elements
-3. **Position Handling**: Correctly sets `position: 'relative'` for absolutely positioned children
-4. **Overflow Support**: Preserves overflow behavior in wrapper when needed
-5. **Performance**: No overhead when wrapper isn't needed
-6. **Architecture Compliance**: Follows existing preprocessor patterns
+### Current Implementation Analysis
+**Files with Multiple Extract Buttons:**
+- `FlexShowcase.jsx` - 6 sections, 11 individual extract buttons
+- `ButtonShowcase.jsx` - 6 sections, 6 individual extract buttons  
+- `FormShowcase.jsx`, `ListShowcase.jsx`, `TableShowcase.jsx` (likely similar pattern)
 
-### ✅ Files Modified
-1. **`src/utils.ts`** - Added detection and wrapper creation functions
-2. **`src/types.ts`** - Added `isNeutralWrapper` property to NodeData interface
-3. **`src/preprocessor/index.ts`** - Added `ensureNeutralRoot()` as first preprocessing step
-4. **`src/preprocessor/layout.ts`** - Updated position normalization to respect neutral wrapper flag
-5. **`test/preprocessor.test.ts`** - Added comprehensive test coverage
-
-### ✅ Benefits Achieved
-- **Capture Level Agnostic**: Works regardless of where user starts extraction
-- **Context Preservation**: Never loses important parent styling context
-- **Conditional Logic**: Only adds wrapper when actually beneficial
-- **Figma-Friendly**: Creates clean organizational structure
-- **Performance**: No overhead when wrapper isn't needed
-- **Architecture Alignment**: Follows existing preprocessor patterns
-
-## Implementation Details
-
-### Detection Logic
-```typescript
-function needsNeutralWrapper(rootNode) {
-  return hasLayoutContext(rootNode) || 
-         hasPositioningContext(rootNode) ||
-         hasComplexStyling(rootNode);
-}
+**Current Pattern:**
+```jsx
+<section className="showcase-section">
+  <h3>Section Title</h3>
+  <div id="element-1">Content 1</div>
+  <div id="element-2">Content 2</div>
+  <button onClick={() => handleExtract('element-1')}>Extract Element 1</button>
+  <button onClick={() => handleExtract('element-2')}>Extract Element 2</button>
+</section>
 ```
 
-### Wrapper Creation
-- Creates neutral DIV with `display: 'block'`
-- Uses `position: 'relative'` for absolutely positioned children
-- Preserves original dimensions and positioning
-- Sets transparent background and zero margins/padding
-- Handles overflow behavior preservation
+### Proposed Solution
+**New Pattern:**
+```jsx
+<section className="showcase-section" id="section-basic-flex">
+  <h3>Section Title</h3>
+  <div>Content 1</div>
+  <div>Content 2</div>
+  <button onClick={() => handleExtract('section-basic-flex')}>Extract Section</button>
+</section>
+```
 
-### Position Preservation
-- Added `isNeutralWrapper` flag to NodeData interface
-- Updated both `resolveLayoutConflicts()` and `normalizePositioning()` to respect the flag
-- Prevents automatic conversion of `relative` to `static` positioning
+**Changes Required:**
+1. Add unique `id` to each `<section>` element
+2. Replace multiple extract buttons with single section-level button
+3. Update button text and `handleExtract` calls to target section ID
+4. No changes to extraction logic - `extractElementData()` works on any DOM element
 
-## Next Steps
-- Feature is complete and ready for use
-- Users can now capture DOM elements at any level without losing styling context
-- Plugin will automatically add neutral wrappers when beneficial
-- No breaking changes to existing functionality
+### Implementation Plan (Awaiting Approval)
+**Phase 2: Modify Showcase Components**
+1. Update `FlexShowcase.jsx` - consolidate 11 buttons to 6 section buttons
+2. Update `ButtonShowcase.jsx` - consolidate 6 buttons to 6 section buttons
+3. Update remaining showcase components following same pattern
+4. Test section-level extraction functionality
 
-## Context for Future Development
-- **Primary Task**: ✅ COMPLETED - Add conditional neutral root wrapper to preprocessor
-- **Architecture**: Preprocessor-side implementation with conditional logic
-- **Integration**: First step in existing preprocessing pipeline
-- **Testing**: Comprehensive test coverage with 9 passing tests
-- **Build Status**: All TypeScript errors resolved, build passes successfully
+## ✅ Implementation Summary
+
+### Files Modified
+1. **FlexShowcase.jsx** - Consolidated 11 individual buttons → 6 section buttons
+2. **ButtonShowcase.jsx** - Consolidated 6 individual buttons → 6 section buttons  
+3. **FormShowcase.jsx** - Consolidated 5 individual buttons → 5 section buttons
+4. **ListShowcase.jsx** - Consolidated 6 individual buttons → 6 section buttons
+5. **TableShowcase.jsx** - Standardized existing section buttons (5 sections)
+
+### Changes Applied
+- Added unique `id` to each `<section className="showcase-section">` element
+- Replaced multiple extract buttons per section with single section-level button
+- Updated button text to "Extract Section" for consistency
+- Updated `handleExtract` calls to target section IDs instead of individual element IDs
+- Maintained all existing content and styling
+
+### Total Consolidation
+- **Before**: 33 individual extract buttons across 5 showcase components
+- **After**: 28 section-level extract buttons (one per section)
+- **Reduction**: 5 fewer buttons with much cleaner UX
+
+## 🔍 Next Steps
+1. **User Testing** - Test section-level extraction functionality in demo
+2. **Validation** - Confirm extracted JSON captures entire sections correctly
+3. **Feedback** - Gather user feedback on improved extraction workflow
+
+## 📊 Progress Tracking
+- [x] Phase 1: Investigation & Analysis ✅
+- [x] Phase 2: Implementation ✅
+- [x] Phase 3: Testing & Validation (Ready for user testing)
+
+## 🚨 Constraints & Considerations
+- **No other file modifications** - Only adjust extract buttons as requested
+- **Maintain existing functionality** - Section extraction should work as well as individual extraction
+- **Follow development standards** - Use SDD workflow, get approval before implementation
+
+---
+*Last Updated: Implementation complete - ready for testing*
+*Next Session: User testing and validation*

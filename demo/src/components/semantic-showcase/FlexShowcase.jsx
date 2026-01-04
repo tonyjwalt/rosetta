@@ -18,7 +18,7 @@ const FlexShowcase = () => {
       <p>Testing flex containers, item sizing, alignment, and positioning algorithms.</p>
 
       {/* Basic Flex Containers */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="flex-basic-containers">
         <h3>Basic Flex Containers</h3>
         <div className="flex-demo-row" id="flex-basic-row">
           <div className="flex-item-demo">Item 1</div>
@@ -30,16 +30,13 @@ const FlexShowcase = () => {
           <div className="flex-item-demo">Item B</div>
           <div className="flex-item-demo">Item C</div>
         </div>
-        <button onClick={() => handleExtract('flex-basic-row')} className="extract-btn">
-          Extract Row
-        </button>
-        <button onClick={() => handleExtract('flex-basic-column')} className="extract-btn">
-          Extract Column
+        <button onClick={() => handleExtract('flex-basic-containers')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Flex Grow/Shrink/Basis */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="flex-item-sizing">
         <h3>Flex Item Sizing</h3>
         <div className="flex-demo-row" id="flex-sizing">
           <div className="flex-item-grow-1">Grow 1</div>
@@ -47,13 +44,13 @@ const FlexShowcase = () => {
           <div className="flex-item-fixed">Fixed 100px</div>
           <div className="flex-item-shrink">Shrinkable Content</div>
         </div>
-        <button onClick={() => handleExtract('flex-sizing')} className="extract-btn">
-          Extract Sizing
+        <button onClick={() => handleExtract('flex-item-sizing')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Justify Content */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="flex-justify-content">
         <h3>Justify Content Alignment</h3>
         <div className="flex-demo-justify-center" id="flex-justify-center">
           <div className="flex-item-demo">Center 1</div>
@@ -68,19 +65,13 @@ const FlexShowcase = () => {
           <div className="flex-item-demo">Around 1</div>
           <div className="flex-item-demo">Around 2</div>
         </div>
-        <button onClick={() => handleExtract('flex-justify-center')} className="extract-btn">
-          Extract Center
-        </button>
-        <button onClick={() => handleExtract('flex-justify-between')} className="extract-btn">
-          Extract Between
-        </button>
-        <button onClick={() => handleExtract('flex-justify-around')} className="extract-btn">
-          Extract Around
+        <button onClick={() => handleExtract('flex-justify-content')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Align Items */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="flex-align-items">
         <h3>Align Items</h3>
         <div className="flex-demo-align-center" id="flex-align-center">
           <div className="flex-item-tall">Tall Item</div>
@@ -91,16 +82,13 @@ const FlexShowcase = () => {
           <div className="flex-item-demo">Stretch 1</div>
           <div className="flex-item-demo">Stretch 2</div>
         </div>
-        <button onClick={() => handleExtract('flex-align-center')} className="extract-btn">
-          Extract Center
-        </button>
-        <button onClick={() => handleExtract('flex-align-stretch')} className="extract-btn">
-          Extract Stretch
+        <button onClick={() => handleExtract('flex-align-items')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Flex Wrap */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="flex-wrap-section">
         <h3>Flex Wrap</h3>
         <div className="flex-demo-wrap" id="flex-wrap">
           <div className="flex-item-wrap">Wrap Item 1</div>
@@ -109,13 +97,13 @@ const FlexShowcase = () => {
           <div className="flex-item-wrap">Wrap Item 4</div>
           <div className="flex-item-wrap">Wrap Item 5</div>
         </div>
-        <button onClick={() => handleExtract('flex-wrap')} className="extract-btn">
-          Extract Wrap
+        <button onClick={() => handleExtract('flex-wrap-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Nested Flex */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="flex-nested-section">
         <h3>Nested Flex Containers</h3>
         <div className="flex-demo-nested-outer" id="flex-nested">
           <div className="flex-item-demo">Outer Item 1</div>
@@ -125,13 +113,13 @@ const FlexShowcase = () => {
           </div>
           <div className="flex-item-demo">Outer Item 3</div>
         </div>
-        <button onClick={() => handleExtract('flex-nested')} className="extract-btn">
-          Extract Nested
+        <button onClick={() => handleExtract('flex-nested-section')} className="extract-btn">
+          Extract Section
         </button>
       </section>
 
       {/* Real-World Patterns */}
-      <section className="showcase-section">
+      <section className="showcase-section" id="flex-real-world-patterns">
         <h3>Real-World Patterns</h3>
         
         {/* Card Layout */}
@@ -165,11 +153,8 @@ const FlexShowcase = () => {
           </div>
         </nav>
 
-        <button onClick={() => handleExtract('flex-card-layout')} className="extract-btn">
-          Extract Cards
-        </button>
-        <button onClick={() => handleExtract('flex-navbar')} className="extract-btn">
-          Extract Navbar
+        <button onClick={() => handleExtract('flex-real-world-patterns')} className="extract-btn">
+          Extract Section
         </button>
       </section>
     </div>

@@ -18,14 +18,8 @@ const TableShowcase = () => {
       <p>Testing table semantics, grid-like layouts, and accessibility features</p>
 
       {/* Simple Data Table */}
-      <section className="showcase-section" id="simple-table">
+      <section className="showcase-section" id="simple-table-section">
         <h3>Simple Data Table</h3>
-        <button 
-          className="extract-btn"
-          onClick={() => handleExtract('simple-table')}
-        >
-          Extract Simple Table
-        </button>
         <table className="data-table">
           <caption>Employee Information</caption>
           <thead>
@@ -57,17 +51,17 @@ const TableShowcase = () => {
             </tr>
           </tbody>
         </table>
+        <button 
+          className="extract-btn"
+          onClick={() => handleExtract('simple-table-section')}
+        >
+          Extract Section
+        </button>
       </section>
 
       {/* Striped Table */}
-      <section className="showcase-section" id="striped-table">
+      <section className="showcase-section" id="striped-table-section">
         <h3>Striped Table with Footer</h3>
-        <button 
-          className="extract-btn"
-          onClick={() => handleExtract('striped-table')}
-        >
-          Extract Striped Table
-        </button>
         <table className="striped-table">
           <thead>
             <tr>
@@ -104,17 +98,17 @@ const TableShowcase = () => {
             </tr>
           </tfoot>
         </table>
+        <button 
+          className="extract-btn"
+          onClick={() => handleExtract('striped-table-section')}
+        >
+          Extract Section
+        </button>
       </section>
 
       {/* Complex Table with Merged Cells */}
-      <section className="showcase-section" id="complex-table">
+      <section className="showcase-section" id="complex-table-section">
         <h3>Complex Table (Colspan/Rowspan)</h3>
-        <button 
-          className="extract-btn"
-          onClick={() => handleExtract('complex-table')}
-        >
-          Extract Complex Table
-        </button>
         <table className="complex-table">
           <caption>Quarterly Sales Report</caption>
           <thead>
@@ -155,17 +149,17 @@ const TableShowcase = () => {
             </tr>
           </tbody>
         </table>
+        <button 
+          className="extract-btn"
+          onClick={() => handleExtract('complex-table-section')}
+        >
+          Extract Section
+        </button>
       </section>
 
       {/* Accessible Table with ARIA */}
-      <section className="showcase-section" id="accessible-table">
+      <section className="showcase-section" id="accessible-table-section">
         <h3>Accessible Table with ARIA</h3>
-        <button 
-          className="extract-btn"
-          onClick={() => handleExtract('accessible-table')}
-        >
-          Extract Accessible Table
-        </button>
         <table 
           className="accessible-table"
           role="table"
@@ -208,17 +202,17 @@ const TableShowcase = () => {
             </tr>
           </tbody>
         </table>
+        <button 
+          className="extract-btn"
+          onClick={() => handleExtract('accessible-table-section')}
+        >
+          Extract Section
+        </button>
       </section>
 
       {/* Responsive Table */}
-      <section className="showcase-section" id="responsive-table">
+      <section className="showcase-section" id="responsive-table-section">
         <h3>Responsive Table Layout</h3>
-        <button 
-          className="extract-btn"
-          onClick={() => handleExtract('responsive-table')}
-        >
-          Extract Responsive Table
-        </button>
         <div className="table-container">
           <table className="responsive-table">
             <thead>
@@ -257,6 +251,12 @@ const TableShowcase = () => {
             </tbody>
           </table>
         </div>
+        <button 
+          className="extract-btn"
+          onClick={() => handleExtract('responsive-table-section')}
+        >
+          Extract Section
+        </button>
       </section>
 
       {/* Extract All Tables */}
