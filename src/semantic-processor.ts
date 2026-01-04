@@ -1,4 +1,5 @@
-import { SemanticElementInfo, ElementDefinition } from './types';
+import { SemanticElementInfo, ElementDefinition, NodeData } from './types';
+import { getElementDefaults } from './html-defaults';
 
 // HTML5 Element Registry
 const ELEMENT_REGISTRY: Record<string, ElementDefinition> = {
@@ -88,4 +89,23 @@ export function recognizeSemanticElement(element: any): SemanticElementInfo {
     category: 'structural',
     elementType: 'unknown',
   };
+}
+
+/**
+ * Applies browser default styles to a node based on its HTML tag
+ */
+export function applyElementDefaults(nodeData: NodeData, tagName: string): NodeData {
+  const defaults = getElementDefaults(tagName);
+  
+  // Apply defaults only if the property is not already set
+  const result = { ...nodeData };
+  
+  // Apply default properties, preserving existing values
+  Object.keys(defaults).forEach(key => {
+    if (result[key as keyof NodeData] === undefined) {
+      (result as any)[key] = defaults[key as keyof NodeData];
+    }
+  });
+  
+  return result;
 }
