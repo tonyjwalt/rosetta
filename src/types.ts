@@ -226,3 +226,18 @@ export interface ProcessingResult {
   mockNodes?: any; // For dry-run mode
   preprocessed?: NodeData; // For E2E testing
 }
+
+// Semantic Element Recognition Types
+export type SemanticCategory = 'structural' | 'content' | 'interactive' | 'media';
+
+export interface SemanticElementInfo {
+  category: SemanticCategory;
+  elementType: string;
+  headingLevel?: number; // For h1-h6 elements
+}
+
+export interface ElementDefinition {
+  category: SemanticCategory;
+  elementType: string;
+  defaultProperties?: Partial<NodeData>;
+}
