@@ -1,0 +1,57 @@
+import React from 'react'
+import TableDemo from './components/TableDemo'
+import ListDemo from './components/ListDemo'
+import TableGroupDemo from './components/TableGroupDemo'
+import InlineTableDemo from './components/InlineTableDemo'
+import './styles.css'
+
+function App() {
+  const extractJSON = () => {
+    const demoContainer = document.getElementById('demo-container')
+    if (window.extractStyles && demoContainer) {
+      const data = window.extractStyles(demoContainer)
+      const json = JSON.stringify(data, null, 2)
+      
+      // Copy to clipboard
+      navigator.clipboard.writeText(json).then(() => {
+        console.log('✅ JSON copied to clipboard!')
+        alert('JSON copied to clipboard! Paste into Figma plugin.')
+      }).catch(() => {
+        // Fallback: show in console
+        console.log('JSON Data:', json)
+        alert('JSON logged to console. Copy from DevTools.')
+      })
+    }
+  }
+
+  return (
+    <div className="app">
+      <header>
+        <h1>JSON to Layers - Display Types Demo</h1>
+        <p>Showcasing 9 new CSS display types from Phase 1A</p>
+        <button onClick={extractJSON} className="extract-btn">
+          Extract JSON
+        </button>
+      </header>
+
+      <div id="demo-container" className="demo-container">
+        <TableDemo />
+        <ListDemo />
+        <TableGroupDemo />
+        <InlineTableDemo />
+      </div>
+
+      <footer>
+        <h3>Instructions:</h3>
+        <ol>
+          <li>Click "Extract JSON" button above</li>
+          <li>JSON will be copied to clipboard</li>
+          <li>Paste into Figma plugin</li>
+          <li>Verify display type behaviors</li>
+        </ol>
+      </footer>
+    </div>
+  )
+}
+
+export default App
