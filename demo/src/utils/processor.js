@@ -178,3 +178,6 @@ function extractDataFromElement(element) {
 
 // Export individual functions for testing
 export { loadPluginModules, extractDataFromElement };
+
+// Alias for ButtonShowcase compatibility
+export const extractElementData = extractDataFromElement;

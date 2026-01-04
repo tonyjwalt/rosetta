@@ -2,12 +2,22 @@ import TableDemo from '../components/display-types/TableDemo';
 import ListDemo from '../components/display-types/ListDemo';
 import TableGroupDemo from '../components/display-types/TableGroupDemo';
 import InlineTableDemo from '../components/display-types/InlineTableDemo';
+import ButtonShowcase from '../components/semantic-showcase/ButtonShowcase';
+import FormShowcase from '../components/semantic-showcase/FormShowcase';
+import ListShowcase from '../components/semantic-showcase/ListShowcase';
+import FlexShowcase from '../components/semantic-showcase/FlexShowcase';
+import TableShowcase from '../components/semantic-showcase/TableShowcase';
 
 export const COMPONENT_REGISTRY = {
   TableDemo,
   ListDemo,
   TableGroupDemo,
-  InlineTableDemo
+  InlineTableDemo,
+  ButtonShowcase,
+  FormShowcase,
+  ListShowcase,
+  FlexShowcase,
+  TableShowcase
 };
 
 // Helper function for TestRunner

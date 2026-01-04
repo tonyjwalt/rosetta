@@ -1,4 +1,4 @@
-export const ACTIVE_FEATURE_SET = 'display-types-phase1a';
+export const ACTIVE_FEATURE_SET = 'semantic-components-phase2';
 
 // Helper function for TestRunner
 export function getCurrentConfig() {
