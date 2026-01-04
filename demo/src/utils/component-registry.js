@@ -9,3 +9,14 @@ export const COMPONENT_REGISTRY = {
   TableGroupDemo,
   InlineTableDemo
 };
+
+// Helper function for TestRunner
+export function getComponentRegistry() {
+  return {
+    getComponent: (name) => COMPONENT_REGISTRY[name],
+    getComponentsForFeatureSet: (featureSetId) => {
+      // For Phase 1A, return all components
+      return Object.keys(COMPONENT_REGISTRY);
+    }
+  };
+}

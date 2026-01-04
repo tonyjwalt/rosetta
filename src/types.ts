@@ -223,4 +223,6 @@ export interface ProcessingResult {
   nodesCreated: number;
   errorCount: number;
   processingTime?: number;
+  mockNodes?: any; // For dry-run mode
+  preprocessed?: NodeData; // For E2E testing
 }

@@ -34,9 +34,10 @@ const commandQueue = new PostProcessingQueue();
 /**
  * Main processing pipeline - transforms JSON data into Figma components
  * @param rootData - The root node data from JSON
+ * @param dryRun - If true, returns mock nodes without Figma API calls
  * @returns ProcessingResult with statistics and error info
  */
-export async function processData(rootData: NodeData): Promise<ProcessingResult> {
+export async function processData(rootData: NodeData, dryRun = false): Promise<ProcessingResult> {
   const startTime = Date.now();
   
   // Clear any previous debug targets
@@ -44,6 +45,10 @@ export async function processData(rootData: NodeData): Promise<ProcessingResult>
   
   // Clear command queue from previous runs
   commandQueue.clear();
+  
+  if (dryRun) {
+    return processDryRun(rootData, startTime);
+  }
   
   const { normalizedData, mainFrame } = await initializeProcessing(rootData);
   if (!mainFrame) {
@@ -184,12 +189,50 @@ async function processChildren(parentNode: FrameNode, parentData: NodeData): Pro
 
 // === HELPER FUNCTIONS ===
 
+function processDryRun(rootData: NodeData, startTime: number): ProcessingResult {
+  const normalizedData = preprocessData(rootData);
+  const mockNodes = createMockNodeTree(normalizedData);
+  
+  return {
+    success: true,
+    nodesCreated: countMockNodes(mockNodes),
+    errorCount: 0,
+    processingTime: Date.now() - startTime,
+    mockNodes,
+    preprocessed: normalizedData
+  };
+}
+
+function createMockNodeTree(data: NodeData): any {
+  const mockNode = {
+    id: `mock-${Date.now()}-${Math.random()}`,
+    type: data.tagName || 'FRAME',
+    name: data.textContent?.slice(0, 20) || 'Mock Node',
+    layoutMode: data.figmaLayoutMode,
+    layoutSizing: data.figmaLayoutSizing,
+    display: data.display,
+    children: data.children ? data.children.map(createMockNodeTree) : []
+  };
+  
+  return mockNode;
+}
+
+function countMockNodes(mockNode: any): number {
+  let count = 1;
+  if (mockNode.children) {
+    count += mockNode.children.reduce((sum: number, child: any) => sum + countMockNodes(child), 0);
+  }
+  return count;
+}
+
 function buildProcessingResult(success: boolean, startTime: number): ProcessingResult {
   return {
     success,
     nodesCreated: errorReporter.getNodesCreated(),
     errorCount: errorReporter.getErrorCount(),
-    processingTime: Date.now() - startTime
+    processingTime: Date.now() - startTime,
+    mockNodes: undefined,
+    preprocessed: undefined
   };
 }
 

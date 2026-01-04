@@ -193,7 +193,7 @@ export class TestRunner {
 - Implement display types feature set
 - Basic extraction integration
 
-### Phase 2: E2E Testing Integration (2-3 hours)
+### Phase 2B: E2E Testing Integration (2-3 hours)
 1. **Plugin integration setup**
    - `src/utils/processor.js` - Import plugin modules directly
    - Handle plugin dependencies and build system integration

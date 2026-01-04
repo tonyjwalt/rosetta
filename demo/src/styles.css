@@ -39,6 +39,30 @@ header p {
   background: #005a9e;
 }
 
+.test-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 12px;
+}
+
+.test-btn:hover {
+  background: #218838;
+}
+
+.header-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .demo-container {
   display: flex;
   flex-direction: column;
