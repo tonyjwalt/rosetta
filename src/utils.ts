@@ -286,7 +286,11 @@ export function validateOpacity(opacity: number | string | undefined): number {
 export function validateDisplay(display: string | undefined): string {
   if (!display) return 'block';
   
-  const validDisplays = ['block', 'flex', 'inline', 'inline-block', 'grid', 'none'];
+  const validDisplays = [
+    'block', 'flex', 'inline', 'inline-block', 'grid', 'none',
+    'table', 'table-row', 'table-cell', 'list-item', 'inline-table',
+    'table-caption', 'table-header-group', 'table-row-group', 'table-footer-group'
+  ];
   
   if (validDisplays.indexOf(display) !== -1) {
     return display;
