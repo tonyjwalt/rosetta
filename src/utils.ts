@@ -1,6 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import { errorReporter, retryOnce } from './error-handler';
+import { NodeData } from './types';
 
 // Font availability cache for performance optimization with LRU eviction
 const fontCache = new Map<string, FontName>();
@@ -687,8 +688,77 @@ function parseColorStops(colorParts: string[]): ColorStop[] {
 }
 
 /**
- * Removes properties with undefined values from an object
+ * Checks if a root node needs a neutral wrapper container
  */
+export function needsNeutralWrapper(node: NodeData): boolean {
+  return hasLayoutContext(node) || 
+         hasPositioningContext(node) ||
+         hasComplexStyling(node);
+}
+
+/**
+ * Checks if node has layout context that should be preserved
+ */
+export function hasLayoutContext(node: NodeData): boolean {
+  return node.display === 'flex' || 
+         node.display === 'grid' ||
+         node.display === 'inline-flex' ||
+         node.display === 'inline-grid';
+}
+
+/**
+ * Checks if node has positioning context that should be preserved
+ */
+export function hasPositioningContext(node: NodeData): boolean {
+  return node.position === 'absolute' ||
+         node.position === 'fixed' ||
+         node.position === 'sticky';
+}
+
+/**
+ * Checks if node has complex styling that should be preserved
+ */
+export function hasComplexStyling(node: NodeData): boolean {
+  return !!(node.transform) || 
+         (typeof node.zIndex === 'number' && node.zIndex > 0) ||
+         (node.overflow !== undefined && node.overflow !== 'visible');
+}
+
+/**
+ * Creates a neutral wrapper container for the original data
+ */
+export function createNeutralWrapper(originalData: NodeData): NodeData {
+  // Use relative positioning if child has absolute positioning
+  const wrapperPosition = hasPositioningContext(originalData) ? 'relative' : 'static';
+  
+  return {
+    nodeId: 'neutral-root-container',
+    type: 'DIV',
+    display: 'block',
+    position: wrapperPosition,
+    // Flag to prevent position normalization from changing relative to static
+    isNeutralWrapper: wrapperPosition === 'relative',
+    x: originalData.x || 0,
+    y: originalData.y || 0,
+    width: originalData.width || 'auto',
+    height: originalData.height || 'auto',
+    // Neutral styling - no interference
+    backgroundColor: 'transparent',
+    padding: { top: 0, right: 0, bottom: 0, left: 0 },
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    borderWidth: 0,
+    // Preserve overflow behavior in wrapper if needed
+    overflow: originalData.overflow,
+    clipsContent: originalData.overflow === 'hidden',
+    children: [{
+      ...originalData,
+      x: 0, // Child positioned at (0,0) relative to wrapper
+      y: 0
+    }]
+  };
+}
+
+
 export function removeUndefinedProperties<T extends Record<string, any>>(obj: T): Partial<T> {
   const result: Partial<T> = {};
   

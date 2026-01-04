@@ -1070,3 +1070,151 @@ describe('preprocessData', () => {
       expect(result.children).toHaveLength(0);
     });
   });
+
+  describe('neutral root container', () => {
+    test('adds wrapper for flex container root', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        display: 'flex',
+        width: 200,
+        height: 100,
+        text: 'Flex content'
+      };
+
+      const result = preprocessData(input);
+      expect(result.type).toBe('DIV');
+      expect(result.display).toBe('block');
+      expect(result.children).toHaveLength(1);
+      expect(result.children![0].display).toBe('flex');
+      expect(result.children![0].text).toBe('Flex content');
+    });
+
+    test('adds wrapper for grid container root', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        display: 'grid',
+        width: 200,
+        height: 100
+      };
+
+      const result = preprocessData(input);
+      expect(result.type).toBe('DIV');
+      expect(result.display).toBe('block');
+      expect(result.children).toHaveLength(1);
+      expect(result.children![0].display).toBe('grid');
+    });
+
+    test('adds wrapper for absolutely positioned root', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        position: 'absolute',
+        top: 10,
+        left: 20,
+        width: 100,
+        height: 50
+      };
+
+      const result = preprocessData(input);
+      expect(result.type).toBe('DIV');
+      expect(result.position).toBe('relative');
+      expect(result.children).toHaveLength(1);
+      expect(result.children![0].position).toBe('absolute');
+      expect(result.children![0].top).toBe(10);
+      expect(result.children![0].left).toBe(20);
+    });
+
+    test('adds wrapper for root with transform', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        transform: 'rotate(45deg)',
+        width: 100,
+        height: 50
+      };
+
+      const result = preprocessData(input);
+      expect(result.type).toBe('DIV');
+      expect(result.transform).toBeUndefined();
+      expect(result.children).toHaveLength(1);
+      expect(result.children![0].transform).toBe('rotate(45deg)');
+    });
+
+    test('adds wrapper for root with z-index', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        zIndex: 10,
+        width: 100,
+        height: 50
+      };
+
+      const result = preprocessData(input);
+      expect(result.type).toBe('DIV');
+      expect(result.zIndex).toBeUndefined();
+      expect(result.children).toHaveLength(1);
+      expect(result.children![0].zIndex).toBe(10);
+    });
+
+    test('does NOT add wrapper for simple block root', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        display: 'block',
+        width: 100,
+        height: 50,
+        text: 'Simple content'
+      };
+
+      const result = preprocessData(input);
+      expect(result.type).toBe('DIV');
+      expect(result.display).toBe('block');
+      expect(result.text).toBe('Simple content');
+      expect(result.children).toBeUndefined();
+    });
+
+    test('does NOT add wrapper for text node', () => {
+      const input: NodeData = {
+        type: 'P',
+        text: 'Just text',
+        width: 100,
+        height: 20
+      };
+
+      const result = preprocessData(input);
+      expect(result.type).toBe('P');
+      expect(result.text).toBe('Just text');
+      expect(result.children).toBeUndefined();
+    });
+
+    test('preserves wrapper dimensions and positioning', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        display: 'flex',
+        x: 50,
+        y: 30,
+        width: 200,
+        height: 100
+      };
+
+      const result = preprocessData(input);
+      expect(result.x).toBe(50);
+      expect(result.y).toBe(30);
+      expect(result.width).toBe(200);
+      expect(result.height).toBe(100);
+      expect(result.children![0].x).toBe(0);
+      expect(result.children![0].y).toBe(0);
+    });
+
+    test('handles overflow property in wrapper decision', () => {
+      const input: NodeData = {
+        type: 'DIV',
+        overflow: 'hidden',
+        width: 100,
+        height: 50
+      };
+
+      const result = preprocessData(input);
+      expect(result.type).toBe('DIV');
+      expect(result.overflow).toBeUndefined();
+      expect(result.clipsContent).toBe(true);
+      expect(result.children).toHaveLength(1);
+      expect(result.children![0].clipsContent).toBe(true);
+    });
+  });

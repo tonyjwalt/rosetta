@@ -17,7 +17,7 @@
  */
 
 import { NodeData, BoxModel } from '../types';
-import { isTransparent, isPositiveNumber, toNumber, PerformanceLogger } from '../utils';
+import { isTransparent, isPositiveNumber, toNumber, PerformanceLogger, needsNeutralWrapper, createNeutralWrapper } from '../utils';
 import { DIMENSIONS } from '../constants';
 
 // Import specialized modules
@@ -46,7 +46,8 @@ export function preprocessData(data: NodeData): NodeData {
     const depth = calculateDepth(data);
     
     validateInputData(data); // Check for circular references
-    let processed = prepareDataStructure(data); // Add parent context, prune invisible nodes
+    let processed = ensureNeutralRoot(data); // Add neutral wrapper if needed
+    processed = prepareDataStructure(processed); // Add parent context, prune invisible nodes
     processed = applyDataTransformations(processed); // Apply defaults, validate, convert units, resolve layout
     processed = optimizeDataStructure(processed); // Collapse margins, merge text, optimize images
     processed = finalizeProcessing(processed); // Clean defaults, validate sizing, strip undefined
@@ -68,6 +69,16 @@ export function preprocessData(data: NodeData): NodeData {
 
 function validateInputData(data: NodeData): void {
   detectCircularReferences(data);
+}
+
+function ensureNeutralRoot(data: NodeData): NodeData {
+  return PerformanceLogger.time('ensureNeutralRoot', () => {
+    if (needsNeutralWrapper(data)) {
+      console.log('Adding neutral root wrapper for:', data.display || data.position || 'complex styling');
+      return createNeutralWrapper(data);
+    }
+    return data;
+  });
 }
 
 function prepareDataStructure(data: NodeData): NodeData {

@@ -125,6 +125,9 @@ export interface NodeData {
   // Figma-specific metadata
   figmaPlaceholder?: boolean;
   
+  // Neutral wrapper flag (prevents position normalization)
+  isNeutralWrapper?: boolean;
+  
   // Layout processing flags (set by preprocessor)
   buttonCenterAlign?: boolean;
   flexContainerWithMargin?: boolean;

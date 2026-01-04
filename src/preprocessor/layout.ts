@@ -145,7 +145,10 @@ export function resolveLayoutConflicts(node: NodeData): NodeData {
   const resolved = { ...node };
   
   if (resolved.display === 'flex' && resolved.float) delete resolved.float;
-  if (resolved.position === 'relative' && !hasPositionOffsets(resolved)) resolved.position = 'static';
+  // Don't normalize relative positioning for neutral wrappers
+  if (resolved.position === 'relative' && !hasPositionOffsets(resolved) && !resolved.isNeutralWrapper) {
+    resolved.position = 'static';
+  }
 
   
   if (resolved.children) {
@@ -168,8 +171,8 @@ export function normalizePositioning(node: NodeData): NodeData {
     calculateComputedPosition(normalized);
   }
   
-  // Clean up relative positioning without offsets
-  if (normalized.position === 'relative' && !hasPositionOffsets(normalized)) {
+  // Clean up relative positioning without offsets (except for neutral wrappers)
+  if (normalized.position === 'relative' && !hasPositionOffsets(normalized) && !normalized.isNeutralWrapper) {
     normalized.position = 'static';
     normalized.isPositioned = false;
   }

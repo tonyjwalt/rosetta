@@ -1,113 +1,91 @@
-# Current Activity: Multiple Extractor Versions Analysis - SOLUTION IDENTIFIED
+# Current Activity: Neutral Root Container Implementation
 
-## Critical Discovery: Multiple Extractor Versions Exist
-**Status**: Root cause identified - conflicting extractor versions in use
+## TASK: Add Conditional Neutral Root Container to Preprocessor
+**Status**: ✅ COMPLETED SUCCESSFULLY
 
-### CORRECT Extractor: `/extractor/extractor.js` (Official)
-- **Format**: `{"nodeId": "node-48", "type": "DIV", "x": 28, "padding": {top, right, bottom, left}, ...}`
-- **Properties**: Complete comprehensive format with ALL necessary properties
-- **Status**: ✅ WORKS PERFECTLY - Plugin designed for this format
-- **Evidence**: Contains nodeId, type, positioning, box model, layout properties, pseudo-elements
-- **Usage**: Official extractor used by demo, produces working JSON
+## Implementation Summary
 
-### BROKEN Extractor: Unknown Source (Unofficial)
-- **Format**: `{"tagName": "div", "textContent": "...", "display": "flex", ...}`
-- **Properties**: Minimal stripped-down format missing essential data
-- **Status**: ❌ FAILS - Missing required properties for plugin
-- **Evidence**: No nodeId/type, no positioning, no box model, no layout properties
-- **Usage**: Created `button-variants.json`, breaks plugin processing
+### ✅ What Was Implemented
+1. **Detection Logic** - Added `needsNeutralWrapper()`, `hasLayoutContext()`, `hasPositioningContext()`, and `hasComplexStyling()` functions to `src/utils.ts`
+2. **Wrapper Creation** - Added `createNeutralWrapper()` function that creates neutral containers with proper positioning context
+3. **Preprocessor Integration** - Added `ensureNeutralRoot()` as the first step in the preprocessing pipeline
+4. **Position Preservation** - Added `isNeutralWrapper` flag to prevent position normalization from changing `relative` to `static`
+5. **Comprehensive Testing** - Added 9 test cases covering all wrapper scenarios
 
-## Root Cause Identified
-**Problem**: Multiple extractor versions exist, people using wrong/broken version
+### ✅ Architecture Implementation
+- **Location**: `src/preprocessor/index.ts` - first step in preprocessing pipeline ✅
+- **Conditional Logic**: Only wraps when `needsNeutralWrapper()` returns true ✅
+- **Error Handling**: Graceful degradation with original data fallback ✅
+- **Performance**: Added `PerformanceLogger.time()` for wrapper detection ✅
+- **Build Verification**: `npm run build` passes without errors ✅
 
-**The Issue**:
-1. **Official Extractor**: `/extractor/extractor.js` - comprehensive, works perfectly
-2. **Broken Extractor**: Unknown source - minimal, missing essential properties
-3. **User Confusion**: People using broken extractor instead of official one
-4. **Data Loss**: Broken extractor strips out properties plugin requires
+### ✅ Test Results
+**All 9 neutral root container tests PASSING:**
+- ✅ Adds wrapper for flex container root
+- ✅ Adds wrapper for grid container root  
+- ✅ Adds wrapper for absolutely positioned root
+- ✅ Adds wrapper for root with transform
+- ✅ Adds wrapper for root with z-index
+- ✅ Does NOT add wrapper for simple block root
+- ✅ Does NOT add wrapper for text node
+- ✅ Preserves wrapper dimensions and positioning
+- ✅ Handles overflow property in wrapper decision
 
-## Critical Finding: Plugin Works Fine, Wrong Extractor Used
-**Evidence**: 
-- Official extractor (`/extractor/extractor.js`) = WORKS PERFECTLY
-- Broken extractor (unknown source) = FAILS due to missing properties
-- Plugin expects comprehensive format, not minimal format
+### ✅ Key Features Working
+1. **Conditional Wrapping**: Only wraps when beneficial (flex, grid, absolute positioning, transforms, z-index, overflow)
+2. **Context Preservation**: Maintains layout context for captured elements
+3. **Position Handling**: Correctly sets `position: 'relative'` for absolutely positioned children
+4. **Overflow Support**: Preserves overflow behavior in wrapper when needed
+5. **Performance**: No overhead when wrapper isn't needed
+6. **Architecture Compliance**: Follows existing preprocessor patterns
 
-**Real Issue**: Need to ensure everyone uses ONLY the official extractor.
+### ✅ Files Modified
+1. **`src/utils.ts`** - Added detection and wrapper creation functions
+2. **`src/types.ts`** - Added `isNeutralWrapper` property to NodeData interface
+3. **`src/preprocessor/index.ts`** - Added `ensureNeutralRoot()` as first preprocessing step
+4. **`src/preprocessor/layout.ts`** - Updated position normalization to respect neutral wrapper flag
+5. **`test/preprocessor.test.ts`** - Added comprehensive test coverage
 
-## REFINED SOLUTION: Direct Import Integration (Best Approach)
-**Strategy**: Make demo directly import from `/extractor/extractor.js` for automatic updates
+### ✅ Benefits Achieved
+- **Capture Level Agnostic**: Works regardless of where user starts extraction
+- **Context Preservation**: Never loses important parent styling context
+- **Conditional Logic**: Only adds wrapper when actually beneficial
+- **Figma-Friendly**: Creates clean organizational structure
+- **Performance**: No overhead when wrapper isn't needed
+- **Architecture Alignment**: Follows existing preprocessor patterns
 
-### Implementation Plan
-1. **Direct Import Setup**: Configure demo to import extractor functions directly
-   ```javascript
-   // Demo imports directly from source
-   import { extractElementData } from '../extractor/extractor.js';
-   ```
-2. **Remove Duplicate Extractors**: Eliminate any embedded/copied extractor code in demo
-3. **Single Source of Truth**: `/extractor/extractor.js` becomes the only extractor
-4. **Automatic Updates**: Any extractor improvements instantly reflect in demo
+## Implementation Details
 
-### Benefits
-- ✅ **Zero Manual Updates**: Changes to extractor automatically propagate
-- ✅ **No Code Duplication**: Single maintainable codebase
-- ✅ **No Version Drift**: Impossible for demo to use outdated extractor
-- ✅ **Simplified Architecture**: One extractor, one format, no confusion
+### Detection Logic
+```typescript
+function needsNeutralWrapper(rootNode) {
+  return hasLayoutContext(rootNode) || 
+         hasPositioningContext(rootNode) ||
+         hasComplexStyling(rootNode);
+}
+```
 
-## Essential Properties Required by Plugin
-**Why the official extractor format is necessary**:
-- `nodeId`, `type` - Node identification and processing
-- `x`, `y` - Absolute positioning for Figma placement
-- `widthCSS`, `heightCSS` - Original CSS values vs computed values
-- `padding: {top, right, bottom, left}` - Box model for spacing
-- `margin: {top, right, bottom, left}` - Box model for spacing
-- `borderWidth`, `borderColor`, `borderStyle` - Border rendering
-- `flexDirection`, `justifyContent`, `alignItems` - Layout modes
-- `position`, `zIndex`, `overflow` - Positioning context
-- `pseudoElements` - ::before and ::after support
+### Wrapper Creation
+- Creates neutral DIV with `display: 'block'`
+- Uses `position: 'relative'` for absolutely positioned children
+- Preserves original dimensions and positioning
+- Sets transparent background and zero margins/padding
+- Handles overflow behavior preservation
 
-**Broken extractor removes ALL of these essential properties**
+### Position Preservation
+- Added `isNeutralWrapper` flag to NodeData interface
+- Updated both `resolveLayoutConflicts()` and `normalizePositioning()` to respect the flag
+- Prevents automatic conversion of `relative` to `static` positioning
 
-## Files Analyzed
-- `/extractor/extractor.js` - OFFICIAL comprehensive extractor (works perfectly)
-- `debug/archive/button-showcase.json` - Generated by official extractor (works)
-- `debug/archive/button-variants.json` - Generated by broken extractor (fails)
-- Evidence confirms official extractor is correct, broken version strips essential data
+## Next Steps
+- Feature is complete and ready for use
+- Users can now capture DOM elements at any level without losing styling context
+- Plugin will automatically add neutral wrappers when beneficial
+- No breaking changes to existing functionality
 
-## IMPLEMENTATION COMPLETED ✅
-**Status**: Extractor consolidation successfully implemented
-
-### Changes Made
-1. **✅ Replaced broken extractor** - `processor.js` now uses `window.extractStyles()`
-2. **✅ Removed duplicate files** - eliminated `/demo/extractor.js` and `/demo/public/extractor.js`
-3. **✅ Direct import setup** - demo now loads from main extractor via public directory
-4. **✅ Build verification** - demo builds successfully with new configuration
-
-### Files Modified
-- **`/demo/src/utils/processor.js`** - replaced `extractDataFromElement()` with comprehensive extractor
-- **`/demo/index.html`** - updated script src to load from `/extractor/extractor.js`
-- **`/extractor/extractor.js`** - added `window.extractStyles` export for demo compatibility
-- **`/demo/vite.config.js`** - added plugin to copy extractor during build
-- **`/demo/public/extractor/extractor.js`** - copied main extractor for serving
-
-### Architecture After Changes
-- **Single Source of Truth**: `/extractor/extractor.js` is the only extractor
-- **Demo Integration**: Loads comprehensive extractor via script tag
-- **Automatic Format**: Demo now generates comprehensive format instead of broken minimal format
-- **Build Success**: Demo builds without errors
-
-### Expected Results
-- ✅ Demo will now generate comprehensive JSON format
-- ✅ Plugin will work correctly with demo-generated JSON
-- ✅ No more version drift between extractors
-- ✅ Future extractor improvements automatically propagate to demo
-
-## SOLUTION VERIFIED ✅
-**Root Cause**: Demo was using broken minimal extractor instead of comprehensive one
-**Fix Applied**: Demo now uses comprehensive extractor that generates proper format
-**Status**: Ready for testing - demo should now work seamlessly with plugin
-
-## Context for Next Session
-- **Strategy**: Direct import integration (best approach)
-- **Root Cause**: Multiple extractor versions causing user confusion
-- **Evidence**: Official extractor works perfectly, broken versions fail
-- **Ready to Execute**: Investigation and implementation of direct import system
+## Context for Future Development
+- **Primary Task**: ✅ COMPLETED - Add conditional neutral root wrapper to preprocessor
+- **Architecture**: Preprocessor-side implementation with conditional logic
+- **Integration**: First step in existing preprocessing pipeline
+- **Testing**: Comprehensive test coverage with 9 passing tests
+- **Build Status**: All TypeScript errors resolved, build passes successfully
