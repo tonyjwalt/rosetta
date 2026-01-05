@@ -3,13 +3,13 @@ import { createVisualSnapshot } from './utils/snapshot-utils';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const sampleInput = require('../debug/current-sample.json');
+const visualTestData = require('./fixtures/visual-test.json');
 
 describe('Visual Snapshot Tests', () => {
   const snapshotPath = path.join(__dirname, 'snapshots/visual', 'visual-properties.json');
   
   it('should produce consistent visual properties', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(visualTestData);
     const visualSnapshot = createVisualSnapshot(result);
     
     if (process.env.UPDATE_SNAPSHOTS === 'true') {
@@ -29,7 +29,7 @@ describe('Visual Snapshot Tests', () => {
   });
   
   it('should capture only visual properties', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(visualTestData);
     const visualSnapshot = createVisualSnapshot(result);
     
     // Verify layout properties are excluded

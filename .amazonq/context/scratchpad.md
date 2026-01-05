@@ -1,59 +1,142 @@
-# Node-85 Height Investigation - Scratchpad
+# Type to Tag Migration - Scratchpad
 
-## 🎯 Current Focus
-**Target**: node-85 (INPUT element)
-**Problem**: Height shows as 100px instead of expected 42.5px. Vertical sizing of Hug is correct. the final height shouldn't be 100.
-**Goal**: Track height through every step of processing
+## 🎯 Project Overview
+**Goal**: Migrate "type" property to "tag" throughout the application, then reintroduce "type" for input element types
 
-## 📊 Height Tracking Log
+### Phase 1: Migrate "type" → "tag"
+- Replace all references to "type" property with "tag"
+- Update extractor to capture "tag" instead of "type"
+- Update all processing logic to use "tag"
+- Maintain backward compatibility during transition
 
-### Current Debug Output
-```
-Processing node: node-85 (INPUT "Background")
-🔍 [node-85] apply-external-layout-before: {currentWidth: 100, currentHeight: 100, verticalSizing: 'HUG', horizontalSizing: 'FILL'}
-🔍 [node-85] apply-vertical-sizing: {sizing: 'HUG', heightAfter: 100}
-🔍 [node-85] apply-horizontal-sizing: {sizing: 'FILL', widthAfter: 1113}
-🔍 [node-85] apply-external-layout-after: {finalWidth: 1113, finalHeight: 100}
-```
+### Phase 2: Reintroduce "type" for Input Elements
+- Add new "type" property specifically for input element types (text, checkbox, radio, etc.)
+- Update extractor to capture input type attribute
+- Update processing logic to handle input-specific behavior based on type
 
-### Key Finding
-**Missing Step**: No `node-factory-resize` debug output
-**Implication**: The initial `frame.resize(1111, 42.5)` never happens
-**Root Cause**: Resize condition not met for node-85
+## 📋 Phase 1 Plan: Type → Tag Migration
 
-### Height Journey
-1. **Node Creation**: Starts at Figma default 100px height
-2. **Missing Resize**: Should resize to 42.5px but condition fails
-3. **HUG Application**: Applies HUG to existing 100px height
-4. **Final Result**: Stays at 100px
+### 1. Investigation Phase
+- [ ] Audit all "type" usage in codebase
+- [ ] Identify extractor capture logic
+- [ ] Map all processing dependencies
+- [ ] Document test impact
 
-## 🔍 Debug Logging Added
+## 📋 Phase 1 Implementation Steps
 
-### ✅ Preprocessor Output (`src/preprocessor/index.ts`)
-- **Added**: `preprocessor-output` debug stage
-- **Tracks**: Dimensions and sizing modes after preprocessing
-- **Purpose**: See what dimensions are calculated before node-factory
+### Step 1: Update TypeScript Interfaces
+- [ ] **File**: `src/types.ts`
+  - [ ] Change `type?: string;` to `tag?: string;` in NodeData interface (line 12)
+  - [ ] Change `type: 'PSEUDO_BEFORE' | 'PSEUDO_AFTER';` to `tag: 'PSEUDO_BEFORE' | 'PSEUDO_AFTER';` in PseudoElement interface (line 175)
 
-### ✅ Core Processor Input/Output (`src/core-processor.ts`)
-- **Added**: `core-processor-input` debug stage (before node-factory)
-- **Added**: `core-processor-output` debug stage (after node-factory)
-- **Tracks**: Node data dimensions and actual Figma node dimensions
-- **Purpose**: See what gets passed to node-factory vs what gets created
+### Step 2: Update Extractor Script
+- [ ] **File**: `extractor/extractor.js`
+  - [ ] Change `type: element.tagName.toUpperCase()` to `tag: element.tagName.toUpperCase()` (line 139)
+  - [ ] Change `type: 'PSEUDO_BEFORE'` to `tag: 'PSEUDO_BEFORE'` (line ~320)
+  - [ ] Change `type: 'PSEUDO_AFTER'` to `tag: 'PSEUDO_AFTER'` (line ~360)
 
-### ✅ Command Execution (`src/commands/index.ts`)
-- **Added**: `command-execution` debug stage
-- **Tracks**: Which commands execute for targeted nodes
-- **Purpose**: See if any sizing constraint commands affect node-85
+### Step 3: Update Core Processing Logic
+- [ ] **File**: `src/core-processor.ts`
+  - [ ] Change `${data.type || 'Unknown'}` to `${data.tag || 'Unknown'}` (line 25)
+  - [ ] Change `type: data.type || 'FRAME'` to `tag: data.tag || 'FRAME'` (line 35)
+  - [ ] Update all type-specific processing conditions (lines 41-47):
+    - [ ] `data.type === 'IMAGE_RECTANGLE'` → `data.tag === 'IMAGE_RECTANGLE'`
+    - [ ] `data.type === 'SVG_ELEMENT'` → `data.tag === 'SVG_ELEMENT'`
+    - [ ] `data.type === 'BUTTON'` → `data.tag === 'BUTTON'`
+    - [ ] `data.type && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.type)` → `data.tag && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.tag)`
+    - [ ] `data.type === 'P'` → `data.tag === 'P'`
+    - [ ] `data.type === 'PSEUDO_BEFORE' || data.type === 'PSEUDO_AFTER'` → `data.tag === 'PSEUDO_BEFORE' || data.tag === 'PSEUDO_AFTER'`
 
-## 📋 Expected Debug Flow
-1. `preprocessor-output` - Dimensions after preprocessing
-2. `core-processor-input` - Data passed to node-factory
-3. `sizing-mode-check` - Resize condition evaluation (existing)
-4. `node-factory-resize` - Initial resize (if condition met)
-5. `apply-external-layout-*` - Sizing application (existing)
-6. `core-processor-output` - Final node dimensions
-7. `command-execution` - Post-processing commands
+### Step 4: Update Test Fixtures
+- [ ] **File**: `test/post-processor.test.ts`
+  - [ ] Change all `type: 'div'` to `tag: 'div'` (multiple instances)
+  - [ ] Change all `type: ''` to `tag: ''`
+- [ ] **File**: `test/dimension-fallbacks.test.ts`
+  - [ ] Change all `type: 'DIV'` to `tag: 'DIV'` (multiple instances)
+- [ ] **File**: `test/command-pattern-validation.test.ts`
+  - [ ] Update type references in test fixtures
+- [ ] **File**: `test/utils.test.ts`
+  - [ ] Update type references in test fixtures
+- [ ] **File**: `test/flex-width-debug.test.ts`
+  - [ ] Update type references in test fixtures
+
+### Step 5: Update Snapshot Files
+- [ ] **File**: `test/snapshots/structure/structure-hierarchy.json`
+  - [ ] Change all `"type":` to `"tag":` (100+ instances)
+- [ ] **File**: `test/snapshots/layout/layout-properties.json`
+  - [ ] Change all `"type":` to `"tag":` (estimated 50+ instances)
+- [ ] **File**: `test/snapshots/visual/visual-properties.json`
+  - [ ] Change all `"type":` to `"tag":` (estimated 50+ instances)
+- [ ] **File**: `test/snapshots/preprocessed-output.json`
+  - [ ] Change all `"type":` to `"tag":` (estimated 20+ instances)
+
+### Step 6: Update Debug Sample Data
+- [ ] **File**: `debug/current-sample.json`
+  - [ ] Change all `"type":` to `"tag":` (visible instances in current sample)
+
+### Step 7: Run Snapshot Updates
+- [ ] **Command**: `npm run test:snapshots:update`
+  - [ ] This will automatically update all snapshot files with new "tag" property
+  - [ ] ⚠️ **Critical**: Review all snapshot changes carefully - should only be "type" → "tag" renames
+  - [ ] Verify no other properties or structure changes occurred
+
+### Step 8: Validation & Testing
+- [ ] **Command**: `npm run build` - Verify TypeScript compilation
+- [ ] **Command**: `npm run test` - Run full test suite
+- [ ] **Command**: `npm run test:coverage` - Verify coverage maintained
+- [ ] **Manual Test**: Load plugin in Figma and test with sample JSON
+- [ ] **Regression Test**: Verify existing layouts still render correctly
 
 ---
-*Status: Debug logging added to track complete height journey*
-*Next: Run plugin to see full debug output for node-85*
+*Status: Implementation steps defined, ready for execution*
+*Next: Begin Step 1 - Update TypeScript interfaces*
+
+## 🔍 Investigation Results
+
+### ✅ Current "type" Usage Analysis
+
+#### 1. Extractor (`extractor/extractor.js`)
+- **Line 139**: `type: element.tagName.toUpperCase()` - Captures HTML tag name
+- **Values**: DIV, INPUT, SPAN, BUTTON, IMG, SVG, H1-H6, P, etc.
+- **Pseudo-elements**: Uses `type: 'PSEUDO_BEFORE'` and `type: 'PSEUDO_AFTER'`
+
+#### 2. TypeScript Interface (`src/types.ts`)
+- **Line 12**: `type?: string;` in NodeData interface
+- **Line 175**: `type: 'PSEUDO_BEFORE' | 'PSEUDO_AFTER';` in PseudoElement interface
+
+#### 3. Core Processing (`src/core-processor.ts`)
+- **Line 25**: `${data.type || 'Unknown'}` - Logging context
+- **Line 35**: `type: data.type || 'FRAME'` - Debug node creation
+- **Lines 41-47**: Type-specific processing:
+  - `IMAGE_RECTANGLE` → Rectangle node
+  - `SVG_ELEMENT` → Rectangle node  
+  - `BUTTON` → Frame node
+  - `H1-H6` → Text node
+  - `P` → Text node
+  - `PSEUDO_BEFORE/AFTER` → Text node
+
+#### 4. Test Files Impact
+- **5+ test files** use `type` property in fixtures
+- **Pattern**: Mix of lowercase (`'div'`) and uppercase (`'DIV'`) values
+- **Scope**: ~50+ test cases need updating
+
+### 📋 Migration Scope
+
+#### Files Requiring Changes
+1. **`extractor/extractor.js`** - Change `type:` to `tag:`
+2. **`src/types.ts`** - Update NodeData and PseudoElement interfaces
+3. **`src/core-processor.ts`** - Update all `data.type` references to `data.tag`
+4. **`test/*.ts`** - Update all test fixtures (5+ files, ~50+ cases)
+5. **`debug/current-sample.json`** - Update sample data
+
+#### Type-Specific Processing Rules Found
+- **Image handling**: `IMAGE_RECTANGLE` → Rectangle
+- **SVG handling**: `SVG_ELEMENT` → Rectangle
+- **Button styling**: `BUTTON` → Frame with special handling
+- **Heading elements**: `H1-H6` → Text nodes
+- **Paragraph elements**: `P` → Text nodes
+- **Pseudo-elements**: `PSEUDO_BEFORE/AFTER` → Text nodes
+
+---
+*Status: Investigation complete, ready to implement Phase 1*
+*Next: Begin systematic migration of "type" → "tag"*

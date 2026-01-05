@@ -8,6 +8,9 @@ import ListShowcase from '../components/semantic-showcase/ListShowcase';
 import FlexShowcase from '../components/semantic-showcase/FlexShowcase';
 import TableShowcase from '../components/semantic-showcase/TableShowcase';
 
+// Test Views for Snapshot Testing
+import TestFixtureTabsView from '../components/TestFixtureTabsView';
+
 export const COMPONENT_REGISTRY = {
   TableDemo,
   ListDemo,
@@ -17,7 +20,9 @@ export const COMPONENT_REGISTRY = {
   FormShowcase,
   ListShowcase,
   FlexShowcase,
-  TableShowcase
+  TableShowcase,
+  // Tabbed Test Views
+  TestFixtureTabsView
 };
 
 // Helper function for TestRunner

@@ -3,13 +3,13 @@ import { createStructureSnapshot } from './utils/snapshot-utils';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const sampleInput = require('../debug/current-sample.json');
+const structureTestData = require('./fixtures/structure-test.json');
 
 describe('Structure Snapshot Tests', () => {
   const snapshotPath = path.join(__dirname, 'snapshots/structure', 'structure-hierarchy.json');
   
   it('should produce consistent structure hierarchy', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(structureTestData);
     const structureSnapshot = createStructureSnapshot(result);
     
     if (process.env.UPDATE_SNAPSHOTS === 'true') {
@@ -29,7 +29,7 @@ describe('Structure Snapshot Tests', () => {
   });
   
   it('should capture only structural properties', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(structureTestData);
     const structureSnapshot = createStructureSnapshot(result);
     
     // Verify visual properties are excluded
@@ -53,7 +53,7 @@ describe('Structure Snapshot Tests', () => {
   });
   
   it('should preserve pseudo-element structure', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(structureTestData);
     const structureSnapshot = createStructureSnapshot(result);
     
     if (structureSnapshot.pseudoElements) {

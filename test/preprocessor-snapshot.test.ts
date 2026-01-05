@@ -3,13 +3,13 @@ import { createLayoutSnapshot, createVisualSnapshot, createStructureSnapshot } f
 import * as fs from 'fs';
 import * as path from 'path';
 
-const sampleInput = require('../debug/current-sample.json');
+const legacyTestData = require('./fixtures/layout-test.json');
 
 describe('Preprocessor Snapshot Tests (Legacy)', () => {
   const snapshotPath = path.join(__dirname, 'snapshots', 'preprocessed-output.json');
   
   it('should produce consistent preprocessed output (full data)', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(legacyTestData);
     
     if (process.env.UPDATE_SNAPSHOTS === 'true') {
       // Always update when explicitly requested
@@ -31,7 +31,7 @@ describe('Preprocessor Snapshot Tests (Legacy)', () => {
   });
   
   it('should demonstrate snapshot utility separation', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(legacyTestData);
     
     const layoutSnapshot = createLayoutSnapshot(result);
     const visualSnapshot = createVisualSnapshot(result);

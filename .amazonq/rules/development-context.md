@@ -5,7 +5,7 @@
 **For detailed architecture and module responsibilities, see [`src/README.md`](src/README.md)**
 
 - **Build System**: Rollup bundler with TypeScript support and debug data injection
-- **Testing**: Jest with TypeScript support, 88% coverage
+- **Testing**: Jest with TypeScript support, 88% coverage, stable snapshot testing with dedicated fixtures
 - **Pipeline**: Preprocessor → Node-Factory → Command Pattern Post-Processing → Ready in Figma
 
 ### Key Modules
@@ -59,6 +59,14 @@
 - **Error Handling**: Fail early with descriptive errors, especially for invalid CSS values
 
 ### Project-Specific Patterns
+
+#### Stable Test Fixture System
+- **Demo Views as Generators**: Test scenarios are created as visual demo views that generate stable fixture data
+- **Fixture Capture**: Demo views have capture buttons that extract DOM data to `test/fixtures/`
+- **Snapshot Stability**: Tests use dedicated fixtures instead of changing `debug/current-sample.json`
+- **Test Categories**: Layout, Visual, Structure, Button, and Form scenarios with comprehensive coverage
+- **Workflow**: Update demo view → Capture fixture → Snapshot tests use stable data
+- **Benefits**: Tests only fail when code logic changes, not when debug data changes
 
 #### Adding New Utility Functions
 1. Add to `src/utils.ts`
@@ -133,6 +141,7 @@
 ### Testing Standards
 - **Edge Cases**: Test boundary conditions (zero dimensions, invalid CSS, missing properties)
 - **CSS Compliance**: Test against real browser behavior for margin collapse, font weights, unit conversion
+- **Stable Snapshots**: Use dedicated fixture files from demo views, not changing debug data
 - **Build Integration**: Ensure tests work with Rollup bundler system
 
 ### Known Limitations to Work Around
@@ -266,6 +275,13 @@ json-to-layers/
 │   ├── ui.html           # Plugin UI
 │   └── manifest.json     # Plugin manifest
 ├── test/                  # Test files
+│   ├── fixtures/         # Stable test fixtures from demo views
+│   │   ├── layout-test.json    # Layout scenarios (Flexbox, Grid, positioning)
+│   │   ├── visual-test.json    # Visual scenarios (colors, fonts, styling)
+│   │   ├── structure-test.json # DOM hierarchy scenarios
+│   │   ├── button-test.json    # Button variants and states
+│   │   └── form-test.json      # Form elements and layouts
+│   ├── snapshots/        # Generated snapshot files
 │   ├── preprocessor.test.ts
 │   ├── utils.test.ts
 │   └── fixtures/         # Test data
@@ -289,9 +305,13 @@ npm run test -- --coverage       # Coverage report
 npm run test -- utils.test.ts    # Specific test file
 
 # Granular Snapshot Testing Strategy
-npm run test:layout              # Test layout algorithm changes
-npm run test:visual              # Test visual property additions
-npm run test:structure           # Test DOM hierarchy changes
+npm run test:layout              # Test layout algorithm changes (uses layout-test.json)
+npm run test:visual              # Test visual property additions (uses visual-test.json)
+npm run test:structure           # Test DOM hierarchy changes (uses structure-test.json)
+
+# Stable Test Fixtures
+# Snapshots use dedicated fixtures from demo views instead of debug/current-sample.json
+# This ensures tests only fail when code logic changes, not when debug data changes
 
 # Snapshot Update Decision Matrix
 # Layout snapshots fail: 🚨 Stop and investigate - likely regression

@@ -3,13 +3,13 @@ import { createLayoutSnapshot } from './utils/snapshot-utils';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const sampleInput = require('../debug/current-sample.json');
+const layoutTestData = require('./fixtures/layout-test.json');
 
 describe('Layout Snapshot Tests', () => {
   const snapshotPath = path.join(__dirname, 'snapshots/layout', 'layout-properties.json');
   
   it('should produce consistent layout properties', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(layoutTestData);
     const layoutSnapshot = createLayoutSnapshot(result);
     
     if (process.env.UPDATE_SNAPSHOTS === 'true') {
@@ -29,7 +29,7 @@ describe('Layout Snapshot Tests', () => {
   });
   
   it('should normalize positioning coordinates', () => {
-    const result = preprocessData(sampleInput);
+    const result = preprocessData(layoutTestData);
     const layoutSnapshot = createLayoutSnapshot(result);
     
     // Verify x/y are normalized to 0
