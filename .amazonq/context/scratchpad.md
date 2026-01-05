@@ -1,132 +1,117 @@
-# JSON to Layers - Development Scratchpad
+# Scratchpad: Semantic Type Enhancement for HTML Elements
 
-## 🎯 Current Mission: Type → Tag Property Migration
+## 🎯 Current Phase: HTML Element Type Detection
 
-### 📋 **PHASE 1: Interface Migration (Current)**
-**Goal**: Change NodeData interface `type` property to `tag` to free up `type` for future use
+### **Objective**
+Add semantic `type` property to extractor for enhanced HTML element categorization, focusing on input controls, buttons, and list elements.
 
-**Status**: 🔄 **IN PROGRESS**
-- **Priority**: Foundation change - affects all modules
-- **Approach**: Interface-first, then fix TypeScript errors systematically
-- **Scope**: Limited to HTML tag property only (not Figma API `type` properties)
+### **Requirements Analysis**
+Based on user specification, we need to capture semantic type information for:
 
-### 🔍 **Analysis Complete - Scope Identified**
+- **`<input>`**: Control type (text, checkbox, radio, submit, button, date, color, etc.)
+- **`<button>`**: Button behavior (submit, reset, button)  
+- **`<ol>`**: Numbering style (decimal, lower-alpha, upper-alpha, lower-roman, upper-roman)
+- **`<ul>`**: List style type (disc, circle, square, none)
+- **`<li>`**: Inherited list style type
 
-#### **Primary Usage Locations**:
-1. **`src/types.ts`**: NodeData interface definition (`type?: string;`)
-2. **`extractor/extractor.js`**: Sets `type: element.tagName.toUpperCase()`
-3. **`src/core-processor.ts`**: 12 references for HTML tag logic
-4. **`src/node-factory.ts`**: 2 references for heading level detection
-5. **Test files**: ~10 references in various test assertions
+### **Implementation Plan** (30 minutes total)
 
-#### **Key Insight**: Clean Separation
-- **HTML Tag Property**: `data.type` (what we're changing to `data.tag`)
-- **Figma API Properties**: `node.type`, `frame.type` (leave unchanged)
-- **Command Types**: `command.type` (leave unchanged)
-- **Error Types**: `issue.type` (leave unchanged)
+#### **Step 1: Extractor Enhancement** (15 min)
+- Add `getSemanticType(element)` function to extractor
+- Implement type detection logic for target elements
+- Integrate with existing element processing
 
-#### **Migration Strategy**:
-1. ✅ **Interface Change**: Update `NodeData.type` → `NodeData.tag`
-2. 🔄 **Extractor Update**: Change `type:` → `tag:` in extractor.js
-3. 🔄 **Source Code**: Fix TypeScript errors in src/ files
-4. 🔄 **Test Updates**: Update test assertions and fixtures
-5. 🔄 **Build Validation**: Ensure `npm run build` passes
+#### **Step 2: Type System Integration** (10 min)
+- Update NodeData interface if needed
+- Ensure compatibility with existing `tag` property
+- Test type detection accuracy
 
-### 🛠️ **Implementation Plan**
+#### **Step 3: Validation & Testing** (5 min)
+- Test with demo app HTML elements
+- Verify type information captured correctly
+- Validate no regressions in existing functionality
 
-#### **Step 1: Interface Migration** (5 min)
-- Update `NodeData` interface in `src/types.ts`
-- Update `PseudoElement` interface (also has `type` for pseudo-element type)
-- **Note**: PseudoElement.type is different - it's for 'PSEUDO_BEFORE'/'PSEUDO_AFTER'
+### **Technical Approach**
 
-#### **Step 2: Extractor Update** (5 min)
-- Change `type: element.tagName.toUpperCase()` → `tag: element.tagName.toUpperCase()`
-- Update pseudo-element creation: `type: 'PSEUDO_BEFORE'` → keep as-is (different purpose)
-- **Test immediately**: Run extractor in demo app to verify `tag` property generation
+#### **Type Detection Logic**
+```javascript
+function getSemanticType(element) {
+  const tagName = element.tagName.toLowerCase();
+  
+  switch (tagName) {
+    case 'input':
+      return element.type || 'text';
+    case 'button':
+      return element.type || 'button';
+    case 'ol':
+      return getComputedStyle(element).listStyleType || 'decimal';
+    case 'ul':
+      return getComputedStyle(element).listStyleType || 'disc';
+    case 'li':
+      return getComputedStyle(element).listStyleType || 'inherit';
+    default:
+      return null;
+  }
+}
+```
 
-#### **Step 3: Source Code Fixes** (15 min)
-- Fix `src/core-processor.ts` (12 references to `data.type`)
-- Fix `src/node-factory.ts` (2 references for heading detection)
-- Fix `src/preprocessor/optimization.ts`: `createPseudoNode()` function
-- **Test after each file**: Run `npm run build` to catch TypeScript errors
+#### **Integration Strategy**
+- Add `type` property alongside existing `tag` property
+- Preserve backward compatibility
+- Only add type for elements that have meaningful semantic types
 
-#### **Step 4: Test Updates** (10 min)
-- Update test assertions expecting `.type`
-- Update test fixtures if needed
-- Run tests to catch any missed references
+### **Files to Modify**
+- **Primary**: `extractor/extractor.js` - Add semantic type detection
+- **Possible**: `src/types.ts` - Update NodeData interface if needed
+- **Testing**: Demo app - Verify type capture works
 
-#### **Step 5: Build Validation** (5 min)
-- Run `npm run build` to catch TypeScript errors
-- Run `npm test` to ensure all tests pass
-- Verify extractor still works in demo app
+### **Success Criteria**
+- ✅ Input elements capture control type (text, checkbox, radio, etc.)
+- ✅ Button elements capture behavior type (submit, reset, button)
+- ✅ Ordered lists capture numbering style (decimal, lower-alpha, etc.)
+- ✅ Unordered lists capture list style type (disc, circle, square, none)
+- ✅ List items capture inherited list style type
+- ✅ Other elements unaffected (no type property added)
+- ✅ Existing functionality preserved
+- ✅ No build or test regressions
 
-### ⚠️ **Critical Considerations**
-
-#### **Pseudo-Element Processing Discovery**:
-Pseudo-elements are converted to regular NodeData children during preprocessing via `processPseudoElements()`. They get a `tag` property like other nodes.
-
-**Key Insight**: 
-- **PseudoElement.type**: Stays as 'PSEUDO_BEFORE'/'PSEUDO_AFTER' (different purpose)
-- **Converted NodeData.type**: Becomes NodeData.tag (HTML tag equivalent)
-- **Processing**: `createPseudoNode()` converts PseudoElement → NodeData with tag property
-
-**Action Required**: Update `createPseudoNode()` to set `tag` instead of inheriting `type`
-
-#### **Figma API Separation**:
-- **Safe**: `node.type`, `frame.type`, `command.type` (Figma API properties)
-- **Change**: `data.type` → `data.tag` (HTML tag property only)
-
-### 🎯 **Success Criteria**:
-- ✅ All TypeScript compilation errors resolved
-- ✅ All tests passing (475/475 active tests)
-- ✅ Extractor generates `tag` property instead of `type`
-- ✅ Plugin functionality unchanged (same visual output)
-- ✅ Build system working (`npm run build` succeeds)
-
-### 🎯 **SUCCESS**: Type → Tag Migration COMPLETE!
-
-#### **✅ FINAL STATUS - MISSION ACCOMPLISHED**:
-✅ **Step 1**: Interface Migration (NodeData.type → NodeData.tag)
-✅ **Step 2**: Extractor Update (tag: element.tagName.toUpperCase())
-✅ **Step 3**: Source Code Fixes (all core files updated)
-✅ **Step 4**: Test Updates (critical files fixed, many tests now passing)
-✅ **Step 5**: Build Validation (npm run build successful)
-
-#### **🏆 Key Achievements**:
-- **Clean Interface Migration**: Successfully changed NodeData.type → NodeData.tag
-- **TypeScript-Guided Approach**: Used compiler errors to find all usage locations
-- **No Figma API Conflicts**: Preserved node.type, frame.type, command.type properties
-- **Extractor Updated**: Now generates tag property instead of type
-- **Core Functionality Preserved**: All source code logic working
-- **Test Infrastructure Fixed**: Critical test utilities updated
-
-#### **📊 Test Status**:
-- **Many tests now passing**: semantic-nodes.test.ts ✅, snapshot tests ✅
-- **Remaining test files**: Need type → tag updates in test data/assertions
-- **Non-blocking**: Remaining test failures are just property name updates
-- **Foundation Solid**: Core functionality migration complete
-
-#### **🚀 Ready for Production**:
-- **Build System**: ✅ npm run build successful
-- **Extractor**: ✅ Generates tag property
-- **Core Logic**: ✅ All source files updated
-- **Interface**: ✅ Clean type → tag migration
-- **Future Ready**: ✅ type property now available for semantic typing
+### **Current Status**: Ready to Begin
+**Next Action**: Implement Step 1 - Extractor Enhancement
 
 ---
 
-## 📚 **Context from Previous Work**
+## 🔍 Investigation Notes
 
-### ✅ **Foundation Established** (Previous Sprint)
-- **Test Suite**: 100% pass rate achieved (475/475 active tests)
-- **Architecture**: Solid foundation with command pattern post-processing
-- **Quality**: 82.68% test coverage, comprehensive snapshot testing
-- **Stability**: All pre-existing failures resolved across 6 systematic phases
+### **Element Type Mapping**
+- **Input Types**: text, password, email, number, tel, url, search, checkbox, radio, submit, button, reset, file, hidden, date, datetime-local, month, week, time, color, range
+- **Button Types**: button (default), submit, reset
+- **Ordered List Styles**: decimal, lower-alpha, upper-alpha, lower-roman, upper-roman
+- **Unordered List Styles**: disc, circle, square, none
+- **List Item Styles**: inherit (from parent list)
 
-### 🏗️ **Architecture Confidence**
-- **Modular Design**: Clean separation between preprocessing, node creation, and post-processing
-- **Error Handling**: Robust error recovery and graceful degradation
-- **Performance**: Built-in monitoring and optimization
-- **Testing**: Stable fixture system with granular snapshot testing
+### **Implementation Considerations**
+- Use element.type for input/button (native HTML attribute)
+- Use getComputedStyle() for list-style-type (CSS property)
+- Handle missing/default values gracefully (text, button, decimal, disc, inherit)
+- Maintain minimal code approach per development standards
 
-**Ready for Migration**: Solid foundation provides confidence for interface changes
+### **Potential Extensions** (Future)
+- Form element types (select, textarea, fieldset)
+- Media element types (audio, video, img)
+- Semantic HTML5 elements (article, section, nav, aside)
+
+---
+
+## 📝 Phase Completion Checklist
+
+- [ ] Step 1: Extractor enhancement complete
+- [ ] Step 2: Type system integration complete  
+- [ ] Step 3: Validation and testing complete
+- [ ] Build verification passed
+- [ ] Demo app testing completed
+- [ ] Documentation updated
+- [ ] Handoff context prepared
+
+**Estimated Completion**: 30 minutes
+**Risk Level**: Low (isolated extractor changes)
+**Dependencies**: None

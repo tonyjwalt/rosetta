@@ -402,10 +402,12 @@ function extractStyles(element) {
   return nodeData;
 }
 
-// Copy to clipboard
-const data = extractStyles($0); // $0 is the currently selected element in DevTools
-copy(JSON.stringify(data));
-console.log("✅ Design data copied to clipboard! Ready to paste into Figma plugin.");
-
 // Export for use in React app
 window.extractStyles = extractStyles;
+
+// Browser DevTools usage (only when $0 and copy are available)
+if (typeof $0 !== 'undefined' && typeof copy !== 'undefined') {
+  const data = extractStyles($0); // $0 is the currently selected element in DevTools
+  copy(JSON.stringify(data));
+  console.log("✅ Design data copied to clipboard! Ready to paste into Figma plugin.");
+}

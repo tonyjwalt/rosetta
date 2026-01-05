@@ -92,7 +92,7 @@ const FormShowcase = () => {
               type="text" 
               id="valid-input" 
               name="validField" 
-              value="Valid input"
+              defaultValue="Valid input"
               aria-describedby="valid-help"
             />
             <div id="valid-help" className="field-help success">✓ This field is valid</div>
