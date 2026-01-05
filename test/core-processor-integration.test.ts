@@ -94,7 +94,9 @@ describe('Core Processor Integration', () => {
 
       expect(result.success).toBe(true);
       expect(result.nodesCreated).toBeGreaterThan(3);
-      expect(result.mockNodes.children).toHaveLength(2);
+      // Flex display creates neutral wrapper - check child for actual structure
+      const flexNode = result.mockNodes.children ? result.mockNodes.children[0] : result.mockNodes;
+      expect(flexNode.children).toHaveLength(2);
     });
   });
 
@@ -126,22 +128,32 @@ describe('Core Processor Integration', () => {
 
     it('should identify grid auto-fit scenarios', async () => {
       const gridData: NodeData = {
+        nodeId: 'parent-container',
         type: 'DIV',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        figmaGridAutoFit: true,
-        children: [
-          { type: 'DIV', text: 'Item 1' },
-          { type: 'DIV', text: 'Item 2' },
-          { type: 'DIV', text: 'Item 3' }
-        ]
+        display: 'block', // Regular block parent - no neutral wrapper needed
+        width: 400,
+        height: 300,
+        children: [{
+          nodeId: 'grid-container',
+          type: 'DIV',
+          display: 'grid', // Grid as child, not root
+          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          children: [
+            { nodeId: 'grid-item-1', type: 'DIV', text: 'Item 1' },
+            { nodeId: 'grid-item-2', type: 'DIV', text: 'Item 2' },
+            { nodeId: 'grid-item-3', type: 'DIV', text: 'Item 3' }
+          ]
+        }]
       };
 
       const result = await processData(gridData, true);
 
       expect(result.success).toBe(true);
-      expect(result.preprocessed!.figmaGridAutoFit).toBe(true);
-      expect(result.preprocessed!.figmaLayoutMode).toBe('GRID');
+      
+      // No neutral wrapper should be created - grid is child of block parent
+      const gridNode = result.preprocessed!.children![0];
+      expect(gridNode.figmaGridAutoFit).toBe(true);
+      expect(gridNode.figmaLayoutMode).toBe('GRID');
     });
 
     it('should identify flex sizing scenarios', async () => {
@@ -157,8 +169,10 @@ describe('Core Processor Integration', () => {
       const result = await processData(flexData, true);
 
       expect(result.success).toBe(true);
-      expect(result.preprocessed!.display).toBe('flex');
-      expect(result.preprocessed!.figmaLayoutMode).toBe('HORIZONTAL');
+      // Flex display creates neutral wrapper - check child for flex properties
+      const flexNode = result.preprocessed!.children ? result.preprocessed!.children[0] : result.preprocessed!;
+      expect(flexNode.display).toBe('flex');
+      expect(flexNode.figmaLayoutMode).toBe('HORIZONTAL');
     });
   });
 
@@ -243,8 +257,11 @@ describe('Core Processor Integration', () => {
       // Verify preprocessing occurred
       expect(typeof result.preprocessed!.width).toBe('number');
       expect(typeof result.preprocessed!.height).toBe('number');
-      expect(result.preprocessed!.figmaLayoutMode).toBe('VERTICAL');
-      expect(result.preprocessed!.children![0].fontSize).toBe(18);
+      
+      // Flex display creates neutral wrapper - check child for flex properties
+      const flexNode = result.preprocessed!.children ? result.preprocessed!.children[0] : result.preprocessed!;
+      expect(flexNode.figmaLayoutMode).toBe('VERTICAL');
+      expect(flexNode.children![0].fontSize).toBe(18);
     });
 
     it('should handle performance monitoring integration', async () => {

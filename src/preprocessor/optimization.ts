@@ -117,6 +117,14 @@ export function mergeAdjacentTextNodes(node: NodeData): NodeData {
     return node;
   }
   
+  // Don't merge text nodes in grid containers - they need to maintain individual positions
+  if (node.display === 'grid') {
+    return {
+      ...node,
+      children: node.children.map(child => mergeAdjacentTextNodes(child))
+    };
+  }
+  
   const mergedChildren: NodeData[] = [];
   let i = 0;
   

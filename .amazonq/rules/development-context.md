@@ -68,6 +68,51 @@
 - **Workflow**: Update demo view → Capture fixture → Snapshot tests use stable data
 - **Benefits**: Tests only fail when code logic changes, not when debug data changes
 
+#### Critical: Neutral Wrapper Behavior in Tests
+
+**⚠️ ALWAYS check for neutral wrapper creation when debugging test failures!**
+
+**Neutral Wrapper Triggers**: The preprocessor automatically wraps root nodes when they have:
+- **Layout Context**: `display: 'flex'`, `display: 'grid'`, `display: 'inline-flex'`, `display: 'inline-grid'`
+- **Positioning Context**: `position: 'absolute'`, `position: 'fixed'`, `position: 'sticky'`
+- **Complex Styling**: `transform`, `zIndex > 0`, `overflow !== 'visible'`
+
+**Impact on Tests**:
+- **Wrapper Created**: Original node becomes `result.children[0]`, wrapper becomes `result`
+- **Test Expectations**: Tests checking `result.someProperty` will get wrapper properties, not original node properties
+- **Debug Step**: Check if `needsNeutralWrapper(originalInput)` returns `true`
+
+**Fix Strategies**:
+1. **Simple Property Tests**: Avoid wrapper triggers (use `display: 'block'` instead of `display: 'flex'`)
+2. **Layout Tests**: Explicitly test wrapper behavior when it's the intended functionality
+3. **Check Children**: If wrapper exists, test `result.children[0]` for original properties
+4. **Restructure Test Data**: Use parent container to prevent wrapper creation
+5. **NodeId Debugging**: Always add `nodeId` to test data for easier debugging
+
+#### Test Data Standards
+
+**Always Include NodeId**: Every test node should have a unique `nodeId` for debugging:
+```typescript
+const testData = {
+  nodeId: 'test-node-1', // Always include for debugging
+  tagName: 'div',
+  // ... other properties
+  children: [
+    {
+      nodeId: 'test-child-1', // Children too
+      tagName: 'span',
+      // ...
+    }
+  ]
+};
+```
+
+**Benefits**:
+- **Easier Debugging**: Track exact nodes through preprocessing pipeline
+- **Clear Test Failures**: Know which node has wrong properties
+- **Wrapper Navigation**: Identify when neutral wrappers are created
+- **Property Validation**: Ensure testing the right node's properties
+
 #### Adding New Utility Functions
 1. Add to `src/utils.ts`
 2. Add comprehensive tests to `test/utils.test.ts`
@@ -210,6 +255,23 @@
 - **Visual Regression Testing**: Not yet implemented (planned MCP-based)
 - **Detached Root Pattern**: Cannot be implemented due to Figma API limitation - `appendChild()` requires parent attached to document
 - **Performance Optimization**: Canvas-attached processing used instead of detached root for stability
+- **Text Merging in Grid Containers**: Text nodes in grid containers are not merged to preserve grid structure and positioning
+
+### Critical Test Debugging Patterns
+
+#### Grid Auto-fit Issue Resolution
+**Problem**: Text node merging in grid containers was destroying grid structure by merging all grid items into a single text node.
+
+**Solution**: Modified `mergeAdjacentTextNodes()` in `src/preprocessor/optimization.ts` to skip text merging when `node.display === 'grid'`.
+
+**Pattern**: When grid tests fail, check if text merging is affecting grid item structure.
+
+#### Neutral Wrapper Navigation
+**Pattern**: Complex nested structures (flex → grid → items) require careful wrapper navigation in tests.
+
+**Example**: Grid child may be direct child of flex node, not wrapped again - check actual structure before asserting properties.
+
+**Debug Strategy**: Use nodeId to track nodes through preprocessing pipeline and identify wrapper creation points.
 
 ### Development Commands
 ```bash

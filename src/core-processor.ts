@@ -43,7 +43,7 @@ export async function processData(rootData: NodeData, dryRun = false): Promise<P
   
   // Clear any previous debug targets and set up node-85 debugging
   clearDebugTargets();
-  setDebugTargets('node-85');
+  // setDebugTargets('node-85');
   // Note: Set debug targets manually after seeing node IDs in console
   
   // Clear command queue from previous runs
@@ -77,6 +77,14 @@ async function initializeProcessing(rootData: NodeData): Promise<{ normalizedDat
     errorReporter.reset();
   const normalizedData = preprocessData(rootData);
   
+  // 🔍 POST-PREPROCESSING DEBUG: Check if figmaGridAutoFit survived preprocessing
+  console.log('🔍 POST-PREPROCESSING DEBUG: Checking grid properties after preprocessing...');
+  if (normalizedData.children && normalizedData.children.length > 0) {
+    const firstChild = normalizedData.children[0];
+    if (firstChild.nodeId === 'grid-container') {
+      console.log('🔍 POST-PREPROCESSING: grid-container found with figmaGridAutoFit:', firstChild.figmaGridAutoFit, 'display:', firstChild.display);
+    }
+  }
   
     const mainFrame = await createMainContainer(normalizedData);
   
@@ -260,9 +268,30 @@ function shouldQueueFlexSizing(data: NodeData): boolean {
 
 function processDryRun(rootData: NodeData, startTime: number): ProcessingResult {
   const normalizedData = preprocessData(rootData);
+  
+  // 🔍 DRY-RUN DEBUG: Check preprocessed data before mock creation
+  console.log('🔍 DRY-RUN DEBUG: Checking preprocessed data before mock creation...');
+  if (normalizedData.children && normalizedData.children.length > 0) {
+    const firstChild = normalizedData.children[0];
+    if (firstChild.nodeId === 'grid-container') {
+      console.log('🔍 DRY-RUN: grid-container preprocessed with figmaGridAutoFit:', firstChild.figmaGridAutoFit, 'display:', firstChild.display);
+    }
+  }
+  
   const mockNodes = createMockNodeTree(normalizedData);
   
-  return {
+  // 🔍 DRY-RUN DEBUG: Check mock nodes after creation
+  console.log('🔍 DRY-RUN DEBUG: Checking mock nodes after creation...');
+  if (mockNodes.children && mockNodes.children.length > 0) {
+    const firstMockChild = mockNodes.children[0];
+    console.log('🔍 DRY-RUN: First mock child properties:', {
+      name: firstMockChild.name,
+      display: firstMockChild.display,
+      figmaGridAutoFit: firstMockChild.figmaGridAutoFit
+    });
+  }
+  
+  const result = {
     success: true,
     nodesCreated: countMockNodes(mockNodes),
     errorCount: 0,
@@ -270,9 +299,25 @@ function processDryRun(rootData: NodeData, startTime: number): ProcessingResult 
     mockNodes,
     preprocessed: normalizedData
   };
+  
+  // 🔍 DRY-RUN DEBUG: Check final result object
+  console.log('🔍 DRY-RUN DEBUG: Final result.preprocessed check...');
+  if (result.preprocessed && result.preprocessed.children && result.preprocessed.children.length > 0) {
+    const resultChild = result.preprocessed.children[0];
+    if (resultChild.nodeId === 'grid-container') {
+      console.log('🔍 DRY-RUN: Final result.preprocessed grid-container figmaGridAutoFit:', resultChild.figmaGridAutoFit);
+    }
+  }
+  
+  return result;
 }
 
 function createMockNodeTree(data: NodeData): any {
+  // 🔍 MOCK DEBUG: Log input data properties
+  if (data.nodeId === 'grid-container') {
+    console.log('🔍 MOCK DEBUG: Creating mock for grid-container with figmaGridAutoFit:', data.figmaGridAutoFit, 'display:', data.display);
+  }
+  
   const mockNode = {
     id: `mock-${Date.now()}-${Math.random()}`,
     type: data.type || 'FRAME',
@@ -281,8 +326,14 @@ function createMockNodeTree(data: NodeData): any {
     layoutSizingVertical: data.figmaLayoutSizingVertical,
     layoutSizingHorizontal: data.figmaLayoutSizingHorizontal,
     display: data.display,
+    figmaGridAutoFit: data.figmaGridAutoFit, // 🔍 CRITICAL: Explicitly copy this property
     children: data.children ? data.children.map(createMockNodeTree) : []
   };
+  
+  // 🔍 MOCK DEBUG: Log created mock properties
+  if (data.nodeId === 'grid-container') {
+    console.log('🔍 MOCK DEBUG: Created mock for grid-container with figmaGridAutoFit:', mockNode.figmaGridAutoFit, 'display:', mockNode.display);
+  }
   
   return mockNode;
 }

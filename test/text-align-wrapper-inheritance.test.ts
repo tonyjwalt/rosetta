@@ -90,8 +90,10 @@ describe('Text-Align Wrapper Inheritance', () => {
     };
     
     const result = preprocessData(input);
-    expect(result.type).toBe('DIV_WRAPPER');
-    expect(result.display).toBe('block');
-    expect(result.textAlign).toBe('center');
+    // Flex display triggers neutral wrapper, so check the margin wrapper inside
+    const marginWrapper = result.children?.[0];
+    expect(marginWrapper?.type).toBe('DIV_WRAPPER');
+    expect(marginWrapper?.display).toBe('block');
+    expect(marginWrapper?.textAlign).toBe('center');
   });
 });

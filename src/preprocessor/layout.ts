@@ -204,8 +204,12 @@ export function handleOverflow(node: NodeData): NodeData {
 }
 
 export function applyLayoutDefaults(node: NodeData): void {
+  console.log('🔍 LAYOUT DEBUG: applyLayoutDefaults START for node:', node.nodeId || 'unknown', 'display:', node.display, 'figmaGridAutoFit:', node.figmaGridAutoFit);
+  
   // Resolve display type before layout configuration
   node.display = determineDisplayType(node);
+  
+  console.log('🔍 LAYOUT DEBUG: After determineDisplayType for node:', node.nodeId || 'unknown', 'display:', node.display, 'figmaGridAutoFit:', node.figmaGridAutoFit);
   
   // Apply display-specific modifications BEFORE layout configuration
   applyDisplaySpecificModifications(node);
@@ -224,7 +228,9 @@ export function applyLayoutDefaults(node: NodeData): void {
   }
   
   if (node.display === 'grid') {
+    console.log('🔍 LAYOUT DEBUG: Applying grid defaults for node:', node.nodeId || 'unknown');
     applyGridDefaults(node);
+    console.log('🔍 LAYOUT DEBUG: After applyGridDefaults for node:', node.nodeId || 'unknown', 'figmaGridAutoFit:', node.figmaGridAutoFit);
   }
   
   // Process grid item positioning regardless of display type
@@ -240,6 +246,7 @@ export function applyLayoutDefaults(node: NodeData): void {
   
   // Use centralized layout rules system
   const layoutConfig = calculateLayoutConfig(node);
+  console.log('🔍 LAYOUT DEBUG: Layout config for node:', node.nodeId || 'unknown', 'layoutConfig:', layoutConfig);
   
   // Map of layout config keys to node property names
   const propertyMap = {
@@ -265,6 +272,8 @@ export function applyLayoutDefaults(node: NodeData): void {
   if (node.display === 'flex' && node.margin) {
     node.flexContainerWithMargin = true;
   }
+  
+  console.log('🔍 LAYOUT DEBUG: applyLayoutDefaults END for node:', node.nodeId || 'unknown', 'display:', node.display, 'figmaGridAutoFit:', node.figmaGridAutoFit, 'figmaLayoutMode:', node.figmaLayoutMode);
   
   // Clean up undefined properties after layout configuration
   removeUndefinedPropertiesRecursively(node);
@@ -385,6 +394,7 @@ function applyGridDefaults(node: NodeData): void {
     // Detect repeat(auto-fit, ...) pattern for post-processing
     if (node.gridTemplateColumns.includes('repeat(auto-fit')) {
       node.figmaGridAutoFit = true;
+      console.log('🔍 GRID DEBUG: Set figmaGridAutoFit=true for node:', node.nodeId || 'unknown', 'display:', node.display);
     }
   }
   
@@ -432,14 +442,25 @@ function getDefaultDisplayType(nodeType: string): string {
 
 function determineDisplayType(node: NodeData): string {
   const defaultDisplay = getDefaultDisplayType(node.type || '');
+  const originalDisplay = node.display;
   
-  // For semantic HTML elements, prefer their default display over captured CSS
-  // This handles cases where CSS resets change button display to block
-  if (node.type === 'BUTTON' && node.display === 'block') {
-    return defaultDisplay; // Use 'inline-block' for buttons
+  // If display is already set, preserve it unless we have a specific override
+  if (node.display) {
+    // For semantic HTML elements, prefer their default display over captured CSS
+    // This handles cases where CSS resets change button display to block
+    if (node.type === 'BUTTON' && node.display === 'block') {
+      console.log('🔍 DISPLAY DEBUG: Button display override:', node.nodeId || 'unknown', 'from', node.display, 'to', defaultDisplay);
+      return defaultDisplay; // Use 'inline-block' for buttons
+    }
+    
+    // Preserve existing display value for all other cases
+    console.log('🔍 DISPLAY DEBUG: Preserving display for node:', node.nodeId || 'unknown', 'display:', node.display, 'figmaGridAutoFit:', node.figmaGridAutoFit);
+    return node.display;
   }
   
-  return node.display || defaultDisplay;
+  // Only use default if no display is set
+  console.log('🔍 DISPLAY DEBUG: Using default display for node:', node.nodeId || 'unknown', 'type:', node.type, 'defaultDisplay:', defaultDisplay);
+  return defaultDisplay;
 }
 
 // === HELPER FUNCTIONS ===

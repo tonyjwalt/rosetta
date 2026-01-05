@@ -24,7 +24,9 @@ describe('preprocessData', () => {
     };
 
     const result = preprocessData(input);
-    expect(result.name).toBe('Column Container');
+    // Flex containers get neutral wrapper - check the child node
+    expect(result.children).toHaveLength(1);
+    expect(result.children![0].name).toBe('Column Container');
   });
 
   test('parses font fallback chain during preprocessing', () => {
@@ -90,8 +92,10 @@ describe('preprocessData', () => {
     };
 
     const result = preprocessData(input);
-    expect(result.display).toBe('flex');
-    expect(result.float).toBeUndefined();
+    // Flex containers get neutral wrapper - check the child node
+    expect(result.children).toHaveLength(1);
+    expect(result.children![0].display).toBe('flex');
+    expect(result.children![0].float).toBeUndefined();
   });
 
   test('preserves inline-block display', () => {
@@ -414,13 +418,15 @@ describe('preprocessData', () => {
     };
 
     const result = preprocessData(input);
-    expect(result.opacity).toBe(0.5);
-    expect(result.borderWidth).toBe(2);
-    expect(result.letterSpacing).toBe(1.5);
-    expect(result.textDecoration).toBe('underline');
-    expect(result.zIndex).toBe(10);
-    expect(result.position).toBe('relative');
-    expect(result.top).toBe(5);
+    // Relative position with offset gets neutral wrapper - check the child node
+    expect(result.children).toHaveLength(1);
+    expect(result.children![0].opacity).toBe(0.5);
+    expect(result.children![0].borderWidth).toBe(2);
+    expect(result.children![0].letterSpacing).toBe(1.5);
+    expect(result.children![0].textDecoration).toBe('underline');
+    expect(result.children![0].zIndex).toBe(10);
+    expect(result.children![0].position).toBe('relative');
+    expect(result.children![0].top).toBe(5);
   });
 
   test('generates names for different node types', () => {
@@ -482,10 +488,12 @@ describe('preprocessData', () => {
     };
 
     const result = preprocessData(input);
-    expect(result.name).toBe('Row Container');
-    expect(result.children![0].position).toBe('static');
-    expect(result.children![0].children![0].name).toBe('Nested text');
-    expect(result.children![0].children![0].clipsContent).toBe(true);
+    // Flex containers get neutral wrapper - check the child node
+    expect(result.children).toHaveLength(1);
+    expect(result.children![0].name).toBe('Row Container');
+    expect(result.children![0].children![0].position).toBe('static');
+    expect(result.children![0].children![0].children![0].name).toBe('Nested text');
+    expect(result.children![0].children![0].children![0].clipsContent).toBe(true);
   });
 
   test('handles nodes without children in collapseMargins', () => {
@@ -639,9 +647,15 @@ describe('preprocessData', () => {
       height: 50
     };
 
-    expect(preprocessData(gridContainerInput).name).toBe('Grid Container');
-    expect(preprocessData(gridItemInput).name).toBe('Grid Item');
-    expect(preprocessData(gridItemInput).isGridItem).toBe(true);
+    // Grid containers get neutral wrapper - check the child node
+    const gridResult = preprocessData(gridContainerInput);
+    expect(gridResult.children).toHaveLength(1);
+    expect(gridResult.children![0].name).toBe('Grid Container');
+    
+    // Grid items don't trigger neutral wrapper
+    const itemResult = preprocessData(gridItemInput);
+    expect(itemResult.name).toBe('Grid Item');
+    expect(itemResult.isGridItem).toBe(true);
   });
   test('handles parent-child bottom margin collapse', () => {
     const input: NodeData = {

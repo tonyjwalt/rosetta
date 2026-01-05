@@ -14,13 +14,16 @@ describe('CSS Grid Support', () => {
     
     const result = preprocessData(input);
     
-    expect(result.figmaLayoutMode).toBe('GRID');
-    expect(result.figmaPrimaryAxisSizingMode).toBe('AUTO');
-    expect(result.figmaCounterAxisSizingMode).toBe('AUTO');
-    expect(result.figmaGridColumnGap).toBe(20);
-    expect(result.figmaGridRowGap).toBe(20);
-    expect(result.figmaGridMinWidth).toBe(300);
-    expect(result.figmaGridLayoutGrow).toBe(1);
+    // Grid display creates neutral wrapper, check child node for grid properties
+    const gridNode = result.children?.[0];
+    expect(gridNode).toBeDefined();
+    expect(gridNode!.figmaLayoutMode).toBe('GRID');
+    expect(gridNode!.figmaPrimaryAxisSizingMode).toBe('AUTO');
+    expect(gridNode!.figmaCounterAxisSizingMode).toBe('AUTO');
+    expect(gridNode!.figmaGridColumnGap).toBe(20);
+    expect(gridNode!.figmaGridRowGap).toBe(20);
+    expect(gridNode!.figmaGridMinWidth).toBe(300);
+    expect(gridNode!.figmaGridLayoutGrow).toBe(1);
   });
   
   test('processes grid gap properties', () => {
@@ -36,9 +39,12 @@ describe('CSS Grid Support', () => {
     
     const result = preprocessData(input);
     
-    expect(result.figmaLayoutMode).toBe('GRID');
-    expect(result.figmaGridColumnGap).toBe(10); // gridColumnGap takes precedence
-    expect(result.figmaGridRowGap).toBe(15);
+    // Grid display creates neutral wrapper, check child node for grid properties
+    const gridNode = result.children?.[0];
+    expect(gridNode).toBeDefined();
+    expect(gridNode!.figmaLayoutMode).toBe('GRID');
+    expect(gridNode!.figmaGridColumnGap).toBe(10); // gridColumnGap takes precedence
+    expect(gridNode!.figmaGridRowGap).toBe(15);
   });
   
   test('handles grid without minmax', () => {
@@ -52,7 +58,10 @@ describe('CSS Grid Support', () => {
     
     const result = preprocessData(input);
     
-    expect(result.figmaLayoutMode).toBe('GRID');
-    expect(result.figmaGridMinWidth).toBeUndefined();
+    // Grid display creates neutral wrapper, check child node for grid properties
+    const gridNode = result.children?.[0];
+    expect(gridNode).toBeDefined();
+    expect(gridNode!.figmaLayoutMode).toBe('GRID');
+    expect(gridNode!.figmaGridMinWidth).toBeUndefined();
   });
 });

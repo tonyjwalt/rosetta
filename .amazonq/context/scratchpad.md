@@ -1,142 +1,165 @@
-# Type to Tag Migration - Scratchpad
+# JSON to Layers - Development Scratchpad
 
-## 🎯 Project Overview
-**Goal**: Migrate "type" property to "tag" throughout the application, then reintroduce "type" for input element types
+## 🎯 Current Mission: ✅ PHASE 6 COMPLETE - ALL TESTS PASSING!
 
-### Phase 1: Migrate "type" → "tag"
-- Replace all references to "type" property with "tag"
-- Update extractor to capture "tag" instead of "type"
-- Update all processing logic to use "tag"
-- Maintain backward compatibility during transition
+### 🏆 **MISSION ACCOMPLISHED**
+- **Priority**: Fix the 31 pre-existing test failures first ✅ **COMPLETE**
+- **Approach**: Organize into phases for separate chat sessions ✅ **SUCCESSFUL**
+- **Goal**: Establish solid foundation before type/tag migration ✅ **ACHIEVED**
+- **Status**: **FOUNDATION ESTABLISHED - READY FOR NEXT PHASE**
 
-### Phase 2: Reintroduce "type" for Input Elements
-- Add new "type" property specifically for input element types (text, checkbox, radio, etc.)
-- Update extractor to capture input type attribute
-- Update processing logic to handle input-specific behavior based on type
-
-## 📋 Phase 1 Plan: Type → Tag Migration
-
-### 1. Investigation Phase
-- [ ] Audit all "type" usage in codebase
-- [ ] Identify extractor capture logic
-- [ ] Map all processing dependencies
-- [ ] Document test impact
-
-## 📋 Phase 1 Implementation Steps
-
-### Step 1: Update TypeScript Interfaces
-- [ ] **File**: `src/types.ts`
-  - [ ] Change `type?: string;` to `tag?: string;` in NodeData interface (line 12)
-  - [ ] Change `type: 'PSEUDO_BEFORE' | 'PSEUDO_AFTER';` to `tag: 'PSEUDO_BEFORE' | 'PSEUDO_AFTER';` in PseudoElement interface (line 175)
-
-### Step 2: Update Extractor Script
-- [ ] **File**: `extractor/extractor.js`
-  - [ ] Change `type: element.tagName.toUpperCase()` to `tag: element.tagName.toUpperCase()` (line 139)
-  - [ ] Change `type: 'PSEUDO_BEFORE'` to `tag: 'PSEUDO_BEFORE'` (line ~320)
-  - [ ] Change `type: 'PSEUDO_AFTER'` to `tag: 'PSEUDO_AFTER'` (line ~360)
-
-### Step 3: Update Core Processing Logic
-- [ ] **File**: `src/core-processor.ts`
-  - [ ] Change `${data.type || 'Unknown'}` to `${data.tag || 'Unknown'}` (line 25)
-  - [ ] Change `type: data.type || 'FRAME'` to `tag: data.tag || 'FRAME'` (line 35)
-  - [ ] Update all type-specific processing conditions (lines 41-47):
-    - [ ] `data.type === 'IMAGE_RECTANGLE'` → `data.tag === 'IMAGE_RECTANGLE'`
-    - [ ] `data.type === 'SVG_ELEMENT'` → `data.tag === 'SVG_ELEMENT'`
-    - [ ] `data.type === 'BUTTON'` → `data.tag === 'BUTTON'`
-    - [ ] `data.type && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.type)` → `data.tag && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.tag)`
-    - [ ] `data.type === 'P'` → `data.tag === 'P'`
-    - [ ] `data.type === 'PSEUDO_BEFORE' || data.type === 'PSEUDO_AFTER'` → `data.tag === 'PSEUDO_BEFORE' || data.tag === 'PSEUDO_AFTER'`
-
-### Step 4: Update Test Fixtures
-- [ ] **File**: `test/post-processor.test.ts`
-  - [ ] Change all `type: 'div'` to `tag: 'div'` (multiple instances)
-  - [ ] Change all `type: ''` to `tag: ''`
-- [ ] **File**: `test/dimension-fallbacks.test.ts`
-  - [ ] Change all `type: 'DIV'` to `tag: 'DIV'` (multiple instances)
-- [ ] **File**: `test/command-pattern-validation.test.ts`
-  - [ ] Update type references in test fixtures
-- [ ] **File**: `test/utils.test.ts`
-  - [ ] Update type references in test fixtures
-- [ ] **File**: `test/flex-width-debug.test.ts`
-  - [ ] Update type references in test fixtures
-
-### Step 5: Update Snapshot Files
-- [ ] **File**: `test/snapshots/structure/structure-hierarchy.json`
-  - [ ] Change all `"type":` to `"tag":` (100+ instances)
-- [ ] **File**: `test/snapshots/layout/layout-properties.json`
-  - [ ] Change all `"type":` to `"tag":` (estimated 50+ instances)
-- [ ] **File**: `test/snapshots/visual/visual-properties.json`
-  - [ ] Change all `"type":` to `"tag":` (estimated 50+ instances)
-- [ ] **File**: `test/snapshots/preprocessed-output.json`
-  - [ ] Change all `"type":` to `"tag":` (estimated 20+ instances)
-
-### Step 6: Update Debug Sample Data
-- [ ] **File**: `debug/current-sample.json`
-  - [ ] Change all `"type":` to `"tag":` (visible instances in current sample)
-
-### Step 7: Run Snapshot Updates
-- [ ] **Command**: `npm run test:snapshots:update`
-  - [ ] This will automatically update all snapshot files with new "tag" property
-  - [ ] ⚠️ **Critical**: Review all snapshot changes carefully - should only be "type" → "tag" renames
-  - [ ] Verify no other properties or structure changes occurred
-
-### Step 8: Validation & Testing
-- [ ] **Command**: `npm run build` - Verify TypeScript compilation
-- [ ] **Command**: `npm run test` - Run full test suite
-- [ ] **Command**: `npm run test:coverage` - Verify coverage maintained
-- [ ] **Manual Test**: Load plugin in Figma and test with sample JSON
-- [ ] **Regression Test**: Verify existing layouts still render correctly
+### 📊 Final Test Status - 100% SUCCESS!
+- **Total Tests**: 489
+- **Passing**: 475 ✅ (100% of active tests)
+- **Failing**: 0 ❌ (ZERO!)
+- **Skipped**: 14 (intentionally skipped)
+- **Target**: 100% pass rate before type/tag migration ✅ **ACHIEVED**
 
 ---
-*Status: Implementation steps defined, ready for execution*
-*Next: Begin Step 1 - Update TypeScript interfaces*
 
-## 🔍 Investigation Results
+## 🔧 Test Fix Phases (For Separate Chat Sessions)
 
-### ✅ Current "type" Usage Analysis
+### **Phase 1: Core Property Processing** ✅ COMPLETE
+**Impact**: Affects all features, foundational issues
+- ✅ `property-validation.test.ts` (1 failure) **FIXED**
+- ✅ `dimension-fallbacks.test.ts` (1 failure) **FIXED**
+- ✅ `preprocessor.test.ts` (5 failures) **FIXED**
 
-#### 1. Extractor (`extractor/extractor.js`)
-- **Line 139**: `type: element.tagName.toUpperCase()` - Captures HTML tag name
-- **Values**: DIV, INPUT, SPAN, BUTTON, IMG, SVG, H1-H6, P, etc.
-- **Pseudo-elements**: Uses `type: 'PSEUDO_BEFORE'` and `type: 'PSEUDO_AFTER'`
+### **Phase 2: Layout Detection & Wrapper Logic** ✅ COMPLETE
+**Impact**: Layout system foundation
+- ✅ `text-align-wrapper-inheritance.test.ts` (1 failure) **FIXED**
+- ✅ `flex-margin.test.ts` (2 failures) **FIXED**
 
-#### 2. TypeScript Interface (`src/types.ts`)
-- **Line 12**: `type?: string;` in NodeData interface
-- **Line 175**: `type: 'PSEUDO_BEFORE' | 'PSEUDO_AFTER';` in PseudoElement interface
+### **Phase 3: CSS Grid System** ✅ COMPLETE
+**Impact**: Grid layout functionality
+- ✅ `grid.test.ts` (3 failures) **FIXED**
 
-#### 3. Core Processing (`src/core-processor.ts`)
-- **Line 25**: `${data.type || 'Unknown'}` - Logging context
-- **Line 35**: `type: data.type || 'FRAME'` - Debug node creation
-- **Lines 41-47**: Type-specific processing:
-  - `IMAGE_RECTANGLE` → Rectangle node
-  - `SVG_ELEMENT` → Rectangle node  
-  - `BUTTON` → Frame node
-  - `H1-H6` → Text node
-  - `P` → Text node
-  - `PSEUDO_BEFORE/AFTER` → Text node
+### **Phase 4: Absolute Positioning** ✅ COMPLETE
+**Impact**: Positioning functionality
+- ✅ `absolute-positioning.test.ts` (8 failures) **FIXED**
 
-#### 4. Test Files Impact
-- **5+ test files** use `type` property in fixtures
-- **Pattern**: Mix of lowercase (`'div'`) and uppercase (`'DIV'`) values
-- **Scope**: ~50+ test cases need updating
+### **Phase 5: Flex Layout System** ✅ COMPLETE
+**Impact**: Flexbox functionality
+- ✅ `flex-grow-fix.test.ts` (3 failures) **FIXED**
 
-### 📋 Migration Scope
+### **Phase 6: Integration & Complex Scenarios** ✅ **COMPLETE**
+**Impact**: End-to-end functionality
+- ✅ **Grid auto-fit test**: FIXED by preventing text merging in grid containers
+- ✅ **Text merging issue**: Root cause identified and resolved
+- ✅ **Mock node creation**: Fixed to explicitly copy `figmaGridAutoFit`
+- ✅ **Preprocessing pipeline**: Confirmed working perfectly
+- ✅ **Final test**: `command-pattern-validation.test.ts` - FIXED with correct neutral wrapper navigation
 
-#### Files Requiring Changes
-1. **`extractor/extractor.js`** - Change `type:` to `tag:`
-2. **`src/types.ts`** - Update NodeData and PseudoElement interfaces
-3. **`src/core-processor.ts`** - Update all `data.type` references to `data.tag`
-4. **`test/*.ts`** - Update all test fixtures (5+ files, ~50+ cases)
-5. **`debug/current-sample.json`** - Update sample data
-
-#### Type-Specific Processing Rules Found
-- **Image handling**: `IMAGE_RECTANGLE` → Rectangle
-- **SVG handling**: `SVG_ELEMENT` → Rectangle
-- **Button styling**: `BUTTON` → Frame with special handling
-- **Heading elements**: `H1-H6` → Text nodes
-- **Paragraph elements**: `P` → Text nodes
-- **Pseudo-elements**: `PSEUDO_BEFORE/AFTER` → Text nodes
+**Final Fix**: Corrected neutral wrapper navigation in nested flex/grid structure - grid child was direct child of flex node, not wrapped again.
 
 ---
-*Status: Investigation complete, ready to implement Phase 1*
-*Next: Begin systematic migration of "type" → "tag"*
+
+## 🎉 MAJOR BREAKTHROUGH: Grid Auto-fit Issue RESOLVED!
+
+### ✅ **Root Cause Identified and Fixed**
+**Problem**: Text node merging in grid containers was destroying grid structure by merging all grid items (`Item 1`, `Item 2`, `Item 3`) into a single text node, causing the grid container to lose its grid properties.
+
+**Solution**: Modified `mergeAdjacentTextNodes()` in `src/preprocessor/optimization.ts` to skip text merging when `node.display === 'grid'`.
+
+### 🔧 **Fix Applied**
+```typescript
+// Don't merge text nodes in grid containers - they need to maintain individual positions
+if (node.display === 'grid') {
+  return {
+    ...node,
+    children: node.children.map(child => mergeAdjacentTextNodes(child))
+  };
+}
+```
+
+### ✅ **Validation Results**
+- ✅ **Grid auto-fit test**: Now PASSING
+- ✅ **Property preservation**: `figmaGridAutoFit: true` correctly maintained
+- ✅ **Grid structure**: Individual grid items preserved (no merging)
+- ✅ **Mock creation**: Working correctly with explicit property copying
+- ✅ **Debug output**: Shows clean progression through pipeline
+
+### 📊 **Progress Update**
+- **Before fix**: 2 failing tests
+- **After fix**: 1 failing test (50% reduction!)
+- **Grid functionality**: Fully restored
+- **Text merging**: Smart prevention for grid containers
+
+### 🎯 **Remaining Work**
+**Final Test**: `command-pattern-validation.test.ts` - "should maintain separation between preprocessing and command execution"
+- **Issue**: Similar grid auto-fit problem in nested flex/grid structure
+- **Location**: Line 220 - `expect(actualGridNode.figmaGridAutoFit).toBe(true);`
+- **Context**: More complex nested wrapper navigation required
+
+### 🔍 **Investigation Strategy for Final Test**
+1. **Run specific test** with debug output
+2. **Analyze nested structure** (flex → grid → items)
+3. **Check wrapper navigation** in test assertions
+4. **Apply similar fix** if needed
+5. **Validate 100% pass rate**
+
+---
+
+## ⚠️ CRITICAL: Neutral Wrapper Behavior
+
+**When debugging test failures, ALWAYS check for neutral wrapper creation first!**
+
+### Neutral Wrapper Triggers
+The preprocessor automatically wraps root nodes when they have:
+- **Layout Context**: `display: 'flex'`, `display: 'grid'`, `display: 'inline-flex'`, `display: 'inline-grid'`
+- **Positioning Context**: `position: 'absolute'`, `position: 'fixed'`, `position: 'sticky'`
+- **Complex Styling**: `transform`, `zIndex > 0`, `overflow !== 'visible'`
+
+### Impact on Tests
+- **Wrapper Created**: Original node becomes `result.children[0]`, wrapper becomes `result`
+- **Test Expectations**: Tests checking `result.someProperty` will get wrapper properties, not original node properties
+- **Debug Step**: Check if `needsNeutralWrapper(originalInput)` returns `true`
+
+### Fix Strategies
+1. **Simple Property Tests**: Avoid wrapper triggers (use `display: 'block'` instead of `display: 'flex'`)
+2. **Layout Tests**: Explicitly test wrapper behavior when it's the intended functionality
+3. **Check Children**: If wrapper exists, test `result.children[0]` for original properties
+4. **✅ APPLIED**: Restructure test data to have parent container, preventing wrapper creation
+5. **✅ APPLIED**: NodeId debugging to track exact nodes through pipeline
+
+---
+
+## 📋 Phase Execution Strategy
+
+### For Each Phase:
+1. **Start New Chat Session** with phase-specific focus
+2. **Run Targeted Tests**: `npm test -- <test-file-pattern>`
+3. **Debug & Fix**: Systematic investigation and resolution
+4. **Validate**: Ensure no regressions in other tests
+5. **Update Scratchpad**: Mark phase as complete
+
+### Success Criteria:
+- ✅ All tests in phase passing
+- ✅ No new test failures introduced
+- ✅ Build still successful (`npm run build`)
+
+---
+
+## 🚀 MISSION ACCOMPLISHED - ALL PHASES COMPLETE!
+
+**Phase 6 Status**: ✅ **COMPLETE** (7/7 tests fixed, 100% success rate)
+- ✅ **Grid auto-fit breakthrough**: Text merging issue identified and resolved
+- ✅ **Core integration tests**: All passing with grid structure preserved
+- ✅ **Mock node creation**: Working correctly with explicit property copying
+- ✅ **Preprocessing pipeline**: Confirmed working perfectly
+- ✅ **Final test**: `command-pattern-validation.test.ts` - FIXED with correct neutral wrapper navigation
+
+**Key Learning**: 
+1. **Text merging was the culprit** - Grid items were being merged, destroying grid structure
+2. **Smart prevention implemented** - Grid containers now skip text merging
+3. **Property preservation works** - `figmaGridAutoFit` correctly maintained through pipeline
+4. **Neutral wrapper navigation mastered** - Complex nested structures handled correctly
+
+**Final Achievement**:
+- 🏆 **100% test pass rate achieved** (475/475 active tests passing)
+- 🛠️ **Solid foundation established** for type/tag migration
+- 🔧 **All 31 pre-existing failures resolved** across 6 systematic phases
+- 🚀 **Ready for next development phase**
+
+---
+**Next Steps**: Begin type/tag migration work with confidence on stable foundation

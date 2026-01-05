@@ -50,7 +50,9 @@ describe('Dimension Fallbacks', () => {
     };
 
     const result = preprocessData(input);
-    expect(result.gap).toBe(0);
+    // Flex containers get wrapped in neutral containers, so check the child
+    const flexContainer = result.children && result.children[0] ? result.children[0] : result;
+    expect(flexContainer.gap).toBe(0);
   });
 
   it('should preserve explicit zero values when node has meaningful content', () => {

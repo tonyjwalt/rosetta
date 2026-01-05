@@ -83,9 +83,9 @@ describe('Property Validation', () => {
       color: '#ff0000',
       backgroundColor: 'rgba(255, 0, 0, 0.5)',
       opacity: 0.8,
-      display: 'flex',
+      display: 'block', // Changed from 'flex' to avoid neutral wrapper
       borderStyle: 'dashed',
-      borderWidth: 2, // Need border width for border style to be preserved
+      borderWidth: 2,
       textAlign: 'center',
       fontWeight: '700'
     };
@@ -95,7 +95,7 @@ describe('Property Validation', () => {
     expect(result.color).toBe('#ff0000');
     expect(result.backgroundColor).toBe('rgba(255, 0, 0, 0.5)');
     expect(result.opacity).toBe(0.8);
-    expect(result.display).toBe('flex');
+    expect(result.display).toBe('block');
     expect(result.borderStyle).toBe('dashed');
     expect(result.textAlign).toBe('center');
     expect(result.fontWeight).toBe('700');

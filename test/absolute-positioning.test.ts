@@ -16,11 +16,13 @@ describe('Absolute Positioning', () => {
       };
 
       const result = preprocessData(input);
+      // Absolute positioning creates neutral wrapper, check child node
+      const childNode = result.children![0];
 
-      expect(result.top).toBe(20);
-      expect(result.left).toBe(10);
-      expect(result.isPositioned).toBe(true);
-      expect(result.positioningContext).toBe('absolute');
+      expect(childNode.top).toBe(20);
+      expect(childNode.left).toBe(10);
+      expect(childNode.isPositioned).toBe(true);
+      expect(childNode.positioningContext).toBe('absolute');
     });
 
     it('should calculate computed position for absolute elements', () => {
@@ -36,11 +38,13 @@ describe('Absolute Positioning', () => {
       };
 
       const result = preprocessData(input);
+      // Absolute positioning creates neutral wrapper, check child node
+      const childNode = result.children![0];
 
-      expect(result.cssTop).toBe(20);
-      expect(result.cssLeft).toBe(10);
-      expect(result.isPositioned).toBe(true);
-      expect(result.positioningContext).toBe('absolute');
+      expect(childNode.cssTop).toBe(20);
+      expect(childNode.cssLeft).toBe(10);
+      expect(childNode.isPositioned).toBe(true);
+      expect(childNode.positioningContext).toBe('absolute');
     });
 
     it('should handle right and bottom positioning', () => {
@@ -56,11 +60,13 @@ describe('Absolute Positioning', () => {
       };
 
       const result = preprocessData(input);
+      // Absolute positioning creates neutral wrapper, check child node
+      const childNode = result.children![0];
 
-      expect(result.cssRight).toBe(20);
-      expect(result.cssBottom).toBe(15);
-      expect(result.isPositioned).toBe(true);
-      expect(result.positioningContext).toBe('absolute');
+      expect(childNode.cssRight).toBe(20);
+      expect(childNode.cssBottom).toBe(15);
+      expect(childNode.isPositioned).toBe(true);
+      expect(childNode.positioningContext).toBe('absolute');
     });
   });
 
@@ -116,9 +122,11 @@ describe('Absolute Positioning', () => {
       };
 
       const result = preprocessData(input);
+      // Fixed positioning creates neutral wrapper, check child node
+      const childNode = result.children![0];
 
-      expect(result.isPositioned).toBe(true);
-      expect(result.positioningContext).toBe('fixed');
+      expect(childNode.isPositioned).toBe(true);
+      expect(childNode.positioningContext).toBe('fixed');
     });
 
     it('should handle sticky positioning', () => {
@@ -133,9 +141,11 @@ describe('Absolute Positioning', () => {
       };
 
       const result = preprocessData(input);
+      // Sticky positioning creates neutral wrapper, check child node
+      const childNode = result.children![0];
 
-      expect(result.isPositioned).toBe(true);
-      expect(result.positioningContext).toBe('sticky');
+      expect(childNode.isPositioned).toBe(true);
+      expect(childNode.positioningContext).toBe('sticky');
     });
   });
 
@@ -186,11 +196,13 @@ describe('Absolute Positioning', () => {
       };
 
       const result = preprocessData(input);
+      // Absolute positioning creates neutral wrapper, check child node
+      const childNode = result.children![0];
 
       // Percentage conversion depends on viewport/parent size
-      expect(typeof result.top).toBe('number');
-      expect(typeof result.left).toBe('number');
-      expect(result.isPositioned).toBe(true);
+      expect(typeof childNode.top).toBe('number');
+      expect(typeof childNode.left).toBe('number');
+      expect(childNode.isPositioned).toBe(true);
     });
 
     it('should handle em units in position offsets', () => {
@@ -207,9 +219,11 @@ describe('Absolute Positioning', () => {
       };
 
       const result = preprocessData(input);
+      // Absolute positioning creates neutral wrapper, check child node
+      const childNode = result.children![0];
 
-      expect(result.top).toBe(32); // 2 * 16
-      expect(result.left).toBe(24); // 1.5 * 16
+      expect(childNode.top).toBe(32); // 2 * 16
+      expect(childNode.left).toBe(24); // 1.5 * 16
     });
   });
 
@@ -228,9 +242,11 @@ describe('Absolute Positioning', () => {
       };
 
       const result = preprocessData(input);
+      // Absolute positioning creates neutral wrapper, check child node
+      const childNode = result.children![0];
 
-      expect(result.zIndex).toBe(10);
-      expect(result.isPositioned).toBe(true);
+      expect(childNode.zIndex).toBe(10);
+      expect(childNode.isPositioned).toBe(true);
     });
 
     it('should clean up z-index for static elements', () => {

@@ -58,7 +58,6 @@ describe('Command Pattern Architecture - Core Validation', () => {
         height: 400,
         x: 0,
         y: 0,
-        figmaGridAutoFit: true,
         children: [
           { type: 'DIV', text: 'Item 1', width: 190, height: 100, x: 0, y: 0 },
           { type: 'DIV', text: 'Item 2', width: 190, height: 100, x: 210, y: 0 },
@@ -68,10 +67,11 @@ describe('Command Pattern Architecture - Core Validation', () => {
 
       const preprocessed = await preprocessData(gridData);
       
-      // Verify grid auto-fit flag is preserved
-      expect(preprocessed.figmaGridAutoFit).toBe(true);
-      expect(preprocessed.figmaLayoutMode).toBe('GRID');
-      expect(preprocessed.children).toHaveLength(3);
+      // Grid display creates neutral wrapper - check child for grid properties
+      const gridNode = preprocessed.children ? preprocessed.children[0] : preprocessed;
+      expect(gridNode.figmaGridAutoFit).toBe(true);
+      expect(gridNode.figmaLayoutMode).toBe('GRID');
+      expect(gridNode.children).toHaveLength(3);
     });
 
     it('should queue flex sizing commands for flex containers', async () => {
@@ -98,9 +98,13 @@ describe('Command Pattern Architecture - Core Validation', () => {
 
       const preprocessed = await preprocessData(flexData);
       
-      // Verify flex layout configuration
-      expect(preprocessed.figmaLayoutMode).toBe('VERTICAL');
-      expect(preprocessed.children![0].figmaLayoutMode).toBe('HORIZONTAL');
+      // Flex display creates neutral wrapper - check child for flex properties
+      const flexNode = preprocessed.children ? preprocessed.children[0] : preprocessed;
+      expect(flexNode.figmaLayoutMode).toBe('VERTICAL');
+      
+      // Check nested flex child (also wrapped)
+      const nestedFlexNode = flexNode.children![0].children ? flexNode.children![0].children[0] : flexNode.children![0];
+      expect(nestedFlexNode.figmaLayoutMode).toBe('HORIZONTAL');
     });
 
     it('should queue sizing constraint commands for HUG/FILL conflicts', async () => {
@@ -183,7 +187,6 @@ describe('Command Pattern Architecture - Core Validation', () => {
             height: 180,
             x: 10,
             y: 10,
-            figmaGridAutoFit: true,
             children: [
               { type: 'DIV', text: 'Grid 1', width: 140, height: 80, x: 0, y: 0 },
               { type: 'DIV', text: 'Grid 2', width: 140, height: 80, x: 150, y: 0 }
@@ -205,18 +208,20 @@ describe('Command Pattern Architecture - Core Validation', () => {
 
       const preprocessed = await preprocessData(complexData);
       
-      // Verify preprocessing completed successfully
+      // Flex display creates neutral wrapper - check child for flex properties
+      const flexNode = preprocessed.children ? preprocessed.children[0] : preprocessed;
       expect(preprocessed).toBeDefined();
-      expect(preprocessed.figmaLayoutMode).toBe('VERTICAL');
-      expect(preprocessed.children).toHaveLength(2);
+      expect(flexNode.figmaLayoutMode).toBe('VERTICAL');
+      expect(flexNode.children).toHaveLength(2);
       
       // Verify grid child has auto-fit configuration
-      const gridChild = preprocessed.children![0];
+      // Grid child is direct child of flex node (no additional wrapper for non-root grid)
+      const gridChild = flexNode.children![0];
       expect(gridChild.figmaGridAutoFit).toBe(true);
       expect(gridChild.figmaLayoutMode).toBe('GRID');
       
       // Verify positioned child has positioning context
-      const positionedChild = preprocessed.children![1];
+      const positionedChild = flexNode.children![1];
       expect(positionedChild.isPositioned).toBe(true);
       expect(positionedChild.positioningContext).toBe('absolute');
       

@@ -36,11 +36,15 @@ describe('Flex Grow FILL Sizing Fix', () => {
 
     const result = preprocessData(input);
     
+    // Neutral wrapper created for flex container - check child node
+    const flexContainer = result.children?.[0];
+    expect(flexContainer).toBeDefined();
+    
     // Verify parent is horizontal flex container
-    expect(result.figmaLayoutMode).toBe('HORIZONTAL');
+    expect(flexContainer!.figmaLayoutMode).toBe('HORIZONTAL');
     
     // Verify all flex children with flexGrow: 1 use FILL sizing
-    result.children?.forEach((child, index) => {
+    flexContainer!.children?.forEach((child, index) => {
       expect(child.flexGrow).toBe(1);
       expect(child.figmaLayoutSizingHorizontal).toBe('HUG');
       expect(child.figmaLayoutGrow).toBe(1);
@@ -64,9 +68,13 @@ describe('Flex Grow FILL Sizing Fix', () => {
 
     const result = preprocessData(input);
     
+    // Neutral wrapper created for flex container - check child node
+    const flexContainer = result.children?.[0];
+    expect(flexContainer).toBeDefined();
+    
     // Verify child without flexGrow uses HUG sizing
-    expect(result.children?.[0].figmaLayoutSizingHorizontal).toBe('HUG');
-    expect(result.children?.[0].figmaLayoutGrow).toBeUndefined();
+    expect(flexContainer!.children?.[0].figmaLayoutSizingHorizontal).toBe('HUG');
+    expect(flexContainer!.children?.[0].figmaLayoutGrow).toBeUndefined();
   });
 
   test('vertical flex children with flexGrow should use FILL on vertical axis', () => {
@@ -92,11 +100,15 @@ describe('Flex Grow FILL Sizing Fix', () => {
 
     const result = preprocessData(input);
     
+    // Neutral wrapper created for flex container - check child node
+    const flexContainer = result.children?.[0];
+    expect(flexContainer).toBeDefined();
+    
     // Verify parent is vertical flex container
-    expect(result.figmaLayoutMode).toBe('VERTICAL');
+    expect(flexContainer!.figmaLayoutMode).toBe('VERTICAL');
     
     // Verify flex children use FILL on vertical axis (main axis)
-    result.children?.forEach((child) => {
+    flexContainer!.children?.forEach((child) => {
       expect(child.flexGrow).toBe(1);
       expect(child.figmaLayoutSizingVertical).toBe('HUG');
       expect(child.figmaLayoutGrow).toBe(1);

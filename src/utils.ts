@@ -728,10 +728,20 @@ export function hasComplexStyling(node: NodeData): boolean {
  * Creates a neutral wrapper container for the original data
  */
 export function createNeutralWrapper(originalData: NodeData): NodeData {
+  console.log('🔧 WRAPPER DEBUG: Creating neutral wrapper for node:', originalData.nodeId || 'unknown', 'display:', originalData.display, 'figmaGridAutoFit:', originalData.figmaGridAutoFit);
+  
   // Use relative positioning if child has absolute positioning
   const wrapperPosition = hasPositioningContext(originalData) ? 'relative' : 'static';
   
-  return {
+  const childData = {
+    ...originalData,
+    x: 0, // Child positioned at (0,0) relative to wrapper
+    y: 0
+  };
+  
+  console.log('🔧 WRAPPER DEBUG: Child data preserved - display:', childData.display, 'figmaGridAutoFit:', childData.figmaGridAutoFit);
+  
+  const wrapper = {
     nodeId: 'neutral-root-container',
     type: 'DIV',
     display: 'block',
@@ -750,12 +760,12 @@ export function createNeutralWrapper(originalData: NodeData): NodeData {
     // Preserve overflow behavior in wrapper if needed
     overflow: originalData.overflow,
     clipsContent: originalData.overflow === 'hidden',
-    children: [{
-      ...originalData,
-      x: 0, // Child positioned at (0,0) relative to wrapper
-      y: 0
-    }]
+    children: [childData]
   };
+  
+  console.log('🔧 WRAPPER DEBUG: Wrapper created with child - wrapper display:', wrapper.display, 'child display:', wrapper.children[0].display, 'child figmaGridAutoFit:', wrapper.children[0].figmaGridAutoFit);
+  
+  return wrapper;
 }
 
 

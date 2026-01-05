@@ -55,12 +55,14 @@ describe('Flex Margin Integration Tests', () => {
       // - Original flex container should maintain its flex properties
       // - Flex items should still have flexGrow
       
-      expect(result.type).toBe('SECTION_WRAPPER'); // Should be wrapped
-      expect(result.display).toBe('block'); // Wrapper is block
-      expect(result.padding?.bottom).toBe(48); // Margin converted to padding
-      expect(result.children).toHaveLength(1); // One child (the flex container)
+      // Flex display triggers neutral wrapper, so check the margin wrapper inside
+      const marginWrapper = result.children?.[0];
+      expect(marginWrapper?.type).toBe('SECTION_WRAPPER'); // Should be wrapped
+      expect(marginWrapper?.display).toBe('block'); // Wrapper is block
+      expect(marginWrapper?.padding?.bottom).toBe(48); // Margin converted to padding
+      expect(marginWrapper?.children).toHaveLength(1); // One child (the flex container)
       
-      const flexContainer = result.children?.[0];
+      const flexContainer = marginWrapper?.children?.[0];
       expect(flexContainer?.display).toBe('flex'); // Original flex container
       expect(flexContainer?.children).toHaveLength(2);
       expect(flexContainer?.children?.[0]?.flexGrow).toBe(1);
@@ -92,11 +94,12 @@ describe('Flex Margin Integration Tests', () => {
       };
 
       const autoResult = preprocessData(autoInput);
-      const autoWrapper = autoResult;
-      const autoFlex = autoWrapper.children?.[0];
+      // Flex display triggers neutral wrapper, so check the margin wrapper inside
+      const autoWrapper = autoResult.children?.[0];
+      const autoFlex = autoWrapper?.children?.[0];
       
-      expect(autoWrapper.widthCSS).toBe('auto'); // Wrapper inherits auto
-      expect(autoWrapper.heightCSS).toBe('auto');
+      expect(autoWrapper?.widthCSS).toBe('auto'); // Wrapper inherits auto
+      expect(autoWrapper?.heightCSS).toBe('auto');
       expect(autoFlex?.widthCSS).toBe('auto'); // Flex container keeps auto
       expect(autoFlex?.heightCSS).toBe('auto');
 
@@ -125,11 +128,12 @@ describe('Flex Margin Integration Tests', () => {
       };
 
       const fillResult = preprocessData(fillInput);
-      const fillWrapper = fillResult;
-      const fillFlex = fillWrapper.children?.[0];
+      // Flex display triggers neutral wrapper, so check the margin wrapper inside
+      const fillWrapper = fillResult.children?.[0];
+      const fillFlex = fillWrapper?.children?.[0];
       
-      expect(fillWrapper.widthCSS).toBe('100%'); // Wrapper inherits 100%
-      expect(fillWrapper.heightCSS).toBe('100%');
+      expect(fillWrapper?.widthCSS).toBe('100%'); // Wrapper inherits 100%
+      expect(fillWrapper?.heightCSS).toBe('100%');
       expect(fillFlex?.widthCSS).toBe('100%'); // Flex container keeps 100%
       expect(fillFlex?.heightCSS).toBe('100%');
     });
