@@ -218,7 +218,7 @@ function pruneInvisibleNodes(node: NodeData): NodeData | null {
 
 function createFallbackNode(): NodeData {
   return {
-    type: 'DIV',
+    tag: 'DIV',
     width: 100,
     height: 100,
     display: 'block',

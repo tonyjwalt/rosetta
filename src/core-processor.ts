@@ -145,7 +145,7 @@ async function createMainContainer(normalizedData: NodeData): Promise<FrameNode 
 }
 
 async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parentData?: NodeData): Promise<FrameNode | RectangleNode | null> {
-  const nodeContext = `${data.type || 'Unknown'} "${data.name || data.text || 'Unnamed'}"`;
+  const nodeContext = `${data.tag || 'Unknown'} "${data.name || data.text || 'Unnamed'}"`;
   
   // Log all node IDs to help identify the correct target
   console.log(`Processing node: ${data.nodeId} (${nodeContext})`);
@@ -320,7 +320,7 @@ function createMockNodeTree(data: NodeData): any {
   
   const mockNode = {
     id: `mock-${Date.now()}-${Math.random()}`,
-    type: data.type || 'FRAME',
+    tag: data.tag || 'FRAME',
     name: data.text?.slice(0, 20) || data.name || 'Mock Node',
     layoutMode: data.figmaLayoutMode,
     layoutSizingVertical: data.figmaLayoutSizingVertical,
@@ -358,17 +358,17 @@ function buildProcessingResult(success: boolean, startTime: number): ProcessingR
 }
 
 async function createNodeByType(data: NodeData): Promise<FrameNode | RectangleNode> {
-  if (data.type === 'IMAGE_RECTANGLE') {
+  if (data.tag === 'IMAGE_RECTANGLE') {
     return await createImageNode(data);
-  } else if (data.type === 'SVG_ELEMENT') {
+  } else if (data.tag === 'SVG_ELEMENT') {
     return await createSVGNode(data);
-  } else if (data.type === 'BUTTON') {
+  } else if (data.tag === 'BUTTON') {
     return await createButtonNode(data);
-  } else if (data.type && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.type) !== -1) {
+  } else if (data.tag && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].indexOf(data.tag) !== -1) {
     return await createHeadingNode(data);
-  } else if (data.type === 'P') {
+  } else if (data.tag === 'P') {
     return await createParagraphNode(data);
-  } else if (data.type === 'PSEUDO_BEFORE' || data.type === 'PSEUDO_AFTER') {
+  } else if (data.tag === 'PSEUDO_BEFORE' || data.tag === 'PSEUDO_AFTER') {
     return await createContainerNode(data);
   } else {
     return await createContainerNode(data);

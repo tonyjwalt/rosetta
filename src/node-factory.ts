@@ -104,7 +104,7 @@ export async function createButtonNode(data: NodeData): Promise<FrameNode> {
 
 export async function createHeadingNode(data: NodeData): Promise<FrameNode> {
   const frame = await createFrame(data);
-  const headingLevel = data.type || 'H1';
+  const headingLevel = data.tag || 'H1';
   frame.name = `${headingLevel}: ${data.text || data.name || 'Heading'}`;
   return frame;
 }

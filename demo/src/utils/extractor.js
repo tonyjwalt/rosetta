@@ -170,7 +170,7 @@ export function extractStyles(element) {
   // Basic data structure
   const nodeData = {
     nodeId: generateNodeId(),
-    type: element.tagName.toUpperCase(),
+    tag: element.tagName.toUpperCase(),
     x: rect.left,
     y: rect.top,
     width: rect.width,
@@ -309,7 +309,7 @@ export function extractStyles(element) {
   if (beforeStyle.content && beforeStyle.content !== 'none') {
     const pseudoElement = {
       nodeId: generateNodeId(),
-      type: 'PSEUDO_BEFORE',
+      tag: 'PSEUDO_BEFORE',
       content: beforeStyle.content.replace(/^[\"']|[\"']$/g, ''), // Remove outer quotes only
       color: beforeStyle.color,
       fontSize: parseFloat(beforeStyle.fontSize),
@@ -352,7 +352,7 @@ export function extractStyles(element) {
   if (afterStyle.content && afterStyle.content !== 'none') {
     const pseudoElement = {
       nodeId: generateNodeId(),
-      type: 'PSEUDO_AFTER',
+      tag: 'PSEUDO_AFTER',
       content: afterStyle.content.replace(/^[\"']|[\"']$/g, ''), // Remove outer quotes only
       color: afterStyle.color,
       fontSize: parseFloat(afterStyle.fontSize),

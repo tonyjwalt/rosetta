@@ -135,6 +135,6 @@ function validateFontSizeBounds(node: NodeData): void {
 function getNodeIdentifier(node: NodeData): string {
   if (node.name) return `"${node.name}"`;
   if (node.text) return `Text("${node.text.substring(0, 20)}...")`;
-  if (node.type) return node.type;
+  if (node.tag) return node.tag;
   return 'Unknown';
 }

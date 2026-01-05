@@ -126,7 +126,7 @@ function createInlineWrapper(inlineChildren: NodeData[]): NodeData {
   
   return {
     nodeId: wrapperId,
-    type: 'DIV_INLINE_WRAPPER',
+    tag: 'DIV_INLINE_WRAPPER',
     name: 'Inline Wrapper',
     display: 'block',
     width: 0,
@@ -214,7 +214,7 @@ export function applyLayoutDefaults(node: NodeData): void {
   // Apply display-specific modifications BEFORE layout configuration
   applyDisplaySpecificModifications(node);
   
-  if (node.type === 'BUTTON') {
+  if (node.tag === 'BUTTON') {
     node.primaryAxisAlignItems = "CENTER";
     node.counterAxisAlignItems = "CENTER";
   }
@@ -356,7 +356,7 @@ function applyDisplaySpecificModifications(node: NodeData): void {
       node.text = 'Unsupported: display: table-row';
       break;
     case 'list-item':
-      const bullet = node.type === 'ol' ? '1. ' : '• ';
+      const bullet = node.tag === 'ol' ? '1. ' : '• ';
       node.text = bullet + (node.text || '');
       break;
     case 'table-caption':
@@ -441,14 +441,14 @@ function getDefaultDisplayType(nodeType: string): string {
 }
 
 function determineDisplayType(node: NodeData): string {
-  const defaultDisplay = getDefaultDisplayType(node.type || '');
+  const defaultDisplay = getDefaultDisplayType(node.tag || '');
   const originalDisplay = node.display;
   
   // If display is already set, preserve it unless we have a specific override
   if (node.display) {
     // For semantic HTML elements, prefer their default display over captured CSS
     // This handles cases where CSS resets change button display to block
-    if (node.type === 'BUTTON' && node.display === 'block') {
+    if (node.tag === 'BUTTON' && node.display === 'block') {
       console.log('🔍 DISPLAY DEBUG: Button display override:', node.nodeId || 'unknown', 'from', node.display, 'to', defaultDisplay);
       return defaultDisplay; // Use 'inline-block' for buttons
     }
@@ -459,7 +459,7 @@ function determineDisplayType(node: NodeData): string {
   }
   
   // Only use default if no display is set
-  console.log('🔍 DISPLAY DEBUG: Using default display for node:', node.nodeId || 'unknown', 'type:', node.type, 'defaultDisplay:', defaultDisplay);
+  console.log('🔍 DISPLAY DEBUG: Using default display for node:', node.nodeId || 'unknown', 'tag:', node.tag, 'defaultDisplay:', defaultDisplay);
   return defaultDisplay;
 }
 

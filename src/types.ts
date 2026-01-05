@@ -7,7 +7,7 @@ export interface BoxModel {
 
 export interface NodeData {
   nodeId?: string;
-  type?: string;
+  tag?: string;
   name?: string;
   x?: number | string;
   y?: number | string;

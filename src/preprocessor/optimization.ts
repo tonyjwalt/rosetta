@@ -165,7 +165,7 @@ export function processPseudoElements(node: NodeData): NodeData {
   if (processed.pseudoElements && processed.pseudoElements.length > 0) {
     const pseudoChildren: NodeData[] = [];
     
-    const beforeElements = processed.pseudoElements.filter(p => p.type === 'PSEUDO_BEFORE');
+    const beforeElements = processed.pseudoElements.filter(p => p.tag === 'PSEUDO_BEFORE');
     beforeElements.forEach(pseudo => {
       pseudoChildren.push(createPseudoNode(pseudo));
     });
@@ -174,7 +174,7 @@ export function processPseudoElements(node: NodeData): NodeData {
       pseudoChildren.push(...processed.children);
     }
     
-    const afterElements = processed.pseudoElements.filter(p => p.type === 'PSEUDO_AFTER');
+    const afterElements = processed.pseudoElements.filter(p => p.tag === 'PSEUDO_AFTER');
     afterElements.forEach(pseudo => {
       pseudoChildren.push(createPseudoNode(pseudo));
     });
@@ -196,7 +196,7 @@ export function optimizeImages(node: NodeData): NodeData {
   const processed = { ...node };
   
   if (processed.imageData) {
-    processed.type = 'IMAGE_RECTANGLE';
+    processed.tag = 'IMAGE_RECTANGLE';
     processed.imageSrc = processed.imageData.src;
     processed.imageAlt = processed.imageData.alt;
     processed.imagePlaceholderColor = PLACEHOLDER_COLORS.IMAGE;
@@ -208,13 +208,13 @@ export function optimizeImages(node: NodeData): NodeData {
     if (urlMatch) {
       processed.backgroundImageSrc = urlMatch[1];
       processed.backgroundImagePlaceholderColor = PLACEHOLDER_COLORS.BACKGROUND_IMAGE;
-      if (!processed.type || processed.type === 'DIV') {
-        processed.type = 'BACKGROUND_IMAGE';
+      if (!processed.tag || processed.tag === 'DIV') {
+        processed.tag = 'BACKGROUND_IMAGE';
       }
     }
   }
   
-  if (processed.type === 'SVG') {
+  if (processed.tag === 'SVG') {
     if (isTransparent(processed.backgroundColor || '')) {
       processed.backgroundColor = PLACEHOLDER_COLORS.SVG;
       processed.figmaPlaceholder = true;
@@ -250,7 +250,7 @@ export function normalizeNode(node: NodeData): NodeData {
     }
     
     const wrapper: NodeData = {
-      type: `${node.type || 'DIV'}_WRAPPER`,
+      tag: `${node.tag || 'DIV'}_WRAPPER`,
       x: node.x,
       y: node.y,
       width: node.width,
@@ -341,18 +341,18 @@ export function generateNodeName(node: NodeData): string {
     return `Grid Container`;
   }
   
-  if (node.type === 'BUTTON') return 'Button';
-  if (node.type === 'IMAGE_RECTANGLE') {
+  if (node.tag === 'BUTTON') return 'Button';
+  if (node.tag === 'IMAGE_RECTANGLE') {
     const baseName = node.imageAlt || 'Image';
     return node.imageSrc ? `${baseName} (${node.imageSrc})` : baseName;
   }
-  if (node.type === 'SVG') return 'SVG Element';
-  if (node.type?.includes('_WRAPPER')) return 'Wrapper';
+  if (node.tag === 'SVG') return 'SVG Element';
+  if (node.tag?.includes('_WRAPPER')) return 'Wrapper';
   if (node.isGridItem) return `Grid Item`;
   if (node.backgroundColor && !isTransparent(node.backgroundColor)) return 'Background';
   if (isPositiveNumber(node.borderWidth)) return 'Border Box';
   
-  return node.type || 'Container';
+  return node.tag || 'Container';
 }
 
 
@@ -477,7 +477,7 @@ function canFlattenNode(node: NodeData): boolean {
   if (node.display === 'flex') return false;
   if (node.position === 'absolute' || node.position === 'relative') return false;
   if (hasVisualProperties(node)) return false;
-  if (node.type?.includes('_WRAPPER')) return false;
+  if (node.tag?.includes('_WRAPPER')) return false;
   if (node.text) return false;
   
   return true;

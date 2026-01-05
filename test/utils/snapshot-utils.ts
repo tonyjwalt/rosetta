@@ -30,7 +30,7 @@ function removeUndefinedProperties(obj: any): any {
 export function createLayoutSnapshot(data: NodeData): any {
   const snapshot = {
     nodeId: data.nodeId,
-    type: data.type,
+    tag: data.tag,
     display: data.display,
     width: data.width,
     height: data.height,
@@ -128,7 +128,7 @@ export function createVisualSnapshot(data: NodeData): any {
 export function createStructureSnapshot(data: NodeData): any {
   const snapshot = {
     nodeId: data.nodeId,
-    type: data.type,
+    tag: data.tag,
     name: data.name,
     
     // Content
