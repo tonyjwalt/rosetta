@@ -1,0 +1,31 @@
+{
+  "name": "@rosetta/commands",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "module": "out/index.js",
+  "types": "out/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./out/index.js",
+      "types": "./out/index.d.ts"
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf out",
+    "prebuild": "bun run clean",
+    "build": "bun build.ts && bun run build:types",
+    "build:types": "tsc -p tsconfig.build.json",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@rosetta/types": "workspace:*",
+    "@rosetta/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.108.0",
+    "@rosetta/configs": "workspace:*",
+    "typescript": "^5.7.3"
+  }
+}

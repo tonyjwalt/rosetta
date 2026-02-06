@@ -1,0 +1,28 @@
+{
+  "name": "@rosetta/plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "clean": "rm -rf out",
+    "prebuild": "bun run clean",
+    "build": "bun build/bundle.ts",
+    "build:dev": "NODE_ENV=development bun build/bundle.ts",
+    "check-types": "tsc -p tsconfig.json",
+    "watch": "NODE_ENV=development bun build/bundle.ts --watch"
+  },
+  "dependencies": {
+    "@rosetta/types": "workspace:*",
+    "@rosetta/constants": "workspace:*",
+    "@rosetta/utils": "workspace:*",
+    "@rosetta/preprocessor": "workspace:*",
+    "@rosetta/commands": "workspace:*",
+    "@rosetta/node-factory": "workspace:*"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.108.0",
+    "@rosetta/configs": "workspace:*",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "extends": "@rosetta/configs/typescript/base",
+  "compilerOptions": {
+    "rootDir": "./lib",
+    "types": ["@figma/plugin-typings"],
+    "paths": {
+      "@rosetta/types": ["../../../packages/@rosetta-types/lib"],
+      "@rosetta/utils": ["../../../packages/@rosetta-utils/lib"],
+      "@rosetta/preprocessor": ["../../../packages/@rosetta-preprocessor/lib"]
+    }
+  },
+  "include": ["lib/**/*.ts"]
+}

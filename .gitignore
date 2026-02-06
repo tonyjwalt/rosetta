@@ -3,3 +3,7 @@ node_modules/
 .DS_Store
 plugin/code.js
 plugin/code.ts
+
+.turbo
+out
+dist

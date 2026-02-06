@@ -1,0 +1,10 @@
+{
+  "extends": "@rosetta/configs/typescript/library",
+  "compilerOptions": {
+    "outDir": "./out",
+    "rootDir": "./lib",
+    "types": ["@figma/plugin-typings"]
+  },
+  "include": ["lib/**/*.ts"],
+  "exclude": ["lib/**/*.test.ts", "lib/**/__tests__/**"]
+}

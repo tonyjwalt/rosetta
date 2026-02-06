@@ -1,0 +1,12 @@
+{
+  "extends": "@rosetta/configs/typescript/base",
+  "compilerOptions": {
+    "rootDir": "./lib",
+    "paths": {
+      "@rosetta/types": ["../../../packages/@rosetta-types/lib"],
+      "@rosetta/constants": ["../../../packages/@rosetta-constants/lib"],
+      "@rosetta/utils": ["../../../packages/@rosetta-utils/lib"]
+    }
+  },
+  "include": ["lib/**/*.ts"]
+}

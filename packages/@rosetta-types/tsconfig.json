@@ -1,0 +1,4 @@
+{
+  "extends": "@rosetta/configs/typescript/base",
+  "include": ["lib/**/*.ts"]
+}

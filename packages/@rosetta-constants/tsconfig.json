@@ -1,0 +1,7 @@
+{
+  "extends": "@rosetta/configs/typescript/base",
+  "compilerOptions": {
+    "typeRoots": ["node_modules/@types", "../../node_modules/@types"]
+  },
+  "include": ["lib/**/*.ts"]
+}

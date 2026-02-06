@@ -1,0 +1,28 @@
+[tools]
+node = "24"
+bun = "1.2.20"
+
+[env]
+DEBUG = "rosetta:*"
+
+[tasks.install]
+run = "bun install --frozen-lockfile"
+
+[tasks.build]
+run = "turbo run build"
+depends = ["install"]
+
+[tasks.test]
+run = "turbo run test"
+depends = ["install"]
+
+[tasks."test:watch"]
+run = "bun test --watch"
+depends = ["install"]
+
+[tasks.clean]
+run = "turbo run clean"
+
+[tasks."check-types"]
+run = "turbo run check-types"
+depends = ["install"]

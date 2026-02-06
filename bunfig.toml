@@ -1,0 +1,5 @@
+[test]
+# Run tests from both packages and legacy test directory
+# Legacy tests: 430 pass, 37 fail (mostly snapshot tests needing update)
+# Package tests: 54 pass (all passing)
+preload = ["./test/test-utils.ts"]

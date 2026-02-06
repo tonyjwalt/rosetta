@@ -1,0 +1,15 @@
+{
+  "name": "@rosetta/configs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "typescript"
+  ],
+  "exports": {
+    "./typescript/base": "./typescript/base.json",
+    "./typescript/base.json": "./typescript/base.json",
+    "./typescript/library": "./typescript/library.json",
+    "./typescript/library.json": "./typescript/library.json"
+  }
+}
