@@ -1,0 +1,73 @@
+{
+  "name": "@charter-figma-plugins-internal/rosetta-stone",
+  "version": "1.0.0-alpha.1",
+  "description": "A Figma Plugin used to convert markup to Figma Layers in an automated fashion.",
+  "main": "plugin/code.js",
+  "scripts": {
+    "build": "NODE_ENV=production rollup -c",
+    "build:dev": "NODE_ENV=development rollup -c",
+    "build:dev:simple": "NODE_ENV=development SAMPLE_FILE=simple rollup -c",
+    "watch:simple": "NODE_ENV=development SAMPLE_FILE=simple rollup -c --watch",
+    "debug:preprocessor:simple": "SAMPLE_FILE=simple node scripts/debug-preprocessor.js",
+    "lint": "eslint --ext .ts,.tsx --ignore-pattern node_modules .",
+    "lint:fix": "eslint --ext .ts,.tsx --ignore-pattern node_modules --fix .",
+    "watch": "NODE_ENV=development rollup -c --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:layout": "jest test/layout-snapshots.test.ts",
+    "test:visual": "jest test/visual-snapshots.test.ts",
+    "test:structure": "jest test/structure-snapshots.test.ts",
+    "test:snapshots": "jest test/layout-snapshots.test.ts test/visual-snapshots.test.ts test/structure-snapshots.test.ts",
+    "test:layout:update": "UPDATE_SNAPSHOTS=true jest test/layout-snapshots.test.ts",
+    "test:visual:update": "UPDATE_SNAPSHOTS=true jest test/visual-snapshots.test.ts",
+    "test:structure:update": "UPDATE_SNAPSHOTS=true jest test/structure-snapshots.test.ts",
+    "test:snapshots:update": "UPDATE_SNAPSHOTS=true jest test/layout-snapshots.test.ts test/visual-snapshots.test.ts test/structure-snapshots.test.ts",
+    "test:snapshot": "jest test/preprocessor-snapshot.test.ts",
+    "test:snapshot:update": "UPDATE_SNAPSHOTS=true jest test/preprocessor-snapshot.test.ts",
+    "debug:preprocessor": "node scripts/debug-preprocessor.js",
+    "debug:capture": "node scripts/debug-preprocessor.js",
+    "debug:archive": "node scripts/debug-archive.js",
+    "debug:clean": "node scripts/clean-debug.js"
+  },
+  "author": "",
+  "license": "",
+  "devDependencies": {
+    "@figma/eslint-plugin-figma-plugins": "*",
+    "@figma/plugin-typings": "^1.121.0",
+    "@rollup/plugin-replace": "^6.0.3",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@types/jest": "^30.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.12.0",
+    "@typescript-eslint/parser": "^6.12.0",
+    "eslint": "^8.54.0",
+    "jest": "^30.2.0",
+    "rollup": "^4.54.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.8.1",
+    "typescript": "^5.3.2"
+  },
+  "eslintConfig": {
+    "extends": [
+      "eslint:recommended",
+      "plugin:@typescript-eslint/recommended",
+      "plugin:@figma/figma-plugins/recommended"
+    ],
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+      "project": "./plugin/tsconfig.json"
+    },
+    "root": true,
+    "rules": {
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_",
+          "varsIgnorePattern": "^_",
+          "caughtErrorsIgnorePattern": "^_"
+        }
+      ]
+    }
+  }
+}

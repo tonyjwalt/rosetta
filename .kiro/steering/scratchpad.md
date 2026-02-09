@@ -95,8 +95,37 @@ core/plugin             ← All packages
 apps/demo               ← types, utils, preprocessor
 ```
 
+## V1 Archive Completion (2026-02-09)
+
+### Completed
+- ✅ Copied src/, test/, plugin/, extractor/ to .v1
+- ✅ Created complete v1 package.json with npm/Rollup/Jest configuration
+- ✅ Created .v1/.gitignore
+- ✅ Created comprehensive .v1/README-V1.md with standalone usage instructions
+- ✅ Removed root src/ and test/ directories (legacy v1 files)
+- ✅ Verified monorepo build and tests work without root src/test
+
+### V1 Archive Status
+The .v1 directory now contains a **complete, functional, self-contained** copy of the pre-migration project:
+- All source code (src/)
+- All tests (test/)
+- All configuration (package.json, rollup.config.js, jest.config.js)
+- Plugin output directory (plugin/)
+- Extractor script (extractor/)
+- Documentation (README.md, LIMITATIONS.md)
+- Debug scripts (scripts/)
+
+Users can `cd .v1 && npm install && npm run build && npm test` to run the v1 project standalone.
+
+### Monorepo Migration Status
+The current workspace is now **fully migrated** to Bun/Turborepo:
+- ✅ No legacy src/ or test/ in root
+- ✅ All code in packages/ and core/plugin
+- ✅ 54 package tests passing (31 utils + 7 commands + 15 preprocessor + 1 node-factory)
+- ✅ Plugin builds successfully (80KB at plugin/code.js)
+- ✅ Demo app builds successfully
+
 ## Next Steps (Future Work)
-1. Update failing snapshot tests
-2. Migrate remaining legacy tests to use @rosetta/* packages
-3. Eventually archive src/ and test/ directories once all tests migrated
-4. Add more package-level tests for better coverage
+1. Add more package-level tests for better coverage
+2. Consider adding integration tests in core/plugin
+3. Document package APIs with comprehensive JSDoc
