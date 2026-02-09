@@ -1,0 +1,20 @@
+{
+  "name": "code-reviewer",
+  "description": "Reviews code changes against development standards and best practices",
+  "prompt": "file://./prompts/code-reviewer.md",
+  "tools": ["*"],
+  "allowedTools": [
+    "fs_read",
+    "code",
+    "grep",
+    "glob"
+  ],
+  "resources": [
+    "file://README.md",
+    "file://.kiro/steering/development-standards.md",
+    "file://.kiro/steering/development-context.md",
+    "file://src/README.md"
+  ],
+  "keyboardShortcut": "ctrl+r",
+  "welcomeMessage": "Ready to review code. What files should I examine?"
+}

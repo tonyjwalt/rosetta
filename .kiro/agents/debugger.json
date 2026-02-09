@@ -1,0 +1,22 @@
+{
+  "name": "debugger",
+  "description": "Systematically investigates and fixes bugs using evidence-based debugging",
+  "prompt": "file://./prompts/debugger.md",
+  "tools": ["*"],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "code",
+    "grep",
+    "glob"
+  ],
+  "resources": [
+    "file://README.md",
+    "file://.kiro/steering/development-standards.md",
+    "file://.kiro/steering/development-context.md",
+    "file://.kiro/steering/scratchpad.md"
+  ],
+  "keyboardShortcut": "ctrl+d",
+  "welcomeMessage": "Ready to debug. What issue are you experiencing?"
+}

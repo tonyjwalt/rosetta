@@ -1,0 +1,21 @@
+{
+  "name": "test-developer",
+  "description": "Implements TDD workflow: writes failing tests first, then minimal code to pass them",
+  "prompt": "file://./prompts/test-developer.md",
+  "tools": ["*"],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "code",
+    "grep",
+    "glob"
+  ],
+  "resources": [
+    "file://README.md",
+    "file://.kiro/steering/development-standards.md",
+    "file://.kiro/steering/development-context.md"
+  ],
+  "keyboardShortcut": "ctrl+t",
+  "welcomeMessage": "Ready to implement TDD workflow. What feature should we test?"
+}
