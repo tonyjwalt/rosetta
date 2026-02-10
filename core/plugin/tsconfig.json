@@ -1,8 +1,9 @@
 {
   "extends": "@rosetta/configs/typescript/base",
   "compilerOptions": {
-    "rootDir": "./src",
-    "types": ["@figma/plugin-typings"],
+    "rootDir": ".",
+    "types": ["@figma/plugin-typings", "bun", "node"],
+    "typeRoots": ["../../node_modules/@figma", "../../node_modules/@types", "node_modules/@figma", "node_modules/@types"],
     "paths": {
       "@rosetta/types": ["../../packages/@rosetta-types/lib"],
       "@rosetta/constants": ["../../packages/@rosetta-constants/lib"],

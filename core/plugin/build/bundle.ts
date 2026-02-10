@@ -26,7 +26,7 @@ const buildOptions = {
   globalName: 'plugin',
   outfile: resolve(__dirname, '../../../plugin/code.js'),
   minify: !isDev,
-  sourcemap: isDev ? 'inline' as const : false,
+  sourcemap: isDev ? 'inline' as const : 'linked' as const,
   target: 'es2020',
   define: {
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'production'),
@@ -34,8 +34,8 @@ const buildOptions = {
   plugins: [
     {
       name: 'extractor-injector',
-      setup(build) {
-        build.onLoad({ filter: /ui-controller\.ts$/ }, async (args) => {
+      setup(build: any) {
+        build.onLoad({ filter: /ui-controller\.ts$/ }, async (args: any) => {
           let contents = readFileSync(args.path, 'utf-8');
           contents = contents.replace(
             /const EXTRACTOR_CODE = `[^`]*`;/,

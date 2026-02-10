@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "types": ["@figma/plugin-typings"],
+    "paths": {
+      "@rosetta/types": ["../../packages/@rosetta-types/lib"],
+      "@rosetta/constants": ["../../packages/@rosetta-constants/lib"],
+      "@rosetta/utils": ["../../packages/@rosetta-utils/lib"],
+      "@rosetta/preprocessor": ["../../packages/@rosetta-preprocessor/lib"],
+      "@rosetta/commands": ["../../packages/@rosetta-commands/lib"],
+      "@rosetta/node-factory": ["../../packages/@rosetta-node-factory/lib"]
+    }
+  },
+  "include": ["build/**/*.ts"]
+}
