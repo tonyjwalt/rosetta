@@ -110,4 +110,122 @@ describe('extractReactMetadata', () => {
       collapseSubtree: false
     });
   });
+
+  it('prefers fidget component over MUI wrapper in chain', () => {
+    // Simulates: <button> → ButtonBase → MuiButton → fidget/Button
+    const fidgetType = { displayName: 'fidget/components/button/v2/button' };
+    const muiType = { displayName: 'MuiButton' };
+    const baseType = { displayName: 'ButtonBase' };
+
+    const fidgetFiber = {
+      type: fidgetType,
+      memoizedProps: { variant: 'primary' },
+      memoizedState: null,
+      return: null
+    };
+    const muiFiber = {
+      type: muiType,
+      memoizedProps: {},
+      memoizedState: null,
+      return: fidgetFiber
+    };
+    const baseFiber = {
+      type: baseType,
+      memoizedProps: {},
+      memoizedState: null,
+      return: muiFiber
+    };
+
+    const mockElement = {
+      '__reactFiber$abc123': {
+        type: 'button',
+        return: baseFiber
+      }
+    };
+
+    const result = extractReactMetadata(mockElement as any);
+    expect(result!.displayName).toBe('fidget/components/button/v2/button');
+    expect(result!.isFidgetComponent).toBe(true);
+    expect(result!.props).toEqual({ variant: 'primary' });
+  });
+
+  it('prefers packaged name over bare name when no fidget', () => {
+    const packagedFiber = {
+      type: { displayName: 'mylib/Widget' },
+      memoizedProps: { size: 'lg' },
+      memoizedState: null,
+      return: null
+    };
+    const bareFiber = {
+      type: { displayName: 'Wrapper' },
+      memoizedProps: {},
+      memoizedState: null,
+      return: packagedFiber
+    };
+
+    const mockElement = {
+      '__reactFiber$abc123': {
+        type: 'div',
+        return: bareFiber
+      }
+    };
+
+    const result = extractReactMetadata(mockElement as any);
+    expect(result!.displayName).toBe('mylib/Widget');
+  });
+
+  it('stops walking at next DOM element boundary', () => {
+    const outerComponent = {
+      type: { displayName: 'fidget/Outer' },
+      memoizedProps: {},
+      memoizedState: null,
+      return: null
+    };
+    const hostBoundary = {
+      type: 'span', // host fiber — walk should stop here
+      return: outerComponent
+    };
+    const innerComponent = {
+      type: { displayName: 'InnerComponent' },
+      memoizedProps: {},
+      memoizedState: null,
+      return: hostBoundary
+    };
+
+    const mockElement = {
+      '__reactFiber$abc123': {
+        type: 'div',
+        return: innerComponent
+      }
+    };
+
+    const result = extractReactMetadata(mockElement as any);
+    expect(result!.displayName).toBe('InnerComponent');
+    expect(result!.isFidgetComponent).toBe(false);
+  });
+
+  it('falls back to nearest component when no fidget or packaged name', () => {
+    const outerFiber = {
+      type: { displayName: 'OuterWrapper' },
+      memoizedProps: {},
+      memoizedState: null,
+      return: null
+    };
+    const innerFiber = {
+      type: { displayName: 'InnerWrapper' },
+      memoizedProps: { active: true },
+      memoizedState: null,
+      return: outerFiber
+    };
+
+    const mockElement = {
+      '__reactFiber$abc123': {
+        type: 'div',
+        return: innerFiber
+      }
+    };
+
+    const result = extractReactMetadata(mockElement as any);
+    expect(result!.displayName).toBe('InnerWrapper');
+  });
 });

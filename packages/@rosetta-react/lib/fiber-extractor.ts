@@ -46,21 +46,55 @@ export function extractReactMetadata(element: Element): ReactComponentMetadata |
   const fiber = (element as any)[fiberKey];
   if (!fiber) return null;
 
+  // Walk up past host fibers (string types like 'div', 'button') to reach component fibers
   let componentFiber = fiber;
   while (componentFiber && typeof componentFiber.type === 'string') {
     componentFiber = componentFiber.return;
   }
   if (!componentFiber?.type) return null;
 
-  const displayName = getDisplayName(componentFiber.type);
-  if (!displayName) return null;
+  // Collect candidate component fibers walking up the tree.
+  // Stop when we hit another host fiber (a different DOM element boundary)
+  // or exhaust the walk limit.
+  const candidates: Array<{ fiber: any; name: string }> = [];
+  let walker = componentFiber;
+  const MAX_WALK = 15;
+  for (let i = 0; i < MAX_WALK && walker; i++) {
+    if (typeof walker.type === 'string') break; // hit next DOM element boundary
+    const name = getDisplayName(walker.type);
+    if (name) {
+      candidates.push({ fiber: walker, name });
+    }
+    walker = walker.return;
+  }
 
+  if (candidates.length === 0) return null;
+
+  const best = selectBestCandidate(candidates);
+  return buildMetadata(best.fiber, best.name);
+}
+
+/** Pick the most meaningful component from the candidate chain */
+function selectBestCandidate(candidates: Array<{ fiber: any; name: string }>): { fiber: any; name: string } {
+  // Prefer fidget components (the design system we care about)
+  const fidget = candidates.find(c => c.name.toLowerCase().includes('fidget'));
+  if (fidget) return fidget;
+
+  // Prefer components with a package path (e.g. "package/Component") over bare names
+  const packaged = candidates.find(c => c.name.includes('/'));
+  if (packaged) return packaged;
+
+  // Fall back to first candidate (nearest component)
+  return candidates[0];
+}
+
+function buildMetadata(fiber: any, displayName: string): ReactComponentMetadata {
   return {
     displayName,
     componentName: displayName.split('/').pop() || displayName,
     packageName: displayName.split('/')[0] || '',
-    props: serializeProps(componentFiber.memoizedProps),
-    state: serializeState(componentFiber.memoizedState),
+    props: serializeProps(fiber.memoizedProps),
+    state: serializeState(fiber.memoizedState),
     isFidgetComponent: displayName.toLowerCase().includes('fidget'),
     collapseSubtree: false,
   };

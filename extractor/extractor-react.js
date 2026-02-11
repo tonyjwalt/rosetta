@@ -66,20 +66,47 @@ function serializeState(memoizedState) {
 function extractReactMetadata(element) {
   var fiber = getReactFiber(element);
   if (!fiber) return null;
+
+  // Walk past host fibers (string types like 'div', 'button')
   var componentFiber = fiber;
   while (componentFiber && typeof componentFiber.type === 'string') {
     componentFiber = componentFiber.return;
   }
   if (!componentFiber || !componentFiber.type) return null;
-  var displayName = getDisplayName(componentFiber.type);
-  if (!displayName) return null;
+
+  // Collect candidate component fibers up to the next DOM element boundary
+  var candidates = [];
+  var walker = componentFiber;
+  for (var i = 0; i < 15 && walker; i++) {
+    if (typeof walker.type === 'string') break;
+    var name = getDisplayName(walker.type);
+    if (name) {
+      candidates.push({ fiber: walker, name: name });
+    }
+    walker = walker.return;
+  }
+
+  if (candidates.length === 0) return null;
+
+  // Select best: prefer fidget, then packaged names, then nearest
+  var best = null;
+  for (var c = 0; c < candidates.length; c++) {
+    if (candidates[c].name.toLowerCase().includes('fidget')) { best = candidates[c]; break; }
+  }
+  if (!best) {
+    for (var c = 0; c < candidates.length; c++) {
+      if (candidates[c].name.includes('/')) { best = candidates[c]; break; }
+    }
+  }
+  if (!best) best = candidates[0];
+
   return {
-    displayName: displayName,
-    componentName: displayName.split('/').pop() || displayName,
-    packageName: displayName.split('/')[0] || '',
-    props: serializeProps(componentFiber.memoizedProps),
-    state: serializeState(componentFiber.memoizedState),
-    isFidgetComponent: displayName.toLowerCase().includes('fidget'),
+    displayName: best.name,
+    componentName: best.name.split('/').pop() || best.name,
+    packageName: best.name.split('/')[0] || '',
+    props: serializeProps(best.fiber.memoizedProps),
+    state: serializeState(best.fiber.memoizedState),
+    isFidgetComponent: best.name.toLowerCase().includes('fidget'),
     collapseSubtree: false
   };
 }
