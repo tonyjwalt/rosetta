@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "target": "ESNext",
-    "lib": ["ESNext", "DOM"],
-    "module": "ESNext",
+    "target": "es6",
+    "lib": ["es6", "DOM"],
+    "module": "es6",
     "moduleResolution": "bundler",
     "moduleDetection": "force",
     "allowJs": true,

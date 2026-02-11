@@ -17,7 +17,9 @@
     "@rosetta/utils": "workspace:*",
     "@rosetta/preprocessor": "workspace:*",
     "@rosetta/commands": "workspace:*",
-    "@rosetta/node-factory": "workspace:*"
+    "@rosetta/node-factory": "workspace:*",
+    "@rosetta/react": "workspace:*",
+    "@rosetta/analyzer": "workspace:*"
   },
   "devDependencies": {
     "@figma/plugin-typings": "^1.108.0",

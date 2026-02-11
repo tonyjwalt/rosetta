@@ -1,0 +1,14 @@
+{
+  "extends": "@rosetta/configs/typescript/library",
+  "compilerOptions": {
+    "outDir": "./out",
+    "rootDir": "./lib",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "paths": {
+      "@rosetta/types": ["../../../packages/@rosetta-types/lib"]
+    }
+  },
+  "include": ["lib/**/*.ts"],
+  "exclude": ["lib/**/*.test.ts", "lib/**/__tests__/**"]
+}

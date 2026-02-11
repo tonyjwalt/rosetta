@@ -1,0 +1,9 @@
+{
+  "extends": "@rosetta/configs/typescript/base",
+  "compilerOptions": {
+    "paths": {
+      "@rosetta/types": ["../../../packages/@rosetta-types/lib"]
+    }
+  },
+  "include": ["lib/**/*.ts"]
+}

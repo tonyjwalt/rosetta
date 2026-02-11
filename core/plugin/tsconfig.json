@@ -4,13 +4,16 @@
     "rootDir": ".",
     "types": ["@figma/plugin-typings", "bun", "node"],
     "typeRoots": ["../../node_modules/@figma", "../../node_modules/@types", "node_modules/@figma", "node_modules/@types"],
+    "resolveJsonModule": true,
     "paths": {
       "@rosetta/types": ["../../packages/@rosetta-types/lib"],
       "@rosetta/constants": ["../../packages/@rosetta-constants/lib"],
       "@rosetta/utils": ["../../packages/@rosetta-utils/lib"],
       "@rosetta/preprocessor": ["../../packages/@rosetta-preprocessor/lib"],
       "@rosetta/commands": ["../../packages/@rosetta-commands/lib"],
-      "@rosetta/node-factory": ["../../packages/@rosetta-node-factory/lib"]
+      "@rosetta/node-factory": ["../../packages/@rosetta-node-factory/lib"],
+      "@rosetta/react": ["../../packages/@rosetta-react/lib"],
+      "@rosetta/analyzer": ["../../packages/@rosetta-analyzer/lib"]
     }
   },
   "include": ["src/**/*.ts", "build/**/*.ts"]

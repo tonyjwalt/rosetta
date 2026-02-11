@@ -8,12 +8,14 @@
   "documentAccess": "dynamic-page",
   "ui": "ui.html",
   "editorType": [
+    "dev",
     "figma",
     "figjam"
   ],
   "networkAccess": {
     "allowedDomains": [
-      "none"
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com"
     ]
   }
 }

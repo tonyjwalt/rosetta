@@ -30,10 +30,12 @@
       "name": "@rosetta/plugin",
       "version": "1.0.0",
       "dependencies": {
+        "@rosetta/analyzer": "workspace:*",
         "@rosetta/commands": "workspace:*",
         "@rosetta/constants": "workspace:*",
         "@rosetta/node-factory": "workspace:*",
         "@rosetta/preprocessor": "workspace:*",
+        "@rosetta/react": "workspace:*",
         "@rosetta/types": "workspace:*",
         "@rosetta/utils": "workspace:*",
       },
@@ -43,6 +45,17 @@
         "@types/bun": "^1.3.8",
         "@types/node": "^25.2.2",
         "esbuild": "^0.24.0",
+        "typescript": "^5.7.3",
+      },
+    },
+    "packages/@rosetta-analyzer": {
+      "name": "@rosetta/analyzer",
+      "version": "1.0.0",
+      "dependencies": {
+        "@rosetta/types": "workspace:*",
+      },
+      "devDependencies": {
+        "@rosetta/configs": "workspace:*",
         "typescript": "^5.7.3",
       },
     },
@@ -94,6 +107,17 @@
         "@rosetta/constants": "workspace:*",
         "@rosetta/types": "workspace:*",
         "@rosetta/utils": "workspace:*",
+      },
+      "devDependencies": {
+        "@rosetta/configs": "workspace:*",
+        "typescript": "^5.7.3",
+      },
+    },
+    "packages/@rosetta-react": {
+      "name": "@rosetta/react",
+      "version": "1.0.0",
+      "dependencies": {
+        "@rosetta/types": "workspace:*",
       },
       "devDependencies": {
         "@rosetta/configs": "workspace:*",
@@ -273,6 +297,8 @@
 
     "@rollup/rollup-win32-x64-msvc": ["@rollup/rollup-win32-x64-msvc@4.57.1", "https://artifactory.spectrumtoolbox.com/artifactory/api/npm/npm/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.57.1.tgz", {}, "sha512-mxRFDdHIWRxg3UfIIAwCm6NzvxG0jDX/wBN6KsQFTvKFqqg9vTrWUE68qEjHt19A5wwx5X5aUi2zuZT7YR0jrA=="],
 
+    "@rosetta/analyzer": ["@rosetta/analyzer@workspace:packages/@rosetta-analyzer"],
+
     "@rosetta/commands": ["@rosetta/commands@workspace:packages/@rosetta-commands"],
 
     "@rosetta/configs": ["@rosetta/configs@workspace:packages/@rosetta-configs"],
@@ -286,6 +312,8 @@
     "@rosetta/plugin": ["@rosetta/plugin@workspace:core/plugin"],
 
     "@rosetta/preprocessor": ["@rosetta/preprocessor@workspace:packages/@rosetta-preprocessor"],
+
+    "@rosetta/react": ["@rosetta/react@workspace:packages/@rosetta-react"],
 
     "@rosetta/types": ["@rosetta/types@workspace:packages/@rosetta-types"],
 

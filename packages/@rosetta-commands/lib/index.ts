@@ -203,6 +203,7 @@ export class PostProcessingQueue {
  * Command types for dependency specification
  */
 export const CommandType = {
+  COMPONENT_INSTANCE: 'COMPONENT_INSTANCE',
   SIZING_CONSTRAINTS: 'SIZING_CONSTRAINTS',
   GRID_ROW_SIZING: 'GRID_ROW_SIZING', 
   FLEX_SIZING: 'FLEX_SIZING',
@@ -213,6 +214,7 @@ export const CommandType = {
  * Command priorities - lower numbers execute first
  */
 export const CommandPriority = {
+  COMPONENT_INSTANCE: 5,       // Component setup before sizing
   SIZING_CONSTRAINTS: 10,      // Must run first to resolve deadlocks
   GRID_ROW_SIZING: 20,         // Grid structure fixes
   FLEX_SIZING: 30,             // Flex container adjustments  
@@ -228,6 +230,7 @@ export function generateCommandId(type: string): string {
 }
 
 // Re-export command implementations
+export { ComponentInstanceCommand } from './component-instance-command';
 export { PositioningCommand } from './positioning-command';
 export { GridRowSizingCommand } from './grid-row-sizing-command';
 export { FlexSizingCommand } from './flex-sizing-command';

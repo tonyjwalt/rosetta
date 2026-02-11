@@ -206,6 +206,11 @@ export interface NodeData {
   
   // Pseudo-elements
   pseudoElements?: PseudoElement[];
+
+  // React component metadata (present when node is a component boundary)
+  reactComponent?: ReactComponentMetadata;
+  /** Whether this node was generated from a collapsed component */
+  isCollapsedComponent?: boolean;
   
   children?: NodeData[];
 }
@@ -247,9 +252,67 @@ export interface SVGData {
   height: number | string;
 }
 
+// ─── Extraction Mode ───
+
+export type ExtractionMode = 'html' | 'jsx';
+
+// ─── React Component Metadata ───
+
+/** React component metadata attached to a NodeData node */
+export interface ReactComponentMetadata {
+  displayName: string;
+  componentName: string;
+  packageName: string;
+  props: Record<string, unknown>;
+  state: Record<string, unknown>;
+  isFidgetComponent: boolean;
+  fidgetComponentId?: string;
+  collapseSubtree: boolean;
+}
+
+/** Static analysis data from determine-react-component */
+export interface StaticComponentInfo {
+  exportNames: string[];
+  reactImports: string[];
+  isComponent: boolean;
+  isHook: boolean;
+  jsxUsages: JsxUsage[];
+  propTypes: string[];
+}
+
+export interface JsxUsage {
+  identifier: string;
+  startLine: number;
+  endLine: number;
+  inlineStyling: InlineStyling[];
+}
+
+export interface InlineStyling {
+  name: string;
+  value: string;
+}
+
+/** Component mapping registry entry */
+export interface ComponentMapping {
+  pattern: string;
+  figmaComponentKey: string;
+  variantMap?: Record<string, string>;
+  collapse: boolean;
+}
+
+/** Component mapping registry config */
+export interface ComponentMappingConfig {
+  version: string;
+  mappings: ComponentMapping[];
+  fallbackBehavior: 'render-layers' | 'skip';
+}
+
+// ─── Messages ───
+
 export interface UIMessage {
-  type: 'draw-json' | 'show-extractor';
+  type: 'draw-json' | 'show-extractor' | 'set-mode' | 'close';
   jsonStr?: string;
+  mode?: ExtractionMode;
 }
 
 export interface ProcessingResult {

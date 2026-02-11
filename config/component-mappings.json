@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "mappings": [
+    {
+      "pattern": "fidget/Button",
+      "figmaComponentKey": "FIGMA_KEY_BUTTON",
+      "variantMap": {
+        "variant": "Type",
+        "size": "Size",
+        "disabled": "State=Disabled"
+      },
+      "collapse": true
+    },
+    {
+      "pattern": "fidget/Input",
+      "figmaComponentKey": "FIGMA_KEY_INPUT",
+      "variantMap": {
+        "type": "Input Type",
+        "error": "State=Error"
+      },
+      "collapse": true
+    },
+    {
+      "pattern": "fidget/Select",
+      "figmaComponentKey": "FIGMA_KEY_SELECT",
+      "variantMap": {
+        "variant": "Type",
+        "disabled": "State=Disabled"
+      },
+      "collapse": true
+    },
+    {
+      "pattern": "fidget/Checkbox",
+      "figmaComponentKey": "FIGMA_KEY_CHECKBOX",
+      "variantMap": {
+        "checked": "State",
+        "disabled": "State=Disabled"
+      },
+      "collapse": true
+    },
+    {
+      "pattern": "fidget/Modal",
+      "figmaComponentKey": "FIGMA_KEY_MODAL",
+      "collapse": true
+    },
+    {
+      "pattern": "fidget/Card",
+      "figmaComponentKey": "FIGMA_KEY_CARD",
+      "collapse": false
+    },
+    {
+      "pattern": "fidget/Icon",
+      "figmaComponentKey": "FIGMA_KEY_ICON",
+      "variantMap": {
+        "name": "Icon Name"
+      },
+      "collapse": true
+    }
+  ],
+  "fallbackBehavior": "render-layers"
+}
