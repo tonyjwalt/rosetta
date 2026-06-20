@@ -24,8 +24,7 @@ Figma plugin that converts DOM captures (HTML or React) into Figma layers with C
 ├── plugin/                 # Figma plugin output (code.js, ui.html, manifest.json)
 ├── extractor/              # Browser scripts (extractor.js, extractor-react.js)
 ├── config/                 # Component mappings JSON
-├── docs/                   # Roadmap, sprint plans, research
-├── doc/                    # Specs (migration, react component awareness)
+├── docs/                   # Roadmap, specs, sprint plans, research
 └── .v1/                    # Archived pre-monorepo codebase (standalone)
 ```
 
