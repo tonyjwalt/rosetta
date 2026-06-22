@@ -13,12 +13,12 @@ export async function findOrCreateCollection(): Promise<VariableCollection> {
 
 export async function findOrCreateColorVariable(cssVarName: string, color: RGB): Promise<Variable> {
   const name = cssVarName.replace(/^--/, '');
-  const collection = await findOrCreateCollection();
 
   const variables = await figma.variables.getLocalVariablesAsync('COLOR');
-  const existing = variables.find(v => v.name === name && v.variableCollectionId === collection.id);
+  const existing = variables.find(v => v.name === name);
   if (existing) return existing;
 
+  const collection = await findOrCreateCollection();
   const variable = figma.variables.createVariable(name, collection, 'COLOR');
   variable.setValueForMode(collection.defaultModeId, color);
   return variable;

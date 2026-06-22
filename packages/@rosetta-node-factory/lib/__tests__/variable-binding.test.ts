@@ -123,6 +123,113 @@ describe('findOrCreateColorVariable', () => {
   });
 });
 
+describe('findOrCreateColorVariable - cross-collection search', () => {
+  test('binds to existing variable in a different collection', async () => {
+    const designSystemCollection = {
+      id: 'design-system-col',
+      name: 'Fidget Design System',
+      modes: [{ modeId: 'mode-ds', name: 'Default' }],
+      defaultModeId: 'mode-ds',
+      variableIds: ['var-ds-primary'],
+    };
+    mockCollections.push(designSystemCollection);
+
+    const existingVar = {
+      id: 'var-ds-primary',
+      name: 'color-primary',
+      resolvedType: 'COLOR',
+      variableCollectionId: 'design-system-col',
+      setValueForMode: () => {},
+    };
+    mockVariables.push(existingVar);
+
+    const result = await findOrCreateColorVariable('--color-primary', { r: 0, g: 0.5, b: 1 });
+
+    expect(result).toBe(existingVar);
+    expect(createdVariables).toHaveLength(0);
+  });
+
+  test('case-sensitive: --Color-Primary does NOT match color-primary', async () => {
+    const collection = {
+      id: 'ds-col',
+      name: 'Design System',
+      modes: [{ modeId: 'mode-1', name: 'Default' }],
+      defaultModeId: 'mode-1',
+      variableIds: ['var-lower'],
+    };
+    mockCollections.push(collection);
+
+    const existingVar = {
+      id: 'var-lower',
+      name: 'color-primary',
+      resolvedType: 'COLOR',
+      variableCollectionId: 'ds-col',
+      setValueForMode: () => {},
+    };
+    mockVariables.push(existingVar);
+
+    const result = await findOrCreateColorVariable('--Color-Primary', { r: 1, g: 0, b: 0 });
+
+    expect(result).not.toBe(existingVar);
+    expect(result.name).toBe('Color-Primary');
+    expect(createdVariables).toHaveLength(1);
+  });
+
+  test('no duplicate created in Rosetta Imports when match exists in another collection', async () => {
+    const rosettaCollection = {
+      id: 'rosetta-col',
+      name: 'Rosetta Imports',
+      modes: [{ modeId: 'mode-r', name: 'Mode 1' }],
+      defaultModeId: 'mode-r',
+      variableIds: [],
+    };
+    mockCollections.push(rosettaCollection);
+
+    const otherCollection = {
+      id: 'other-col',
+      name: 'Brand Colors',
+      modes: [{ modeId: 'mode-b', name: 'Default' }],
+      defaultModeId: 'mode-b',
+      variableIds: ['var-brand'],
+    };
+    mockCollections.push(otherCollection);
+
+    const existingVar = {
+      id: 'var-brand',
+      name: 'brand-blue',
+      resolvedType: 'COLOR',
+      variableCollectionId: 'other-col',
+      setValueForMode: () => {},
+    };
+    mockVariables.push(existingVar);
+
+    const result = await findOrCreateColorVariable('--brand-blue', { r: 0, g: 0, b: 1 });
+
+    expect(result).toBe(existingVar);
+    expect(createdVariables).toHaveLength(0);
+    // Verify no variable was created in Rosetta Imports
+    const rosettaVars = mockVariables.filter(v => v.variableCollectionId === 'rosetta-col');
+    expect(rosettaVars).toHaveLength(0);
+  });
+
+  test('falls back to create in Rosetta Imports when no match exists anywhere', async () => {
+    const rosettaCollection = {
+      id: 'rosetta-col',
+      name: 'Rosetta Imports',
+      modes: [{ modeId: 'mode-r', name: 'Mode 1' }],
+      defaultModeId: 'mode-r',
+      variableIds: [],
+    };
+    mockCollections.push(rosettaCollection);
+
+    const result = await findOrCreateColorVariable('--new-color', { r: 0.5, g: 0.5, b: 0.5 });
+
+    expect(result.name).toBe('new-color');
+    expect(result.variableCollectionId).toBe('rosetta-col');
+    expect(createdVariables).toHaveLength(1);
+  });
+});
+
 describe('bindTextFillToVariable', () => {
   test('binds color fill to variable when cssVariables.color is set', async () => {
     const collection = {
