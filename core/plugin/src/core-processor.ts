@@ -63,7 +63,7 @@ async function initializeProcessing(rootData: NodeData): Promise<{ normalizedDat
 }
 
 async function executeNodeCreation(mainFrame: FrameNode, normalizedData: NodeData): Promise<void> {
-  await processChildren(mainFrame, normalizedData);
+  await drawNode(normalizedData, mainFrame);
 }
 
 async function finalizeProcessing(mainFrame: FrameNode, startTime: number): Promise<ProcessingResult> {
@@ -83,9 +83,7 @@ async function createMainContainer(normalizedData: NodeData): Promise<FrameNode 
     const frame = figma.createFrame();
     frame.name = "Imported Component";
     frame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
-    frame.layoutMode = 'VERTICAL';
-    frame.primaryAxisSizingMode = 'AUTO';
-    frame.counterAxisSizingMode = 'FIXED';
+    frame.fills = [];
     figma.currentPage.appendChild(frame);
     return frame;
   }, 'figma-api', 'Creating main container frame');
