@@ -346,15 +346,6 @@ export function detectSizingConflicts(parent: NodeData, children: NodeData[]): {
  */
 function applyDisplaySpecificModifications(node: NodeData): void {
   switch (node.display) {
-    case 'table':
-      node.text = 'Unsupported: display: table';
-      break;
-    case 'table-cell':
-      node.text = 'Unsupported: display: table-cell';
-      break;
-    case 'table-row':
-      node.text = 'Unsupported: display: table-row';
-      break;
     case 'list-item':
       const bullet = node.tag === 'ol' ? '1. ' : '• ';
       node.text = bullet + (node.text || '');

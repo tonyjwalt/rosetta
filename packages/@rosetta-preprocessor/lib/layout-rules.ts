@@ -145,41 +145,51 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
 
   // === NEW DISPLAY TYPES ===
   
-  // GREY BOX PLACEHOLDERS
+  // TABLE LAYOUT
   table: {
-    layoutMode: 'NONE',
-    primaryAxisSizingMode: 'FIXED',
-    counterAxisSizingMode: 'FIXED',
-    getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      figmaLayoutSizingVertical: undefined,
-      figmaLayoutSizingHorizontal: undefined,
-      figmaLayoutAlign: undefined,
-      figmaLayoutGrow: undefined
-    })
+    layoutMode: 'VERTICAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    getSizing: (node: NodeData): FigmaLayoutSizing => {
+      const hasAutoLayoutParent = node.parentDisplay && 
+        ['block', 'flex', 'inline-block', 'inline'].indexOf(node.parentDisplay) !== -1;
+      
+      return {
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
+      };
+    }
   },
 
   'table-cell': {
-    layoutMode: 'NONE',
-    primaryAxisSizingMode: 'FIXED',
+    layoutMode: 'VERTICAL',
+    primaryAxisSizingMode: 'AUTO',
     counterAxisSizingMode: 'FIXED',
     getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      figmaLayoutSizingVertical: undefined,
-      figmaLayoutSizingHorizontal: undefined,
+      figmaLayoutSizingHorizontal: undefined, // FIXED width from computed dimensions
+      figmaLayoutSizingVertical: 'HUG',
       figmaLayoutAlign: undefined,
       figmaLayoutGrow: undefined
     })
   },
 
   'table-row': {
-    layoutMode: 'NONE',
-    primaryAxisSizingMode: 'FIXED',
-    counterAxisSizingMode: 'FIXED',
-    getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      figmaLayoutSizingVertical: undefined,
-      figmaLayoutSizingHorizontal: undefined,
-      figmaLayoutAlign: undefined,
-      figmaLayoutGrow: undefined
-    })
+    layoutMode: 'HORIZONTAL',
+    primaryAxisSizingMode: 'AUTO',
+    counterAxisSizingMode: 'AUTO',
+    getSizing: (node: NodeData): FigmaLayoutSizing => {
+      const hasAutoLayoutParent = node.parentDisplay && 
+        ['table', 'table-header-group', 'table-row-group', 'table-footer-group'].indexOf(node.parentDisplay) !== -1;
+      
+      return {
+        figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : undefined,
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
+      };
+    }
   },
 
   // SMART FALLBACKS

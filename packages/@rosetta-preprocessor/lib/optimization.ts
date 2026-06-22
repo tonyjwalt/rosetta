@@ -475,6 +475,8 @@ function canFlattenNode(node: NodeData): boolean {
   if (!node.children || node.children.length !== 1) return false;
   if (node.parentDisplay === 'flex') return false;
   if (node.display === 'flex') return false;
+  if (node.display === 'table' || node.display === 'table-row' || node.display === 'table-cell' ||
+      node.display === 'table-header-group' || node.display === 'table-row-group' || node.display === 'table-footer-group') return false;
   if (node.position === 'absolute' || node.position === 'relative') return false;
   if (hasVisualProperties(node)) return false;
   if (node.tag?.includes('_WRAPPER')) return false;
