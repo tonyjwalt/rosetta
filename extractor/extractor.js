@@ -431,9 +431,32 @@ function extractStyles(element) {
     nodeData.pseudoElements = pseudoElements;
   }
 
-  // Recursively get children
-  Array.from(element.children).forEach(child => {
-    nodeData.children.push(extractStyles(child));
+  // Recursively get children (including inline text nodes for mixed content)
+  Array.from(element.childNodes).forEach(child => {
+    if (child.nodeType === Node.ELEMENT_NODE) {
+      nodeData.children.push(extractStyles(child));
+    } else if (child.nodeType === Node.TEXT_NODE) {
+      const trimmed = child.textContent.trim();
+      if (!trimmed) return;
+      if (element.childNodes.length === 1) return;
+      nodeData.children.push({
+        tag: 'TEXT_NODE',
+        text: trimmed,
+        display: 'inline',
+        color: style.color,
+        fontSize: parseFloat(style.fontSize),
+        fontFamily: style.fontFamily,
+        fontWeight: style.fontWeight,
+        fontStyle: style.fontStyle,
+        textAlign: style.textAlign,
+        lineHeight: style.lineHeight,
+        letterSpacing: parseFloat(style.letterSpacing) || 0,
+        textDecoration: style.textDecoration,
+        textTransform: style.textTransform,
+        cssVariables: nodeData.cssVariables || {},
+        children: [],
+      });
+    }
   });
 
   return nodeData;
