@@ -27,6 +27,9 @@ import {
   retryOnce
 } from '@rosetta/utils';
 import { errorReporter } from '@rosetta/preprocessor';
+import { bindTextFillToVariable } from './variable-binding';
+
+export { findOrCreateCollection, findOrCreateColorVariable, bindTextFillToVariable } from './variable-binding';
 
 // === FONT CACHE ===
 const fontCache = new Map<string, { family: string; style: string }>();
@@ -377,6 +380,7 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   
   const textColor = parseColor(data.color!);
   textNode.fills = [{ type: 'SOLID', color: textColor }];
+  await bindTextFillToVariable(textNode, data);
   
   if (data.textAlignFigma) {
     textNode.textAlignHorizontal = data.textAlignFigma;
@@ -487,7 +491,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     return frame;
   }
   
-  await safeExecute(() => {
+  await safeExecute(async () => {
     textNode.fontSize = data.fontSize as number;
     
     if (data.letterSpacing !== undefined) {
@@ -500,6 +504,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     
     const textColor = parseColor(data.color!);
     textNode.fills = [{ type: 'SOLID', color: textColor }];
+    await bindTextFillToVariable(textNode, data);
     
     if (data.textAlignFigma) {
       textNode.textAlignHorizontal = data.textAlignFigma;

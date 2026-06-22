@@ -240,7 +240,6 @@ function createFallbackNode(): NodeData {
 function resolveDefaults(node: NodeData): NodeData {
   const resolved = { ...node };
   
-  console.log('🔍 RESOLVE DEBUG: resolveDefaults START for node:', resolved.nodeId || 'unknown', 'display:', resolved.display, 'figmaGridAutoFit:', resolved.figmaGridAutoFit);
   
   if (!resolved.display) resolved.display = 'block';
   if (resolved.display === 'flex' && !resolved.flexDirection) resolved.flexDirection = 'row';
@@ -256,21 +255,16 @@ function resolveDefaults(node: NodeData): NodeData {
   applyLayoutDefaults(resolved);
   applyTypographyDefaults(resolved);
   
-  console.log('🔍 RESOLVE DEBUG: After applyLayoutDefaults for node:', resolved.nodeId || 'unknown', 'display:', resolved.display, 'figmaGridAutoFit:', resolved.figmaGridAutoFit);
   
   // Don't apply dimension defaults here - let unit conversion happen first
   
   if (resolved.children) {
-    console.log('🔍 RESOLVE DEBUG: Processing', resolved.children.length, 'children for node:', resolved.nodeId || 'unknown');
     resolved.children = resolved.children.map((child, index) => {
-      console.log('🔍 RESOLVE DEBUG: Processing child', index, 'of node:', resolved.nodeId || 'unknown', 'child nodeId:', child.nodeId || 'unknown', 'child display:', child.display, 'child figmaGridAutoFit:', child.figmaGridAutoFit);
       const processedChild = resolveDefaults(child);
-      console.log('🔍 RESOLVE DEBUG: Processed child', index, 'result - display:', processedChild.display, 'figmaGridAutoFit:', processedChild.figmaGridAutoFit);
       return processedChild;
     });
   }
   
-  console.log('🔍 RESOLVE DEBUG: resolveDefaults END for node:', resolved.nodeId || 'unknown', 'display:', resolved.display, 'figmaGridAutoFit:', resolved.figmaGridAutoFit);
   
   return resolved;
 }
