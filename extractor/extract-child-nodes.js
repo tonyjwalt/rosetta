@@ -13,14 +13,15 @@ export function extractChildNodes(childNodes, parentStyle, cssVariables) {
     if (child.nodeType === 1) {
       results.push({ type: 'element', node: child });
     } else if (child.nodeType === 3) {
-      const trimmed = child.textContent.trim();
-      if (!trimmed) continue;
+      // Collapse whitespace like browser (white-space: normal)
+      const collapsed = child.textContent.replace(/\s+/g, ' ');
+      if (!collapsed.trim()) continue;
       // Single text node is handled by parent optimization — skip
       if (childNodes.length === 1) continue;
       results.push({
         type: 'text',
         tag: 'TEXT_NODE',
-        text: trimmed,
+        text: collapsed,
         display: 'inline',
         color: parentStyle.color,
         fontSize: parseFloat(parentStyle.fontSize),

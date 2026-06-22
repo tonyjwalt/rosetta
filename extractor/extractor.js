@@ -436,12 +436,13 @@ function extractStyles(element) {
     if (child.nodeType === Node.ELEMENT_NODE) {
       nodeData.children.push(extractStyles(child));
     } else if (child.nodeType === Node.TEXT_NODE) {
-      const trimmed = child.textContent.trim();
-      if (!trimmed) return;
+      // Collapse whitespace like browser (white-space: normal)
+      const collapsed = child.textContent.replace(/\s+/g, ' ');
+      if (!collapsed.trim()) return;
       if (element.childNodes.length === 1) return;
       nodeData.children.push({
         tag: 'TEXT_NODE',
-        text: trimmed,
+        text: collapsed,
         display: 'inline',
         color: style.color,
         fontSize: parseFloat(style.fontSize),

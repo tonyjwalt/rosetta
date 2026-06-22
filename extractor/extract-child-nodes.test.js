@@ -102,7 +102,21 @@ describe('extractChildNodes', () => {
 
     expect(result).toHaveLength(3);
     expect(result[0]).toEqual({ type: 'element', node: childNodes[0] });
-    expect(result[1]).toMatchObject({ type: 'text', tag: 'TEXT_NODE', text: 'You pay', display: 'inline' });
+    expect(result[1]).toMatchObject({ type: 'text', tag: 'TEXT_NODE', text: ' You pay ', display: 'inline' });
     expect(result[2]).toEqual({ type: 'element', node: childNodes[2] });
+  });
+
+  it('collapses whitespace like browser but preserves boundary spaces', () => {
+    const childNodes = [
+      elementNode('SPAN'),
+      textNode('\n          You pay '),
+      elementNode('SPAN'),
+      textNode(' per year than the typical residential property\n        '),
+    ];
+
+    const result = extractChildNodes(childNodes, defaultStyle, undefined);
+
+    expect(result[1]).toMatchObject({ text: ' You pay ' });
+    expect(result[3]).toMatchObject({ text: ' per year than the typical residential property ' });
   });
 });
