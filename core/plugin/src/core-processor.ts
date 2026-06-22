@@ -24,7 +24,8 @@ import {
   PositioningCommand, 
   GridRowSizingCommand, 
   FlexSizingCommand, 
-  SizingConstraintsCommand 
+  SizingConstraintsCommand,
+  ZIndexOrderingCommand 
 } from '@rosetta/commands';
 import { toNumber, clearDebugTargets, debugNode, safeExecute } from '@rosetta/utils';
 
@@ -123,8 +124,14 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parent
 
 async function processChildren(parentNode: FrameNode, parentData: NodeData): Promise<void> {
   if (!parentData.children) return;
+  const childEntries: Array<{ figmaNode: SceneNode; nodeData: NodeData }> = [];
   for (const child of parentData.children) {
-    await drawNode(child, parentNode, parentData);
+    const node = await drawNode(child, parentNode, parentData);
+    if (node) childEntries.push({ figmaNode: node, nodeData: child });
+  }
+  if (childEntries.length > 1) {
+    const cmd = new ZIndexOrderingCommand(parentNode, childEntries);
+    if (cmd.canExecute()) commandQueue.enqueue(cmd);
   }
 }
 
