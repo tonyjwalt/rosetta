@@ -7,3 +7,5 @@ plugin/code.ts
 .turbo
 out
 dist
+
+.kiro/history/
