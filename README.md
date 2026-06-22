@@ -13,6 +13,7 @@ A Figma plugin that converts JSON data representing DOM elements into Figma laye
 ## Known Limitations
 
 - **Flex Item Crushing**: Flex items with `flex-grow` may appear crushed (smaller than their content) in constrained containers due to Figma API layout recalculation limitations. This matches CSS `flex-shrink` behavior where items can shrink below their content size when space is insufficient. Users can manually adjust these items in Figma if needed.
+- **Inline Text Node Spacing**: Figma trims leading/trailing whitespace from text node bounding boxes even in HUG mode. In mixed content (e.g., `text <span>element</span> text`), boundary spaces between inline text nodes and adjacent elements may not render, causing text to appear crammed together. Users can manually add spacing in Figma if needed.
 
 ## Project Structure
 
