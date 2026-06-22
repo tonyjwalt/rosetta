@@ -17,14 +17,14 @@ Scope: sort within each parent frame only. Full stacking context resolution (nes
 
 ## Acceptance criteria
 
-- [ ] Children with z-index [3, 1, 2] are reordered to [1, 2, 3] in the Figma layer stack
-- [ ] Children with equal z-index values maintain DOM order
-- [ ] Children with no z-index set are not reordered
-- [ ] Reordering is per-parent (not global across the entire tree)
-- [ ] Existing post-processing commands are unaffected (no regression)
-- [ ] Command registered in the command queue and executes in the correct order
-- [ ] Tests added to `@rosetta-commands/lib/__tests__/` covering ordering scenarios
+- [x] Children with z-index [3, 1, 2] are reordered to [1, 2, 3] in the Figma layer stack
+- [x] Children with equal z-index values maintain DOM order
+- [x] Children with no z-index set are not reordered
+- [x] Reordering is per-parent (not global across the entire tree)
+- [x] Existing post-processing commands are unaffected (no regression)
+- [x] Command registered in the command queue and executes in the correct order
+- [x] Tests added to `@rosetta-commands/lib/__tests__/` covering ordering scenarios
 
 ## Blocked by
 
-None - can start immediately
+None — completed in `e35ae58`

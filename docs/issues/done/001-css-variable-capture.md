@@ -12,13 +12,15 @@ Store variable references as a flat map on each node: `{ "color": "--color-prima
 
 ## Acceptance criteria
 
-- [ ] Given an element styled with `color: var(--primary)`, the Capture includes `cssVariables: { "color": "--primary" }`
-- [ ] Given an element with inline style using `var(--x)`, the variable name is captured
-- [ ] Given an element with no variable usage, no `cssVariables` field is emitted
-- [ ] Given a shorthand variable like `padding: var(--spacing-4)`, the variable name is captured
-- [ ] Resolved computed values continue to work exactly as before (no regression)
-- [ ] Cross-origin stylesheet errors are handled gracefully (skip, don't crash)
+- [x] Given an element styled with `color: var(--primary)`, the Capture includes `cssVariables: { "color": "--primary" }`
+- [x] Given an element with inline style using `var(--x)`, the variable name is captured
+- [x] Given an element with no variable usage, no `cssVariables` field is emitted
+- [x] Given a shorthand variable like `padding: var(--spacing-4)`, the variable name is captured
+- [x] Resolved computed values continue to work exactly as before (no regression)
+- [x] Cross-origin stylesheet errors are handled gracefully (skip, don't crash)
 
-## Blocked by
+## Status
 
-None - can start immediately
+✅ Complete — `feat/phase-1` branch, commit `ad83632`
+
+Implemented as `extractCssVariables()` in `extractor/css-variables.js` (testable module, 7 unit tests) and inlined into both `extractor.js` and `extractor-react.js`.

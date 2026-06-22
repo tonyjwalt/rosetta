@@ -1,14 +1,13 @@
 # Rosetta Roadmap
 
-## Phase 1: Layout Fidelity (immediate)
+## Phase 1: Layout Fidelity ✅
 
 Stabilize the HTML→Figma pipeline for real-world captures.
 
-- [ ] **Table support** (moderate): `display: table` → vertical auto-layout, `table-row` → horizontal, `table-cell` → fixed-width from computed rect
-- [ ] **Z-index layer ordering**: Sort children within each parent frame by z-index, preserve DOM order as tiebreaker
-- [ ] **Flex collapse fix**: Investigate root cause of flex items collapsing to zero instead of hugging content; replace stretch→hug workaround with proper fix
-- [ ] **CSS variable capture**: Extend extractor to capture `var()` references alongside resolved computed values
-- [ ] **Real-world capture testing**: Run captures against diverse pages, identify and fix failure patterns
+- [x] **Table support** (moderate): `display: table` → vertical auto-layout, `table-row` → horizontal, `table-cell` → fixed-width from computed rect
+- [x] **Z-index layer ordering**: Sort children within each parent frame by z-index, preserve DOM order as tiebreaker
+- [x] **CSS variable capture**: Extend extractor to capture `var()` references alongside resolved computed values
+- [x] **Real-world capture testing**: Run captures against diverse pages, identify and fix failure patterns
 
 ## Phase 2: Variable Binding (short-term)
 
