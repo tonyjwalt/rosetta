@@ -1,0 +1,188 @@
+{
+  "nodeId": "page-root",
+  "tag": "DIV",
+  "display": "flex",
+  "flexDirection": "column",
+  "width": 1024,
+  "height": 768,
+  "backgroundColor": "#ffffff",
+  "cssVariables": {
+    "backgroundColor": "--bg-primary"
+  },
+  "children": [
+    {
+      "nodeId": "header",
+      "tag": "HEADER",
+      "display": "flex",
+      "flexDirection": "row",
+      "alignItems": "center",
+      "width": 1024,
+      "height": 72,
+      "backgroundColor": "#6366f1",
+      "cssVariables": {
+        "backgroundColor": "--brand-primary"
+      },
+      "children": [
+        {
+          "nodeId": "brand-title",
+          "tag": "H1",
+          "display": "block",
+          "width": 200,
+          "height": 36,
+          "text": "Design System",
+          "fontSize": 24,
+          "fontWeight": "700",
+          "color": "#ffffff",
+          "cssVariables": {
+            "color": "--text-on-primary"
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "content-area",
+      "tag": "MAIN",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": 24,
+      "width": 1024,
+      "height": 696,
+      "padding": { "top": 32, "right": 32, "bottom": 32, "left": 32 },
+      "children": [
+        {
+          "nodeId": "card-primary",
+          "tag": "DIV",
+          "display": "flex",
+          "flexDirection": "column",
+          "width": 400,
+          "height": 200,
+          "backgroundColor": "#f8fafc",
+          "borderRadius": 12,
+          "borderWidth": 1,
+          "borderColor": "#e2e8f0",
+          "padding": { "top": 24, "right": 24, "bottom": 24, "left": 24 },
+          "cssVariables": {
+            "backgroundColor": "--surface-elevated",
+            "borderColor": "--border-default"
+          },
+          "children": [
+            {
+              "nodeId": "card-title",
+              "tag": "H2",
+              "display": "block",
+              "width": 352,
+              "height": 28,
+              "text": "Token Preview",
+              "fontSize": 20,
+              "fontWeight": "600",
+              "color": "#0f172a",
+              "cssVariables": {
+                "color": "--text-primary"
+              }
+            },
+            {
+              "nodeId": "card-description",
+              "tag": "P",
+              "display": "block",
+              "width": 352,
+              "height": 44,
+              "text": "This card demonstrates CSS variable binding for design tokens.",
+              "fontSize": 14,
+              "lineHeight": "1.5",
+              "color": "#64748b",
+              "cssVariables": {
+                "color": "--text-secondary"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "button-group",
+          "tag": "DIV",
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": 12,
+          "width": 400,
+          "height": 44,
+          "children": [
+            {
+              "nodeId": "btn-primary",
+              "tag": "BUTTON",
+              "display": "flex",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "width": 120,
+              "height": 44,
+              "backgroundColor": "#6366f1",
+              "borderRadius": 8,
+              "text": "Primary",
+              "fontSize": 14,
+              "fontWeight": "500",
+              "color": "#ffffff",
+              "cssVariables": {
+                "backgroundColor": "--brand-primary",
+                "color": "--text-on-primary"
+              }
+            },
+            {
+              "nodeId": "btn-secondary",
+              "tag": "BUTTON",
+              "display": "flex",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "width": 120,
+              "height": 44,
+              "backgroundColor": "#e2e8f0",
+              "borderRadius": 8,
+              "text": "Secondary",
+              "fontSize": 14,
+              "fontWeight": "500",
+              "color": "#334155",
+              "cssVariables": {
+                "backgroundColor": "--surface-muted",
+                "color": "--text-primary"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "spacing-demo",
+          "tag": "DIV",
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": 16,
+          "width": 400,
+          "height": 120,
+          "cssVariables": {
+            "gap": "--spacing-md"
+          },
+          "children": [
+            {
+              "nodeId": "swatch-1",
+              "tag": "DIV",
+              "display": "block",
+              "width": 64,
+              "height": 64,
+              "backgroundColor": "#6366f1",
+              "borderRadius": 8,
+              "cssVariables": {
+                "backgroundColor": "--brand-primary",
+                "borderRadius": "--radius-md"
+              }
+            },
+            {
+              "nodeId": "swatch-label",
+              "tag": "SPAN",
+              "display": "inline",
+              "width": 100,
+              "height": 20,
+              "text": "--brand-primary",
+              "fontSize": 12,
+              "color": "#64748b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

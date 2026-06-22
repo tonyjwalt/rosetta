@@ -1,0 +1,204 @@
+{
+  "nodeId": "page-root",
+  "tag": "DIV",
+  "display": "block",
+  "width": 1280,
+  "height": 800,
+  "backgroundColor": "#ffffff",
+  "children": [
+    {
+      "nodeId": "navbar",
+      "tag": "NAV",
+      "display": "flex",
+      "flexDirection": "row",
+      "width": 1280,
+      "height": 64,
+      "backgroundColor": "#1e293b",
+      "position": "relative",
+      "zIndex": 100,
+      "children": [
+        {
+          "nodeId": "nav-logo",
+          "tag": "SPAN",
+          "display": "inline",
+          "width": 120,
+          "height": 32,
+          "text": "AppName",
+          "fontSize": 20,
+          "fontWeight": "700",
+          "color": "#ffffff"
+        },
+        {
+          "nodeId": "nav-dropdown",
+          "tag": "DIV",
+          "display": "block",
+          "position": "absolute",
+          "top": 64,
+          "left": 200,
+          "width": 200,
+          "height": 160,
+          "backgroundColor": "#ffffff",
+          "zIndex": 150,
+          "borderWidth": 1,
+          "borderColor": "#e2e8f0",
+          "children": [
+            {
+              "nodeId": "dropdown-item-1",
+              "tag": "A",
+              "display": "block",
+              "width": 200,
+              "height": 40,
+              "text": "Profile",
+              "fontSize": 14,
+              "color": "#334155"
+            },
+            {
+              "nodeId": "dropdown-item-2",
+              "tag": "A",
+              "display": "block",
+              "width": 200,
+              "height": 40,
+              "text": "Settings",
+              "fontSize": 14,
+              "color": "#334155"
+            },
+            {
+              "nodeId": "dropdown-item-3",
+              "tag": "A",
+              "display": "block",
+              "width": 200,
+              "height": 40,
+              "text": "Logout",
+              "fontSize": 14,
+              "color": "#334155"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "main-content",
+      "tag": "MAIN",
+      "display": "block",
+      "width": 1280,
+      "height": 636,
+      "position": "relative",
+      "zIndex": 1,
+      "children": [
+        {
+          "nodeId": "card-stack",
+          "tag": "DIV",
+          "display": "flex",
+          "flexDirection": "row",
+          "width": 800,
+          "height": 300,
+          "gap": 16,
+          "children": [
+            {
+              "nodeId": "card-1",
+              "tag": "DIV",
+              "display": "block",
+              "width": 250,
+              "height": 300,
+              "backgroundColor": "#f8fafc",
+              "position": "relative",
+              "zIndex": 1,
+              "borderRadius": 8,
+              "text": "Card One"
+            },
+            {
+              "nodeId": "card-2",
+              "tag": "DIV",
+              "display": "block",
+              "width": 250,
+              "height": 300,
+              "backgroundColor": "#f1f5f9",
+              "position": "relative",
+              "zIndex": 2,
+              "borderRadius": 8,
+              "text": "Card Two"
+            },
+            {
+              "nodeId": "card-3",
+              "tag": "DIV",
+              "display": "block",
+              "width": 250,
+              "height": 300,
+              "backgroundColor": "#e2e8f0",
+              "position": "relative",
+              "zIndex": 3,
+              "borderRadius": 8,
+              "text": "Card Three"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "modal-overlay",
+      "tag": "DIV",
+      "display": "flex",
+      "justifyContent": "center",
+      "alignItems": "center",
+      "position": "fixed",
+      "top": 0,
+      "left": 0,
+      "width": 1280,
+      "height": 800,
+      "backgroundColor": "rgba(0, 0, 0, 0.5)",
+      "zIndex": 1000,
+      "children": [
+        {
+          "nodeId": "modal-dialog",
+          "tag": "DIV",
+          "display": "flex",
+          "flexDirection": "column",
+          "width": 480,
+          "height": 320,
+          "backgroundColor": "#ffffff",
+          "borderRadius": 12,
+          "zIndex": 1001,
+          "children": [
+            {
+              "nodeId": "modal-title",
+              "tag": "H2",
+              "display": "block",
+              "width": 480,
+              "height": 40,
+              "text": "Confirm Action",
+              "fontSize": 24,
+              "fontWeight": "600",
+              "color": "#0f172a"
+            },
+            {
+              "nodeId": "modal-body",
+              "tag": "P",
+              "display": "block",
+              "width": 480,
+              "height": 60,
+              "text": "Are you sure you want to proceed?",
+              "fontSize": 16,
+              "color": "#475569"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "toast-notification",
+      "tag": "DIV",
+      "display": "flex",
+      "position": "fixed",
+      "bottom": 24,
+      "right": 24,
+      "width": 320,
+      "height": 56,
+      "backgroundColor": "#22c55e",
+      "borderRadius": 8,
+      "zIndex": 2000,
+      "text": "Changes saved successfully",
+      "fontSize": 14,
+      "color": "#ffffff"
+    }
+  ]
+}
