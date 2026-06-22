@@ -1,3 +1,36 @@
+// CSS Variable Detection — tested in css-variables.test.js, keep in sync
+const VARIABLE_PROPERTIES = [
+  'color', 'backgroundColor', 'borderColor', 'gap',
+  'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+  'padding', 'marginTop', 'marginRight', 'marginBottom', 'marginLeft',
+  'margin', 'fontSize', 'fontFamily', 'borderRadius', 'opacity',
+  'boxShadow', 'fill', 'stroke',
+];
+const VAR_REGEX = /var\((--[^,)]+)/;
+
+function extractCssVariables(element, styleSheets) {
+  const vars = {};
+  for (const prop of VARIABLE_PROPERTIES) {
+    const val = element.style[prop];
+    if (val) { const m = val.match(VAR_REGEX); if (m) vars[prop] = m[1]; }
+  }
+  for (const sheet of styleSheets) {
+    try {
+      for (const rule of sheet.cssRules || []) {
+        if (!rule.selectorText || !element.matches(rule.selectorText)) continue;
+        for (const prop of VARIABLE_PROPERTIES) {
+          if (vars[prop]) continue;
+          const val = rule.style[prop];
+          if (!val) continue;
+          const m = val.match(VAR_REGEX);
+          if (m) vars[prop] = m[1];
+        }
+      }
+    } catch (e) { /* cross-origin */ }
+  }
+  return Object.keys(vars).length > 0 ? vars : undefined;
+}
+
 // Node ID counter for traceability
 let nodeIdCounter = 0;
 function generateNodeId() {
@@ -368,6 +401,10 @@ function extractStyles(element) {
     
     children: []
   };
+
+  // CSS Variable references
+  const cssVars = extractCssVariables(element, document.styleSheets);
+  if (cssVars) nodeData.cssVariables = cssVars;
 
   // Handle IMG elements
   if (element.tagName.toUpperCase() === 'IMG') {
