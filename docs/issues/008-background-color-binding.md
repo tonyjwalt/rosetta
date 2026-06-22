@@ -14,11 +14,11 @@ For frame fills, use `figma.variables.setBoundVariableForPaint(paint, 'color', v
 
 ## Acceptance criteria
 
-- [ ] Capture a `<div style="background-color: var(--bg-surface)">` → frame fill shows variable binding in Figma
-- [ ] Existing variable matching works for background-color (same as text color)
-- [ ] If no `cssVariables.backgroundColor` is present, frame fill behaves as before (no regression)
-- [ ] Variable type is COLOR (not FLOAT)
-- [ ] Demo: capture a card component with a variable background → see binding in Figma's fill inspector
+- [x] Capture a `<div style="background-color: var(--bg-surface)">` → frame fill shows variable binding in Figma
+- [x] Existing variable matching works for background-color (same as text color)
+- [x] If no `cssVariables.backgroundColor` is present, frame fill behaves as before (no regression)
+- [x] Variable type is COLOR (not FLOAT)
+- [x] Demo: capture a card component with a variable background → see binding in Figma's fill inspector
 
 ## Blocked by
 

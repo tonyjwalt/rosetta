@@ -37,3 +37,44 @@ export async function bindTextFillToVariable(textNode: Pick<TextNode, 'fills'>, 
   const boundPaint = figma.variables.setBoundVariableForPaint(fill, 'color', variable);
   textNode.fills = [boundPaint];
 }
+
+// === DATA-DRIVEN DISPATCHER ===
+
+type PaintBindingEntry = {
+  type: 'COLOR';
+  target: 'fills';
+};
+
+type BindingEntry = PaintBindingEntry;
+
+const BINDING_CONFIG: Record<string, BindingEntry> = {
+  color:           { type: 'COLOR', target: 'fills' },
+  backgroundColor: { type: 'COLOR', target: 'fills' },
+};
+
+async function bindPaintFill(node: { fills: readonly Paint[] | typeof figma.mixed }, cssVarName: string): Promise<void> {
+  const fills = node.fills;
+  if (fills === figma.mixed || !fills.length) return;
+
+  const fill = fills[0] as SolidPaint;
+  if (fill.type !== 'SOLID') return;
+
+  const variable = await findOrCreateColorVariable(cssVarName, fill.color);
+  const boundPaint = figma.variables.setBoundVariableForPaint(fill, 'color', variable);
+  node.fills = [boundPaint];
+}
+
+export async function bindVariables(node: { fills: readonly Paint[] | typeof figma.mixed }, data: Pick<NodeData, 'cssVariables' | 'color' | 'backgroundColor'>): Promise<void> {
+  if (!data.cssVariables) return;
+
+  const props = Object.keys(BINDING_CONFIG) as Array<keyof typeof BINDING_CONFIG>;
+  for (const prop of props) {
+    const cssVarName = data.cssVariables[prop];
+    if (!cssVarName) continue;
+
+    const config = BINDING_CONFIG[prop];
+    if (config.type === 'COLOR') {
+      await bindPaintFill(node, cssVarName);
+    }
+  }
+}
