@@ -207,6 +207,9 @@ export interface NodeData {
   // Pseudo-elements
   pseudoElements?: PseudoElement[];
 
+  /** CSS variable references mapping property names to variable names (e.g. { "color": "--primary" }) */
+  cssVariables?: Record<string, string>;
+
   // React component metadata (present when node is a component boundary)
   reactComponent?: ReactComponentMetadata;
   /** Whether this node was generated from a collapsed component */
