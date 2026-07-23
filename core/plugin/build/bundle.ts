@@ -3,7 +3,7 @@
  * Outputs IIFE format to plugin/code.js
  */
 import { build, context } from 'esbuild';
-import { readFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -65,7 +65,29 @@ const buildOptions = {
   ],
 };
 
+/**
+ * Process ui.html: copy source to plugin output, stripping __DEV_ONLY__ sections in production
+ */
+function processUiHtml(): void {
+  const srcPath = resolve(__dirname, '../src/ui.html');
+  const outPath = resolve(__dirname, '../../../plugin/ui.html');
+  let html = readFileSync(srcPath, 'utf-8');
+
+  if (!isDev) {
+    // Strip lines between __DEV_ONLY_START__ and __DEV_ONLY_END__ markers (inclusive)
+    html = html.replace(
+      /^.*__DEV_ONLY_START__.*$\n([\s\S]*?)^.*__DEV_ONLY_END__.*$\n?/gm,
+      ''
+    );
+  }
+
+  writeFileSync(outPath, html);
+  console.log(`ui.html: ${isDev ? 'copied (dev)' : 'copied (prod, dev-only stripped)'}`);
+}
+
 async function runBuild() {
+  processUiHtml();
+
   if (isWatch) {
     const ctx = await context(buildOptions);
     await ctx.watch();
