@@ -16,12 +16,12 @@ Search logic:
 
 ## Acceptance criteria
 
-- [ ] File already has a variable named `color-primary` in any collection → capture a page using `var(--color-primary)` → node binds to the existing variable
-- [ ] No duplicate variable created in "Rosetta Imports" when a match exists
-- [ ] Variables in different collections are all searched (not just "Rosetta Imports")
-- [ ] Match is case-sensitive (`--Color-Primary` does NOT match `color-primary`)
-- [ ] When no match exists, creation in "Rosetta Imports" still works (no regression)
-- [ ] Demo: open a file with Fidget variables → capture AgentOS page → see bindings to existing Fidget variables
+- [x] File already has a variable named `color-primary` in any collection → capture a page using `var(--color-primary)` → node binds to the existing variable
+- [x] No duplicate variable created in "Rosetta Imports" when a match exists
+- [x] Variables in different collections are all searched (not just "Rosetta Imports")
+- [x] Match is case-sensitive (`--Color-Primary` does NOT match `color-primary`)
+- [x] When no match exists, creation in "Rosetta Imports" still works (no regression)
+- [x] Demo: open a file with Fidget variables → capture AgentOS page → see bindings to existing Fidget variables
 
 ## Blocked by
 

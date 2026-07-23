@@ -18,12 +18,12 @@ The resolved color value must still be applied regardless — variable binding i
 
 ## Acceptance criteria
 
-- [ ] Capture a `<p style="color: var(--my-red)">Hello</p>` → JSON includes `cssVariables: { "color": "--my-red" }`
-- [ ] Paste into Figma plugin → text node renders with correct color
-- [ ] Select text node in Figma → color field shows variable binding (not just a flat hex)
-- [ ] Figma's local variables panel shows "Rosetta Imports" collection with a `my-red` variable
-- [ ] Running the plugin a second time reuses the existing "Rosetta Imports" collection (no duplicate)
-- [ ] If `cssVariables` is absent, behavior is unchanged (no regression)
+- [x] Capture a `<p style="color: var(--my-red)">Hello</p>` → JSON includes `cssVariables: { "color": "--my-red" }`
+- [x] Paste into Figma plugin → text node renders with correct color
+- [x] Select text node in Figma → color field shows variable binding (not just a flat hex)
+- [x] Figma's local variables panel shows "Rosetta Imports" collection with a `my-red` variable
+- [x] Running the plugin a second time reuses the existing "Rosetta Imports" collection (no duplicate)
+- [x] If `cssVariables` is absent, behavior is unchanged (no regression)
 
 ## Blocked by
 
