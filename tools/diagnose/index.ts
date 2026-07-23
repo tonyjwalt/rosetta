@@ -14,6 +14,7 @@ import { chromium } from 'playwright';
 import { resolve, basename } from 'node:path';
 import { mkdir, readFile, writeFile, stat } from 'node:fs/promises';
 import { preprocessData } from '@rosetta/preprocessor';
+import { startBridge } from './ws-bridge';
 
 // === Configuration ===
 
@@ -23,14 +24,18 @@ const EXTRACTOR_PATH = resolve(PROJECT_ROOT, 'extractor/extractor.js');
 
 // === CLI Argument Parsing ===
 
-function parseArgs(): { htmlPath: string } {
+function parseArgs(): { htmlPath: string; bridge: boolean } {
   const args = process.argv.slice(2);
 
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
     console.log(`
-Usage: bun run diagnose <path-to-html-file>
+Usage: bun run diagnose <path-to-html-file> [options]
 
 Captures a screenshot, extracts DOM data, and runs the preprocessor.
+Optionally sends preprocessed data to Figma plugin via WebSocket.
+
+Options:
+  --no-bridge   Skip WebSocket bridge (local artifacts only)
 
 Output:
   debug/diagnose/source.png         Screenshot of rendered page
@@ -40,8 +45,11 @@ Output:
     process.exit(args.includes('--help') || args.includes('-h') ? 0 : 1);
   }
 
-  const htmlPath = resolve(args[0]);
-  return { htmlPath };
+  const bridge = !args.includes('--no-bridge');
+  const positional = args.filter((a) => !a.startsWith('--'));
+  const htmlPath = resolve(positional[0]);
+
+  return { htmlPath, bridge };
 }
 
 // === Directory Setup ===
@@ -68,7 +76,7 @@ async function validateInput(htmlPath: string): Promise<void> {
 
 // === Capture Pipeline ===
 
-async function runCapturePipeline(htmlPath: string): Promise<void> {
+async function runCapturePipeline(htmlPath: string): Promise<string> {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 
@@ -106,6 +114,8 @@ async function runCapturePipeline(htmlPath: string): Promise<void> {
     const preprocessedJson = JSON.stringify(preprocessed, null, 2);
     await writeFile(resolve(OUTPUT_DIR, 'preprocessed.json'), preprocessedJson, 'utf-8');
     console.log('  ✓ preprocessed.json (preprocessor output)');
+
+    return preprocessedJson;
   } finally {
     await browser.close();
   }
@@ -128,17 +138,40 @@ async function printSummary(htmlPath: string): Promise<void> {
   console.log(`\n✅ Done — diagnosed ${basename(htmlPath)}`);
 }
 
+// === WebSocket Bridge ===
+
+async function sendToBridge(preprocessedJson: string): Promise<void> {
+  console.log('\n🔌 Starting WebSocket bridge on port 9800...');
+  console.log('   Waiting for Figma plugin to connect...');
+
+  const result = await startBridge(preprocessedJson);
+
+  if (result.success) {
+    console.log(`   ✓ Figma created frame: ${result.nodeId}`);
+    if (result.result) {
+      console.log(`   ✓ Result: ${result.result}`);
+    }
+  } else {
+    console.log(`   ✗ Bridge failed: ${result.error}`);
+    process.exitCode = 1;
+  }
+}
+
 // === Main ===
 
 async function main(): Promise<void> {
-  const { htmlPath } = parseArgs();
+  const { htmlPath, bridge } = parseArgs();
 
   console.log(`\n🔍 Diagnosing: ${htmlPath}\n`);
 
   await validateInput(htmlPath);
   await ensureOutputDir();
-  await runCapturePipeline(htmlPath);
+  const preprocessedJson = await runCapturePipeline(htmlPath);
   await printSummary(htmlPath);
+
+  if (bridge) {
+    await sendToBridge(preprocessedJson);
+  }
 }
 
 main().catch((err) => {
