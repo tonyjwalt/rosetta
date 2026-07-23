@@ -233,7 +233,6 @@ window.onmessage = (event) => {
         </div>`;
     }
     document.getElementById('results-content').innerHTML = html;
-    // __DEV_ONLY_START__
     if (wsBridge) {
       if (r.success) {
         wsBridge.forwardComplete(r);
@@ -241,46 +240,59 @@ window.onmessage = (event) => {
         wsBridge.forwardError('Processing failed: ' + r.errorCount + ' error(s)');
       }
     }
-    // __DEV_ONLY_END__
   }
 };
 
-// __DEV_ONLY_START__
 // WebSocket bridge for diagnose CLI automation
 const wsBridge = (function initWebSocketBridge() {
   let ws = null;
+  let retryTimer = null;
 
-  try {
-    ws = new WebSocket('ws://localhost:9800');
-  } catch (_) {
-    return null;
+  function connect() {
+    try {
+      ws = new WebSocket('ws://localhost:9800');
+    } catch (_) {
+      scheduleRetry();
+      return;
+    }
+
+    ws.onopen = function() {
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    };
+
+    ws.onmessage = function(event) {
+      try {
+        const msg = JSON.parse(event.data);
+        if (msg.type === 'draw' && msg.payload) {
+          const message = { type: 'draw-json', jsonStr: msg.payload };
+          if (msg.mode) message.mode = msg.mode;
+          parent.postMessage({ pluginMessage: message }, '*');
+          showSection('results-section');
+          document.getElementById('results-content').innerHTML = '<p>Processing…</p>';
+        }
+      } catch (_) {}
+    };
+
+    ws.onerror = function() {};
+    ws.onclose = function() {
+      ws = null;
+      scheduleRetry();
+    };
   }
 
-  ws.onopen = function() {};
-
-  ws.onmessage = function(event) {
-    try {
-      const msg = JSON.parse(event.data);
-      if (msg.type === 'draw' && msg.payload) {
-        const message = { type: 'draw-json', jsonStr: msg.payload };
-        if (msg.mode) message.mode = msg.mode;
-        parent.postMessage({ pluginMessage: message }, '*');
-        showSection('results-section');
-        document.getElementById('results-content').innerHTML = '<p>Processing…</p>';
-      }
-    } catch (_) {
-      // Malformed message — ignore silently
+  function scheduleRetry() {
+    if (!retryTimer) {
+      retryTimer = setTimeout(function() { retryTimer = null; connect(); }, 3000);
     }
-  };
-
-  ws.onerror = function() {};
-  ws.onclose = function() {};
+  }
 
   function send(data) {
     if (ws && ws.readyState === WebSocket.OPEN) {
       ws.send(JSON.stringify(data));
     }
   }
+
+  connect();
 
   return {
     forwardComplete: function(result) {
@@ -291,5 +303,4 @@ const wsBridge = (function initWebSocketBridge() {
     }
   };
 })();
-// __DEV_ONLY_END__
 </script>

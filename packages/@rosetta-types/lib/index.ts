@@ -323,6 +323,7 @@ export interface ProcessingResult {
   nodesCreated: number;
   errorCount: number;
   processingTime?: number;
+  nodeId?: string;
   mockNodes?: unknown;
   preprocessed?: NodeData;
 }

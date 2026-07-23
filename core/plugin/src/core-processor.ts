@@ -73,7 +73,7 @@ async function finalizeProcessing(mainFrame: FrameNode, startTime: number): Prom
     figma.viewport.scrollAndZoomIntoView([mainFrame]);
   }
   
-  return buildProcessingResult(true, startTime);
+  return buildProcessingResult(true, startTime, mainFrame.id);
 }
 
 // Node Processing
@@ -238,12 +238,13 @@ function countMockNodes(mockNode: any): number {
   return count;
 }
 
-function buildProcessingResult(success: boolean, startTime: number): ProcessingResult {
+function buildProcessingResult(success: boolean, startTime: number, nodeId?: string): ProcessingResult {
   return {
     success,
     nodesCreated: errorReporter.getNodesCreated(),
     errorCount: errorReporter.getErrorCount(),
     processingTime: Date.now() - startTime,
+    nodeId,
     mockNodes: undefined,
     preprocessed: undefined
   };

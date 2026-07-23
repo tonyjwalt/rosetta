@@ -118,4 +118,40 @@ describe('bindVariables', () => {
 
     expect(createdVariables).toHaveLength(0);
   });
+
+  test('does NOT bind backgroundColor variable to a text node fill', async () => {
+    // This is the bug: a node with both text color and background color
+    // gets its text fill overwritten by the backgroundColor variable binding.
+    // The text should stay rgb(224,224,224) but gets set to rgb(31,43,71).
+    const textNode = {
+      fills: [{ type: 'SOLID', color: { r: 0.88, g: 0.88, b: 0.88 } }] as any, // rgb(224,224,224)
+    };
+
+    await bindVariables(textNode as any, {
+      color: 'rgb(224, 224, 224)',
+      backgroundColor: 'rgb(31, 43, 71)',
+      cssVariables: { color: '--color-text', backgroundColor: '--color-ai-bubble' },
+    }, 'TEXT');
+
+    // Text fill should be bound to --color-text, NOT --color-ai-bubble
+    expect(textNode.fills[0].boundVariables.color.id).toContain('var-');
+    expect(createdVariables).toHaveLength(1);
+    expect(createdVariables[0].name).toBe('color-text');
+  });
+
+  test('binds BOTH color and backgroundColor on a frame node', async () => {
+    const frameNode = {
+      fills: [{ type: 'SOLID', color: { r: 0.12, g: 0.17, b: 0.28 } }] as any, // rgb(31,43,71)
+    };
+
+    await bindVariables(frameNode as any, {
+      color: 'rgb(224, 224, 224)',
+      backgroundColor: 'rgb(31, 43, 71)',
+      cssVariables: { color: '--color-text', backgroundColor: '--color-ai-bubble' },
+    }, 'FRAME');
+
+    // Frame fill should be bound to backgroundColor variable
+    expect(frameNode.fills[0].boundVariables.color.id).toContain('var-');
+    expect(createdVariables.some(v => v.name === 'color-ai-bubble')).toBe(true);
+  });
 });

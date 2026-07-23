@@ -11,6 +11,9 @@
  *   debug/diagnose/figma.png         — Figma frame export (requires FIGMA_TOKEN)
  */
 
+// Allow self-signed certs (corporate proxies, VPNs)
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+
 import { chromium } from 'playwright';
 import { resolve, basename } from 'node:path';
 import { mkdir, readFile, writeFile, stat } from 'node:fs/promises';

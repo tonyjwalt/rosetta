@@ -258,7 +258,7 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
       frame.clipsContent = data.clipsContent;
     }
     
-    await bindVariables(frame, data);
+    await bindVariables(frame, data, 'FRAME');
     
     return frame;
   });
@@ -382,7 +382,7 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   
   const textColor = parseColor(data.color!);
   textNode.fills = [{ type: 'SOLID', color: textColor }];
-  await bindVariables(textNode, data);
+  await bindVariables(textNode, data, 'TEXT');
   
   if (data.textAlignFigma) {
     textNode.textAlignHorizontal = data.textAlignFigma;
@@ -506,7 +506,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     
     const textColor = parseColor(data.color!);
     textNode.fills = [{ type: 'SOLID', color: textColor }];
-    await bindVariables(textNode, data);
+    await bindVariables(textNode, data, 'TEXT');
     
     if (data.textAlignFigma) {
       textNode.textAlignHorizontal = data.textAlignFigma;

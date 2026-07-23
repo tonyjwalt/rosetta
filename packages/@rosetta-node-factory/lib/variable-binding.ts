@@ -52,6 +52,9 @@ const BINDING_CONFIG: Record<string, BindingEntry> = {
   backgroundColor: { type: 'COLOR', target: 'fills' },
 };
 
+const TEXT_BINDINGS = ['color'] as const;
+const FRAME_BINDINGS = ['backgroundColor'] as const;
+
 async function bindPaintFill(node: { fills: readonly Paint[] | typeof figma.mixed }, cssVarName: string): Promise<void> {
   const fills = node.fills;
   if (fills === figma.mixed || !fills.length) return;
@@ -64,11 +67,21 @@ async function bindPaintFill(node: { fills: readonly Paint[] | typeof figma.mixe
   node.fills = [boundPaint];
 }
 
-export async function bindVariables(node: { fills: readonly Paint[] | typeof figma.mixed }, data: Pick<NodeData, 'cssVariables' | 'color' | 'backgroundColor'>): Promise<void> {
+export async function bindVariables(node: { fills: readonly Paint[] | typeof figma.mixed }, data: Pick<NodeData, 'cssVariables' | 'color' | 'backgroundColor'>, nodeType?: 'TEXT' | 'FRAME'): Promise<void> {
   if (!data.cssVariables) return;
 
-  const props = Object.keys(BINDING_CONFIG) as Array<keyof typeof BINDING_CONFIG>;
-  for (const prop of props) {
+  // Determine which properties to bind based on node type
+  let propsToCheck: string[];
+  if (nodeType === 'TEXT') {
+    propsToCheck = [...TEXT_BINDINGS];
+  } else if (nodeType === 'FRAME') {
+    propsToCheck = [...FRAME_BINDINGS];
+  } else {
+    // Legacy: bind all (backwards-compatible for callers that don't pass nodeType)
+    propsToCheck = Object.keys(BINDING_CONFIG);
+  }
+
+  for (const prop of propsToCheck) {
     const cssVarName = data.cssVariables[prop];
     if (!cssVarName) continue;
 
