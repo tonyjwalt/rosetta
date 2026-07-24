@@ -1,6 +1,7 @@
 /// <reference types="@figma/plugin-typings" />
 
 import type { NodeData } from '@rosetta/types';
+import { incrementExisting, incrementCreated } from './variable-binding-stats';
 
 const COLLECTION_NAME = 'Rosetta Imports';
 
@@ -16,11 +17,15 @@ export async function findOrCreateColorVariable(cssVarName: string, color: RGB):
 
   const variables = await figma.variables.getLocalVariablesAsync('COLOR');
   const existing = variables.find(v => v.name === name);
-  if (existing) return existing;
+  if (existing) {
+    incrementExisting();
+    return existing;
+  }
 
   const collection = await findOrCreateCollection();
   const variable = figma.variables.createVariable(name, collection, 'COLOR');
   variable.setValueForMode(collection.defaultModeId, color);
+  incrementCreated();
   return variable;
 }
 
@@ -29,11 +34,15 @@ export async function findOrCreateFloatVariable(cssVarName: string, value: numbe
 
   const variables = await figma.variables.getLocalVariablesAsync('FLOAT');
   const existing = variables.find(v => v.name === name);
-  if (existing) return existing;
+  if (existing) {
+    incrementExisting();
+    return existing;
+  }
 
   const collection = await findOrCreateCollection();
   const variable = figma.variables.createVariable(name, collection, 'FLOAT');
   variable.setValueForMode(collection.defaultModeId, value);
+  incrementCreated();
   return variable;
 }
 

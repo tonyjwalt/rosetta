@@ -232,6 +232,14 @@ window.onmessage = (event) => {
           <p>Found: ${s.total} · Instances: ${s.collapsed} · Layers: ${s.rendered} · Unmapped: ${s.unmapped}</p>
         </div>`;
     }
+    if (r.variablesSummary) {
+      const v = r.variablesSummary;
+      html += `
+        <div class="result-card info">
+          <strong>Variables: ${v.total} bound</strong>
+          <p>${v.existing} existing · ${v.created} created</p>
+        </div>`;
+    }
     document.getElementById('results-content').innerHTML = html;
     if (wsBridge) {
       if (r.success) {

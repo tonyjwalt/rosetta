@@ -16,7 +16,9 @@ import {
   createButtonNode, 
   createHeadingNode, 
   createParagraphNode, 
-  createContainerNode 
+  createContainerNode,
+  resetVariableBindingStats,
+  getVariableBindingSummary
 } from '@rosetta/node-factory';
 import { preprocessData, errorReporter } from '@rosetta/preprocessor';
 import { 
@@ -57,6 +59,7 @@ export function getCommandQueue(): PostProcessingQueue {
 
 async function initializeProcessing(rootData: NodeData): Promise<{ normalizedData: NodeData; mainFrame: FrameNode | null }> {
   errorReporter.reset();
+  resetVariableBindingStats();
   const normalizedData = preprocessData(rootData);
   const mainFrame = await createMainContainer(normalizedData);
   return { normalizedData, mainFrame };
@@ -245,6 +248,7 @@ function buildProcessingResult(success: boolean, startTime: number, nodeId?: str
     errorCount: errorReporter.getErrorCount(),
     processingTime: Date.now() - startTime,
     nodeId,
+    variablesSummary: getVariableBindingSummary(),
     mockNodes: undefined,
     preprocessed: undefined
   };

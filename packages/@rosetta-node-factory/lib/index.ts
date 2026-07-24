@@ -30,6 +30,8 @@ import { errorReporter } from '@rosetta/preprocessor';
 import { bindTextFillToVariable, bindVariables } from './variable-binding';
 
 export { findOrCreateCollection, findOrCreateColorVariable, findOrCreateFloatVariable, bindTextFillToVariable, bindVariables } from './variable-binding';
+export { reset as resetVariableBindingStats, getSummary as getVariableBindingSummary } from './variable-binding-stats';
+export type { VariableBindingSummary } from './variable-binding-stats';
 
 // === FONT CACHE ===
 const fontCache = new Map<string, { family: string; style: string }>();
