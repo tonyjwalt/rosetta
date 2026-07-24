@@ -101,7 +101,7 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
           figmaLayoutSizingVertical: hasFlexGrow ? undefined : 'HUG',           // Height: Hug content (unless flex-grow)
           figmaLayoutSizingHorizontal: hasAutoLayoutParent ? 'FILL' : 'HUG',   // Width: Fill parent width
           figmaLayoutAlign: hasFlexGrow ? 'STRETCH' : undefined,
-          figmaLayoutGrow: hasFlexGrow ? node.flexGrow : undefined
+          figmaLayoutGrow: hasFlexGrow ? 1 : undefined  // Figma only supports 0 or 1
         };
     }
   },
@@ -168,7 +168,7 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     primaryAxisSizingMode: 'AUTO',
     counterAxisSizingMode: 'FIXED',
     getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      figmaLayoutSizingHorizontal: undefined, // FIXED width from computed dimensions
+      figmaLayoutSizingHorizontal: 'FIXED', // Explicit FIXED width from computed dimensions
       figmaLayoutSizingVertical: 'HUG',
       figmaLayoutAlign: undefined,
       figmaLayoutGrow: undefined
@@ -399,21 +399,58 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
     // Note: align-self is handled by the alignment wrapper optimization pass,
     // not here. This function only handles the parent's default alignment behavior.
     
+    // Determine if child is pinned at its minimum width (minWidth === computed width)
+    // In CSS, this means the flex item can't grow past its minimum — use FIXED in Figma
+    const nodeMinWidth = typeof node.minWidth === 'number' ? node.minWidth : null;
+    const nodeWidth = typeof node.width === 'number' ? node.width : null;
+    const isPinnedAtMinWidth = nodeMinWidth !== null && nodeWidth !== null && nodeMinWidth === nodeWidth;
+    
+    // Parse flexBasis px value for minWidth constraint
+    const flexBasisPx = node.flexBasis && typeof node.flexBasis === 'string' && node.flexBasis.endsWith('px')
+      ? parseFloat(node.flexBasis)
+      : null;
 
     
     if (parentFlexDirection === 'column') {
       // Parent is VERTICAL: Main axis = height, Cross axis = width
-      result.figmaLayoutSizingVertical = 'HUG';  // Always HUG for content-driven sizing
+      // When flex-grow is active, use FILL on primary axis (Figma requires FILL for layoutGrow)
+      result.figmaLayoutSizingVertical = hasFlexGrow ? 'FILL' : 'HUG';
       result.figmaLayoutSizingHorizontal = isStretching ? 'FILL' : 'HUG'; // Cross axis: stretch by default
       result.figmaLayoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
-      result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;  // Use layoutGrow for flex-grow
+      result.figmaLayoutGrow = hasFlexGrow ? 1 : undefined;  // Figma only supports 0 or 1
 
     } else {
       // Parent is HORIZONTAL: Main axis = width, Cross axis = height
-      result.figmaLayoutSizingHorizontal = 'HUG';  // Always HUG for content-driven sizing
+      if (hasFlexGrow && isPinnedAtMinWidth) {
+        // Child is at its minimum constraint (minWidth === width) — use FIXED sizing
+        // This preserves the exact rendered width in Figma (e.g., sidebar at min-width: 300px)
+        result.figmaLayoutSizingHorizontal = 'FIXED';
+        result.figmaLayoutGrow = undefined;
+      } else if (hasFlexGrow) {
+        // When flex-grow is active, use FILL on primary axis (Figma requires FILL for layoutGrow)
+        result.figmaLayoutSizingHorizontal = 'FILL';
+        result.figmaLayoutGrow = 1;  // Figma only supports 0 or 1
+      } else if (!hasFlexGrow && nodeWidth && node.widthCSS === 'auto' && node.display !== 'inline') {
+        // Non-growing flex child with auto width: use FILL to take remaining space.
+        // In CSS, a block-level flex child with flex-grow:0 takes its content width,
+        // but in Figma, FILL is safe here because HUG siblings take their content first,
+        // leaving the rest for FILL children. This avoids the HUG/FILL deadlock that
+        // occurs if we use HUG (parent shrinks to content, children try to fill it).
+        result.figmaLayoutSizingHorizontal = 'FILL';
+        result.figmaLayoutGrow = undefined;
+      } else {
+        // Inline elements or elements without computed width — HUG to content
+        result.figmaLayoutSizingHorizontal = 'HUG';
+        result.figmaLayoutGrow = undefined;
+      }
+      
+      // Set minWidth from flexBasis (px) for FILL children — gives Figma the flex minimum
+      if (hasFlexGrow && flexBasisPx && flexBasisPx > 0 && result.figmaLayoutSizingHorizontal === 'FILL') {
+        node.figmaMinWidth = flexBasisPx;
+      }
+      
       result.figmaLayoutSizingVertical = parentAlignItems === 'stretch' ? undefined : 'HUG'; // Cross axis: stretch by default
       result.figmaLayoutAlign = parentAlignItems === 'stretch' ? 'STRETCH' : undefined;
-      result.figmaLayoutGrow = hasFlexGrow ? node.flexGrow : undefined;  // Use layoutGrow for flex-grow
 
     }
   }

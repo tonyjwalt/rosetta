@@ -582,5 +582,10 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
     frameNode.minWidth = data.figmaGridMinWidth;
   }
   
+  // Apply general minWidth constraint (e.g., from flexBasis on flex children)
+  if (data.figmaMinWidth) {
+    frameNode.minWidth = data.figmaMinWidth;
+  }
+  
   return frameNode;
 }

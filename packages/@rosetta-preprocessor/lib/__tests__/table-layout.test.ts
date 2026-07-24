@@ -71,8 +71,8 @@ describe('table layout support', () => {
 
     const result = preprocessData(input);
     const cellNode = result.children![0].children![0];
-    // table-cell should use FIXED width (undefined means FIXED in Figma)
-    expect(cellNode.figmaLayoutSizingHorizontal).toBeUndefined();
+    // table-cell should use FIXED width to preserve computed dimensions in auto-layout parent
+    expect(cellNode.figmaLayoutSizingHorizontal).toBe('FIXED');
     expect(cellNode.figmaLayoutMode).toBe('VERTICAL');
   });
 

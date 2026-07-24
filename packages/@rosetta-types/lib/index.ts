@@ -75,6 +75,7 @@ export interface NodeData {
   flexWrap?: string;
   flexGrow?: number;
   flexShrink?: number;
+  flexBasis?: string;
   gap?: number | string;
   
   // Parent flexbox context (for flex children)
@@ -155,6 +156,7 @@ export interface NodeData {
   figmaLayoutSizingHorizontal?: 'HUG' | 'FILL' | 'FIXED';
   figmaLayoutAlign?: 'MIN' | 'MAX' | 'CENTER' | 'STRETCH' | 'INHERIT';
   figmaLayoutGrow?: number;
+  figmaMinWidth?: number;
   
   // Figma grid-specific spacing (set by preprocessor)
   figmaGridColumnGap?: number;
