@@ -117,12 +117,15 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     counterAxisSizingMode: 'AUTO',
     layoutWrap: 'WRAP',
     getSizing: (node: NodeData): FigmaLayoutSizing => {
-      // Single inline element inside a block parent (e.g., EM in P, single TEXT_NODE in P)
-      // should FILL to inherit the parent's width for text wrapping.
-      // Multiple inline siblings should HUG to flow side-by-side in the horizontal layout.
+      // Inline elements in a block parent need FILL to inherit wrapping width when:
+      // 1. They're the sole child (original case), OR
+      // 2. They contain multi-line text that needs to wrap within the parent's width.
+      //    Without FILL, a HORIZONTAL HUG frame extends to full text width (no constraint).
       const isSoleChildOfBlock = node.parentDisplay === 'block' && node.parentChildCount === 1;
+      const hasWrappingText = node.text && node.text.length > 40 && node.parentDisplay === 'block';
+      const needsFill = isSoleChildOfBlock || hasWrappingText;
       return {
-        figmaLayoutSizingHorizontal: isSoleChildOfBlock ? 'FILL' : 'HUG',
+        figmaLayoutSizingHorizontal: needsFill ? 'FILL' : 'HUG',
         figmaLayoutSizingVertical: 'HUG',
         figmaLayoutAlign: undefined,
         figmaLayoutGrow: undefined
@@ -439,13 +442,20 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
         // When flex-grow is active, use FILL on primary axis (Figma requires FILL for layoutGrow)
         result.figmaLayoutSizingHorizontal = 'FILL';
         result.figmaLayoutGrow = 1;  // Figma only supports 0 or 1
-      } else if (!hasFlexGrow && nodeWidth && node.widthCSS === 'auto' && node.display !== 'inline') {
-        // Non-growing flex child with auto width: use FILL to take remaining space.
-        // In CSS, a block-level flex child with flex-grow:0 takes its content width,
-        // but in Figma, FILL is safe here because HUG siblings take their content first,
-        // leaving the rest for FILL children. This avoids the HUG/FILL deadlock that
-        // occurs if we use HUG (parent shrinks to content, children try to fill it).
-        result.figmaLayoutSizingHorizontal = 'FILL';
+      } else if (!hasFlexGrow && nodeWidth && node.widthCSS === 'auto' && node.display !== 'inline' && node.display !== 'inline-block') {
+        // Non-growing flex child with auto width.
+        // Default to FILL to avoid HUG/FILL deadlock with text containers.
+        // BUT: use HUG when a sibling is growing (it absorbs remaining space)
+        // or when parent distributes/centers children (needs content-sized items).
+        const parentDistributes = node.parentJustifyContent &&
+          ['center', 'flex-end', 'space-between', 'space-around', 'space-evenly'].includes(node.parentJustifyContent);
+        
+        if (node.siblingHasFlexGrow || parentDistributes) {
+          // Sibling takes remaining space, or parent distributes — this child should be content-sized
+          result.figmaLayoutSizingHorizontal = 'HUG';
+        } else {
+          result.figmaLayoutSizingHorizontal = 'FILL';
+        }
         result.figmaLayoutGrow = undefined;
       } else {
         // Inline elements or elements without computed width — HUG to content

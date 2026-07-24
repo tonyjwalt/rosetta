@@ -47,7 +47,18 @@ curl -s -H "X-Figma-Token: $FIGMA_TOKEN" \
   "https://api.figma.com/v1/files/<FILE_KEY>/nodes?ids=<NODE_ID>&depth=6"
 ```
 
-**Completion criterion:** A list of discrepancies with category, the Figma node path where each occurs, and the property values that look wrong.
+**Completion criterion:** A candidate list of discrepancies with category and location.
+
+### Align Before Investigating
+
+**Stop and present the discrepancy list to the user.** Don't trace root causes yet. Ask:
+- Which of these are actual bugs vs. acceptable/expected behavior?
+- Are there issues they see that you missed?
+- Priority: which one(s) to focus on?
+
+This prevents wasted investigation into non-issues. The user knows the intent of the design better than the agent does — something that looks "wrong" in isolation might be correct, and something subtle might be the real problem.
+
+**Completion criterion:** User confirms which discrepancies are real bugs to fix.
 
 ## Phase 3 — Trace
 

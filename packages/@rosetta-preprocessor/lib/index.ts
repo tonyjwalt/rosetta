@@ -152,13 +152,14 @@ function removeUndefinedPropertiesRecursively(node: NodeData): NodeData {
 
 // === LEVEL 2: CORE TRANSFORMATION FUNCTIONS ===
 
-function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGridProps?: { minWidth?: number; layoutGrow?: number }, parentFlexProps?: { flexDirection?: string; alignItems?: string }): NodeData {
+function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGridProps?: { minWidth?: number; layoutGrow?: number }, parentFlexProps?: { flexDirection?: string; alignItems?: string; justifyContent?: string }): NodeData {
   const nodeWithParent = { ...node, parentDisplay };
   
   // If parent is a flex container, apply flex properties to this child
   if (parentDisplay === 'flex' && parentFlexProps) {
     nodeWithParent.parentFlexDirection = parentFlexProps.flexDirection;
     nodeWithParent.parentAlignItems = parentFlexProps.alignItems;
+    nodeWithParent.parentJustifyContent = parentFlexProps.justifyContent;
   }
   
   // If parent is a grid container, apply grid properties to this child
@@ -181,12 +182,21 @@ function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGri
     // Pass flex properties to children if this node is a flex container
     const flexProps = node.display === 'flex' ? {
       flexDirection: node.flexDirection || 'row',
-      alignItems: node.alignItems || 'stretch'
+      alignItems: node.alignItems || 'stretch',
+      justifyContent: node.justifyContent || 'flex-start'
     } : undefined;
+    
+    // Determine if any child has flexGrow > 0 (for sibling context)
+    const hasSiblingWithFlexGrow = node.display === 'flex' && node.children.some(
+      child => child.flexGrow && child.flexGrow > 0
+    );
     
     nodeWithParent.children = node.children.map(child => {
       const childWithContext = addParentDisplayStyle(child, node.display || 'block', gridProps, flexProps);
       childWithContext.parentChildCount = node.children!.length;
+      if (hasSiblingWithFlexGrow && !(child.flexGrow && child.flexGrow > 0)) {
+        childWithContext.siblingHasFlexGrow = true;
+      }
       return childWithContext;
     });
   }

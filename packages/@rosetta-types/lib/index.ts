@@ -86,6 +86,8 @@ export interface NodeData {
   // Parent flexbox context (for flex children)
   parentFlexDirection?: string;
   parentAlignItems?: string;
+  parentJustifyContent?: string;
+  siblingHasFlexGrow?: boolean;
   
   // Grid properties
   gridTemplateColumns?: string;
@@ -332,6 +334,7 @@ export interface ProcessingResult {
   errorCount: number;
   processingTime?: number;
   nodeId?: string;
+  variablesSummary?: { total: number; existing: number; created: number } | null;
   mockNodes?: unknown;
   preprocessed?: NodeData;
 }
