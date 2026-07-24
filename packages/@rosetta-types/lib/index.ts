@@ -30,6 +30,10 @@ export interface NodeData {
   
   // Border properties
   borderWidth?: number | string;
+  borderTopWidth?: number;
+  borderRightWidth?: number;
+  borderBottomWidth?: number;
+  borderLeftWidth?: number;
   borderColor?: string;
   borderStyle?: string;
   dashPattern?: number[];

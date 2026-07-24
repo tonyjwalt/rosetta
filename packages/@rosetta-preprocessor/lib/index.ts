@@ -198,6 +198,20 @@ function pruneInvisibleNodes(node: NodeData): NodeData | null {
     return null;
   }
   
+  // Collapsed CSS grid containers (e.g., accordion panels using grid-template-rows: 0fr)
+  // These have height:0 but non-zero width and contain children that should stay hidden.
+  // Prune the entire subtree — don't promote children.
+  if (isCollapsedGridContainer(node)) {
+    return null;
+  }
+  
+  // Filter out 0x0 nodes — these are elements hidden via CSS (e.g., display:none
+  // via media queries, visibility:collapse). Even if they have text content, they're
+  // invisible at the captured viewport size and shouldn't create Figma nodes.
+  if (node.width === 0 && node.height === 0 && !hasLayoutImpact(node)) {
+    return null;
+  }
+  
   // Process children recursively
   if (node.children) {
     const processedChildren = node.children
@@ -207,7 +221,7 @@ function pruneInvisibleNodes(node: NodeData): NodeData | null {
     node = { ...node, children: processedChildren };
   }
   
-  // Check if node is visually invisible (existing logic)
+  // Check if node is visually invisible (no content, no styling)
   const isInvisible = (
     (node.width === 0 && node.height === 0) &&
     isTransparent(node.backgroundColor || '') &&
@@ -309,6 +323,19 @@ function hasLayoutImpact(node: NodeData): boolean {
          !!(node.flexGrow && node.flexGrow > 0) ||
          !!(node.flexShrink && node.flexShrink !== 1) ||
          !!(node.zIndex && node.zIndex !== 0);
+}
+
+/**
+ * Detects CSS collapse pattern: grid container with height:0 and gridTemplateRows containing "0fr".
+ * This is the standard pattern for animating accordion/details collapse using CSS Grid.
+ * The container's children should remain hidden — not promoted to the parent.
+ */
+function isCollapsedGridContainer(node: NodeData): boolean {
+  if (node.display !== 'grid') return false;
+  if (node.height !== 0) return false;
+  const gridRows = node.gridTemplateRows as string | undefined;
+  if (!gridRows) return false;
+  return gridRows.includes('0fr');
 }
 
 function isZeroBoxModel(boxModel: BoxModel): boolean {

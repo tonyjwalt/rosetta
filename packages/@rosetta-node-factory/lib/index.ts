@@ -235,7 +235,31 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     if (isPositiveNumber(data.borderWidth)) {
       const borderColor = parseColor(data.borderColor || '#000000');
       frame.strokes = [{ type: 'SOLID', color: borderColor }];
-      frame.strokeWeight = data.borderWidth as number;
+      
+      // Use per-side stroke weights when borders are non-uniform
+      const hasPerSideBorders = data.borderTopWidth !== undefined || 
+        data.borderRightWidth !== undefined || 
+        data.borderBottomWidth !== undefined || 
+        data.borderLeftWidth !== undefined;
+      
+      if (hasPerSideBorders) {
+        const top = data.borderTopWidth || 0;
+        const right = data.borderRightWidth || 0;
+        const bottom = data.borderBottomWidth || 0;
+        const left = data.borderLeftWidth || 0;
+        const allSame = top === right && right === bottom && bottom === left;
+        
+        if (!allSame) {
+          frame.strokeTopWeight = top;
+          frame.strokeRightWeight = right;
+          frame.strokeBottomWeight = bottom;
+          frame.strokeLeftWeight = left;
+        } else {
+          frame.strokeWeight = data.borderWidth as number;
+        }
+      } else {
+        frame.strokeWeight = data.borderWidth as number;
+      }
       
       if (data.dashPattern) {
         frame.dashPattern = data.dashPattern;
