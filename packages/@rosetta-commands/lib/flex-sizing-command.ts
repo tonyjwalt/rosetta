@@ -25,6 +25,12 @@ export class FlexSizingCommand implements Command {
   }
 
   canExecute(): boolean {
+    // Respect the preprocessor's sizing decision — if it explicitly set HUG
+    // (e.g., flex child with no flex-grow), don't override to FILL
+    if (this.nodeData.figmaLayoutSizingHorizontal === 'HUG') {
+      return false;
+    }
+
     return !!(
       (this.nodeData.display === 'flex' && (this.nodeData.widthCSS === 'auto' || !this.nodeData.widthCSS)) ||
       this.nodeData.display === 'grid'

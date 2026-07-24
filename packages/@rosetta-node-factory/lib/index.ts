@@ -512,7 +512,8 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
       textNode.textAlignHorizontal = data.textAlignFigma;
     }
     textNode.textAlignVertical = "CENTER";
-    textNode.textAutoResize = data.figmaLayoutSizingHorizontal === 'FILL' ? "HEIGHT" : "WIDTH_AND_HEIGHT";
+    const textShouldFill = data.figmaLayoutSizingHorizontal === 'FILL' || (data.figmaLayoutGrow && data.figmaLayoutGrow > 0);
+    textNode.textAutoResize = textShouldFill ? "HEIGHT" : "WIDTH_AND_HEIGHT";
     
     if (data.textDecorationFigma) {
       textNode.textDecoration = data.textDecorationFigma;
@@ -525,7 +526,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   
   frame.appendChild(textNode);
   
-  if (frame.layoutMode !== 'NONE' && data.figmaLayoutSizingHorizontal === 'FILL') {
+  if (frame.layoutMode !== 'NONE' && (data.figmaLayoutSizingHorizontal === 'FILL' || (data.figmaLayoutGrow && data.figmaLayoutGrow > 0))) {
     textNode.layoutSizingHorizontal = 'FILL';
   }
 
