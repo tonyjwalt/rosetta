@@ -13,9 +13,11 @@ Stabilize the HTML→Figma pipeline for real-world captures.
 
 Connect CSS variables to Figma's variable system.
 
-- [ ] **Figma Variables API integration**: Node factory uses `figma.variables` to bind paint/text properties
-- [ ] **Bind-or-create logic**: Check for existing variable → bind; if missing → create in "Rosetta Imports" collection → bind
-- [ ] **Fidget library connection**: Existing Fidget variables matched by name automatically
+- [x] **Figma Variables API integration**: Node factory uses `figma.variables` to bind paint/text properties
+- [x] **Bind-or-create logic**: Check for existing variable → bind; if missing → create in "Rosetta Imports" collection → bind
+- [x] **Fidget library connection**: Existing Fidget variables matched by name automatically
+- [x] **FLOAT variable binding**: Padding, gap, fontSize, borderRadius bound as FLOAT variables
+- [ ] **Summary feedback**: Show count of variables bound/created after processing
 
 ## Phase 3: Component Instantiation (medium-term)
 

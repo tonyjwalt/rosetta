@@ -24,13 +24,13 @@ Create FLOAT variables in "Rosetta Imports" with the resolved numeric value as t
 
 ## Acceptance criteria
 
-- [ ] Capture a container with `padding: var(--spacing-4)` → frame padding shows variable binding
-- [ ] Capture a flex container with `gap: var(--spacing-2)` → item spacing shows variable binding
-- [ ] Capture text with `font-size: var(--text-lg)` → font size shows variable binding
-- [ ] Created variables are FLOAT type (not COLOR)
-- [ ] FLOAT variable default value matches the resolved computed value from the Capture
-- [ ] Existing FLOAT variable matching works (find before create)
-- [ ] Demo: capture a page using spacing tokens → see FLOAT variables in "Rosetta Imports" alongside COLOR variables
+- [x] Capture a container with `padding: var(--spacing-4)` → frame padding shows variable binding
+- [x] Capture a flex container with `gap: var(--spacing-2)` → item spacing shows variable binding
+- [x] Capture text with `font-size: var(--text-lg)` → font size shows variable binding
+- [x] Created variables are FLOAT type (not COLOR)
+- [x] FLOAT variable default value matches the resolved computed value from the Capture
+- [x] Existing FLOAT variable matching works (find before create)
+- [x] Demo: capture a page using spacing tokens → see FLOAT variables in "Rosetta Imports" alongside COLOR variables
 
 ## Blocked by
 
