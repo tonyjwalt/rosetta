@@ -184,9 +184,11 @@ function addParentDisplayStyle(node: NodeData, parentDisplay?: string, parentGri
       alignItems: node.alignItems || 'stretch'
     } : undefined;
     
-    nodeWithParent.children = node.children.map(child => 
-      addParentDisplayStyle(child, node.display || 'block', gridProps, flexProps)
-    );
+    nodeWithParent.children = node.children.map(child => {
+      const childWithContext = addParentDisplayStyle(child, node.display || 'block', gridProps, flexProps);
+      childWithContext.parentChildCount = node.children!.length;
+      return childWithContext;
+    });
   }
   
   return nodeWithParent;

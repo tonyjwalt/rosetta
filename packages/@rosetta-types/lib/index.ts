@@ -51,6 +51,7 @@ export interface NodeData {
   position?: string;
   zIndex?: number;
   parentDisplay?: string;
+  parentChildCount?: number;
   float?: string;
   
   // Position offsets

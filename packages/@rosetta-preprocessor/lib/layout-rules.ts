@@ -25,6 +25,7 @@ export interface LayoutRule {
   primaryAxisSizingMode: 'AUTO' | 'FIXED';
   counterAxisSizingMode: 'AUTO' | 'FIXED';
   layoutWrap?: 'WRAP' | 'NO_WRAP';
+  counterAxisAlignItems?: 'MIN' | 'CENTER' | 'MAX';
   getSizing: (node: NodeData) => FigmaLayoutSizing;
 }
 
@@ -109,17 +110,24 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
   // INLINE LAYOUT
   // CSS: display: inline
   // Behavior: Flow horizontally, wrap, size to content
+  // When sole child of a block parent, FILL to inherit text wrapping width
   inline: {
     layoutMode: 'HORIZONTAL',
     primaryAxisSizingMode: 'AUTO',
     counterAxisSizingMode: 'AUTO',
     layoutWrap: 'WRAP',
-    getSizing: (node: NodeData): FigmaLayoutSizing => ({
-      figmaLayoutSizingHorizontal: 'HUG',
-      figmaLayoutSizingVertical: 'HUG',
-      figmaLayoutAlign: undefined,
-      figmaLayoutGrow: undefined
-    })
+    getSizing: (node: NodeData): FigmaLayoutSizing => {
+      // Single inline element inside a block parent (e.g., EM in P, single TEXT_NODE in P)
+      // should FILL to inherit the parent's width for text wrapping.
+      // Multiple inline siblings should HUG to flow side-by-side in the horizontal layout.
+      const isSoleChildOfBlock = node.parentDisplay === 'block' && node.parentChildCount === 1;
+      return {
+        figmaLayoutSizingHorizontal: isSoleChildOfBlock ? 'FILL' : 'HUG',
+        figmaLayoutSizingVertical: 'HUG',
+        figmaLayoutAlign: undefined,
+        figmaLayoutGrow: undefined
+      };
+    }
   },
 
   // CSS GRID LAYOUT
@@ -179,6 +187,7 @@ export const LAYOUT_RULES: Record<string, LayoutRule> = {
     layoutMode: 'HORIZONTAL',
     primaryAxisSizingMode: 'AUTO',
     counterAxisSizingMode: 'AUTO',
+    counterAxisAlignItems: 'MAX',  // Table cells align to bottom (baseline) by default
     getSizing: (node: NodeData): FigmaLayoutSizing => {
       const hasAutoLayoutParent = node.parentDisplay && 
         ['table', 'table-header-group', 'table-row-group', 'table-footer-group'].indexOf(node.parentDisplay) !== -1;
@@ -494,6 +503,7 @@ export function calculateLayoutConfig(node: NodeData): {
   primaryAxisSizingMode: 'AUTO' | 'FIXED';
   counterAxisSizingMode: 'AUTO' | 'FIXED';
   layoutWrap?: 'WRAP' | 'NO_WRAP';
+  counterAxisAlignItems?: 'MIN' | 'CENTER' | 'MAX';
   itemSpacing: number;
   counterAxisSpacing: number;
   figmaLayoutSizingVertical?: 'HUG' | 'FILL';
@@ -555,6 +565,7 @@ export function calculateLayoutConfig(node: NodeData): {
     primaryAxisSizingMode,
     counterAxisSizingMode,
     layoutWrap,
+    counterAxisAlignItems: rule.counterAxisAlignItems,
     itemSpacing,
     counterAxisSpacing,
     ...finalSizing

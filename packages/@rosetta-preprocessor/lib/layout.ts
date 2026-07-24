@@ -264,6 +264,11 @@ export function applyLayoutDefaults(node: NodeData): void {
     (node as any)[nodeProperty] = value;
   }
   
+  // Apply counterAxisAlignItems from layout config (e.g., table-row → MAX for bottom alignment)
+  if (layoutConfig.counterAxisAlignItems && !node.counterAxisAlignItems) {
+    node.counterAxisAlignItems = layoutConfig.counterAxisAlignItems as any;
+  }
+  
   if (node.display === 'flex' && node.margin) {
     node.flexContainerWithMargin = true;
   }
