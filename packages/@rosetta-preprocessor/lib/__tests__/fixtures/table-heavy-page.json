@@ -1,0 +1,282 @@
+{
+  "nodeId": "page-root",
+  "tag": "DIV",
+  "display": "block",
+  "width": 960,
+  "height": 600,
+  "backgroundColor": "#ffffff",
+  "children": [
+    {
+      "nodeId": "page-header",
+      "tag": "H1",
+      "display": "block",
+      "width": 960,
+      "height": 48,
+      "text": "User Management",
+      "fontSize": 32,
+      "fontFamily": "Inter",
+      "fontWeight": "700",
+      "color": "#1a1a1a"
+    },
+    {
+      "nodeId": "data-table",
+      "tag": "TABLE",
+      "display": "table",
+      "width": 960,
+      "height": 480,
+      "borderWidth": 1,
+      "borderColor": "#e0e0e0",
+      "borderStyle": "solid",
+      "children": [
+        {
+          "nodeId": "table-head",
+          "tag": "THEAD",
+          "display": "table-header-group",
+          "width": 960,
+          "height": 48,
+          "children": [
+            {
+              "nodeId": "header-row",
+              "tag": "TR",
+              "display": "table-row",
+              "width": 960,
+              "height": 48,
+              "backgroundColor": "#f5f5f5",
+              "children": [
+                {
+                  "nodeId": "th-name",
+                  "tag": "TH",
+                  "display": "table-cell",
+                  "width": 240,
+                  "height": 48,
+                  "text": "Name",
+                  "fontWeight": "600",
+                  "fontSize": 14,
+                  "color": "#333333"
+                },
+                {
+                  "nodeId": "th-email",
+                  "tag": "TH",
+                  "display": "table-cell",
+                  "width": 320,
+                  "height": 48,
+                  "text": "Email",
+                  "fontWeight": "600",
+                  "fontSize": 14,
+                  "color": "#333333"
+                },
+                {
+                  "nodeId": "th-role",
+                  "tag": "TH",
+                  "display": "table-cell",
+                  "width": 200,
+                  "height": 48,
+                  "text": "Role",
+                  "fontWeight": "600",
+                  "fontSize": 14,
+                  "color": "#333333"
+                },
+                {
+                  "nodeId": "th-status",
+                  "tag": "TH",
+                  "display": "table-cell",
+                  "width": 200,
+                  "height": 48,
+                  "text": "Status",
+                  "fontWeight": "600",
+                  "fontSize": 14,
+                  "color": "#333333"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodeId": "table-body",
+          "tag": "TBODY",
+          "display": "table-row-group",
+          "width": 960,
+          "height": 384,
+          "children": [
+            {
+              "nodeId": "row-1",
+              "tag": "TR",
+              "display": "table-row",
+              "width": 960,
+              "height": 48,
+              "children": [
+                {
+                  "nodeId": "cell-1-name",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 240,
+                  "height": 48,
+                  "text": "Alice Johnson",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-1-email",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 320,
+                  "height": 48,
+                  "text": "alice@example.com",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-1-role",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 200,
+                  "height": 48,
+                  "text": "Admin",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-1-status",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 200,
+                  "height": 48,
+                  "text": "Active",
+                  "fontSize": 14,
+                  "color": "#22c55e"
+                }
+              ]
+            },
+            {
+              "nodeId": "row-2",
+              "tag": "TR",
+              "display": "table-row",
+              "width": 960,
+              "height": 48,
+              "children": [
+                {
+                  "nodeId": "cell-2-name",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 240,
+                  "height": 48,
+                  "text": "Bob Smith",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-2-email",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 320,
+                  "height": 48,
+                  "text": "bob.smith@company.org",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-2-role",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 200,
+                  "height": 48,
+                  "text": "Editor",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-2-status",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 200,
+                  "height": 48,
+                  "text": "Inactive",
+                  "fontSize": 14,
+                  "color": "#ef4444"
+                }
+              ]
+            },
+            {
+              "nodeId": "row-3",
+              "tag": "TR",
+              "display": "table-row",
+              "width": 960,
+              "height": 48,
+              "children": [
+                {
+                  "nodeId": "cell-3-name",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 240,
+                  "height": 48,
+                  "text": "Carol Williams",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-3-email",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 320,
+                  "height": 48,
+                  "text": "carol.w@startup.io",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-3-role",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 200,
+                  "height": 48,
+                  "text": "Viewer",
+                  "fontSize": 14,
+                  "color": "#1a1a1a"
+                },
+                {
+                  "nodeId": "cell-3-status",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 200,
+                  "height": 48,
+                  "text": "Active",
+                  "fontSize": 14,
+                  "color": "#22c55e"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodeId": "table-foot",
+          "tag": "TFOOT",
+          "display": "table-footer-group",
+          "width": 960,
+          "height": 48,
+          "children": [
+            {
+              "nodeId": "footer-row",
+              "tag": "TR",
+              "display": "table-row",
+              "width": 960,
+              "height": 48,
+              "backgroundColor": "#fafafa",
+              "children": [
+                {
+                  "nodeId": "footer-cell",
+                  "tag": "TD",
+                  "display": "table-cell",
+                  "width": 960,
+                  "height": 48,
+                  "text": "3 users total",
+                  "fontSize": 12,
+                  "color": "#666666"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

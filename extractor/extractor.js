@@ -1,3 +1,109 @@
+// CSS Variable Detection — tested in css-variables.test.js, keep in sync
+const VARIABLE_PROPERTIES = [
+  'color', 'backgroundColor', 'borderColor', 'gap',
+  'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+  'marginTop', 'marginRight', 'marginBottom', 'marginLeft',
+  'fontSize', 'fontFamily', 'borderRadius', 'opacity',
+  'boxShadow', 'fill', 'stroke',
+];
+const RESOLVE_SHORTHANDS = {
+  background: ['backgroundColor'],
+  border: ['borderColor', 'borderWidth'],
+  borderTop: ['borderTopColor', 'borderTopWidth'],
+  borderRight: ['borderRightColor', 'borderRightWidth'],
+  borderBottom: ['borderBottomColor', 'borderBottomWidth'],
+  borderLeft: ['borderLeftColor', 'borderLeftWidth'],
+  outline: ['outlineColor', 'outlineWidth'],
+  font: ['fontSize', 'fontFamily'],
+};
+const POSITIONAL_SHORTHANDS = {
+  padding: ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'],
+  margin: ['marginTop', 'marginRight', 'marginBottom', 'marginLeft'],
+};
+const VAR_REGEX = /var\((--[^,)]+)/;
+const VAR_REGEX_GLOBAL = /var\((--[^,)]+)\)/g;
+const ALL_SHORTHANDS = Object.keys(RESOLVE_SHORTHANDS).concat(Object.keys(POSITIONAL_SHORTHANDS));
+
+function camelToKebab(str) { return str.replace(/[A-Z]/g, m => '-' + m.toLowerCase()); }
+function normalizeValue(val) {
+  if (!val) return '';
+  val = val.trim().toLowerCase();
+  const hexMatch = val.match(/^#([0-9a-f]{3,8})$/);
+  if (hexMatch) {
+    let hex = hexMatch[1];
+    if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    if (hex.length === 6 || hex.length === 8) {
+      const r = parseInt(hex.slice(0, 2), 16);
+      const g = parseInt(hex.slice(2, 4), 16);
+      const b = parseInt(hex.slice(4, 6), 16);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+  }
+  return val;
+}
+
+function resolveShorthandVars(vars, value, longhands, computed) {
+  const matches = [...value.matchAll(VAR_REGEX_GLOBAL)];
+  for (const match of matches) {
+    const varName = match[1];
+    const resolved = normalizeValue(computed.getPropertyValue(varName));
+    if (!resolved) continue;
+    for (const longhand of longhands) {
+      if (vars[longhand]) continue;
+      const computedVal = normalizeValue(computed.getPropertyValue(camelToKebab(longhand)));
+      if (computedVal && computedVal.includes(resolved)) { vars[longhand] = varName; break; }
+    }
+  }
+}
+
+function expandPositionalShorthand(vars, value, longhands) {
+  const tokens = value.trim().split(/\s+/);
+  const varTokens = tokens.map(t => { const m = t.match(VAR_REGEX); return m ? m[1] : null; });
+  const mapping = varTokens.length === 1 ? [0,0,0,0] : varTokens.length === 2 ? [0,1,0,1] : varTokens.length === 3 ? [0,1,2,1] : [0,1,2,3];
+  for (let i = 0; i < 4; i++) {
+    const varName = varTokens[mapping[i]];
+    if (varName && !vars[longhands[i]]) vars[longhands[i]] = varName;
+  }
+}
+
+function processShorthand(vars, prop, value, computed) {
+  if (!value || !VAR_REGEX.test(value)) return;
+  if (RESOLVE_SHORTHANDS[prop]) resolveShorthandVars(vars, value, RESOLVE_SHORTHANDS[prop], computed);
+  else if (POSITIONAL_SHORTHANDS[prop]) expandPositionalShorthand(vars, value, POSITIONAL_SHORTHANDS[prop]);
+}
+
+function extractCssVariables(element, styleSheets) {
+  const vars = {};
+  const computed = getComputedStyle(element);
+  for (const prop of VARIABLE_PROPERTIES) {
+    const val = element.style[prop];
+    if (val) { const m = val.match(VAR_REGEX); if (m) vars[prop] = m[1]; }
+  }
+  for (const prop of ALL_SHORTHANDS) {
+    const val = element.style[prop];
+    if (val) processShorthand(vars, prop, val, computed);
+  }
+  for (const sheet of styleSheets) {
+    try {
+      for (const rule of sheet.cssRules || []) {
+        if (!rule.selectorText || !element.matches(rule.selectorText)) continue;
+        for (const prop of VARIABLE_PROPERTIES) {
+          if (vars[prop]) continue;
+          const val = rule.style[prop];
+          if (!val) continue;
+          const m = val.match(VAR_REGEX);
+          if (m) vars[prop] = m[1];
+        }
+        for (const prop of ALL_SHORTHANDS) {
+          const val = rule.style[prop];
+          if (val) processShorthand(vars, prop, val, computed);
+        }
+      }
+    } catch (e) { /* cross-origin */ }
+  }
+  return Object.keys(vars).length > 0 ? vars : undefined;
+}
+
 // Node ID counter for traceability
 let nodeIdCounter = 0;
 function generateNodeId() {
@@ -182,8 +288,18 @@ function extractStyles(element) {
     borderRadius: parseFloat(style.borderRadius) || 0,
     opacity: parseFloat(style.opacity) || 1,
     
-    // Border properties
-    borderWidth: parseFloat(style.borderWidth) || 0,
+    // Border properties — check individual sides when shorthand returns 0
+    // (border-width shorthand returns 0 for mixed borders like "border-bottom: 2px solid")
+    borderWidth: parseFloat(style.borderWidth) || Math.max(
+      parseFloat(style.borderTopWidth) || 0,
+      parseFloat(style.borderRightWidth) || 0,
+      parseFloat(style.borderBottomWidth) || 0,
+      parseFloat(style.borderLeftWidth) || 0
+    ),
+    borderTopWidth: parseFloat(style.borderTopWidth) || 0,
+    borderRightWidth: parseFloat(style.borderRightWidth) || 0,
+    borderBottomWidth: parseFloat(style.borderBottomWidth) || 0,
+    borderLeftWidth: parseFloat(style.borderLeftWidth) || 0,
     borderColor: style.borderColor,
     borderStyle: style.borderStyle,
     
@@ -228,6 +344,8 @@ function extractStyles(element) {
     // Flex item properties (always include as elements can be flex items)
     flexGrow: parseFloat(style.flexGrow) || 0,
     flexShrink: parseFloat(style.flexShrink) || 1,
+    flexBasis: style.flexBasis !== 'auto' ? style.flexBasis : undefined,
+    alignSelf: style.alignSelf !== 'auto' ? style.alignSelf : undefined,
     
     // Grid properties (only if display is grid, skip null values)
     ...(style.display === 'grid' || style.display === 'inline-grid' ? {
@@ -262,6 +380,10 @@ function extractStyles(element) {
     children: []
   };
 
+  // CSS Variable references
+  const cssVars = extractCssVariables(element, document.styleSheets);
+  if (cssVars) nodeData.cssVariables = cssVars;
+
   // Handle IMG elements
   if (element.tagName.toUpperCase() === 'IMG') {
     nodeData.imageData = {
@@ -276,6 +398,42 @@ function extractStyles(element) {
   // Handle SVG elements - don't process children
   if (element.tagName.toUpperCase() === 'SVG') {
     return nodeData;
+  }
+
+  // Handle INPUT/TEXTAREA — text lives in .value or .placeholder, not child nodes
+  const tag = element.tagName.toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA') {
+    const value = element.value;
+    const placeholder = element.placeholder;
+
+    if (value) {
+      nodeData.text = value;
+      nodeData.isPlaceholder = false;
+      nodeData.color = style.color;
+      nodeData.fontSize = parseFloat(style.fontSize);
+      nodeData.fontFamily = style.fontFamily;
+      nodeData.fontWeight = style.fontWeight;
+      nodeData.fontStyle = style.fontStyle;
+      nodeData.textAlign = style.textAlign;
+      nodeData.lineHeight = style.lineHeight;
+      nodeData.letterSpacing = parseFloat(style.letterSpacing) || 0;
+      nodeData.textDecoration = style.textDecoration;
+      nodeData.textTransform = style.textTransform;
+    } else if (placeholder) {
+      const placeholderStyle = window.getComputedStyle(element, '::placeholder');
+      nodeData.text = placeholder;
+      nodeData.isPlaceholder = true;
+      nodeData.color = placeholderStyle.color;
+      nodeData.fontSize = parseFloat(style.fontSize);
+      nodeData.fontFamily = style.fontFamily;
+      nodeData.fontWeight = style.fontWeight;
+      nodeData.fontStyle = style.fontStyle;
+      nodeData.textAlign = style.textAlign;
+      nodeData.lineHeight = style.lineHeight;
+      nodeData.letterSpacing = parseFloat(style.letterSpacing) || 0;
+      nodeData.textDecoration = style.textDecoration;
+      nodeData.textTransform = style.textTransform;
+    }
   }
 
   // Handle Text
@@ -394,9 +552,33 @@ function extractStyles(element) {
     nodeData.pseudoElements = pseudoElements;
   }
 
-  // Recursively get children
-  Array.from(element.children).forEach(child => {
-    nodeData.children.push(extractStyles(child));
+  // Recursively get children (including inline text nodes for mixed content)
+  Array.from(element.childNodes).forEach(child => {
+    if (child.nodeType === Node.ELEMENT_NODE) {
+      nodeData.children.push(extractStyles(child));
+    } else if (child.nodeType === Node.TEXT_NODE) {
+      // Collapse whitespace like browser (white-space: normal)
+      const collapsed = child.textContent.replace(/\s+/g, ' ');
+      if (!collapsed.trim()) return;
+      if (element.childNodes.length === 1) return;
+      nodeData.children.push({
+        tag: 'TEXT_NODE',
+        text: collapsed,
+        display: 'inline',
+        color: style.color,
+        fontSize: parseFloat(style.fontSize),
+        fontFamily: style.fontFamily,
+        fontWeight: style.fontWeight,
+        fontStyle: style.fontStyle,
+        textAlign: style.textAlign,
+        lineHeight: style.lineHeight,
+        letterSpacing: parseFloat(style.letterSpacing) || 0,
+        textDecoration: style.textDecoration,
+        textTransform: style.textTransform,
+        cssVariables: nodeData.cssVariables || {},
+        children: [],
+      });
+    }
   });
 
   return nodeData;

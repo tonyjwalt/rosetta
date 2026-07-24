@@ -12,10 +12,10 @@ The field is optional — nodes without variable usage omit it entirely. The pre
 
 ## Acceptance criteria
 
-- [ ] `NodeData` interface includes optional `cssVariables?: Record<string, string>`
-- [ ] TypeScript compiles cleanly across all packages (`bun run check-types`)
-- [ ] Existing tests pass without modification (field is optional, no breaking change)
-- [ ] Field is documented with a JSDoc comment explaining its purpose
+- [x] `NodeData` interface includes optional `cssVariables?: Record<string, string>`
+- [x] TypeScript compiles cleanly across all packages (`bun run check-types`)
+- [x] Existing tests pass without modification (field is optional, no breaking change)
+- [x] Field is documented with a JSDoc comment explaining its purpose
 
 ## Blocked by
 

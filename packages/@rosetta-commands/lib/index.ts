@@ -203,6 +203,7 @@ export class PostProcessingQueue {
  * Command types for dependency specification
  */
 export const CommandType = {
+  Z_INDEX_ORDERING: 'Z_INDEX_ORDERING',
   COMPONENT_INSTANCE: 'COMPONENT_INSTANCE',
   SIZING_CONSTRAINTS: 'SIZING_CONSTRAINTS',
   GRID_ROW_SIZING: 'GRID_ROW_SIZING', 
@@ -214,6 +215,7 @@ export const CommandType = {
  * Command priorities - lower numbers execute first
  */
 export const CommandPriority = {
+  Z_INDEX_ORDERING: 2,          // Layer ordering before any sizing
   COMPONENT_INSTANCE: 5,       // Component setup before sizing
   SIZING_CONSTRAINTS: 10,      // Must run first to resolve deadlocks
   GRID_ROW_SIZING: 20,         // Grid structure fixes
@@ -230,6 +232,8 @@ export function generateCommandId(type: string): string {
 }
 
 // Re-export command implementations
+export { ZIndexOrderingCommand } from './z-index-ordering-command';
+export type { ZIndexChild } from './z-index-ordering-command';
 export { ComponentInstanceCommand } from './component-instance-command';
 export { PositioningCommand } from './positioning-command';
 export { GridRowSizingCommand } from './grid-row-sizing-command';

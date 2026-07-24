@@ -1,22 +1,23 @@
 # Rosetta Roadmap
 
-## Phase 1: Layout Fidelity (immediate)
+## Phase 1: Layout Fidelity ✅
 
 Stabilize the HTML→Figma pipeline for real-world captures.
 
-- [ ] **Table support** (moderate): `display: table` → vertical auto-layout, `table-row` → horizontal, `table-cell` → fixed-width from computed rect
-- [ ] **Z-index layer ordering**: Sort children within each parent frame by z-index, preserve DOM order as tiebreaker
-- [ ] **Flex collapse fix**: Investigate root cause of flex items collapsing to zero instead of hugging content; replace stretch→hug workaround with proper fix
-- [ ] **CSS variable capture**: Extend extractor to capture `var()` references alongside resolved computed values
-- [ ] **Real-world capture testing**: Run captures against diverse pages, identify and fix failure patterns
+- [x] **Table support** (moderate): `display: table` → vertical auto-layout, `table-row` → horizontal, `table-cell` → fixed-width from computed rect
+- [x] **Z-index layer ordering**: Sort children within each parent frame by z-index, preserve DOM order as tiebreaker
+- [x] **CSS variable capture**: Extend extractor to capture `var()` references alongside resolved computed values
+- [x] **Real-world capture testing**: Run captures against diverse pages, identify and fix failure patterns
 
 ## Phase 2: Variable Binding (short-term)
 
 Connect CSS variables to Figma's variable system.
 
-- [ ] **Figma Variables API integration**: Node factory uses `figma.variables` to bind paint/text properties
-- [ ] **Bind-or-create logic**: Check for existing variable → bind; if missing → create in "Rosetta Imports" collection → bind
-- [ ] **Fidget library connection**: Existing Fidget variables matched by name automatically
+- [x] **Figma Variables API integration**: Node factory uses `figma.variables` to bind paint/text properties
+- [x] **Bind-or-create logic**: Check for existing variable → bind; if missing → create in "Rosetta Imports" collection → bind
+- [x] **Fidget library connection**: Existing Fidget variables matched by name automatically
+- [x] **FLOAT variable binding**: Padding, gap, fontSize, borderRadius bound as FLOAT variables
+- [x] **Summary feedback**: Show count of variables bound/created after processing
 
 ## Phase 3: Component Instantiation (medium-term)
 

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Input Placeholder Test</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 400px;
+    }
+
+    input, textarea {
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Default placeholder color (browser default is usually a grey) */
+    .default-placeholder::placeholder {
+      color: #999;
+    }
+
+    /* Custom red placeholder */
+    .red-placeholder::placeholder {
+      color: #e53e3e;
+    }
+
+    /* Custom blue placeholder with italic */
+    .blue-placeholder::placeholder {
+      color: #3182ce;
+      font-style: italic;
+    }
+
+    /* Input with a value (no placeholder visible) */
+    .has-value {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Input with default placeholder styling -->
+  <input type="text" class="default-placeholder" placeholder="Ask a question...">
+
+  <!-- Input with custom red placeholder -->
+  <input type="text" class="red-placeholder" placeholder="Search products">
+
+  <!-- Input with custom blue placeholder -->
+  <input type="text" class="blue-placeholder" placeholder="Enter your email">
+
+  <!-- Input with no placeholder -->
+  <input type="text" placeholder="">
+
+  <!-- Input with a value (placeholder not visible) -->
+  <input type="text" class="has-value" placeholder="This should not show" value="Actual typed value">
+
+  <!-- Textarea with placeholder -->
+  <textarea class="default-placeholder" placeholder="Write your message here..." rows="3"></textarea>
+</body>
+</html>

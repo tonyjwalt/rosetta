@@ -8,4 +8,6 @@ plugin/code.ts
 out
 dist
 
+.env
 .kiro/history/
+debug/diagnose/

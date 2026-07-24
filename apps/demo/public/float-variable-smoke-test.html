@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLOAT Variable Binding Smoke Test</title>
+  <style>
+    /* === Design Tokens (CSS Custom Properties) === */
+    :root {
+      --spacing-1: 4px;
+      --spacing-2: 8px;
+      --spacing-3: 12px;
+      --spacing-4: 16px;
+      --spacing-6: 24px;
+      --spacing-8: 32px;
+
+      --text-xs: 12px;
+      --text-sm: 14px;
+      --text-base: 16px;
+      --text-lg: 20px;
+      --text-xl: 24px;
+      --text-2xl: 32px;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      --color-surface: #ffffff;
+      --color-surface-alt: #f8fafc;
+      --color-border: #e2e8f0;
+      --color-text: #1e293b;
+      --color-text-muted: #64748b;
+      --color-primary: #3b82f6;
+      --color-primary-hover: #2563eb;
+    }
+
+    /* === Reset === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: #f1f5f9; color: var(--color-text); }
+
+    /* === Test Container === */
+    .smoke-test {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: var(--spacing-6);
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+    }
+
+    .smoke-test h1 {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .smoke-test p.description {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-6);
+    }
+
+    /* === Section: Uniform Padding === */
+    .section-title {
+      font-size: var(--text-lg);
+      margin-bottom: var(--spacing-3);
+    }
+
+    .uniform-padding-box {
+      padding: var(--spacing-4);
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .uniform-padding-box p {
+      font-size: var(--text-sm);
+    }
+
+    /* === Section: Individual Padding === */
+    .mixed-padding-box {
+      padding-top: var(--spacing-2);
+      padding-right: var(--spacing-6);
+      padding-bottom: var(--spacing-2);
+      padding-left: var(--spacing-6);
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .mixed-padding-box p {
+      font-size: var(--text-sm);
+    }
+
+    /* === Section: Gap (Flex) === */
+    .flex-gap-container {
+      display: flex;
+      gap: var(--spacing-3);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .flex-gap-item {
+      padding: var(--spacing-2);
+      background: var(--color-primary);
+      color: white;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+    }
+
+    /* === Section: Gap (Large) === */
+    .flex-gap-large {
+      display: flex;
+      gap: var(--spacing-6);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .flex-gap-large-item {
+      padding: var(--spacing-4);
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: var(--text-base);
+    }
+
+    /* === Section: Font Size === */
+    .text-sizes {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .text-xs { font-size: var(--text-xs); }
+    .text-sm { font-size: var(--text-sm); }
+    .text-base { font-size: var(--text-base); }
+    .text-lg { font-size: var(--text-lg); }
+    .text-xl { font-size: var(--text-xl); }
+    .text-2xl { font-size: var(--text-2xl); }
+
+    /* === Section: Border Radius === */
+    .radius-showcase {
+      display: flex;
+      gap: var(--spacing-4);
+      align-items: center;
+      margin-bottom: var(--spacing-4);
+    }
+
+    .radius-box {
+      width: 80px;
+      height: 80px;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: var(--text-xs);
+    }
+
+    .radius-sm { border-radius: var(--radius-sm); }
+    .radius-md { border-radius: var(--radius-md); }
+    .radius-lg { border-radius: var(--radius-lg); }
+    .radius-full { border-radius: var(--radius-full); }
+
+    /* === Section: Combined (all token types) === */
+    .card {
+      padding: var(--spacing-4);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+    }
+
+    .card-title {
+      font-size: var(--text-lg);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .card-body {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+    }
+
+    .card-grid {
+      display: flex;
+      gap: var(--spacing-4);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .card-grid .card { flex: 1; }
+
+    /* === Section label === */
+    .section {
+      margin-bottom: var(--spacing-8);
+    }
+
+    .section-label {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-1);
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: var(--spacing-6) 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="smoke-test" id="capture-target">
+    <h1>FLOAT Variable Binding</h1>
+    <p class="description">Smoke test for Issue 009 — padding, gap, fontSize, borderRadius tokens</p>
+
+    <hr>
+
+    <!-- 1. Uniform Padding -->
+    <div class="section">
+      <p class="section-label">Uniform Padding (--spacing-4 → all sides)</p>
+      <h2 class="section-title">Padding Tokens</h2>
+      <div class="uniform-padding-box">
+        <p>This box uses <code>padding: var(--spacing-4)</code> — all four sides should bind to the same FLOAT variable.</p>
+      </div>
+    </div>
+
+    <!-- 2. Individual Padding Sides -->
+    <div class="section">
+      <p class="section-label">Mixed Padding (--spacing-2 top/bottom, --spacing-6 left/right)</p>
+      <h2 class="section-title">Per-side Padding</h2>
+      <div class="mixed-padding-box">
+        <p>Uses <code>padding-top/bottom: var(--spacing-2)</code> and <code>padding-left/right: var(--spacing-6)</code>.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- 3. Gap -->
+    <div class="section">
+      <p class="section-label">Gap (--spacing-3 → itemSpacing)</p>
+      <h2 class="section-title">Flex Gap</h2>
+      <div class="flex-gap-container">
+        <div class="flex-gap-item">Item A</div>
+        <div class="flex-gap-item">Item B</div>
+        <div class="flex-gap-item">Item C</div>
+        <div class="flex-gap-item">Item D</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-label">Large Gap (--spacing-6 → itemSpacing)</p>
+      <h2 class="section-title">Wider Spacing</h2>
+      <div class="flex-gap-large">
+        <div class="flex-gap-large-item">Card A</div>
+        <div class="flex-gap-large-item">Card B</div>
+        <div class="flex-gap-large-item">Card C</div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- 4. Font Size -->
+    <div class="section">
+      <p class="section-label">Font Size Tokens</p>
+      <h2 class="section-title">Text Sizes</h2>
+      <div class="text-sizes">
+        <span class="text-xs">--text-xs (12px)</span>
+        <span class="text-sm">--text-sm (14px)</span>
+        <span class="text-base">--text-base (16px)</span>
+        <span class="text-lg">--text-lg (20px)</span>
+        <span class="text-xl">--text-xl (24px)</span>
+        <span class="text-2xl">--text-2xl (32px)</span>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- 5. Border Radius -->
+    <div class="section">
+      <p class="section-label">Border Radius Tokens</p>
+      <h2 class="section-title">Corner Radii</h2>
+      <div class="radius-showcase">
+        <div class="radius-box radius-sm">sm</div>
+        <div class="radius-box radius-md">md</div>
+        <div class="radius-box radius-lg">lg</div>
+        <div class="radius-box radius-full">full</div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- 6. Combined: All Tokens Together -->
+    <div class="section">
+      <p class="section-label">Combined — padding + gap + fontSize + borderRadius</p>
+      <h2 class="section-title">Card Layout</h2>
+      <div class="card-grid">
+        <div class="card">
+          <p class="card-title">Token Card 1</p>
+          <p class="card-body">Uses padding, borderRadius, and fontSize tokens together.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">Token Card 2</p>
+          <p class="card-body">The gap between cards is also a variable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Instructions for manual testing
+    console.log(`
+╔══════════════════════════════════════════════════════════════════╗
+║  FLOAT Variable Binding Smoke Test                              ║
+║                                                                  ║
+║  1. Open DevTools (F12)                                          ║
+║  2. Paste the extractor script from the Figma plugin             ║
+║  3. Run: extractStyles(document.getElementById('capture-target'))║
+║  4. Copy the JSON output                                         ║
+║  5. Paste into the Figma plugin → Create Layers                  ║
+║                                                                  ║
+║  ✅ Expected in Figma:                                           ║
+║  • "Rosetta Imports" collection with FLOAT variables:            ║
+║    spacing-1, spacing-2, spacing-3, spacing-4, spacing-6, etc.  ║
+║    text-xs, text-sm, text-base, text-lg, text-xl, text-2xl      ║
+║    radius-sm, radius-md, radius-lg, radius-full                  ║
+║  • Frame padding fields show variable binding (not raw values)   ║
+║  • itemSpacing shows variable binding                            ║
+║  • Text fontSize shows variable binding                          ║
+║  • Corner radius shows variable binding                          ║
+╚══════════════════════════════════════════════════════════════════╝
+    `);
+  </script>
+</body>
+</html>

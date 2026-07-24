@@ -20,14 +20,18 @@ Column alignment across rows works because the extractor captures each cell's ac
 
 ## Acceptance criteria
 
-- [ ] A `display: table` node renders as a vertical auto-layout frame (not a grey placeholder)
-- [ ] `table-row` children render as horizontal auto-layout frames
-- [ ] `table-cell` children render with fixed widths matching their captured computed widths
-- [ ] Cells across different rows align visually (same column widths)
-- [ ] `thead`/`tbody`/`tfoot` group wrappers render as vertical layout containers
-- [ ] Table content (text in cells) is preserved and visible
-- [ ] No regression for non-table display types
-- [ ] Tests added to `@rosetta-preprocessor/lib/__tests__/` covering table layout scenarios
+- [x] A `display: table` node renders as a vertical auto-layout frame (not a grey placeholder)
+- [x] `table-row` children render as horizontal auto-layout frames
+- [x] `table-cell` children render with fixed widths matching their captured computed widths
+- [x] Cells across different rows align visually (same column widths)
+- [x] `thead`/`tbody`/`tfoot` group wrappers render as vertical layout containers
+- [x] Table content (text in cells) is preserved and visible
+- [x] No regression for non-table display types
+- [x] Tests added to `@rosetta-preprocessor/lib/__tests__/` covering table layout scenarios
+
+## Status
+
+**Done** — Implemented in `cf72bab` on `feat/phase-1`.
 
 ## Blocked by
 

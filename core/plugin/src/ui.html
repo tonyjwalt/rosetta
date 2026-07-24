@@ -1,0 +1,314 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 16px;
+  }
+
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  p { color: #888; font-size: 12px; }
+
+  .hint { color: #555; font-size: 11px; margin: 6px 0 12px; }
+
+  /* Mode toggle */
+  .mode-bar {
+    display: flex;
+    gap: 2px;
+    background: #111;
+    border-radius: 8px;
+    padding: 3px;
+    margin-bottom: 14px;
+  }
+
+  .mode-btn {
+    flex: 1;
+    padding: 6px 0;
+    border: none;
+    background: transparent;
+    color: #666;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .mode-btn:hover { color: #aaa; }
+
+  .mode-btn.active {
+    background: #2a2a2a;
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  /* Buttons */
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-primary {
+    background: #fff;
+    color: #111;
+  }
+  .btn-primary:hover { background: #e0e0e0; }
+
+  .btn-secondary {
+    background: #2a2a2a;
+    color: #ccc;
+    border: 1px solid #333;
+  }
+  .btn-secondary:hover { background: #333; color: #fff; }
+
+  .btn-ghost {
+    background: transparent;
+    color: #888;
+    padding: 6px 0;
+    text-align: left;
+    font-size: 11px;
+  }
+  .btn-ghost:hover { color: #ccc; }
+
+  /* Textarea */
+  textarea {
+    width: 100%;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #ccc;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    padding: 10px 12px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  textarea:focus { border-color: #444; }
+  textarea::placeholder { color: #444; }
+
+  /* Results */
+  .result-card {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .result-card.success { background: #122b15; border: 1px solid #1a3d1e; }
+  .result-card.error { background: #2b1212; border: 1px solid #3d1a1a; }
+  .result-card.info { background: #121a2b; border: 1px solid #1a2a3d; }
+
+  .result-card p { color: #bbb; font-size: 12px; margin-top: 4px; }
+  .result-card strong { color: #fff; font-size: 13px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .gap-sm { margin-top: 10px; }
+  .gap-md { margin-top: 14px; }
+</style>
+
+<h2>Rosetta</h2>
+
+<div class="mode-bar">
+  <button id="mode-html" class="mode-btn active" onclick="setMode('html')">HTML</button>
+  <button id="mode-jsx" class="mode-btn" onclick="setMode('jsx')">JSX</button>
+</div>
+
+<div id="input-section" class="section active">
+  <button id="show-extractor" class="btn btn-secondary">Show Extractor Script</button>
+  <p class="hint">Copy script → paste in DevTools → select element → run</p>
+  <textarea id="input" rows="9" placeholder="Paste JSON data here..."></textarea>
+  <button id="create" class="btn btn-primary gap-sm">Create Layers</button>
+</div>
+
+<div id="extractor-section" class="section">
+  <h3>Extractor Script</h3>
+  <p class="hint">Select all (⌘A) and copy (⌘C)</p>
+  <textarea id="extractor-code" rows="12" readonly></textarea>
+  <button id="back-to-input" class="btn btn-ghost gap-sm">← Back</button>
+</div>
+
+<div id="results-section" class="section">
+  <h3>Results</h3>
+  <div id="results-content"></div>
+  <button id="close" class="btn btn-secondary gap-md">Close</button>
+</div>
+
+<script>
+let currentMode = 'html';
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('mode-html').classList.toggle('active', mode === 'html');
+  document.getElementById('mode-jsx').classList.toggle('active', mode === 'jsx');
+  parent.postMessage({ pluginMessage: { type: 'set-mode', mode } }, '*');
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+document.getElementById('show-extractor').onclick = () => {
+  parent.postMessage({ pluginMessage: { type: 'show-extractor', mode: currentMode } }, '*');
+};
+
+document.getElementById('back-to-input').onclick = () => showSection('input-section');
+
+document.getElementById('create').onclick = () => {
+  const jsonStr = document.getElementById('input').value.trim();
+  if (!jsonStr) return;
+  try {
+    JSON.parse(jsonStr);
+    parent.postMessage({ pluginMessage: { type: 'draw-json', jsonStr, mode: currentMode } }, '*');
+    showSection('results-section');
+    document.getElementById('results-content').innerHTML = '<p>Processing…</p>';
+  } catch (e) {
+    alert('Invalid JSON');
+  }
+};
+
+document.getElementById('close').onclick = () => {
+  parent.postMessage({ pluginMessage: { type: 'close' } }, '*');
+};
+
+window.onmessage = (event) => {
+  const msg = event.data.pluginMessage;
+
+  if (msg.type === 'extractor-code') {
+    document.getElementById('extractor-code').value = msg.code;
+    showSection('extractor-section');
+    setTimeout(() => {
+      const ta = document.getElementById('extractor-code');
+      ta.select();
+      ta.focus();
+    }, 100);
+  } else if (msg.type === 'processing-complete') {
+    const r = msg.result;
+    let html = `
+      <div class="result-card ${r.success ? 'success' : 'error'}">
+        <strong>${r.success ? '✓ Success' : '✗ Failed'}</strong>
+        <p>Nodes: ${r.nodesCreated}${r.errorCount > 0 ? ' · Errors: ' + r.errorCount : ''}${r.processingTime ? ' · ' + r.processingTime + 'ms' : ''}</p>
+      </div>`;
+    if (r.componentSummary) {
+      const s = r.componentSummary;
+      html += `
+        <div class="result-card info">
+          <strong>Components</strong>
+          <p>Found: ${s.total} · Instances: ${s.collapsed} · Layers: ${s.rendered} · Unmapped: ${s.unmapped}</p>
+        </div>`;
+    }
+    if (r.variablesSummary) {
+      const v = r.variablesSummary;
+      html += `
+        <div class="result-card info">
+          <strong>Variables: ${v.total} bound</strong>
+          <p>${v.existing} existing · ${v.created} created</p>
+        </div>`;
+    }
+    document.getElementById('results-content').innerHTML = html;
+    if (wsBridge) {
+      if (r.success) {
+        wsBridge.forwardComplete(r);
+      } else {
+        wsBridge.forwardError('Processing failed: ' + r.errorCount + ' error(s)');
+      }
+    }
+  }
+};
+
+// WebSocket bridge for diagnose CLI automation
+const wsBridge = (function initWebSocketBridge() {
+  let ws = null;
+  let retryTimer = null;
+
+  function connect() {
+    try {
+      ws = new WebSocket('ws://localhost:9800');
+    } catch (_) {
+      scheduleRetry();
+      return;
+    }
+
+    ws.onopen = function() {
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    };
+
+    ws.onmessage = function(event) {
+      try {
+        const msg = JSON.parse(event.data);
+        if (msg.type === 'draw' && msg.payload) {
+          const message = { type: 'draw-json', jsonStr: msg.payload };
+          if (msg.mode) message.mode = msg.mode;
+          parent.postMessage({ pluginMessage: message }, '*');
+          showSection('results-section');
+          document.getElementById('results-content').innerHTML = '<p>Processing…</p>';
+        }
+      } catch (_) {}
+    };
+
+    ws.onerror = function() {};
+    ws.onclose = function() {
+      ws = null;
+      scheduleRetry();
+    };
+  }
+
+  function scheduleRetry() {
+    if (!retryTimer) {
+      retryTimer = setTimeout(function() { retryTimer = null; connect(); }, 3000);
+    }
+  }
+
+  function send(data) {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify(data));
+    }
+  }
+
+  connect();
+
+  return {
+    forwardComplete: function(result) {
+      send({ type: 'complete', result: result, nodeId: result.nodeId || null });
+    },
+    forwardError: function(message) {
+      send({ type: 'error', message: message });
+    }
+  };
+})();
+</script>

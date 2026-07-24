@@ -16,7 +16,9 @@ import {
   createButtonNode, 
   createHeadingNode, 
   createParagraphNode, 
-  createContainerNode 
+  createContainerNode,
+  resetVariableBindingStats,
+  getVariableBindingSummary
 } from '@rosetta/node-factory';
 import { preprocessData, errorReporter } from '@rosetta/preprocessor';
 import { 
@@ -24,7 +26,8 @@ import {
   PositioningCommand, 
   GridRowSizingCommand, 
   FlexSizingCommand, 
-  SizingConstraintsCommand 
+  SizingConstraintsCommand,
+  ZIndexOrderingCommand 
 } from '@rosetta/commands';
 import { toNumber, clearDebugTargets, debugNode, safeExecute } from '@rosetta/utils';
 
@@ -56,13 +59,14 @@ export function getCommandQueue(): PostProcessingQueue {
 
 async function initializeProcessing(rootData: NodeData): Promise<{ normalizedData: NodeData; mainFrame: FrameNode | null }> {
   errorReporter.reset();
+  resetVariableBindingStats();
   const normalizedData = preprocessData(rootData);
   const mainFrame = await createMainContainer(normalizedData);
   return { normalizedData, mainFrame };
 }
 
 async function executeNodeCreation(mainFrame: FrameNode, normalizedData: NodeData): Promise<void> {
-  await processChildren(mainFrame, normalizedData);
+  await drawNode(normalizedData, mainFrame);
 }
 
 async function finalizeProcessing(mainFrame: FrameNode, startTime: number): Promise<ProcessingResult> {
@@ -72,7 +76,7 @@ async function finalizeProcessing(mainFrame: FrameNode, startTime: number): Prom
     figma.viewport.scrollAndZoomIntoView([mainFrame]);
   }
   
-  return buildProcessingResult(true, startTime);
+  return buildProcessingResult(true, startTime, mainFrame.id);
 }
 
 // Node Processing
@@ -82,9 +86,7 @@ async function createMainContainer(normalizedData: NodeData): Promise<FrameNode 
     const frame = figma.createFrame();
     frame.name = "Imported Component";
     frame.resize(toNumber(normalizedData.width) || 400, toNumber(normalizedData.height) || 300);
-    frame.layoutMode = 'VERTICAL';
-    frame.primaryAxisSizingMode = 'AUTO';
-    frame.counterAxisSizingMode = 'FIXED';
+    frame.fills = [];
     figma.currentPage.appendChild(frame);
     return frame;
   }, 'figma-api', 'Creating main container frame');
@@ -123,8 +125,14 @@ async function drawNode(data: NodeData, parentNode: FrameNode | PageNode, parent
 
 async function processChildren(parentNode: FrameNode, parentData: NodeData): Promise<void> {
   if (!parentData.children) return;
+  const childEntries: Array<{ figmaNode: SceneNode; nodeData: NodeData }> = [];
   for (const child of parentData.children) {
-    await drawNode(child, parentNode, parentData);
+    const node = await drawNode(child, parentNode, parentData);
+    if (node) childEntries.push({ figmaNode: node, nodeData: child });
+  }
+  if (childEntries.length > 1) {
+    const cmd = new ZIndexOrderingCommand(parentNode, childEntries);
+    if (cmd.canExecute()) commandQueue.enqueue(cmd);
   }
 }
 
@@ -233,12 +241,14 @@ function countMockNodes(mockNode: any): number {
   return count;
 }
 
-function buildProcessingResult(success: boolean, startTime: number): ProcessingResult {
+function buildProcessingResult(success: boolean, startTime: number, nodeId?: string): ProcessingResult {
   return {
     success,
     nodesCreated: errorReporter.getNodesCreated(),
     errorCount: errorReporter.getErrorCount(),
     processingTime: Date.now() - startTime,
+    nodeId,
+    variablesSummary: getVariableBindingSummary(),
     mockNodes: undefined,
     preprocessed: undefined
   };

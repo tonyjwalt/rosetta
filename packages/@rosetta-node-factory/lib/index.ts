@@ -27,6 +27,11 @@ import {
   retryOnce
 } from '@rosetta/utils';
 import { errorReporter } from '@rosetta/preprocessor';
+import { bindTextFillToVariable, bindVariables } from './variable-binding';
+
+export { findOrCreateCollection, findOrCreateColorVariable, findOrCreateFloatVariable, bindTextFillToVariable, bindVariables } from './variable-binding';
+export { reset as resetVariableBindingStats, getSummary as getVariableBindingSummary } from './variable-binding-stats';
+export type { VariableBindingSummary } from './variable-binding-stats';
 
 // === FONT CACHE ===
 const fontCache = new Map<string, { family: string; style: string }>();
@@ -232,7 +237,31 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     if (isPositiveNumber(data.borderWidth)) {
       const borderColor = parseColor(data.borderColor || '#000000');
       frame.strokes = [{ type: 'SOLID', color: borderColor }];
-      frame.strokeWeight = data.borderWidth as number;
+      
+      // Use per-side stroke weights when borders are non-uniform
+      const hasPerSideBorders = data.borderTopWidth !== undefined || 
+        data.borderRightWidth !== undefined || 
+        data.borderBottomWidth !== undefined || 
+        data.borderLeftWidth !== undefined;
+      
+      if (hasPerSideBorders) {
+        const top = data.borderTopWidth || 0;
+        const right = data.borderRightWidth || 0;
+        const bottom = data.borderBottomWidth || 0;
+        const left = data.borderLeftWidth || 0;
+        const allSame = top === right && right === bottom && bottom === left;
+        
+        if (!allSame) {
+          frame.strokeTopWeight = top;
+          frame.strokeRightWeight = right;
+          frame.strokeBottomWeight = bottom;
+          frame.strokeLeftWeight = left;
+        } else {
+          frame.strokeWeight = data.borderWidth as number;
+        }
+      } else {
+        frame.strokeWeight = data.borderWidth as number;
+      }
       
       if (data.dashPattern) {
         frame.dashPattern = data.dashPattern;
@@ -254,6 +283,8 @@ export async function createFrame(data: NodeData): Promise<FrameNode> {
     if (data.clipsContent !== undefined) {
       frame.clipsContent = data.clipsContent;
     }
+    
+    await bindVariables(frame, data, 'FRAME');
     
     return frame;
   });
@@ -377,6 +408,7 @@ export async function createTextNode(data: NodeData): Promise<TextNode> {
   
   const textColor = parseColor(data.color!);
   textNode.fills = [{ type: 'SOLID', color: textColor }];
+  await bindVariables(textNode, data, 'TEXT');
   
   if (data.textAlignFigma) {
     textNode.textAlignHorizontal = data.textAlignFigma;
@@ -487,7 +519,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     return frame;
   }
   
-  await safeExecute(() => {
+  await safeExecute(async () => {
     textNode.fontSize = data.fontSize as number;
     
     if (data.letterSpacing !== undefined) {
@@ -500,12 +532,14 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
     
     const textColor = parseColor(data.color!);
     textNode.fills = [{ type: 'SOLID', color: textColor }];
+    await bindVariables(textNode, data, 'TEXT');
     
     if (data.textAlignFigma) {
       textNode.textAlignHorizontal = data.textAlignFigma;
     }
     textNode.textAlignVertical = "CENTER";
-    textNode.textAutoResize = data.figmaLayoutSizingHorizontal === 'FILL' ? "HEIGHT" : "WIDTH_AND_HEIGHT";
+    const textShouldFill = data.figmaLayoutSizingHorizontal === 'FILL' || (data.figmaLayoutGrow && data.figmaLayoutGrow > 0);
+    textNode.textAutoResize = textShouldFill ? "HEIGHT" : "WIDTH_AND_HEIGHT";
     
     if (data.textDecorationFigma) {
       textNode.textDecoration = data.textDecorationFigma;
@@ -518,7 +552,7 @@ export async function addTextNode(frame: FrameNode, data: NodeData): Promise<Fra
   
   frame.appendChild(textNode);
   
-  if (frame.layoutMode !== 'NONE' && data.figmaLayoutSizingHorizontal === 'FILL') {
+  if (frame.layoutMode !== 'NONE' && (data.figmaLayoutSizingHorizontal === 'FILL' || (data.figmaLayoutGrow && data.figmaLayoutGrow > 0))) {
     textNode.layoutSizingHorizontal = 'FILL';
   }
 
@@ -572,6 +606,11 @@ export function applyExternalLayout(frame: FrameNode | RectangleNode, data: Node
   
   if (data.figmaGridMinWidth) {
     frameNode.minWidth = data.figmaGridMinWidth;
+  }
+  
+  // Apply general minWidth constraint (e.g., from flexBasis on flex children)
+  if (data.figmaMinWidth) {
+    frameNode.minWidth = data.figmaMinWidth;
   }
   
   return frameNode;

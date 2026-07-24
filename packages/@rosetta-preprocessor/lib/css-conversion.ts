@@ -18,6 +18,14 @@ import { DASH_PATTERNS, TEXT } from '@rosetta/constants';
 
 export function applyTypographyDefaults(node: NodeData): void {
   if (node.fontFamily) node.fontFallbackChain = parseFontFallbackChain(node.fontFamily);
+  
+  // Symbol characters (arrows, geometric shapes, etc.) need a font with glyph coverage.
+  // Browsers auto-fallback to system symbol fonts, but Figma doesn't — override explicitly.
+  if (node.text && containsSymbolCharacters(node.text)) {
+    node.fontFamily = 'Noto Sans Symbols 2';
+    node.fontFallbackChain = ['Noto Sans Symbols 2', 'Noto Sans', 'Inter'];
+  }
+  
   if (node.textAlign) node.textAlignFigma = convertTextAlignToFigma(node.textAlign);
   if (node.textDecoration) {
     const figmaDecoration = convertTextDecorationToFigma(node.textDecoration);
@@ -34,6 +42,44 @@ export function applyBorderDefaults(node: NodeData): void {
     const dashPattern = convertBorderStyleToDashPattern(node.borderStyle, node.borderWidth as number);
     if (dashPattern) node.dashPattern = dashPattern;
   }
+  
+  // For per-side borders, extract the correct color from multi-value borderColor
+  // Format: "top right bottom left" or "top right/left bottom" (3-value)
+  if (node.borderColor && hasNonUniformBorderWidths(node)) {
+    node.borderColor = extractDominantBorderColor(node);
+  }
+}
+
+function hasNonUniformBorderWidths(node: NodeData): boolean {
+  const top = node.borderTopWidth || 0;
+  const right = node.borderRightWidth || 0;
+  const bottom = node.borderBottomWidth || 0;
+  const left = node.borderLeftWidth || 0;
+  return !(top === right && right === bottom && bottom === left);
+}
+
+/**
+ * For non-uniform borders, extract the color of the visible (widest) border side.
+ * borderColor format from getComputedStyle: "rgb(...) rgb(...) rgb(...) rgb(...)"
+ * representing top, right, bottom, left.
+ */
+function extractDominantBorderColor(node: NodeData): string {
+  const colorStr = node.borderColor || '#000000';
+  
+  // Extract individual rgb(...) values
+  const colorMatches = colorStr.match(/rgb\([^)]+\)/g);
+  if (!colorMatches || colorMatches.length < 3) return colorStr;
+  
+  // Find which side has the greatest width
+  const sides = [
+    node.borderTopWidth || 0,
+    node.borderRightWidth || 0,
+    node.borderBottomWidth || 0,
+    node.borderLeftWidth || 0
+  ];
+  
+  const maxIndex = sides.indexOf(Math.max(...sides));
+  return colorMatches[Math.min(maxIndex, colorMatches.length - 1)] || colorStr;
 }
 
 // === TYPOGRAPHY DEFAULTS ===
@@ -120,4 +166,25 @@ export function convertBorderStyleToDashPattern(borderStyle: string, borderWidth
     default:
       return undefined;
   }
+}
+
+// === SYMBOL CHARACTER DETECTION ===
+
+/**
+ * Detects text that consists primarily of symbol/geometric characters that
+ * common body fonts (Open Sans, Inter, Arial) don't include glyphs for.
+ * These need a symbol-capable font to render correctly in Figma.
+ * 
+ * Covers: Geometric Shapes (U+25A0–25FF), Arrows (U+2190–21FF),
+ * Dingbats (U+2700–27BF), Misc Symbols (U+2600–26FF), Box Drawing (U+2500–257F)
+ */
+const SYMBOL_RANGES = /[\u2190-\u21FF\u2500-\u257F\u25A0-\u25FF\u2600-\u26FF\u2700-\u27BF]/;
+
+function containsSymbolCharacters(text: string): boolean {
+  // Only override font when text is predominantly symbols (short text like "▶")
+  // Don't override mixed content like "Hello ▶ World"
+  const trimmed = text.trim();
+  if (trimmed.length === 0) return false;
+  if (trimmed.length > 3) return false; // Only pure symbol text (1-3 chars)
+  return SYMBOL_RANGES.test(trimmed);
 }

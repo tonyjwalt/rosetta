@@ -30,6 +30,10 @@ export interface NodeData {
   
   // Border properties
   borderWidth?: number | string;
+  borderTopWidth?: number;
+  borderRightWidth?: number;
+  borderBottomWidth?: number;
+  borderLeftWidth?: number;
   borderColor?: string;
   borderStyle?: string;
   dashPattern?: number[];
@@ -47,6 +51,7 @@ export interface NodeData {
   position?: string;
   zIndex?: number;
   parentDisplay?: string;
+  parentChildCount?: number;
   float?: string;
   
   // Position offsets
@@ -71,14 +76,18 @@ export interface NodeData {
   flexDirection?: string;
   justifyContent?: string;
   alignItems?: string;
+  alignSelf?: string;
   flexWrap?: string;
   flexGrow?: number;
   flexShrink?: number;
+  flexBasis?: string;
   gap?: number | string;
   
   // Parent flexbox context (for flex children)
   parentFlexDirection?: string;
   parentAlignItems?: string;
+  parentJustifyContent?: string;
+  siblingHasFlexGrow?: boolean;
   
   // Grid properties
   gridTemplateColumns?: string;
@@ -151,9 +160,10 @@ export interface NodeData {
   
   // Figma layout sizing (set by preprocessor)
   figmaLayoutSizingVertical?: 'HUG' | 'FILL';
-  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL';
-  figmaLayoutAlign?: 'STRETCH';
+  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL' | 'FIXED';
+  figmaLayoutAlign?: 'MIN' | 'MAX' | 'CENTER' | 'STRETCH' | 'INHERIT';
   figmaLayoutGrow?: number;
+  figmaMinWidth?: number;
   
   // Figma grid-specific spacing (set by preprocessor)
   figmaGridColumnGap?: number;
@@ -206,6 +216,9 @@ export interface NodeData {
   
   // Pseudo-elements
   pseudoElements?: PseudoElement[];
+
+  /** CSS variable references mapping property names to variable names (e.g. { "color": "--primary" }) */
+  cssVariables?: Record<string, string>;
 
   // React component metadata (present when node is a component boundary)
   reactComponent?: ReactComponentMetadata;
@@ -320,6 +333,8 @@ export interface ProcessingResult {
   nodesCreated: number;
   errorCount: number;
   processingTime?: number;
+  nodeId?: string;
+  variablesSummary?: { total: number; existing: number; created: number } | null;
   mockNodes?: unknown;
   preprocessed?: NodeData;
 }
