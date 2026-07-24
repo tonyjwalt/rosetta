@@ -10,8 +10,13 @@ export interface ZIndexChild {
 }
 
 /**
- * Reorders children within a parent frame by z-index ascending.
+ * Reorders absolutely/fixed positioned children within a parent frame by z-index ascending.
  * Figma renders last child on top, so ascending order = correct visual stacking.
+ * 
+ * IMPORTANT: Only reorders positioned children (absolute/fixed). CSS z-index on
+ * static/relative elements in normal flow does NOT change document order — it only
+ * affects visual stacking when elements overlap. Reordering flow children would
+ * break vertical/horizontal layout ordering.
  */
 export class ZIndexOrderingCommand implements Command {
   readonly id: string;
@@ -26,19 +31,32 @@ export class ZIndexOrderingCommand implements Command {
   }
 
   execute(): void {
-    const sorted = [...this.children].sort((a, b) => (a.nodeData.zIndex ?? 0) - (b.nodeData.zIndex ?? 0));
-    for (let i = 0; i < sorted.length; i++) {
-      this.parent.insertChild(i, sorted[i].figmaNode as any);
+    // Only reorder the absolutely positioned children among themselves
+    const positioned = this.children.filter(
+      c => c.nodeData.positioningContext === 'absolute' || c.nodeData.positioningContext === 'fixed'
+    );
+    if (positioned.length < 2) return;
+    
+    const sorted = [...positioned].sort((a, b) => (a.nodeData.zIndex ?? 0) - (b.nodeData.zIndex ?? 0));
+    // Move positioned children to the end (on top) in z-index order
+    for (const item of sorted) {
+      this.parent.appendChild(item.figmaNode as any);
     }
   }
 
   canExecute(): boolean {
-    const zValues = this.children.map(c => c.nodeData.zIndex);
+    // Only consider absolutely positioned children for z-index reordering
+    const positioned = this.children.filter(
+      c => c.nodeData.positioningContext === 'absolute' || c.nodeData.positioningContext === 'fixed'
+    );
+    if (positioned.length < 2) return false;
+    
+    const zValues = positioned.map(c => c.nodeData.zIndex ?? 0);
     const first = zValues[0];
     return zValues.some(z => z !== first);
   }
 
   getDescription(): string {
-    return `Reorder children by z-index in parent frame`;
+    return `Reorder absolutely positioned children by z-index in parent frame`;
   }
 }

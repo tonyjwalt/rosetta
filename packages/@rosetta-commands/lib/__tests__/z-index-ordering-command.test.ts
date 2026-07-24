@@ -2,7 +2,7 @@ import { describe, test, expect } from 'bun:test';
 import { ZIndexOrderingCommand } from '../z-index-ordering-command';
 import type { NodeData } from '@rosetta/types';
 
-/** Creates a mock FrameNode with children that track insertChild calls */
+/** Creates a mock FrameNode with children that track insertChild/appendChild calls */
 function createMockParent(childConfigs: { name: string; nodeData: NodeData }[]) {
   const children: any[] = childConfigs.map(({ name, nodeData }) => ({
     name,
@@ -16,17 +16,23 @@ function createMockParent(childConfigs: { name: string; nodeData: NodeData }[]) 
       if (currentIndex !== -1) this.children.splice(currentIndex, 1);
       this.children.splice(index, 0, child);
     },
+    appendChild(child: any) {
+      const currentIndex = this.children.indexOf(child);
+      if (currentIndex !== -1) this.children.splice(currentIndex, 1);
+      this.children.push(child);
+    },
   };
 
   return { parent, children };
 }
 
 describe('ZIndexOrderingCommand', () => {
-  test('reorders children by z-index ascending (lowest first, highest rendered on top)', () => {
+  test('reorders absolutely positioned children by z-index ascending', () => {
     const { parent, children } = createMockParent([
-      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 3 } },
-      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 1 } },
-      { name: 'C', nodeData: { nodeId: 'node-3', zIndex: 2 } },
+      { name: 'Flow', nodeData: { nodeId: 'node-0', positioningContext: 'static' } },
+      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 3, positioningContext: 'absolute' } },
+      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 1, positioningContext: 'absolute' } },
+      { name: 'C', nodeData: { nodeId: 'node-3', zIndex: 2, positioningContext: 'absolute' } },
     ]);
 
     const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
@@ -36,31 +42,15 @@ describe('ZIndexOrderingCommand', () => {
 
     command.execute();
 
-    expect(parent.children.map((c: any) => c.name)).toEqual(['B', 'C', 'A']);
+    // Flow stays first, positioned children reordered by z-index at the end
+    expect(parent.children.map((c: any) => c.name)).toEqual(['Flow', 'B', 'C', 'A']);
   });
 
-  test('equal z-index preserves DOM order', () => {
+  test('does not reorder static/relative positioned children even with different z-index', () => {
     const { parent, children } = createMockParent([
-      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 1 } },
-      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 1 } },
-      { name: 'C', nodeData: { nodeId: 'node-3', zIndex: 1 } },
-    ]);
-
-    const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
-      figmaNode: c,
-      nodeData: children[i]._nodeData,
-    })));
-
-    command.execute();
-
-    expect(parent.children.map((c: any) => c.name)).toEqual(['A', 'B', 'C']);
-  });
-
-  test('canExecute returns false when no child has a differing z-index', () => {
-    const { parent, children } = createMockParent([
-      { name: 'A', nodeData: { nodeId: 'node-1' } },
-      { name: 'B', nodeData: { nodeId: 'node-2' } },
-      { name: 'C', nodeData: { nodeId: 'node-3' } },
+      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 3, positioningContext: 'static' } },
+      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 1, positioningContext: 'static' } },
+      { name: 'C', nodeData: { nodeId: 'node-3', zIndex: 2, positioningContext: 'static' } },
     ]);
 
     const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
@@ -71,10 +61,42 @@ describe('ZIndexOrderingCommand', () => {
     expect(command.canExecute()).toBe(false);
   });
 
-  test('canExecute returns true when at least one child has a different z-index', () => {
+  test('canExecute returns false when all children are flow-positioned', () => {
     const { parent, children } = createMockParent([
-      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 1 } },
-      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 2 } },
+      { name: 'Header', nodeData: { nodeId: 'node-1', zIndex: 0, positioningContext: 'static' } },
+      { name: 'White', nodeData: { nodeId: 'node-2', zIndex: 1, positioningContext: 'static' } },
+      { name: 'Gray', nodeData: { nodeId: 'node-3', zIndex: 0, positioningContext: 'static' } },
+      { name: 'Footer', nodeData: { nodeId: 'node-4', zIndex: 0, positioningContext: 'static' } },
+    ]);
+
+    const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
+      figmaNode: c,
+      nodeData: children[i]._nodeData,
+    })));
+
+    // Even though z-index values differ, we don't reorder flow children
+    expect(command.canExecute()).toBe(false);
+  });
+
+  test('canExecute returns false with only one absolute child', () => {
+    const { parent, children } = createMockParent([
+      { name: 'A', nodeData: { nodeId: 'node-1', positioningContext: 'static' } },
+      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 5, positioningContext: 'absolute' } },
+    ]);
+
+    const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
+      figmaNode: c,
+      nodeData: children[i]._nodeData,
+    })));
+
+    // Need at least 2 positioned children to reorder
+    expect(command.canExecute()).toBe(false);
+  });
+
+  test('canExecute returns true when multiple absolute children have different z-index', () => {
+    const { parent, children } = createMockParent([
+      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 1, positioningContext: 'absolute' } },
+      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 2, positioningContext: 'absolute' } },
     ]);
 
     const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
@@ -85,29 +107,55 @@ describe('ZIndexOrderingCommand', () => {
     expect(command.canExecute()).toBe(true);
   });
 
-  test('reorders per-parent independently (not global)', () => {
-    const { parent: parent1, children: children1 } = createMockParent([
-      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 2 } },
-      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 1 } },
-    ]);
-    const { parent: parent2, children: children2 } = createMockParent([
-      { name: 'X', nodeData: { nodeId: 'node-3', zIndex: 3 } },
-      { name: 'Y', nodeData: { nodeId: 'node-4', zIndex: 1 } },
+  test('canExecute returns false when absolute children have same z-index', () => {
+    const { parent, children } = createMockParent([
+      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 2, positioningContext: 'absolute' } },
+      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 2, positioningContext: 'absolute' } },
     ]);
 
-    const cmd1 = new ZIndexOrderingCommand(parent1, children1.map((c, i) => ({
+    const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
       figmaNode: c,
-      nodeData: children1[i]._nodeData,
-    })));
-    const cmd2 = new ZIndexOrderingCommand(parent2, children2.map((c, i) => ({
-      figmaNode: c,
-      nodeData: children2[i]._nodeData,
+      nodeData: children[i]._nodeData,
     })));
 
-    cmd1.execute();
-    cmd2.execute();
+    expect(command.canExecute()).toBe(false);
+  });
 
-    expect(parent1.children.map((c: any) => c.name)).toEqual(['B', 'A']);
-    expect(parent2.children.map((c: any) => c.name)).toEqual(['Y', 'X']);
+  test('handles fixed positioning same as absolute', () => {
+    const { parent, children } = createMockParent([
+      { name: 'Flow', nodeData: { nodeId: 'node-0', positioningContext: 'static' } },
+      { name: 'A', nodeData: { nodeId: 'node-1', zIndex: 10, positioningContext: 'fixed' } },
+      { name: 'B', nodeData: { nodeId: 'node-2', zIndex: 5, positioningContext: 'absolute' } },
+    ]);
+
+    const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
+      figmaNode: c,
+      nodeData: children[i]._nodeData,
+    })));
+
+    expect(command.canExecute()).toBe(true);
+    command.execute();
+
+    // Flow stays, positioned reordered: B(z=5) then A(z=10) at end
+    expect(parent.children.map((c: any) => c.name)).toEqual(['Flow', 'B', 'A']);
+  });
+
+  test('preserves flow order when positioned children are reordered', () => {
+    const { parent, children } = createMockParent([
+      { name: 'Flow1', nodeData: { nodeId: 'node-1', positioningContext: 'static' } },
+      { name: 'Abs1', nodeData: { nodeId: 'node-2', zIndex: 3, positioningContext: 'absolute' } },
+      { name: 'Flow2', nodeData: { nodeId: 'node-3', positioningContext: 'static' } },
+      { name: 'Abs2', nodeData: { nodeId: 'node-4', zIndex: 1, positioningContext: 'absolute' } },
+    ]);
+
+    const command = new ZIndexOrderingCommand(parent, children.map((c, i) => ({
+      figmaNode: c,
+      nodeData: children[i]._nodeData,
+    })));
+
+    command.execute();
+
+    // Flow children stay in place, abs children moved to end in z-order
+    expect(parent.children.map((c: any) => c.name)).toEqual(['Flow1', 'Flow2', 'Abs2', 'Abs1']);
   });
 });
