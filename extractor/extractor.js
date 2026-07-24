@@ -389,6 +389,42 @@ function extractStyles(element) {
     return nodeData;
   }
 
+  // Handle INPUT/TEXTAREA — text lives in .value or .placeholder, not child nodes
+  const tag = element.tagName.toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA') {
+    const value = element.value;
+    const placeholder = element.placeholder;
+
+    if (value) {
+      nodeData.text = value;
+      nodeData.isPlaceholder = false;
+      nodeData.color = style.color;
+      nodeData.fontSize = parseFloat(style.fontSize);
+      nodeData.fontFamily = style.fontFamily;
+      nodeData.fontWeight = style.fontWeight;
+      nodeData.fontStyle = style.fontStyle;
+      nodeData.textAlign = style.textAlign;
+      nodeData.lineHeight = style.lineHeight;
+      nodeData.letterSpacing = parseFloat(style.letterSpacing) || 0;
+      nodeData.textDecoration = style.textDecoration;
+      nodeData.textTransform = style.textTransform;
+    } else if (placeholder) {
+      const placeholderStyle = window.getComputedStyle(element, '::placeholder');
+      nodeData.text = placeholder;
+      nodeData.isPlaceholder = true;
+      nodeData.color = placeholderStyle.color;
+      nodeData.fontSize = parseFloat(style.fontSize);
+      nodeData.fontFamily = style.fontFamily;
+      nodeData.fontWeight = style.fontWeight;
+      nodeData.fontStyle = style.fontStyle;
+      nodeData.textAlign = style.textAlign;
+      nodeData.lineHeight = style.lineHeight;
+      nodeData.letterSpacing = parseFloat(style.letterSpacing) || 0;
+      nodeData.textDecoration = style.textDecoration;
+      nodeData.textTransform = style.textTransform;
+    }
+  }
+
   // Handle Text
   if (element.childNodes.length === 1 && element.childNodes[0].nodeType === Node.TEXT_NODE) {
     nodeData.text = element.innerText;
