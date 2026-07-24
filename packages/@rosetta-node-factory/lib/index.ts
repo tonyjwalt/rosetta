@@ -29,7 +29,7 @@ import {
 import { errorReporter } from '@rosetta/preprocessor';
 import { bindTextFillToVariable, bindVariables } from './variable-binding';
 
-export { findOrCreateCollection, findOrCreateColorVariable, bindTextFillToVariable, bindVariables } from './variable-binding';
+export { findOrCreateCollection, findOrCreateColorVariable, findOrCreateFloatVariable, bindTextFillToVariable, bindVariables } from './variable-binding';
 
 // === FONT CACHE ===
 const fontCache = new Map<string, { family: string; style: string }>();
