@@ -17,7 +17,7 @@ Connect CSS variables to Figma's variable system.
 - [x] **Bind-or-create logic**: Check for existing variable → bind; if missing → create in "Rosetta Imports" collection → bind
 - [x] **Fidget library connection**: Existing Fidget variables matched by name automatically
 - [x] **FLOAT variable binding**: Padding, gap, fontSize, borderRadius bound as FLOAT variables
-- [ ] **Summary feedback**: Show count of variables bound/created after processing
+- [x] **Summary feedback**: Show count of variables bound/created after processing
 
 ## Phase 3: Component Instantiation (medium-term)
 
