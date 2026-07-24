@@ -71,6 +71,7 @@ export interface NodeData {
   flexDirection?: string;
   justifyContent?: string;
   alignItems?: string;
+  alignSelf?: string;
   flexWrap?: string;
   flexGrow?: number;
   flexShrink?: number;
@@ -151,8 +152,8 @@ export interface NodeData {
   
   // Figma layout sizing (set by preprocessor)
   figmaLayoutSizingVertical?: 'HUG' | 'FILL';
-  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL';
-  figmaLayoutAlign?: 'STRETCH';
+  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL' | 'FIXED';
+  figmaLayoutAlign?: 'MIN' | 'MAX' | 'CENTER' | 'STRETCH' | 'INHERIT';
   figmaLayoutGrow?: number;
   
   // Figma grid-specific spacing (set by preprocessor)

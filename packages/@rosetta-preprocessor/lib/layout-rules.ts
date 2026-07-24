@@ -15,8 +15,8 @@ import type { NodeData } from '@rosetta/types';
 
 export interface FigmaLayoutSizing {
   figmaLayoutSizingVertical?: 'HUG' | 'FILL';
-  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL';
-  figmaLayoutAlign?: 'STRETCH';
+  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL' | 'FIXED';
+  figmaLayoutAlign?: 'MIN' | 'MAX' | 'CENTER' | 'STRETCH' | 'INHERIT';
   figmaLayoutGrow?: number;
 }
 
@@ -396,6 +396,9 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
     const parentAlignItems = node.parentAlignItems || 'stretch';
     const isStretching = parentAlignItems === 'stretch' || parentAlignItems === 'normal';
     
+    // Note: align-self is handled by the alignment wrapper optimization pass,
+    // not here. This function only handles the parent's default alignment behavior.
+    
 
     
     if (parentFlexDirection === 'column') {
@@ -427,6 +430,26 @@ function applyParentContextSizing(sizing: FigmaLayoutSizing, node: NodeData): Fi
 }
 
 /**
+ * Map CSS align-self value to Figma layoutAlign
+ */
+function mapAlignSelfToFigma(alignSelf: string): 'MIN' | 'MAX' | 'CENTER' | 'STRETCH' {
+  switch (alignSelf) {
+    case 'flex-start':
+    case 'start':
+      return 'MIN';
+    case 'flex-end':
+    case 'end':
+      return 'MAX';
+    case 'center':
+      return 'CENTER';
+    case 'stretch':
+      return 'STRETCH';
+    default:
+      return 'STRETCH';
+  }
+}
+
+/**
  * Calculate complete Figma layout configuration for a node
  */
 export function calculateLayoutConfig(node: NodeData): {
@@ -437,8 +460,8 @@ export function calculateLayoutConfig(node: NodeData): {
   itemSpacing: number;
   counterAxisSpacing: number;
   figmaLayoutSizingVertical?: 'HUG' | 'FILL';
-  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL';
-  figmaLayoutAlign?: 'STRETCH';
+  figmaLayoutSizingHorizontal?: 'HUG' | 'FILL' | 'FIXED';
+  figmaLayoutAlign?: 'MIN' | 'MAX' | 'CENTER' | 'STRETCH' | 'INHERIT';
   figmaLayoutGrow?: number;
 } {
   

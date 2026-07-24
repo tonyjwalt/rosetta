@@ -521,3 +521,114 @@ function canCollapseMargins(node: NodeData): boolean {
   
   return true;
 }
+
+
+// === ALIGN-SELF WRAPPER ===
+
+/**
+ * Figma Alignment Wrapper Pattern
+ * 
+ * CSS `align-self` on a flex child doesn't map to any single Figma property.
+ * Figma's `layoutAlign` on a child only works in limited cases and doesn't
+ * reliably produce right/center alignment.
+ * 
+ * Instead, we use a wrapper pattern:
+ * 1. The original node becomes a full-width container (FILL)
+ * 2. counterAxisAlignItems is set on it (MIN/CENTER/MAX)
+ * 3. The original children are grouped into a fixed-width child inside
+ * 
+ * This mirrors how a Figma designer would achieve the same effect manually.
+ * 
+ * Only applies when alignSelf is a non-default value (not auto/stretch/flex-start).
+ * flex-start is the default in a column parent, so no wrapper needed.
+ */
+export function applyAlignSelfWrappers(node: NodeData): NodeData {
+  // Recurse into children first
+  if (node.children) {
+    node = { ...node, children: node.children.map(child => applyAlignSelfWrappers(child)) };
+  }
+
+  // Only process flex column containers that have children with alignSelf
+  if (!node.children || node.figmaLayoutMode !== 'VERTICAL') {
+    return node;
+  }
+
+  const newChildren = node.children.map(child => {
+    if (!needsAlignSelfWrapper(child)) return child;
+
+    const alignment = mapAlignSelfToCounterAxis(child.alignSelf!);
+    return createAlignmentWrapper(child, alignment);
+  });
+
+  return { ...node, children: newChildren };
+}
+
+function needsAlignSelfWrapper(node: NodeData): boolean {
+  const alignSelf = node.alignSelf;
+  if (!alignSelf) return false;
+  // Only skip stretch/auto — these are default behavior, no wrapper needed
+  // Note: extractor already filters 'auto', so it won't appear here
+  if (alignSelf === 'auto' || alignSelf === 'stretch') {
+    return false;
+  }
+  return true;
+}
+
+function mapAlignSelfToCounterAxis(alignSelf: string): 'MIN' | 'CENTER' | 'MAX' {
+  switch (alignSelf) {
+    case 'flex-end':
+    case 'end':
+      return 'MAX';
+    case 'center':
+      return 'CENTER';
+    default:
+      return 'MIN';
+  }
+}
+
+function createAlignmentWrapper(node: NodeData, alignment: 'MIN' | 'CENTER' | 'MAX'): NodeData {
+  // The inner group gets the original node's content and dimensions
+  const innerGroup: NodeData = {
+    ...node,
+    // Remove alignSelf — it's been handled by the wrapper
+    alignSelf: undefined,
+    // Inner group uses its original computed width (FIXED sizing)
+    // Must explicitly set to prevent Figma defaulting to FILL in auto-layout parent
+    figmaLayoutSizingHorizontal: 'FIXED',
+    figmaLayoutAlign: undefined,
+    figmaLayoutGrow: undefined,
+    // Set widthCSS to pixel value to prevent FlexSizingCommand from overriding to FILL
+    // (FlexSizingCommand fires on display:flex + widthCSS:auto)
+    widthCSS: `${toNumber(node.width)}px`,
+  };
+
+  // Clean up properties that shouldn't be on the inner group
+  delete innerGroup.figmaLayoutAlign;
+  delete innerGroup.figmaLayoutGrow;
+
+  // The wrapper stretches full width and uses counterAxisAlignItems to position the inner group
+  const wrapper: NodeData = {
+    nodeId: node.nodeId ? `${node.nodeId}-align-wrapper` : undefined,
+    tag: 'DIV',
+    display: 'flex',
+    flexDirection: 'column',
+    // Wrapper stretches to fill parent width
+    figmaLayoutMode: 'VERTICAL',
+    figmaLayoutSizingHorizontal: 'FILL',
+    figmaLayoutSizingVertical: 'HUG',
+    figmaLayoutAlign: 'STRETCH',
+    // This is the key: counter-axis alignment positions the inner group
+    counterAxisAlignItems: alignment,
+    // Transparent, no spacing, no padding — purely structural
+    backgroundColor: 'rgba(0, 0, 0, 0)',
+    width: node.width,
+    height: node.height,
+    padding: { top: 0, right: 0, bottom: 0, left: 0 },
+    parentDisplay: node.parentDisplay,
+    parentFlexDirection: node.parentFlexDirection,
+    parentAlignItems: node.parentAlignItems,
+    children: [innerGroup],
+  };
+
+  return wrapper;
+}

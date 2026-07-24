@@ -117,7 +117,7 @@ async function runCapturePipeline(htmlPath: string): Promise<string> {
     await writeFile(resolve(OUTPUT_DIR, 'preprocessed.json'), preprocessedJson, 'utf-8');
     console.log('  ✓ preprocessed.json (preprocessor output)');
 
-    return preprocessedJson;
+    return captureJson;
   } finally {
     await browser.close();
   }

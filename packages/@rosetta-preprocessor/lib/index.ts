@@ -24,7 +24,7 @@ import { DIMENSIONS } from '@rosetta/constants';
 import { detectCircularReferences, validateProperties, validateBounds } from './validation';
 import { convertUnits } from './units';
 import { resolveLayoutConflicts, normalizePositioning, handleOverflow, applyLayoutDefaults, processInlineLayoutGrouping, resetInlineWrapperCounter } from './layout';
-import { collapseMargins, mergeAdjacentTextNodes, processPseudoElements, optimizeImages, normalizeNode, generateLayerNames, optimizeLayout } from './optimization';
+import { collapseMargins, mergeAdjacentTextNodes, processPseudoElements, optimizeImages, normalizeNode, generateLayerNames, optimizeLayout, applyAlignSelfWrappers } from './optimization';
 import { applyTypographyDefaults, applyBorderDefaults } from './css-conversion';
 
 // Re-export error handler for use by other packages
@@ -117,6 +117,7 @@ function optimizeDataStructure(data: NodeData): NodeData {
   processed = mergeAdjacentTextNodes(processed); // Combine consecutive text nodes
   processed = optimizeImages(processed); // Generate placeholder colors for images
   processed = normalizeNode(processed); // Clean up redundant properties
+  processed = applyAlignSelfWrappers(processed); // Wrap align-self items for Figma alignment
   processed = generateLayerNames(processed); // Create meaningful Figma layer names
   processed = optimizeLayout(processed, true); // Apply final layout optimizations
   

@@ -56,6 +56,7 @@ For each discrepancy, trace backwards through the pipeline:
 1. **Figma node** — what properties does it have? (from Phase 2 inspection)
 2. **Preprocessed data** — find the same node in `preprocessed.json` by `nodeId`. What did the preprocessor decide? Does it match what Figma shows?
 3. **Capture data** — find the same node in `capture.json`. Was the source data correct? Does it reflect what the CSS actually says?
+4. **Data flow** — verify what the plugin actually receives. The diagnose CLI sends raw capture.json to the plugin (the plugin preprocesses internally). If debugging sizing/layout issues, confirm the plugin's preprocessing matches the local preprocessed.json.
 
 Classify the root cause:
 
@@ -64,11 +65,21 @@ Classify the root cause:
 | Extraction | Capture data is wrong or incomplete |
 | Preprocessing | Capture is correct but preprocessor made wrong layout decision |
 | Node creation | Preprocessed data is correct but Figma API was called wrong |
-| Figma limitation | No 1:1 mapping exists; a judgment call is needed |
+| Figma limitation | No 1:1 mapping exists; a structural workaround is needed |
 
-**Figma-specific context:** Figma uses HUG (content-sized) and FILL (stretch to parent) for sizing. CSS has no exact equivalent — `width: auto` can mean either depending on context. Flex children with `flex-grow` become FILL; containers with no explicit width that contain only sized children become HUG. These translations are judgment calls in the preprocessor.
+**When root cause is "Figma limitation":** Check `figma-gotchas.md` for known patterns before proposing a fix. Many CSS concepts require structural workarounds (wrappers, grouping) rather than direct property mapping.
 
 **Completion criterion:** Each discrepancy has a root cause layer and a specific property/decision that's wrong.
+
+### Propose Before Implementing
+
+After classifying the root cause, **stop and propose the fix approach** before writing code. Explain:
+- What layer the fix lives in
+- What the structural change looks like
+- Whether it requires a Figma workaround (wrapper, grouping, etc.)
+- Any risk of affecting other layouts
+
+Wait for confirmation before proceeding to Phase 4. This prevents spinning on approaches that won't work in Figma's layout model.
 
 ## Phase 4 — Fix
 
@@ -110,7 +121,13 @@ Common judgment calls:
 | `flex-grow: 1` | layoutGrow: 1, sizing: FILL | |
 | `align-items: flex-end` | counterAxisAlignItems: MAX | |
 | `justify-content: flex-end` | primaryAxisAlignItems: MAX | |
-| `align-self: flex-end` | layoutAlign: MAX | Per-child override |
+| `align-self: flex-end` | ⚠️ Wrapper pattern required | See `figma-gotchas.md` — not a direct mapping |
 | `gap: 8px` | itemSpacing: 8 | |
 | `overflow: hidden` | clipsContent: true | |
 | `position: absolute` | Handled by PositioningCommand post-processing | |
+
+**Figma sizing model:** HUG = content-sized, FILL = stretch to parent, FIXED = explicit pixel value. CSS `width: auto` can mean any of these depending on context. When a child is appended to an auto-layout parent, Figma defaults it to FILL — you must explicitly set FIXED or HUG to override.
+
+## Known Gotchas
+
+See `.kiro/skills/rosetta-diagnose/figma-gotchas.md` for Figma-specific workarounds indexed by category. Load only what's relevant to the current diagnosis.

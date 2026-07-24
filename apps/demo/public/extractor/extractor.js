@@ -334,6 +334,7 @@ function extractStyles(element) {
     // Flex item properties (always include as elements can be flex items)
     flexGrow: parseFloat(style.flexGrow) || 0,
     flexShrink: parseFloat(style.flexShrink) || 1,
+    alignSelf: style.alignSelf !== 'auto' ? style.alignSelf : undefined,
     
     // Grid properties (only if display is grid, skip null values)
     ...(style.display === 'grid' || style.display === 'inline-grid' ? {
