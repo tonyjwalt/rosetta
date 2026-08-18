@@ -1,6 +1,6 @@
 {
   "name": "@rosetta/types",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "module": "out/index.js",

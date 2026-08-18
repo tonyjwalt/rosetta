@@ -1,6 +1,6 @@
 {
   "name": "@rosetta/root",
-  "version": "1.0.0-alpha.1",
+  "version": "0.1.0",
   "description": "A Figma Plugin used to convert markup to Figma Layers in an automated fashion.",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
     "test:all": "bun test",
     "test:legacy": "bun test ./test/",
     "clean": "turbo run clean",
-    "check-types": "turbo run check-types",
+    "check-types": "turbo run check-types --continue",
     "lint": "turbo run lint",
     "diagnose": "bun run tools/diagnose/index.ts"
   },

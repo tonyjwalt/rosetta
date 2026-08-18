@@ -1,7 +1,11 @@
 node_modules/
 *.log
 .DS_Store
-plugin/code.js
+
+# plugin/code.js IS tracked: it is the release artifact named by plugin/manifest.json,
+# so a submitted build must be reproducible from a commit. The sourcemap is not
+# shipped — it would expose full original TypeScript source.
+plugin/code.js.map
 plugin/code.ts
 
 .turbo
