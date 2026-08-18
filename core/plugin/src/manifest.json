@@ -11,8 +11,10 @@
     "figma"
   ],
   "networkAccess": {
-    "allowedDomains": [],
-    "reasoning": "Rosetta makes no network requests. Captures are pasted in by the user, and canvas fonts are loaded through the Figma plugin API (figma.loadFontAsync), which requires no network access.",
+    "allowedDomains": [
+      "none"
+    ],
+    "reasoning": "Rosetta makes no network requests. Captures are pasted in by the user; canvas fonts load through figma.loadFontAsync and the plugin UI uses Inter, which Figma preloads for plugins.",
     "devAllowedDomains": [
       "ws://localhost:9800"
     ]

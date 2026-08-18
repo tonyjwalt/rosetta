@@ -93,7 +93,7 @@ function countOccurrences(haystack: string, needle: string): number {
 }
 
 function failBuild(message: string): never {
-  console.error(`\n✖ ui.html build check failed:\n  ${message}\n`);
+  console.error(`\n✖ plugin build check failed:\n  ${message}\n`);
   process.exit(1);
 }
 
@@ -159,6 +159,51 @@ function processUiHtml(): void {
 }
 
 /**
+ * Figma's sentinel for "this plugin makes no network requests". Note this is a
+ * one-element list containing the string "none" — an EMPTY allowedDomains array is
+ * rejected by Figma at load time with "Invalid value for allowedDomains", because
+ * the manifest spec requires at least one pattern whenever networkAccess is present.
+ */
+const NO_NETWORK_ACCESS = 'none';
+
+/**
+ * Validates the parts of the manifest Figma will reject at load time, so a bad
+ * manifest fails the build instead of failing when someone imports the plugin.
+ */
+function validateManifest(manifest: any, srcPath: string): void {
+  const net = manifest.networkAccess;
+  if (!net) return;
+
+  const domains = net.allowedDomains;
+  if (!Array.isArray(domains) || domains.length === 0) {
+    failBuild(
+      `networkAccess.allowedDomains must contain at least one pattern ` +
+        `(${srcPath}). To block all network access use ["${NO_NETWORK_ACCESS}"] — ` +
+        `Figma rejects an empty array with "Invalid value for allowedDomains".`,
+    );
+  }
+
+  // `reasoning` is required when allowedDomains contains "*" or a local/dev server.
+  const needsReasoning = domains.some(
+    (d: string) => d === '*' || /localhost|127\.0\.0\.1/i.test(d),
+  );
+  if (needsReasoning && !net.reasoning) {
+    failBuild(
+      `networkAccess.reasoning is required when allowedDomains includes "*" or a ` +
+        `local/dev server (${srcPath}).`,
+    );
+  }
+
+  // "none" is a whole-list sentinel — it cannot be combined with real domains.
+  if (domains.includes(NO_NETWORK_ACCESS) && domains.length > 1) {
+    failBuild(
+      `networkAccess.allowedDomains mixes "${NO_NETWORK_ACCESS}" with other patterns ` +
+        `(${srcPath}). "${NO_NETWORK_ACCESS}" must be the only entry.`,
+    );
+  }
+}
+
+/**
  * Process manifest.json: copy source to plugin output, removing dev-only network
  * access in production.
  *
@@ -173,6 +218,8 @@ function processManifest(): void {
   const outPath = resolve(__dirname, '../../../plugin/manifest.json');
   const manifest = JSON.parse(readFileSync(srcPath, 'utf-8'));
 
+  validateManifest(manifest, srcPath);
+
   if (!isDev) {
     delete manifest.networkAccess?.devAllowedDomains;
 
@@ -183,22 +230,31 @@ function processManifest(): void {
           `Move it under networkAccess.devAllowedDomains in ${srcPath}.`,
       );
     }
-    if (manifest.networkAccess?.allowedDomains?.length) {
-      // Not fatal — but this plugin is expected to make no network requests, so a
-      // non-empty allowedDomains should be a deliberate, reviewed change.
+
+    const domains: string[] = manifest.networkAccess?.allowedDomains ?? [];
+    const blocksAllNetwork =
+      domains.length === 1 && domains[0] === NO_NETWORK_ACCESS;
+    if (!blocksAllNetwork) {
+      // Not fatal — but this plugin is expected to make no network requests, so any
+      // real domain should be a deliberate, reviewed change.
       console.warn(
-        `⚠ manifest.json declares allowedDomains: ` +
-          `${JSON.stringify(manifest.networkAccess.allowedDomains)} — ` +
+        `⚠ manifest.json declares allowedDomains: ${JSON.stringify(domains)} — ` +
           `confirm this is intended and that reasoning is accurate.`,
       );
     }
   }
 
   writeFileSync(outPath, JSON.stringify(manifest, null, 2) + '\n');
+
+  const domains: string[] = manifest.networkAccess?.allowedDomains ?? [];
+  const netSummary =
+    domains.length === 1 && domains[0] === NO_NETWORK_ACCESS
+      ? 'no network access'
+      : `allowedDomains: ${JSON.stringify(domains)}`;
   console.log(
     isDev
-      ? 'manifest.json: copied (dev, devAllowedDomains retained)'
-      : 'manifest.json: copied (prod, devAllowedDomains removed)',
+      ? `manifest.json: copied (dev, ${netSummary}, devAllowedDomains retained)`
+      : `manifest.json: copied (prod, ${netSummary}, devAllowedDomains removed)`,
   );
 }
 

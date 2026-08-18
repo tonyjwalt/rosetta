@@ -1,14 +1,15 @@
 <style>
   /*
-   * System font stacks only — no webfonts. This keeps manifest.networkAccess
-   * at `allowedDomains: []`, so the plugin makes no external requests at all.
-   * (Canvas text is a separate concern: node-factory loads those via
-   * figma.loadFontAsync, which needs no network access.)
+   * No webfont <link> tags — manifest.networkAccess is ["none"], so the plugin makes
+   * no external requests. 'Inter' still resolves because Figma preloads it for
+   * plugins (see plugin-docs/manifest → allowedDomains), so no font source is
+   * needed. JetBrains Mono is NOT preloaded, hence the system mono stack below.
+   * Canvas text is separate: node-factory loads those via figma.loadFontAsync.
    */
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background: #1a1a1a;
     color: #e0e0e0;
     font-size: 13px;
@@ -51,7 +52,7 @@
     border: none;
     background: transparent;
     color: #666;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
@@ -74,7 +75,7 @@
     padding: 8px 14px;
     border: none;
     border-radius: 8px;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
