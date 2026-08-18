@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'bun:test';
+import { namedComponent } from './test-helpers';
 import { getDisplayName, serializeProps, serializeState, extractReactMetadata } from '../fiber-extractor';
 
 describe('getDisplayName', () => {
@@ -91,13 +92,12 @@ describe('extractReactMetadata', () => {
       '__reactFiber$abc123': {
         type: 'div',
         return: {
-          type: function MyComponent() {},
+          type: namedComponent('fidget/Button'),
           memoizedProps: { variant: 'primary' },
           memoizedState: null
         }
       }
     };
-    mockElement['__reactFiber$abc123'].return.type.displayName = 'fidget/Button';
     
     const result = extractReactMetadata(mockElement as any);
     expect(result).toEqual({

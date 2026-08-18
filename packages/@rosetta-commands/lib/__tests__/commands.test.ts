@@ -1,5 +1,6 @@
 import { describe, test, expect, beforeEach } from 'bun:test';
-import { PostProcessingQueue, Command, CommandPriority, CommandType, generateCommandId } from '../index';
+import { PostProcessingQueue, CommandPriority, CommandType, generateCommandId } from '../index';
+import type { Command } from '../index';
 
 describe('Command Pattern Infrastructure', () => {
   let queue: PostProcessingQueue;

@@ -85,7 +85,7 @@ describe('findOrCreateFloatVariable', () => {
       resolvedType: 'FLOAT',
       variableCollectionId: 'col-1',
       setValueForMode: () => {},
-    };
+    } as unknown as Variable;
     mockVariables.push(existingVar);
 
     const result = await findOrCreateFloatVariable('--spacing-4', 16);
@@ -110,7 +110,7 @@ describe('findOrCreateFloatVariable', () => {
       resolvedType: 'FLOAT',
       variableCollectionId: 'ds-col',
       setValueForMode: () => {},
-    };
+    } as unknown as Variable;
     mockVariables.push(existingVar);
 
     const result = await findOrCreateFloatVariable('--spacing-4', 16);

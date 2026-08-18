@@ -62,7 +62,7 @@ describe('findOrCreateCollection', () => {
       modes: [{ modeId: 'mode-1', name: 'Mode 1' }],
       defaultModeId: 'mode-1',
       variableIds: [],
-    };
+    } as unknown as VariableCollection;
     mockCollections.push(existing);
 
     const result = await findOrCreateCollection();
@@ -113,7 +113,7 @@ describe('findOrCreateColorVariable', () => {
       resolvedType: 'COLOR',
       variableCollectionId: 'col-1',
       setValueForMode: () => {},
-    };
+    } as unknown as Variable;
     mockVariables.push(existingVar);
 
     const result = await findOrCreateColorVariable('--my-red', { r: 1, g: 0, b: 0 });
@@ -140,7 +140,7 @@ describe('findOrCreateColorVariable - cross-collection search', () => {
       resolvedType: 'COLOR',
       variableCollectionId: 'design-system-col',
       setValueForMode: () => {},
-    };
+    } as unknown as Variable;
     mockVariables.push(existingVar);
 
     const result = await findOrCreateColorVariable('--color-primary', { r: 0, g: 0.5, b: 1 });
@@ -200,7 +200,7 @@ describe('findOrCreateColorVariable - cross-collection search', () => {
       resolvedType: 'COLOR',
       variableCollectionId: 'other-col',
       setValueForMode: () => {},
-    };
+    } as unknown as Variable;
     mockVariables.push(existingVar);
 
     const result = await findOrCreateColorVariable('--brand-blue', { r: 0, g: 0, b: 1 });

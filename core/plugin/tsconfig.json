@@ -1,7 +1,13 @@
 {
   "extends": "@rosetta/configs/typescript/base",
   "compilerOptions": {
-    "rootDir": ".",
+    // No `rootDir`: this config is type-check only (`noEmit` from base) and the
+    // program legitimately spans workspace-sibling sources via the `paths` below.
+    // Setting rootDir here produced 33 × TS6059 and meant this package was never
+    // actually type-checked. Emit is handled by esbuild (build/bundle.ts).
+    //
+    // `module: esnext` (base is es6) so `import.meta` in build/bundle.ts is legal.
+    "module": "esnext",
     "types": ["@figma/plugin-typings", "bun", "node"],
     "typeRoots": ["../../node_modules/@figma", "../../node_modules/@types", "node_modules/@figma", "node_modules/@types"],
     "resolveJsonModule": true,

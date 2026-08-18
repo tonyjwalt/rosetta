@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'bun:test';
 import { detectComponentBoundary, shouldCollapseSubtree, buildComponentTree } from '../component-detector';
+import { namedComponent } from './test-helpers';
+import type { ComponentMappingConfig } from '@rosetta/types';
 
 describe('detectComponentBoundary', () => {
   it('returns null when no metadata', () => {
@@ -12,13 +14,12 @@ describe('detectComponentBoundary', () => {
       '__reactFiber$abc123': {
         type: 'div',
         return: {
-          type: function MyComponent() {},
+          type: namedComponent('MyComponent'),
           memoizedProps: {},
           memoizedState: null
         }
       }
     };
-    mockElement['__reactFiber$abc123'].return.type.displayName = 'MyComponent';
     
     expect(detectComponentBoundary(mockElement as any, 'MyComponent')).toBe(null);
   });
@@ -28,13 +29,12 @@ describe('detectComponentBoundary', () => {
       '__reactFiber$abc123': {
         type: 'div',
         return: {
-          type: function MyComponent() {},
+          type: namedComponent('MyComponent'),
           memoizedProps: {},
           memoizedState: null
         }
       }
     };
-    mockElement['__reactFiber$abc123'].return.type.displayName = 'MyComponent';
     
     const result = detectComponentBoundary(mockElement as any, 'ParentComponent');
     expect(result?.displayName).toBe('MyComponent');
@@ -42,13 +42,14 @@ describe('detectComponentBoundary', () => {
 });
 
 describe('shouldCollapseSubtree', () => {
-  const config = {
+  const config: ComponentMappingConfig = {
+    version: '1.0.0',
     mappings: [
-      { pattern: 'Button', collapse: true, figmaNodeId: 'btn' },
-      { pattern: 'Input.*', collapse: true, figmaNodeId: 'input' },
-      { pattern: 'Card', collapse: false, figmaNodeId: 'card' }
+      { pattern: 'Button', collapse: true, figmaComponentKey: 'btn' },
+      { pattern: 'Input.*', collapse: true, figmaComponentKey: 'input' },
+      { pattern: 'Card', collapse: false, figmaComponentKey: 'card' }
     ],
-    fallbackBehavior: 'render-layers' as const
+    fallbackBehavior: 'render-layers'
   };
 
   it('exact match with collapse true', () => {
@@ -70,27 +71,25 @@ describe('buildComponentTree', () => {
       '__reactFiber$abc123': {
         type: 'div',
         return: {
-          type: function ChildComponent() {},
+          type: namedComponent('ChildComponent'),
           memoizedProps: {},
           memoizedState: null
         }
       },
       children: []
     };
-    mockChild['__reactFiber$abc123'].return.type.displayName = 'ChildComponent';
 
     const mockParent = {
       '__reactFiber$def456': {
         type: 'div',
         return: {
-          type: function ParentComponent() {},
+          type: namedComponent('ParentComponent'),
           memoizedProps: {},
           memoizedState: null
         }
       },
       children: [mockChild]
     };
-    mockParent['__reactFiber$def456'].return.type.displayName = 'ParentComponent';
 
     const tree = buildComponentTree(mockParent as any);
     expect(tree.metadata?.displayName).toBe('ParentComponent');

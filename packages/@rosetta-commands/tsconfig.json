@@ -2,7 +2,7 @@
   "extends": "@rosetta/configs/typescript/base",
   "compilerOptions": {
     "rootDir": "./lib",
-    "types": ["@figma/plugin-typings"],
+    "types": ["@figma/plugin-typings", "bun"],
     "paths": {
       "@rosetta/types": ["../../../packages/@rosetta-types/lib"],
       "@rosetta/utils": ["../../../packages/@rosetta-utils/lib"]
