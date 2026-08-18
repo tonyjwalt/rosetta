@@ -288,8 +288,18 @@ function extractStyles(element) {
     borderRadius: parseFloat(style.borderRadius) || 0,
     opacity: parseFloat(style.opacity) || 1,
     
-    // Border properties
-    borderWidth: parseFloat(style.borderWidth) || 0,
+    // Border properties — check individual sides when shorthand returns 0
+    // (border-width shorthand returns 0 for mixed borders like "border-bottom: 2px solid")
+    borderWidth: parseFloat(style.borderWidth) || Math.max(
+      parseFloat(style.borderTopWidth) || 0,
+      parseFloat(style.borderRightWidth) || 0,
+      parseFloat(style.borderBottomWidth) || 0,
+      parseFloat(style.borderLeftWidth) || 0
+    ),
+    borderTopWidth: parseFloat(style.borderTopWidth) || 0,
+    borderRightWidth: parseFloat(style.borderRightWidth) || 0,
+    borderBottomWidth: parseFloat(style.borderBottomWidth) || 0,
+    borderLeftWidth: parseFloat(style.borderLeftWidth) || 0,
     borderColor: style.borderColor,
     borderStyle: style.borderStyle,
     
@@ -334,6 +344,7 @@ function extractStyles(element) {
     // Flex item properties (always include as elements can be flex items)
     flexGrow: parseFloat(style.flexGrow) || 0,
     flexShrink: parseFloat(style.flexShrink) || 1,
+    flexBasis: style.flexBasis !== 'auto' ? style.flexBasis : undefined,
     alignSelf: style.alignSelf !== 'auto' ? style.alignSelf : undefined,
     
     // Grid properties (only if display is grid, skip null values)
@@ -387,6 +398,42 @@ function extractStyles(element) {
   // Handle SVG elements - don't process children
   if (element.tagName.toUpperCase() === 'SVG') {
     return nodeData;
+  }
+
+  // Handle INPUT/TEXTAREA — text lives in .value or .placeholder, not child nodes
+  const tag = element.tagName.toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA') {
+    const value = element.value;
+    const placeholder = element.placeholder;
+
+    if (value) {
+      nodeData.text = value;
+      nodeData.isPlaceholder = false;
+      nodeData.color = style.color;
+      nodeData.fontSize = parseFloat(style.fontSize);
+      nodeData.fontFamily = style.fontFamily;
+      nodeData.fontWeight = style.fontWeight;
+      nodeData.fontStyle = style.fontStyle;
+      nodeData.textAlign = style.textAlign;
+      nodeData.lineHeight = style.lineHeight;
+      nodeData.letterSpacing = parseFloat(style.letterSpacing) || 0;
+      nodeData.textDecoration = style.textDecoration;
+      nodeData.textTransform = style.textTransform;
+    } else if (placeholder) {
+      const placeholderStyle = window.getComputedStyle(element, '::placeholder');
+      nodeData.text = placeholder;
+      nodeData.isPlaceholder = true;
+      nodeData.color = placeholderStyle.color;
+      nodeData.fontSize = parseFloat(style.fontSize);
+      nodeData.fontFamily = style.fontFamily;
+      nodeData.fontWeight = style.fontWeight;
+      nodeData.fontStyle = style.fontStyle;
+      nodeData.textAlign = style.textAlign;
+      nodeData.lineHeight = style.lineHeight;
+      nodeData.letterSpacing = parseFloat(style.letterSpacing) || 0;
+      nodeData.textDecoration = style.textDecoration;
+      nodeData.textTransform = style.textTransform;
+    }
   }
 
   // Handle Text
