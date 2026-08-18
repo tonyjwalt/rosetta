@@ -36,7 +36,11 @@ const buildOptions = {
   globalName: 'plugin',
   outfile: resolve(__dirname, '../../../plugin/code.js'),
   minify: !isDev,
-  sourcemap: isDev ? 'inline' as const : 'linked' as const,
+  // Dev: inline map for debugging. Prod: no map at all — the release artifact is
+  // committed and a sourcemap would expose the full original TypeScript. Emitting
+  // 'linked' here would also leave a //# sourceMappingURL comment pointing at a
+  // file that is deliberately not shipped.
+  sourcemap: isDev ? ('inline' as const) : false,
   target: 'es6',
   define: {
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'production'),
@@ -66,27 +70,141 @@ const buildOptions = {
 };
 
 /**
- * Process ui.html: copy source to plugin output, stripping __DEV_ONLY__ sections in production
+ * Dev-only gating for ui.html.
+ *
+ * Sections between these markers are stripped from production builds. The markers
+ * were silently lost once before (9c4c440), which let the diagnose CLI's localhost
+ * WebSocket bridge ship in production builds for ~10 commits while the build still
+ * reported success. So the invariants below assert on the OUTCOME (what the emitted
+ * file contains), not on whether the regex happened to match.
+ */
+const DEV_ONLY_START = '__DEV_ONLY_START__';
+const DEV_ONLY_END = '__DEV_ONLY_END__';
+
+/** Patterns that must never survive into a production ui.html. */
+const PROD_FORBIDDEN: Array<{ pattern: RegExp; why: string }> = [
+  { pattern: /ws:\/\/localhost/i, why: 'dev WebSocket bridge (diagnose CLI) endpoint' },
+  { pattern: /new WebSocket/, why: 'dev WebSocket bridge (diagnose CLI) client' },
+  { pattern: /__DEV_ONLY_/, why: 'unstripped dev-only marker' },
+];
+
+function countOccurrences(haystack: string, needle: string): number {
+  return haystack.split(needle).length - 1;
+}
+
+function failBuild(message: string): never {
+  console.error(`\n✖ ui.html build check failed:\n  ${message}\n`);
+  process.exit(1);
+}
+
+/**
+ * Process ui.html: copy source to plugin output, stripping __DEV_ONLY__ sections in production.
  */
 function processUiHtml(): void {
   const srcPath = resolve(__dirname, '../src/ui.html');
   const outPath = resolve(__dirname, '../../../plugin/ui.html');
-  let html = readFileSync(srcPath, 'utf-8');
+  const src = readFileSync(srcPath, 'utf-8');
+
+  // Markers must be balanced regardless of build mode — an unbalanced pair means
+  // the regex below would strip the wrong span or nothing at all.
+  const startCount = countOccurrences(src, DEV_ONLY_START);
+  const endCount = countOccurrences(src, DEV_ONLY_END);
+  if (startCount !== endCount) {
+    failBuild(
+      `Unbalanced dev-only markers in ${srcPath}: ` +
+        `${startCount} × ${DEV_ONLY_START} vs ${endCount} × ${DEV_ONLY_END}.`,
+    );
+  }
+
+  let html = src;
 
   if (!isDev) {
     // Strip lines between __DEV_ONLY_START__ and __DEV_ONLY_END__ markers (inclusive)
     html = html.replace(
       /^.*__DEV_ONLY_START__.*$\n([\s\S]*?)^.*__DEV_ONLY_END__.*$\n?/gm,
-      ''
+      '',
     );
+
+    // If markers were present, stripping must have removed something. This catches
+    // a regex that silently stops matching after an edit to the markers or the
+    // surrounding formatting.
+    if (startCount > 0 && html.length >= src.length) {
+      failBuild(
+        `Found ${startCount} dev-only section(s) but stripping removed nothing. ` +
+          `The strip regex no longer matches the marker formatting.`,
+      );
+    }
+
+    // The real gate: whatever the mechanism did, the emitted file must be clean.
+    for (const { pattern, why } of PROD_FORBIDDEN) {
+      const match = html.match(pattern);
+      if (match) {
+        const line = html.slice(0, match.index ?? 0).split('\n').length;
+        failBuild(
+          `Production ui.html contains ${why} — matched ${pattern} at line ${line}. ` +
+            `Wrap it in ${DEV_ONLY_START} / ${DEV_ONLY_END}.`,
+        );
+      }
+    }
   }
 
   writeFileSync(outPath, html);
-  console.log(`ui.html: ${isDev ? 'copied (dev)' : 'copied (prod, dev-only stripped)'}`);
+
+  const stripped = src.length - html.length;
+  console.log(
+    isDev
+      ? `ui.html: copied (dev, ${startCount} dev-only section(s) retained)`
+      : `ui.html: copied (prod, ${startCount} dev-only section(s) stripped, ${stripped} bytes removed)`,
+  );
+}
+
+/**
+ * Process manifest.json: copy source to plugin output, removing dev-only network
+ * access in production.
+ *
+ * `devAllowedDomains` is only honored when a plugin runs from local development, so
+ * leaving it in a published manifest is harmless at runtime — but it advertises a
+ * localhost WebSocket to anyone reviewing the plugin, and the code that would use it
+ * is stripped from prod builds anyway (see processUiHtml). So prod gets a manifest
+ * with no localhost reference at all, and dev keeps the diagnose CLI working.
+ */
+function processManifest(): void {
+  const srcPath = resolve(__dirname, '../src/manifest.json');
+  const outPath = resolve(__dirname, '../../../plugin/manifest.json');
+  const manifest = JSON.parse(readFileSync(srcPath, 'utf-8'));
+
+  if (!isDev) {
+    delete manifest.networkAccess?.devAllowedDomains;
+
+    const serialized = JSON.stringify(manifest);
+    if (/localhost|127\.0\.0\.1|ws:\/\//i.test(serialized)) {
+      failBuild(
+        `Production manifest.json still references a local/dev endpoint. ` +
+          `Move it under networkAccess.devAllowedDomains in ${srcPath}.`,
+      );
+    }
+    if (manifest.networkAccess?.allowedDomains?.length) {
+      // Not fatal — but this plugin is expected to make no network requests, so a
+      // non-empty allowedDomains should be a deliberate, reviewed change.
+      console.warn(
+        `⚠ manifest.json declares allowedDomains: ` +
+          `${JSON.stringify(manifest.networkAccess.allowedDomains)} — ` +
+          `confirm this is intended and that reasoning is accurate.`,
+      );
+    }
+  }
+
+  writeFileSync(outPath, JSON.stringify(manifest, null, 2) + '\n');
+  console.log(
+    isDev
+      ? 'manifest.json: copied (dev, devAllowedDomains retained)'
+      : 'manifest.json: copied (prod, devAllowedDomains removed)',
+  );
 }
 
 async function runBuild() {
   processUiHtml();
+  processManifest();
 
   if (isWatch) {
     const ctx = await context(buildOptions);

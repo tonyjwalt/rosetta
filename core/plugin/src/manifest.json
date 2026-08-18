@@ -1,0 +1,20 @@
+{
+  "name": "Rosetta",
+  "id": "1584718665153073426",
+  "api": "1.0.0",
+  "main": "code.js",
+  "capabilities": [],
+  "enableProposedApi": false,
+  "documentAccess": "dynamic-page",
+  "ui": "ui.html",
+  "editorType": [
+    "figma"
+  ],
+  "networkAccess": {
+    "allowedDomains": [],
+    "reasoning": "Rosetta makes no network requests. Captures are pasted in by the user, and canvas fonts are loaded through the Figma plugin API (figma.loadFontAsync), which requires no network access.",
+    "devAllowedDomains": [
+      "ws://localhost:9800"
+    ]
+  }
+}
