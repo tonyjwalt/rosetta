@@ -631,12 +631,34 @@ function extractStyles(element) {
   return nodeData;
 }
 
-// Export for use in React app
+// Export for use in the demo app and manual console use.
 window.extractStyles = extractStyles;
 
-// Browser DevTools usage (only when $0 and copy are available)
-if (typeof $0 !== 'undefined' && typeof copy !== 'undefined') {
-  const data = extractStyles($0); // $0 is the currently selected element in DevTools
-  copy(JSON.stringify(data));
-  console.log("✅ Design data copied to clipboard! Ready to paste into Figma plugin.");
+// DevTools console usage — see the matching block in extractor.js for the rationale.
+// $0 is the Elements-panel selection, not a picker; a silent no-op when nothing is
+// selected is indistinguishable from a broken script.
+if (typeof copy !== 'undefined') {
+  var rosettaSelected = (typeof $0 !== 'undefined') ? $0 : null;
+
+  if (rosettaSelected && rosettaSelected.nodeType === 1) {
+    copy(JSON.stringify(extractStyles(rosettaSelected)));
+    console.log(
+      '%c✅ Rosetta (JSX): capture copied to clipboard.',
+      'color:#4ec57f;font-weight:600',
+      '\nPaste it into the plugin\'s text area, then click "Create Layers".'
+    );
+  } else {
+    console.warn(
+      '⚠️ Rosetta (JSX): nothing captured — no element is selected.\n' +
+      '\n' +
+      'This script has no element picker; it reads whatever the DevTools Elements\n' +
+      'panel has selected ($0).\n' +
+      '\n' +
+      '  1. Open the Elements panel and click the element you want to capture.\n' +
+      '  2. Then run:  copy(JSON.stringify(extractStyles($0)))\n' +
+      '\n' +
+      'For component metadata, select an element rendered by a React component —\n' +
+      'the extractor walks up the fiber tree from whatever you pick.'
+    );
+  }
 }

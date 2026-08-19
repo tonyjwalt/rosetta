@@ -584,12 +584,40 @@ function extractStyles(element) {
   return nodeData;
 }
 
-// Export for use in React app
+// Export for use in the demo app, the diagnose CLI, and manual console use.
 window.extractStyles = extractStyles;
 
-// Browser DevTools usage (only when $0 and copy are available)
-if (typeof $0 !== 'undefined' && typeof copy !== 'undefined') {
-  const data = extractStyles($0); // $0 is the currently selected element in DevTools
-  copy(JSON.stringify(data));
-  console.log("✅ Design data copied to clipboard! Ready to paste into Figma plugin.");
+// DevTools console usage.
+//
+// `copy` exists only in the DevTools console, so its presence means a human pasted
+// this in — as opposed to a page loading it as a <script> (the demo and the diagnose
+// CLI both do that and call window.extractStyles themselves, so they must stay quiet).
+//
+// $0 is whatever is selected in the Elements panel. It is NOT a picker: if nothing is
+// selected there is nothing to capture. This used to fail silently, which looked
+// exactly like a broken script, so say so instead.
+if (typeof copy !== 'undefined') {
+  var rosettaSelected = (typeof $0 !== 'undefined') ? $0 : null;
+
+  if (rosettaSelected && rosettaSelected.nodeType === 1) {
+    copy(JSON.stringify(extractStyles(rosettaSelected)));
+    console.log(
+      '%c✅ Rosetta: capture copied to clipboard.',
+      'color:#4ec57f;font-weight:600',
+      '\nPaste it into the plugin\'s text area, then click "Create Layers".'
+    );
+  } else {
+    console.warn(
+      '⚠️ Rosetta: nothing captured — no element is selected.\n' +
+      '\n' +
+      'This script has no element picker; it reads whatever the DevTools Elements\n' +
+      'panel has selected ($0).\n' +
+      '\n' +
+      '  1. Open the Elements panel and click the element you want to capture.\n' +
+      '  2. Then run:  copy(JSON.stringify(extractStyles($0)))\n' +
+      '\n' +
+      'extractStyles(el) is available now, so you can also target any element\n' +
+      'directly, e.g.:  copy(JSON.stringify(extractStyles(document.body)))'
+    );
+  }
 }

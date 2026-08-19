@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <style>
   /*
    * No webfont <link> tags — manifest.networkAccess is ["none"], so the plugin makes
@@ -5,6 +6,10 @@
    * plugins (see plugin-docs/manifest → allowedDomains), so no font source is
    * needed. JetBrains Mono is NOT preloaded, hence the system mono stack below.
    * Canvas text is separate: node-factory loads those via figma.loadFontAsync.
+   *
+   * The charset declaration above is required: this file has no <head>, and the UI
+   * uses non-ASCII glyphs (→ · … ✓ ✗ ⌘). Without it the iframe decodes as Latin-1
+   * and they render as mojibake ("â†’").
    */
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
