@@ -631,34 +631,190 @@ function extractStyles(element) {
   return nodeData;
 }
 
-// Export for use in the demo app and manual console use.
+// Export for use in the demo app, the diagnose CLI, and manual console use.
 window.extractStyles = extractStyles;
 
-// DevTools console usage — see the matching block in extractor.js for the rationale.
-// $0 is the Elements-panel selection, not a picker; a silent no-op when nothing is
-// selected is indistinguishable from a broken script.
-if (typeof copy !== 'undefined') {
+/* ==========================================================================
+ * On-page element picker
+ *
+ * $0 is the DevTools Elements-panel selection. Requiring it meant that pasting
+ * this script with nothing selected did nothing at all, and there was no way to
+ * choose an element from the rendered page. So when $0 is empty we start a
+ * picker: hover to highlight, click to capture, Esc to cancel.
+ *
+ * Ported from the browser extension's content-script picker
+ * (apps/extension/src/content/picker.ts on the chrome-extension branch) so this
+ * standalone script stays self-contained.
+ *
+ * Only runs when the DevTools command-line API is present. The demo app and the
+ * diagnose CLI load this file as a page <script> and call window.extractStyles
+ * themselves — they must not get a picker or any console output.
+ * ========================================================================== */
+
+// `copy` belongs to the DevTools command-line API and is only in scope while the
+// console is evaluating. Capture it now; a bare reference from inside a later
+// event handler can throw ReferenceError.
+var ROSETTA_COPY = (typeof copy !== 'undefined') ? copy : null;
+var ROSETTA_OVERLAY_ID = 'rosetta-picker-overlay';
+
+function rosettaTeardownPicker() {
+  var existing = document.getElementById(ROSETTA_OVERLAY_ID);
+  if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+  if (window.__rosettaPickerCleanup) {
+    window.__rosettaPickerCleanup();
+    window.__rosettaPickerCleanup = null;
+  }
+}
+
+/** "div.card 320x180" — enough to confirm you grabbed the right node. */
+function rosettaDescribe(el) {
+  var name = el.tagName.toLowerCase();
+  if (el.id) name += '#' + el.id;
+  else if (el.classList && el.classList.length) name += '.' + el.classList[0];
+  var r = el.getBoundingClientRect();
+  return name + ' ' + Math.round(r.width) + 'x' + Math.round(r.height);
+}
+
+/**
+ * Clipboard, most-reliable first. A pick is a click, so it runs inside a user
+ * gesture and navigator.clipboard is permitted; DevTools `copy` is the fallback,
+ * and the raw JSON is always parked on window.__rosettaCapture regardless.
+ */
+function rosettaDeliver(json, label, description) {
+  window.__rosettaCapture = json;
+
+  function announce(via) {
+    console.log(
+      '%c' + label + ': captured ' + description,
+      'color:#4ec57f;font-weight:600',
+      '\nCopied to clipboard via ' + via + '. Paste into the plugin, then click "Create Layers".'
+    );
+  }
+  function manual(why) {
+    console.warn(
+      label + ': captured ' + description + ', but could not write to the clipboard (' + why + ').\n' +
+      'Run this to copy it:  copy(window.__rosettaCapture)'
+    );
+  }
+
+  var wroteViaClipboardApi = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      wroteViaClipboardApi = true;
+      navigator.clipboard.writeText(json).then(
+        function () { announce('navigator.clipboard'); },
+        function (err) {
+          if (ROSETTA_COPY) {
+            try { ROSETTA_COPY(json); announce('DevTools copy()'); return; } catch (e) { /* fall through */ }
+          }
+          manual(String((err && err.message) || err));
+        }
+      );
+    }
+  } catch (e) {
+    wroteViaClipboardApi = false;
+  }
+
+  if (wroteViaClipboardApi) return;
+
+  if (ROSETTA_COPY) {
+    try { ROSETTA_COPY(json); announce('DevTools copy()'); return; } catch (e) { /* fall through */ }
+  }
+  manual('no clipboard API available');
+}
+
+function rosettaCapture(element, label) {
+  // Tear down first so the overlay can never end up inside the capture.
+  rosettaTeardownPicker();
+  var description = rosettaDescribe(element);
+  try {
+    rosettaDeliver(JSON.stringify(extractStyles(element)), label, description);
+  } catch (err) {
+    console.error(label + ': extraction failed on ' + description, err);
+  }
+}
+
+function rosettaStartPicker(label) {
+  label = label || 'Rosetta';
+  rosettaTeardownPicker();
+
+  var overlay = document.createElement('div');
+  overlay.id = ROSETTA_OVERLAY_ID;
+  overlay.setAttribute('style', [
+    'position:fixed', 'top:0', 'left:0', 'width:0', 'height:0',
+    'box-sizing:border-box',          // border draws inside, so the box == the element rect
+    'pointer-events:none',            // never intercept hover or clicks
+    'z-index:2147483647',
+    'border:2px solid #4ec57f',
+    'background:rgba(78,197,127,0.12)',
+    'box-shadow:0 0 0 1px rgba(0,0,0,0.25)',
+    'transition:all 40ms ease'
+  ].join(';'));
+  document.body.appendChild(overlay);
+
+  var current = null;
+
+  function resolveTarget(node) {
+    if (!node || node.nodeType !== 1) return null;
+    if (node === overlay || overlay.contains(node)) return null;
+    return node;
+  }
+
+  function onMove(event) {
+    var el = resolveTarget(event.target);
+    if (!el) return;
+    current = el;
+    var r = el.getBoundingClientRect();
+    overlay.style.top = r.top + 'px';
+    overlay.style.left = r.left + 'px';
+    overlay.style.width = r.width + 'px';
+    overlay.style.height = r.height + 'px';
+  }
+
+  function onClick(event) {
+    // Capture phase + suppression, so picking never activates the page.
+    event.preventDefault();
+    event.stopPropagation();
+    var el = resolveTarget(event.target) || current;
+    if (el) rosettaCapture(el, label);
+    else { rosettaTeardownPicker(); console.warn(label + ': nothing under the cursor — picker cancelled.'); }
+  }
+
+  function onKey(event) {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    rosettaTeardownPicker();
+    console.log(label + ': picker cancelled.');
+  }
+
+  document.addEventListener('mousemove', onMove, true);
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('keydown', onKey, true);
+
+  window.__rosettaPickerCleanup = function () {
+    document.removeEventListener('mousemove', onMove, true);
+    document.removeEventListener('click', onClick, true);
+    document.removeEventListener('keydown', onKey, true);
+  };
+}
+
+// Re-runnable by hand at any time, whatever $0 happens to be.
+window.rosettaPick = function () { rosettaStartPicker('Rosetta (JSX)'); };
+
+if (ROSETTA_COPY) {
   var rosettaSelected = (typeof $0 !== 'undefined') ? $0 : null;
 
   if (rosettaSelected && rosettaSelected.nodeType === 1) {
-    copy(JSON.stringify(extractStyles(rosettaSelected)));
-    console.log(
-      '%c✅ Rosetta (JSX): capture copied to clipboard.',
-      'color:#4ec57f;font-weight:600',
-      '\nPaste it into the plugin\'s text area, then click "Create Layers".'
-    );
+    // Elements panel already has a selection — honour it, no picker needed.
+    rosettaCapture(rosettaSelected, 'Rosetta (JSX)');
   } else {
-    console.warn(
-      '⚠️ Rosetta (JSX): nothing captured — no element is selected.\n' +
-      '\n' +
-      'This script has no element picker; it reads whatever the DevTools Elements\n' +
-      'panel has selected ($0).\n' +
-      '\n' +
-      '  1. Open the Elements panel and click the element you want to capture.\n' +
-      '  2. Then run:  copy(JSON.stringify(extractStyles($0)))\n' +
-      '\n' +
-      'For component metadata, select an element rendered by a React component —\n' +
-      'the extractor walks up the fiber tree from whatever you pick.'
+    console.log(
+      '%cRosetta (JSX): pick an element',
+      'color:#4ec57f;font-weight:600',
+      '\nHover the page to highlight, click to capture, Esc to cancel.' +
+      '\n(Re-run anytime with rosettaPick(). If you prefer the Elements panel,' +
+      ' select a node there and re-paste.)'
     );
+    rosettaStartPicker('Rosetta (JSX)');
   }
 }
