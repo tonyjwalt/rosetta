@@ -13,6 +13,8 @@
   "scripts": {
     "build": "turbo run build",
     "test": "turbo run test",
+    "test:tools": "bun test ./extractor/ ./tools/diagnose/",
+    "test:ci": "turbo run test && bun test ./extractor/ ./tools/diagnose/",
     "test:all": "bun test",
     "test:legacy": "bun test ./test/",
     "clean": "turbo run clean",

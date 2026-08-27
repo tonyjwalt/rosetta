@@ -73,6 +73,19 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.4);
   }
 
+  /* Disabled mode (e.g. JSX — not yet available) */
+  .mode-btn:disabled { cursor: not-allowed; color: #444; }
+  .mode-btn:disabled:hover { color: #444; }
+  .mode-btn .soon {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #666;
+    margin-left: 5px;
+    vertical-align: 1px;
+  }
+
   /* Buttons */
   .btn {
     display: block;
@@ -153,7 +166,8 @@
 
 <div class="mode-bar">
   <button id="mode-html" class="mode-btn active" onclick="setMode('html')">HTML</button>
-  <button id="mode-jsx" class="mode-btn" onclick="setMode('jsx')">JSX</button>
+  <button id="mode-jsx" class="mode-btn" disabled aria-disabled="true"
+          title="JSX / React support is coming soon">JSX<span class="soon">Soon</span></button>
 </div>
 
 <div id="input-section" class="section active">
@@ -180,9 +194,10 @@
 let currentMode = 'html';
 
 function setMode(mode) {
+  // JSX / React mode is not yet available — ignore any attempt to select it.
+  if (mode !== 'html') return;
   currentMode = mode;
   document.getElementById('mode-html').classList.toggle('active', mode === 'html');
-  document.getElementById('mode-jsx').classList.toggle('active', mode === 'jsx');
   parent.postMessage({ pluginMessage: { type: 'set-mode', mode } }, '*');
 }
 
