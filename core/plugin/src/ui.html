@@ -26,7 +26,7 @@
     font-size: 15px;
     font-weight: 600;
     color: #fff;
-    margin-bottom: 14px;
+    margin-bottom: 6px;
     letter-spacing: -0.01em;
   }
 
@@ -37,53 +37,92 @@
     margin-bottom: 8px;
   }
 
-  p { color: #888; font-size: 12px; }
+  p { color: #969696; font-size: 12px; }
 
-  .hint { color: #555; font-size: 11px; margin: 6px 0 12px; }
+  .hint { color: #8a8a8a; font-size: 11px; margin: 6px 0 12px; }
 
-  /* Mode toggle */
-  .mode-bar {
-    display: flex;
-    gap: 2px;
-    background: #111;
-    border-radius: 8px;
-    padding: 3px;
-    margin-bottom: 14px;
-  }
-
-  .mode-btn {
-    flex: 1;
-    padding: 6px 0;
-    border: none;
-    background: transparent;
-    color: #666;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* One-line description under a title/header */
+  .tagline {
+    color: #969696;
     font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: all 0.15s ease;
+    margin: 3px 0 16px;
   }
 
-  .mode-btn:hover { color: #aaa; }
+  /* Header row with back button (extractor screen) */
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .panel-header h3 { margin-bottom: 0; }
+  .btn-back {
+    width: auto;
+    flex: none;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
 
-  .mode-btn.active {
+  /* Off-screen source element the Copy button reads from (kept for execCommand fallback) */
+  .visually-hidden {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  /* Numbered steps */
+  .steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+
+  .step { display: flex; gap: 10px; align-items: flex-start; }
+
+  .step-num {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
     background: #2a2a2a;
     color: #fff;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
   }
 
-  /* Disabled mode (e.g. JSX — not yet available) */
-  .mode-btn:disabled { cursor: not-allowed; color: #444; }
-  .mode-btn:disabled:hover { color: #444; }
-  .mode-btn .soon {
-    font-size: 9px;
+  .step-body { flex: 1; }
+  .step-label {
+    color: #e0e0e0;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .step-note {
+    color: #8a8a8a;
+    font-size: 11px;
+    display: block;
+    margin-top: 5px;
+  }
+
+  /* Reassurance callout (matches the extractor's green capture confirmation) */
+  .callout {
+    background: rgba(78,197,127,0.10);
+    border: 1px solid rgba(78,197,127,0.25);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 14px 0;
+    font-size: 11px;
+    color: #e0e0e0;
+    line-height: 1.5;
+  }
+  .callout .chip {
+    color: #4ec57f;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #666;
-    margin-left: 5px;
-    vertical-align: 1px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   /* Buttons */
@@ -105,6 +144,11 @@
     color: #111;
   }
   .btn-primary:hover { background: #e0e0e0; }
+  /* Copy-failure fallback state: prompt the user to press ⌘C */
+  .btn-primary.btn-error {
+    background: #3d1a1a;
+    color: #f0c0c0;
+  }
 
   .btn-secondary {
     background: #2a2a2a;
@@ -115,7 +159,7 @@
 
   .btn-ghost {
     background: transparent;
-    color: #888;
+    color: #969696;
     padding: 6px 0;
     text-align: left;
     font-size: 11px;
@@ -139,7 +183,7 @@
   }
 
   textarea:focus { border-color: #444; }
-  textarea::placeholder { color: #444; }
+  textarea::placeholder { color: #808080; }
 
   /* Results */
   .result-card {
@@ -162,26 +206,75 @@
   .gap-md { margin-top: 14px; }
 </style>
 
-<h2>Rosetta</h2>
-
-<div class="mode-bar">
-  <button id="mode-html" class="mode-btn active" onclick="setMode('html')">HTML</button>
-  <button id="mode-jsx" class="mode-btn" disabled aria-disabled="true"
-          title="JSX / React support is coming soon">JSX<span class="soon">Soon</span></button>
-</div>
-
 <div id="input-section" class="section active">
-  <button id="show-extractor" class="btn btn-secondary">Show Extractor Script</button>
-  <p class="hint">Copy script → paste in DevTools → select element → run</p>
-  <textarea id="input" rows="9" placeholder="Paste JSON data here..."></textarea>
-  <button id="create" class="btn btn-primary gap-sm">Create Layers</button>
+  <h2>Rosetta</h2>
+  <p class="tagline">Capture a webpage element and rebuild it as Figma layers.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-body">
+        <span class="step-label">Get the extractor script</span>
+        <button id="show-extractor" class="btn btn-secondary">Show Extractor Script</button>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-body">
+        <span class="step-label">Run it in your browser to capture an element</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-body">
+        <span class="step-label">Paste the capture here and create</span>
+        <textarea id="input" rows="7" placeholder="Paste JSON data here..."></textarea>
+        <button id="create" class="btn btn-primary gap-sm">Create Layers</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="extractor-section" class="section">
-  <h3>Extractor Script</h3>
-  <p class="hint">Select all (⌘A) and copy (⌘C)</p>
-  <textarea id="extractor-code" rows="12" readonly></textarea>
-  <button id="back-to-input" class="btn btn-ghost gap-sm">← Back</button>
+  <div class="panel-header">
+    <button id="back-to-input" class="btn btn-secondary btn-back">← Back</button>
+    <h3>Extractor Script</h3>
+  </div>
+  <p class="tagline">Run this in your browser to capture an element.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-body">
+        <span class="step-label">Open your page in Chrome, press F12 → Console tab</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-body">
+        <span class="step-label">Paste the script in the Console and press Enter</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-body">
+        <span class="step-label">Hover the page and click the element you want</span>
+        <span class="step-note">Or select one in the Elements panel first, then re-paste.</span>
+      </div>
+    </div>
+  </div>
+
+  <button id="copy-script" class="btn btn-primary">Copy Script</button>
+
+  <div class="callout">
+    You'll see a green <span class="chip">captured…</span> message in the Console.
+    It auto-copies — just paste it back here.
+  </div>
+
+  <!-- Off-screen copy source: populated by the extractor-code message, read by the Copy button. -->
+  <textarea id="extractor-code" class="visually-hidden" readonly tabindex="-1" aria-hidden="true"></textarea>
 </div>
 
 <div id="results-section" class="section">
@@ -191,15 +284,8 @@
 </div>
 
 <script>
-let currentMode = 'html';
-
-function setMode(mode) {
-  // JSX / React mode is not yet available — ignore any attempt to select it.
-  if (mode !== 'html') return;
-  currentMode = mode;
-  document.getElementById('mode-html').classList.toggle('active', mode === 'html');
-  parent.postMessage({ pluginMessage: { type: 'set-mode', mode } }, '*');
-}
+// HTML is the only capture mode today (the JSX/React toggle was removed until it ships).
+const currentMode = 'html';
 
 function showSection(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -211,6 +297,57 @@ document.getElementById('show-extractor').onclick = () => {
 };
 
 document.getElementById('back-to-input').onclick = () => showSection('input-section');
+
+// Copy the extractor script to the clipboard. Figma's plugin iframe often lacks the
+// clipboard-write Permissions-Policy, so try the async Clipboard API first and fall
+// back to execCommand('copy') on the hidden textarea — both inside this click gesture.
+const copyBtn = document.getElementById('copy-script');
+let copyResetTimer = null;
+
+function flashCopyButton(label, ok) {
+  copyBtn.textContent = label;
+  copyBtn.classList.toggle('btn-error', ok === false);
+  if (copyResetTimer) clearTimeout(copyResetTimer);
+  copyResetTimer = setTimeout(() => {
+    copyBtn.textContent = 'Copy Script';
+    copyBtn.classList.remove('btn-error');
+  }, 1800);
+}
+
+function copyViaExecCommand() {
+  const ta = document.getElementById('extractor-code');
+  ta.focus();
+  ta.select();
+  try {
+    return document.execCommand('copy');
+  } catch (e) {
+    return false;
+  } finally {
+    window.getSelection().removeAllRanges();
+  }
+}
+
+copyBtn.onclick = () => {
+  const code = document.getElementById('extractor-code').value;
+  if (!code) return;
+
+  const useExecFallback = () => {
+    if (copyViaExecCommand()) {
+      flashCopyButton('Copied ✓', true);
+    } else {
+      flashCopyButton('Press ⌘C to copy', false);
+    }
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(
+      () => flashCopyButton('Copied ✓', true),
+      useExecFallback
+    );
+  } else {
+    useExecFallback();
+  }
+};
 
 document.getElementById('create').onclick = () => {
   const jsonStr = document.getElementById('input').value.trim();
@@ -234,12 +371,10 @@ window.onmessage = (event) => {
 
   if (msg.type === 'extractor-code') {
     document.getElementById('extractor-code').value = msg.code;
+    // Reset the Copy button in case a prior visit left it showing "Copied ✓".
+    copyBtn.textContent = 'Copy Script';
+    copyBtn.classList.remove('btn-error');
     showSection('extractor-section');
-    setTimeout(() => {
-      const ta = document.getElementById('extractor-code');
-      ta.select();
-      ta.focus();
-    }, 100);
   } else if (msg.type === 'processing-complete') {
     const r = msg.result;
     let html = `

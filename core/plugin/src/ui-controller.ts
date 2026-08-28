@@ -15,7 +15,7 @@ let currentMode: ExtractionMode = 'html';
  * Shows UI and handles user input for JSON data
  */
 export function initializeUI(): void {
-  figma.showUI(__html__, { width: 400, height: 450 });
+  figma.showUI(__html__, { width: 400, height: 430 });
 
   figma.ui.onmessage = async (msg: UIMessage) => {
     if (msg.type === 'set-mode') {

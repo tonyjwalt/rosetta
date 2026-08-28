@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rosetta plugin — guidance sketch</title>
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --bg-sunken: #111;
+    --bg-raised: #2a2a2a;
+    --text: #e0e0e0;
+    --text-strong: #fff;
+    --text-muted: #969696;   /* was #888 — now AA (5.88:1) */
+    --text-hint: #8a8a8a;     /* was #555 — now AA (5.04:1) */
+    --border: #2a2a2a;
+    --border-strong: #333;
+    --accent-num: #4ec57f;    /* green, matches extractor's capture confirmation */
+    --radius: 8px;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0d0d;
+    font-family: var(--font);
+    color: var(--text);
+    padding: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  /* Sketch scaffolding (not part of the plugin) */
+  .frame { display: flex; flex-direction: column; gap: 10px; }
+  .frame-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-hint);
+    font-weight: 600;
+  }
+
+  /* ---- Plugin panel (mimics Figma's ~300px plugin width) ---- */
+  .panel {
+    width: 300px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 16px;
+    border-radius: 4px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  .panel h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-strong);
+    letter-spacing: -0.01em;
+  }
+  .panel h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+
+  .tagline {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 3px;
+    margin-bottom: 16px;
+  }
+
+  /* Header row with back button */
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 3px;
+  }
+  .btn-back {
+    width: auto;
+    flex: none;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  /* Numbered steps */
+  .steps { display: flex; flex-direction: column; gap: 14px; }
+
+  .step { display: flex; gap: 10px; align-items: flex-start; }
+
+  .step-num {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-raised);
+    color: var(--text-strong);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .step-body { flex: 1; }
+  .step-body .step-label {
+    color: var(--text);
+    font-size: 12px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .step-body .step-note {
+    color: var(--text-hint);
+    font-size: 11px;
+    display: block;
+    margin-top: 5px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 8px 14px;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn-primary { background: #fff; color: #111; }
+  .btn-secondary { background: var(--bg-raised); color: #ccc; border: 1px solid var(--border-strong); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-muted);   /* was #888 — now AA */
+    padding: 6px 0;
+    text-align: left;
+    font-size: 11px;
+    width: auto;
+  }
+
+  textarea {
+    width: 100%;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: #ccc;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.6;
+    padding: 10px 12px;
+    resize: vertical;
+    outline: none;
+  }
+  textarea::placeholder { color: #808080; }   /* was #444 — now AA */
+
+  .gap-sm { margin-top: 10px; }
+
+  /* Reassurance callout on the extractor screen */
+  .callout {
+    background: rgba(78,197,127,0.10);
+    border: 1px solid rgba(78,197,127,0.25);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin: 14px 0;
+    font-size: 11px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .callout .chip {
+    color: var(--accent-num);
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================== INPUT SCREEN ===================== -->
+  <section class="frame">
+    <span class="frame-label">Input screen</span>
+    <main class="panel" id="input-screen">
+      <header>
+        <h2>Rosetta</h2>
+        <p class="tagline">Capture a webpage element and rebuild it as Figma layers.</p>
+      </header>
+
+      <div class="steps">
+        <div class="step" id="step-get-script">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <span class="step-label">Get the extractor script</span>
+            <button class="btn btn-secondary">Show Extractor Script</button>
+          </div>
+        </div>
+
+        <div class="step" id="step-run-script">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <span class="step-label">Run it in your browser to capture an element</span>
+          </div>
+        </div>
+
+        <div class="step" id="step-paste">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <span class="step-label">Paste the capture here and create</span>
+            <textarea rows="7" placeholder="Paste JSON data here..."></textarea>
+            <button class="btn btn-primary gap-sm">Create Layers</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================== EXTRACTOR SCREEN ===================== -->
+  <section class="frame">
+    <span class="frame-label">Extractor screen</span>
+    <main class="panel" id="extractor-screen">
+      <header class="panel-header">
+        <button class="btn btn-secondary btn-back">← Back</button>
+        <h3>Extractor Script</h3>
+      </header>
+      <p class="tagline">Run this in your browser to capture an element.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <span class="step-label">Open your page in Chrome, press F12 → Console tab</span>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <span class="step-label">Paste the script in the Console and press Enter</span>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <span class="step-label">Hover the page and click the element you want</span>
+            <span class="step-note">Or select one in the Elements panel first, then re-paste.</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="copy-script">Copy Script</button>
+
+      <div class="callout" id="capture-reassurance">
+        You'll see a green <span class="chip">captured…</span> message in the Console.
+        It auto-copies — just paste it back here.
+      </div>
+    </main>
+  </section>
+
+<!-- design-sketch:id-overlay -->
+<style>
+  .id-badge {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    background: #111;
+    color: #fff;
+    font: 11px/1.4 ui-monospace, monospace;
+    padding: 4px 6px;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.1s;
+    white-space: nowrap;
+  }
+  .id-badge.visible {
+    opacity: 1;
+  }
+  .id-badge-hint {
+    color: #999;
+  }
+</style>
+
+<script>
+(function () {
+  var badge = document.createElement('div');
+  badge.className = 'id-badge';
+  var titleLine = document.createElement('div');
+  var hintLine = document.createElement('div');
+  hintLine.className = 'id-badge-hint';
+  badge.appendChild(titleLine);
+  badge.appendChild(hintLine);
+  document.body.appendChild(badge);
+
+  var current = null;   // nearest ancestor carrying an id
+  var leaf = null;      // deepest hovered element, may equal current
+  var altHeld = false;
+
+  function leafClass() {
+    if (!leaf || leaf === current || !leaf.classList.length) return null;
+    return leaf.classList[0];
+  }
+
+  function idLabel() {
+    return '#' + current.id;
+  }
+
+  function fullLabel() {
+    var cls = leafClass();
+    return cls ? idLabel() + ' .' + cls : idLabel();
+  }
+
+  function render() {
+    if (!current) {
+      badge.classList.remove('visible');
+      return;
+    }
+    titleLine.textContent = altHeld ? fullLabel() : idLabel();
+    hintLine.textContent = altHeld ? '⌥C to copy' : 'C to copy';
+    badge.classList.add('visible');
+  }
+
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target.closest('[id]');
+    if (!el || el === document.body) {
+      current = null;
+      leaf = null;
+      render();
+      return;
+    }
+    current = el;
+    leaf = e.target;
+    render();
+  });
+
+  document.addEventListener('mousemove', function (e) {
+    if (!current) return;
+    badge.style.left = e.clientX + 12 + 'px';
+    badge.style.top = e.clientY + 12 + 'px';
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Alt') {
+      altHeld = true;
+      render();
+      return;
+    }
+    if (!current || e.code !== 'KeyC') return;
+    var active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable)) return;
+    var text = e.altKey ? fullLabel() : idLabel();
+    navigator.clipboard.writeText(text);
+    hintLine.textContent = 'copied';
+    setTimeout(function () {
+      if (current) hintLine.textContent = altHeld ? '⌥C to copy' : 'C to copy';
+    }, 600);
+  });
+
+  document.addEventListener('keyup', function (e) {
+    if (e.key === 'Alt') {
+      altHeld = false;
+      render();
+    }
+  });
+})();
+</script>
+<!-- /design-sketch:id-overlay -->
+</body>
+</html>
